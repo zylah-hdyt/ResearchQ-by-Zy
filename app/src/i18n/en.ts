@@ -284,6 +284,9 @@ export const en = {
   'auth.newPw.done': 'Your password has been updated.',
   'auth.newPw.later': 'Not now',
   'sync.error': 'Could not save your changes. They were reverted.',
+  'sync.offline': 'Not saved yet. Sent automatically once you are back online.',
+  'sync.retry': 'Try again',
+  'sync.saved': 'All changes are saved.',
   'sync.loadError': 'Could not load your data. Check your connection and try again.',
   'auth.localNote': 'Your data is stored privately on this device for this preview.',
 

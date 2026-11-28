@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Budget, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
 import { dataBackend } from '../data';
+import { isTransientError } from '../data/backend';
 import { useAuth } from '../auth/AuthProvider';
 import { useToast } from '../components/Toast';
 import { translator, useI18n } from '../i18n';
@@ -9,6 +10,9 @@ import { dedupe } from '../lib/finance';
 import { buildSampleData, sampleIds } from './sample';
 import { supabase } from '../lib/supabase';
 import { chatEnabled } from '../lib/chatLink';
+import { CloudOff } from 'lucide-react';
+import { isEmptyChange, type Change } from './pending';
+import { SyncEngine, type Journal, type SyncState } from './sync';
 
 interface DataValue extends UserData {
   saveWallet: (w: Omit<Wallet, 'id' | 'userId' | 'createdAt'> & { id?: string }) => void;
@@ -30,6 +34,15 @@ interface DataValue extends UserData {
 }
 
 const Ctx = createContext<DataValue | null>(null);
+
+/** Unsaved changes are also kept on this device (per user), so closing the tab or reloading while offline loses nothing. */
+function journalFor(userId: string): Journal {
+  const key = `myfi.pending.v1:${userId}`;
+  return {
+    read: () => { try { const s = localStorage.getItem(key); return s ? (JSON.parse(s) as Change) : null; } catch { return null; } },
+    write: (c) => { try { if (c && !isEmptyChange(c)) localStorage.setItem(key, JSON.stringify(c)); else localStorage.removeItem(key); } catch { /* storage full or blocked */ } },
+  };
+}
 const EMPTY: UserData = { wallets: [], categories: [], transactions: [], budgets: [], rates: [], readNotifications: [] };
 
 export function DataProvider({ children }: { children: ReactNode }) {
@@ -40,33 +53,78 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<UserData>(EMPTY);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const dataRef = useRef<UserData>(EMPTY);
-  const queue = useRef<Promise<void>>(Promise.resolve());
   const lang = profile!.language;
+  const langRef = useRef(lang);
+  langRef.current = lang;
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
+  const [sync, setSync] = useState<SyncState>('idle');
+  const prevSync = useRef<SyncState>('idle');
+
+  // Saving: every save is "last state on the server → what is on screen", so nothing that failed to save is forgotten.
+  const engine = useMemo(() => {
+    const e: SyncEngine = new SyncEngine(() => dataRef.current, {
+      save: (prev, next) => dataBackend.save(userId, prev, next),
+      isTransient: isTransientError,
+      journal: journalFor(userId),
+      onState: setSync,
+      // The server refused it: tell the user and show what is really stored.
+      onRejected: (err) => {
+        console.error(err);
+        toastRef.current(translator(langRef.current)('sync.error'));
+        void dataBackend.load(userId).then((d) => { dataRef.current = d; e.setBaseline(d); setData(d); }).catch(() => { /* keep what is shown; the user can reload */ });
+      },
+    }, EMPTY);
+    return e;
+  }, [userId]);
+  useEffect(() => () => engine.dispose(), [engine]);
+
+  useEffect(() => {
+    if (prevSync.current === 'offline' && sync === 'idle') toastRef.current(translator(langRef.current)('sync.saved'));
+    prevSync.current = sync;
+  }, [sync]);
+
+  // Back online / tab back in front: try the unsaved changes again. Warn before leaving with unsaved changes.
+  useEffect(() => {
+    const retry = () => engine.retryNow();
+    const onVisible = () => { if (document.visibilityState === 'visible') retry(); };
+    const warn = (e: BeforeUnloadEvent) => { if (engine.state === 'offline') { e.preventDefault(); e.returnValue = ''; } };
+    window.addEventListener('online', retry);
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('beforeunload', warn);
+    return () => { window.removeEventListener('online', retry); document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('beforeunload', warn); };
+  }, [engine]);
 
   const reload = useCallback(async () => {
     setStatus('loading');
     try {
       const d = await dataBackend.load(userId);
-      dataRef.current = d;
-      setData(d);
+      // Changes that never reached the server in an earlier visit are put back on top of what was just loaded.
+      const recovered = engine.recover(d);
+      if (!recovered) engine.setBaseline(d);
+      dataRef.current = recovered ?? d;
+      setData(recovered ?? d);
       setStatus('ready');
+      if (recovered) void engine.flush();
     } catch (e) {
       console.error(e);
       setStatus('error');
     }
-  }, [userId]);
+  }, [userId, engine]);
 
   useEffect(() => { void reload(); }, [reload]);
 
-  /** Fetch again without the loading screen. Waits for our own pending writes first so nothing is overwritten. */
+  /** Fetch again without the loading screen. Waits for our own saves first, and never replaces unsaved changes. */
   const refresh = useCallback(async () => {
-    await queue.current;
+    await engine.idle();
+    if (engine.hasPending()) return;
     try {
       const d = await dataBackend.load(userId);
       dataRef.current = d;
+      engine.setBaseline(d);
       setData(d);
     } catch (e) { console.error(e); }
-  }, [userId]);
+  }, [userId, engine]);
 
   // Messages recorded through chat arrive in the database, not through this app: pick them up live (Realtime on the
   // user's own chat_inbox rows) and whenever the tab comes back to the front.
@@ -85,27 +143,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return () => { void supabase!.removeChannel(channel); document.removeEventListener('visibilitychange', onVisible); };
   }, [userId, status, refresh, toast]);
 
-  /** Apply a change immediately (optimistic), then persist it in order. On failure, reload the real state. */
+  /** Apply a change immediately (optimistic); the sync engine persists it, retrying if the connection is down. */
   const commit = useCallback(
     (fn: (d: UserData) => UserData) => {
-      const prev = dataRef.current;
-      const next = fn(prev);
+      const next = fn(dataRef.current);
       next.transactions = dedupe(next.transactions);
       dataRef.current = next;
       setData(next);
-      queue.current = queue.current
-        .then(() => dataBackend.save(userId, prev, next))
-        .catch(async (e) => {
-          console.error(e);
-          toast(translator(lang)('sync.error'));
-          try {
-            const d = await dataBackend.load(userId);
-            dataRef.current = d;
-            setData(d);
-          } catch { /* keep optimistic state; user can refresh */ }
-        });
+      engine.notify();
     },
-    [userId, toast, lang],
+    [engine],
   );
 
   const now = () => new Date().toISOString();
@@ -186,7 +233,18 @@ export function DataProvider({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      {children}
+      {sync === 'offline' && (
+        <div className="sync-bar" role="status">
+          <CloudOff size={16} aria-hidden />
+          <span>{t('sync.offline')}</span>
+          <button onClick={() => engine.retryNow()}>{t('sync.retry')}</button>
+        </div>
+      )}
+    </Ctx.Provider>
+  );
 }
 
 export function useData() {

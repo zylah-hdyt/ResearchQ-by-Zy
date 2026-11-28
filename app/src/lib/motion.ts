@@ -41,21 +41,31 @@ export function useCountUp(target: number, enabled = true, ms = 480, step = 100)
 }
 
 /**
- * Sliding active indicator for every `.segmented` group: one observer places a pill under the active button
- * (class "on" or aria-selected) and CSS moves it. Groups without an active button keep their own styling.
+ * Sliding active indicator for every `.segmented` group: a pill under the active button (class "on" or aria-selected),
+ * moved by CSS. Groups without an active button keep their own styling.
+ *
+ * Cheap on purpose: the observer only reacts to changes that can move an indicator (a button inside a segmented
+ * group changing class/aria-selected, or a segmented group being added), and each pass reads every layout value
+ * first and writes afterwards, so it costs one layout instead of one per group. (Observing every DOM change and
+ * interleaving reads with writes doubled the time of busy pages.)
  */
 export function installSegmentedIndicators() {
   if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
   let queued = false;
   const place = () => {
     queued = false;
-    document.querySelectorAll<HTMLElement>('.segmented').forEach((seg) => {
+    const segs = [...document.querySelectorAll<HTMLElement>('.segmented')];
+    const reads = segs.map((seg) => {
       const on = seg.querySelector<HTMLElement>(':scope > button.on, :scope > button[aria-selected="true"]');
-      if (!on || !on.offsetWidth) { seg.classList.remove('has-ind'); return; }
-      // Measured from the group's padding box (offsetLeft would depend on which ancestor is positioned).
-      const x = on.getBoundingClientRect().left - seg.getBoundingClientRect().left - seg.clientLeft + seg.scrollLeft;
-      seg.style.setProperty('--seg-x', `${Math.round(x * 10) / 10}px`);
-      seg.style.setProperty('--seg-w', `${on.getBoundingClientRect().width}px`);
+      if (!on || !on.offsetWidth) return null;
+      const sr = seg.getBoundingClientRect(), or = on.getBoundingClientRect();
+      return { x: or.left - sr.left - seg.clientLeft + seg.scrollLeft, w: or.width };
+    });
+    segs.forEach((seg, i) => {
+      const r = reads[i];
+      if (!r) { seg.classList.remove('has-ind'); return; }
+      seg.style.setProperty('--seg-x', `${Math.round(r.x * 10) / 10}px`);
+      seg.style.setProperty('--seg-w', `${r.w}px`);
       if (!seg.classList.contains('has-ind')) {
         seg.classList.add('has-ind');
         requestAnimationFrame(() => seg.classList.add('ind-ready'));
@@ -63,7 +73,14 @@ export function installSegmentedIndicators() {
     });
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
-  new MutationObserver(queue).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+  const hasSegmented = (n: Node) => n instanceof Element && (n.matches('.segmented') || n.querySelector('.segmented') !== null);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === 'attributes') {
+        if ((r.target as Element).parentElement?.classList.contains('segmented')) return queue();
+      } else if (r.addedNodes.length && [...r.addedNodes].some(hasSegmented)) return queue();
+    }
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
   addEventListener('resize', queue);
   document.fonts?.ready.then(queue).catch(() => {});
   queue();

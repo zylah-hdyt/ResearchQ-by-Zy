@@ -20,6 +20,8 @@ import { fillTile } from '../lib/categoryIcons';
 import { formatDate, formatMoney, formatPercent, localeOf, toLocalDate, toLocalDateTime } from '../lib/format';
 import { parseAmount, toInputText } from '../lib/money';
 
+/** Cards drawn at once on the debts tab (a ledger can hold many people); "show more" adds the next batch. */
+const CARD_LIMIT = 40;
 type Tab = 'debts' | 'trade';
 const TAB_KEY = 'fa.v1:bizTab';
 const readTab = (): Tab => { try { return localStorage.getItem(TAB_KEY) === 'trade' ? 'trade' : 'debts'; } catch { return 'debts'; } };
@@ -51,6 +53,7 @@ function Debts() {
   const [pay, setPay] = useState<DebtEntry | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [showSettled, setShowSettled] = useState(false);
+  const [limit, setLimit] = useState(CARD_LIMIT);
   const txs = useMemo(() => dedupe(data.transactions), [data.transactions]);
   const { entries, missing } = useMemo(() => debtLedger(txs, data.wallets, data.categories, base, data.rates), [txs, data.wallets, data.categories, base, data.rates]);
   const openOnes = entries.filter((e) => e.remaining > 0);
@@ -100,11 +103,12 @@ function Debts() {
       {noWallet && <EmptyState icon={WalletIcon} text={t('biz.needWallet')}><Link className="btn primary" to="/accounts"><Plus size={16} aria-hidden />{t('acc.add')}</Link></EmptyState>}
       {missing.length > 0 && <div className="banner">{t('common.notConverted', { codes: missing.join(', ') })}</div>}
       {openOnes.length === 0 && !noWallet && <EmptyState icon={HandCoins} text={t('biz.noDebts')} />}
-      <div className="debt-list">{openOnes.map(card)}</div>
+      <div className="debt-list">{openOnes.slice(0, limit).map(card)}</div>
+      {openOnes.length > limit && <button className="btn ghost sm" style={{ alignSelf: 'center' }} onClick={() => setLimit((n) => n + CARD_LIMIT)}>{t('common.showMore')} ({openOnes.length - limit})</button>}
       {settled.length > 0 && (
         <section>
           <button className="btn ghost sm" aria-expanded={showSettled} onClick={() => setShowSettled((v) => !v)}><ChevronDown size={16} style={{ transform: showSettled ? 'none' : 'rotate(-90deg)' }} aria-hidden />{t('biz.settledTitle', { n: settled.length })}</button>
-          {showSettled && <div className="debt-list" style={{ marginTop: 8 }}>{settled.map(card)}</div>}
+          {showSettled && <div className="debt-list" style={{ marginTop: 8 }}>{settled.slice(0, limit).map(card)}</div>}
         </section>
       )}
       {form && <DebtForm side={form} onClose={() => setForm(null)} />}

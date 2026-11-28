@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_CATEGORIES } from './seed';
+import { saveErrorFrom, type DataBackend } from './backend';
 import type { Budget, Category, CurrencyCode, ExchangeRate, Transaction, Wallet } from './types';
-import type { DataBackend } from './backend';
 
 const PAGE = 1000;
 const CHUNK = 500;
@@ -75,11 +75,13 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
     return out;
   }
 
+  // Writes throw a SaveError that says whether retrying later can help (no connection, server busy) or not.
+  const written = (res: { error: { message: string; code?: string } | null; status?: number }) => { const e = saveErrorFrom(res); if (e) throw e; };
   const upsert = async (table: string, rows: Row[], onConflict: string) => {
-    for (const c of chunks(rows)) fail((await db.from(table).upsert(c, { onConflict })).error);
+    for (const c of chunks(rows)) written(await db.from(table).upsert(c, { onConflict }));
   };
   const removeIds = async (table: string, uid: string, col: string, ids: string[]) => {
-    for (const c of chunks(ids, 200)) fail((await db.from(table).delete().eq('user_id', uid).in(col, c)).error);
+    for (const c of chunks(ids, 200)) written(await db.from(table).delete().eq('user_id', uid).in(col, c));
   };
 
   return {
