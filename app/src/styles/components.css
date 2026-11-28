@@ -296,3 +296,10 @@ table.data tfoot td { font-weight: 650; border-bottom: none; }
   .bottom-nav, .modal-head, .modal-foot { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
 }
 @media (prefers-contrast: more) { .bottom-nav { background: var(--surface); border-color: var(--text-3); } }
+
+/* Unsaved-changes bar: shown only while a save cannot reach the server; sits above the toast */
+.sync-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + var(--safe-b) + var(--s-4) + 58px); z-index: 79; display: flex; align-items: center; gap: var(--s-3); width: max-content; max-width: min(92vw, 520px); padding: 10px var(--s-4); border-radius: var(--r-md); background: var(--warn-soft); color: var(--text); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); font-size: var(--fs-sm); box-shadow: var(--shadow-pop); }
+.sync-bar svg { flex: none; color: color-mix(in srgb, var(--warn) 70%, var(--text)); }
+.sync-bar button { flex: none; border: none; background: none; font: inherit; font-weight: 650; color: var(--brand-ink); cursor: pointer; padding: 6px 4px; }
+@media (min-width: 901px) { .sync-bar { bottom: calc(var(--s-6) + 58px); } }
+@media (prefers-reduced-motion: no-preference) { .sync-bar { animation: fade var(--dur) var(--ease); } }
