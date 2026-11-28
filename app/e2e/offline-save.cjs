@@ -27,7 +27,9 @@ const storedWallets = (p) => p.evaluate(() => { const k = Object.keys(localStora
   await p.locator('.sync-bar').waitFor({ state: 'detached', timeout: 5000 });
   ok((await storedWallets(p)) === 4, 'everything is saved once the connection is back');
   ok((await journal()) === 0, 'the stored copy is cleared');
-  ok(await p.locator('.toast', { hasText: 'Semua perubahan sudah tersimpan' }).isVisible(), 'a short message confirms it');
+  // The message is shown a render after the bar goes: wait for it instead of checking at that exact instant.
+  await p.locator('.toast', { hasText: 'Semua perubahan sudah tersimpan' }).waitFor({ timeout: 3000 });
+  ok(true, 'a short message confirms it');
   // 4) The server refuses the change: rolled back to what is really stored, with a message (no retry loop).
   await p.evaluate(() => localStorage.setItem('myfi.failSave', 'reject'));
   await p.getByRole('button', { name: 'Hapus data contoh' }).click();
