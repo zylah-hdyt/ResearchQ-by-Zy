@@ -1,5 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CurrencyCode, Language, Profile, ThemePref } from '../data/types';
+import { clearOfflineData, defaultKV } from '../data/offlineCache';
+import { isTransientError, saveErrorFrom } from '../data/backend';
 import { defaultCurrency, EMAIL_RE, type AuthBackend, type AuthError } from './backend';
 
 type Row = Record<string, unknown>;
@@ -18,9 +20,18 @@ export function createSupabaseAuth(db: SupabaseClient): AuthBackend {
 
   async function loadProfile(userId: string | undefined): Promise<Profile | null> {
     if (!userId) return null;
-    const { data, error } = await db.from('profiles').select('*').eq('user_id', userId).maybeSingle();
-    if (error) console.error('profile load failed', error.message);
-    return data ? profileFrom(data as Row) : null;
+    const res = await db.from('profiles').select('*').eq('user_id', userId).maybeSingle();
+    if (res.error) {
+      console.error('profile load failed', res.error.message);
+      // No connection: the copy from the last visit keeps you signed in and the app usable offline.
+      const failed = saveErrorFrom(res);
+      if (failed && isTransientError(failed)) return (await defaultKV.get<Profile>(`profile:${userId}`)) ?? null;
+      return null;
+    }
+    if (!res.data) return null;
+    const p = profileFrom(res.data as Row);
+    void defaultKV.set(`profile:${userId}`, p);
+    return p;
   }
 
   return {
@@ -69,6 +80,7 @@ export function createSupabaseAuth(db: SupabaseClient): AuthBackend {
       const { error } = await db.rpc('delete_my_account');
       if (error) return 'generic';
       await db.auth.signOut({ scope: 'local' });
+      await clearOfflineData();
       emit(null);
       return null;
     },
@@ -91,6 +103,7 @@ export function createSupabaseAuth(db: SupabaseClient): AuthBackend {
     },
 
     async signOut() {
+      await clearOfflineData();
       await db.auth.signOut();
       emit(null);
     },

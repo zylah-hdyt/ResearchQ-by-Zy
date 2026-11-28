@@ -17,3 +17,10 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 installSegmentedIndicators();
+
+// Offline: the service worker keeps the app's own files so it opens without a connection (production builds only).
+// (The test build only turns it on when a test asks for it, so other tests see no cached files.)
+const swOn = import.meta.env.MODE !== 'e2e' || (() => { try { return localStorage.getItem('myfi.sw') === '1'; } catch { return false; } })();
+if ('serviceWorker' in navigator && import.meta.env.PROD && swOn) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => { /* optional */ }); });
+}

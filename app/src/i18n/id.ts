@@ -288,6 +288,7 @@ export const id: Record<MessageKey, string> = {
   'sync.error': 'Perubahan gagal disimpan dan dikembalikan.',
   'sync.offline': 'Belum tersimpan. Dikirim otomatis begitu tersambung.',
   'sync.retry': 'Coba lagi',
+  'sync.cached': 'Sedang offline. Menampilkan data dari kunjungan terakhir.',
   'sync.saved': 'Semua perubahan sudah tersimpan.',
   'sync.loadError': 'Gagal memuat data Anda. Periksa koneksi lalu coba lagi.',
   'auth.localNote': 'Pada versi pratinjau ini, data Anda disimpan secara privat di perangkat ini.',

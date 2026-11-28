@@ -161,6 +161,11 @@ A page (`/business`) for small-business trading and for debts and receivables. E
 - A lost connection or a busy server keeps the data on screen, shows an "unsaved" bar, retries with backoff (2 s doubling, up to 30 s) and on demand (Try again, back online, tab back in front), and keeps the difference on the device so a reload or closed tab does not lose it. Only a refusal from the server rolls the screen back, with a message.
 - Changes made on another device appear when the tab returns to the front (at most every 15 s); a refresh never replaces unsaved changes.
 
+### 4.14 Offline use (NEW)
+- A service worker keeps the app's own files (not the spreadsheet library until first used), so the installed app opens with no connection. `sw.js` is never cached by the browser; every deploy stamps a new build id so the offline copy is replaced.
+- The last loaded data and profile are kept in IndexedDB on the device (unencrypted; disclosed in the privacy policy). When the server cannot be reached, the app opens with that copy, shows "Offline. Showing the data from your last visit." and refreshes by itself when the connection returns. Changes made meanwhile follow 4.13.
+- The copy is removed on sign-out and account deletion.
+
 ## 5. Non-functional requirements
 - Responsive from 320 px; floating bottom navigation on mobile with quick-add in the header (nothing floats over content); bottom-sheet dialogs.
 - Dark (default) and light themes; text contrast ≥ 4.5:1 and control borders ≥ 3:1 in both.

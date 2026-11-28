@@ -61,15 +61,13 @@ function diff<T>(prev: T[], next: T[], key: (x: T) => string) {
 }
 
 export function createSupabaseBackend(db: SupabaseClient): DataBackend {
-  const fail = (e: { message: string } | null) => {
-    if (e) throw new Error(e.message);
-  };
-
   async function fetchAll(table: string, order: string): Promise<Row[]> {
     const out: Row[] = [];
     for (let from = 0; ; from += PAGE) {
-      const { data, error } = await db.from(table).select('*').order(order, { ascending: true }).range(from, from + PAGE - 1);
-      fail(error);
+      const res = await db.from(table).select('*').order(order, { ascending: true }).range(from, from + PAGE - 1);
+      const { data } = res;
+      const failed = saveErrorFrom(res);
+      if (failed) throw failed; // says whether it was the connection (the device copy can stand in) or a refusal
       out.push(...((data ?? []) as Row[]));
       if (!data || data.length < PAGE) break;
     }
