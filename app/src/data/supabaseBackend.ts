@@ -13,6 +13,7 @@ const walletFrom = (r: Row): Wallet => ({
   currency: r.currency as CurrencyCode, initialBalance: Number(r.initial_balance), color: r.color as string,
   archived: r.archived as boolean, createdAt: r.created_at as string,
 });
+const categoryTo = (c: Category, uid: string): Row => ({ user_id: uid, id: c.id, key: c.key ?? null, name: c.name ?? null, type: c.type, color: c.color });
 const walletTo = (w: Wallet, uid: string): Row => ({
   user_id: uid, id: w.id, name: w.name, type: w.type, currency: w.currency,
   initial_balance: w.initialBalance, color: w.color, archived: w.archived,
@@ -110,6 +111,7 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
     },
 
     async save(uid, prev, next) {
+      const cat = diff(prev.categories, next.categories, (x) => x.id);
       const tx = diff(prev.transactions, next.transactions, (x) => x.id);
       const wal = diff(prev.wallets, next.wallets, (x) => x.id);
       const bud = diff(prev.budgets, next.budgets, (x) => x.id);
@@ -117,12 +119,15 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
       const read = next.readNotifications.filter((x) => !prev.readNotifications.includes(x));
 
       // Order matters for foreign keys: parents first when adding, children first when removing.
+      // Categories: added/renamed before anything uses them; removed last, after their transactions were moved or removed.
+      await upsert('categories', cat.upserts.map((x) => categoryTo(x, uid)), 'user_id,id');
       await removeIds('transactions', uid, 'id', tx.removed);
       await removeIds('budgets', uid, 'id', bud.removed);
       await removeIds('wallets', uid, 'id', wal.removed);
       await upsert('wallets', wal.upserts.map((x) => walletTo(x, uid)), 'user_id,id');
       await upsert('transactions', tx.upserts.map((x) => txTo(x, uid)), 'user_id,id');
       await upsert('budgets', bud.upserts.map((x) => budgetTo(x, uid)), 'user_id,id');
+      await removeIds('categories', uid, 'id', cat.removed);
       await removeIds('exchange_rates', uid, 'code', rate.removed);
       await upsert('exchange_rates', rate.upserts.map((x) => ({ user_id: uid, code: x.code, rate: x.rate })), 'user_id,code');
       await upsert('notification_reads', read.map((k) => ({ user_id: uid, notification_key: k })), 'user_id,notification_key');

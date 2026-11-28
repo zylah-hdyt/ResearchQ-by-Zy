@@ -11,7 +11,7 @@ import { buildSampleData, sampleIds } from './sample';
 import { supabase } from '../lib/supabase';
 import { chatEnabled } from '../lib/chatLink';
 import { CloudOff } from 'lucide-react';
-import { isEmptyChange, type Change } from './pending';
+import { isEmptyChange, sameData, type Change } from './pending';
 import { SyncEngine, type Journal, type SyncState } from './sync';
 
 interface DataValue extends UserData {
@@ -23,6 +23,10 @@ interface DataValue extends UserData {
   restoreTransaction: (t: Transaction) => void;
   saveBudget: (b: Omit<Budget, 'id' | 'userId' | 'createdAt'> & { id?: string }) => void;
   deleteBudget: (id: string) => void;
+  /** Create (no id) or change (id; name and colour only) a category of your own. */
+  saveCategory: (c: { id?: string; name: string; type: 'income' | 'expense'; color: string }) => string;
+  /** Remove a category of your own. Its transactions move to `moveTo` (required when it is in use); its budgets are removed. */
+  deleteCategory: (id: string, moveTo?: string) => boolean;
   setRates: (r: ExchangeRate[]) => void;
   markNotificationsRead: (ids: string[]) => void;
   loadSample: () => void;
@@ -95,10 +99,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return () => { window.removeEventListener('online', retry); document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('beforeunload', warn); };
   }, [engine]);
 
+  const lastLoad = useRef(Date.now());
+
   const reload = useCallback(async () => {
     setStatus('loading');
     try {
       const d = await dataBackend.load(userId);
+      lastLoad.current = Date.now();
       // Changes that never reached the server in an earlier visit are put back on top of what was just loaded.
       const recovered = engine.recover(d);
       if (!recovered) engine.setBaseline(d);
@@ -120,14 +127,28 @@ export function DataProvider({ children }: { children: ReactNode }) {
     if (engine.hasPending()) return;
     try {
       const d = await dataBackend.load(userId);
+      lastLoad.current = Date.now();
+      if (engine.hasPending()) return; // something was changed while loading: keep it
+      if (sameData(dataRef.current, d)) { engine.setBaseline(dataRef.current); return; } // nothing new: no re-render
       dataRef.current = d;
       engine.setBaseline(d);
       setData(d);
     } catch (e) { console.error(e); }
   }, [userId, engine]);
 
+  // Changes made on another device (or by chat) show up when you come back to this tab or the connection returns,
+  // at most every 15 s so switching tabs back and forth does not reload everything each time.
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const soft = () => { if (document.visibilityState === 'visible' && Date.now() - lastLoad.current > 15_000) void refresh(); };
+    document.addEventListener('visibilitychange', soft);
+    window.addEventListener('focus', soft);
+    window.addEventListener('online', soft);
+    return () => { document.removeEventListener('visibilitychange', soft); window.removeEventListener('focus', soft); window.removeEventListener('online', soft); };
+  }, [status, refresh]);
+
   // Messages recorded through chat arrive in the database, not through this app: pick them up live (Realtime on the
-  // user's own chat_inbox rows) and whenever the tab comes back to the front.
+  // user's own chat_inbox rows).
   useEffect(() => {
     if (!chatEnabled || !supabase || status !== 'ready') return;
     const channel = supabase.channel(`chat-inbox-${userId}`)
@@ -138,9 +159,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         void refresh().then(() => toast(first));
       })
       .subscribe();
-    const onVisible = () => { if (document.visibilityState === 'visible') void refresh(); };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => { void supabase!.removeChannel(channel); document.removeEventListener('visibilitychange', onVisible); };
+    return () => { void supabase!.removeChannel(channel); };
   }, [userId, status, refresh, toast]);
 
   /** Apply a change immediately (optimistic); the sync engine persists it, retrying if the connection is down. */
@@ -189,6 +208,29 @@ export function DataProvider({ children }: { children: ReactNode }) {
           return { ...d, budgets: [...d.budgets, { ...b, id: uid('b_'), userId, createdAt: now() }] };
         }),
       deleteBudget: (id) => commit((d) => ({ ...d, budgets: d.budgets.filter((b) => b.id !== id) })),
+      saveCategory: (c) => {
+        const id = c.id ?? uid('cat_c_');
+        commit((d) => {
+          if (c.id) return { ...d, categories: d.categories.map((x) => (x.id === c.id && !x.key ? { ...x, name: c.name.trim(), color: c.color } : x)) };
+          return { ...d, categories: [...d.categories, { id, userId, name: c.name.trim(), type: c.type, color: c.color }] };
+        });
+        return id;
+      },
+      deleteCategory: (id, moveTo) => {
+        const cur = dataRef.current;
+        const target = cur.categories.find((x) => x.id === id);
+        if (!target || target.key) return false; // built-in categories stay
+        const used = cur.transactions.some((x) => x.categoryId === id);
+        const dest = moveTo ? cur.categories.find((x) => x.id === moveTo && x.type === target.type && x.id !== id) : undefined;
+        if (used && !dest) return false;
+        commit((d) => ({
+          ...d,
+          categories: d.categories.filter((x) => x.id !== id),
+          transactions: dest ? d.transactions.map((x) => (x.categoryId === id ? { ...x, categoryId: dest.id } : x)) : d.transactions,
+          budgets: d.budgets.filter((b) => b.categoryId !== id),
+        }));
+        return true;
+      },
       setRates: (rates) => commit((d) => ({ ...d, rates })),
       markNotificationsRead: (ids) =>
         commit((d) => ({ ...d, readNotifications: [...new Set([...d.readNotifications, ...ids])] })),

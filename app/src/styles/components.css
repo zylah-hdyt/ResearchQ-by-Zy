@@ -303,3 +303,8 @@ table.data tfoot td { font-weight: 650; border-bottom: none; }
 .sync-bar button { flex: none; border: none; background: none; font: inherit; font-weight: 650; color: var(--brand-ink); cursor: pointer; padding: 6px 4px; }
 @media (min-width: 901px) { .sync-bar { bottom: calc(var(--s-6) + 58px); } }
 @media (prefers-reduced-motion: no-preference) { .sync-bar { animation: fade var(--dur) var(--ease); } }
+
+.cat-pick.add { border-style: dashed; background: transparent; color: var(--text-2); }
+.cat-pick.add .cat-pick-icon { background: transparent; border: 1px dashed var(--border-strong); }
+.cat-row { cursor: default; }
+button.cat-row { cursor: pointer; }

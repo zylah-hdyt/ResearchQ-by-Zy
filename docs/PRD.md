@@ -146,6 +146,21 @@ Users link one WhatsApp number in Settings (one-time 6-digit code, 10 minutes) a
 when a chat number is configured. Raw messages are stored first and processed inside the database; recorded data appears in the web app
 live, and Settings shows the latest messages and whether each was understood. Details, risks and setup: [CHAT_WHATSAPP.md](CHAT_WHATSAPP.md).
 
+### 4.11 Business & Loans (NEW)
+A page (`/business`) for small-business trading and for debts and receivables. Everything is stored as ordinary transactions, so wallet balances, reports, the Excel export and the cloud database need no extra tables.
+- **Debts and receivables:** "I borrowed" / "I lent" with the person, amount, wallet, date, optional due date and note; one card per person with remaining, progress, due or overdue date, a repayment button (defaults to the remaining amount), history, and a Settled section. Categories: Loan received, Debt repayment, Loan given, Receivable collected. The person is the transaction description; the due date is a `Jatuh tempo: YYYY-MM-DD` / `Due:` line in the notes.
+- **Buy & sell:** quick actions for a sale, a stock purchase and a business cost (the transaction form opens with the category set); sales, costs, profit and margin per month with a month navigator and a six-month table.
+- **Reminders:** the notification bell lists open balances due within 3 days or overdue and opens the page.
+- **Excel:** "Debts & Receivables" and "Business" sheets (live formulas), added only when there is such data.
+
+### 4.12 Own categories (NEW)
+`/categories` (account menu and sidebar). Built-in categories are listed and read-only. Users add categories of their own (name up to 40 characters, income or expense, colour), rename and recolour them, and delete them: a category in use asks where to move its transactions, and its budgets are removed with it. A "New" tile in the transaction form creates one inline and selects it. Names must be unique per type, also against the built-in labels.
+
+### 4.13 Saving and sync (NEW)
+- Changes are applied at once and saved as "last state on the server → what is on screen", so a change that could not be saved is never forgotten.
+- A lost connection or a busy server keeps the data on screen, shows an "unsaved" bar, retries with backoff (2 s doubling, up to 30 s) and on demand (Try again, back online, tab back in front), and keeps the difference on the device so a reload or closed tab does not lose it. Only a refusal from the server rolls the screen back, with a message.
+- Changes made on another device appear when the tab returns to the front (at most every 15 s); a refresh never replaces unsaved changes.
+
 ## 5. Non-functional requirements
 - Responsive from 320 px; floating bottom navigation on mobile with quick-add in the header (nothing floats over content); bottom-sheet dialogs.
 - Dark (default) and light themes; text contrast ≥ 4.5:1 and control borders ≥ 3:1 in both.

@@ -13,6 +13,9 @@ const project = (v: number, rate = 0.998) => ((v / 1000) * rate) / (1 - rate);
 /** Soft boundary: the further past the edge, the less the sheet follows. */
 const rubberband = (over: number, dim: number, c = 0.55) => (over * dim * c) / (dim + c * Math.abs(over));
 
+/** Open dialogs, bottom-most first: only the top one reacts to Escape and Tab (a dialog can open on top of another). */
+const stack: symbol[] = [];
+
 /** Duration a swipe-dismiss hands to the exit animation, so the sheet leaves at the speed the finger let go (ms). */
 let releaseExitMs: number | null = null;
 
@@ -30,6 +33,14 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
   const overlayRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; startY: number; startOffset: number; offset: number; height: number; samples: { t: number; y: number }[] } | null>(null);
 
+  // Registered once, in the order dialogs open (the main effect below re-runs whenever onClose changes).
+  const me = useRef(Symbol('modal'));
+  useEffect(() => {
+    const id = me.current;
+    stack.push(id);
+    return () => { const at = stack.indexOf(id); if (at >= 0) stack.splice(at, 1); };
+  }, []);
+
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     const node = ref.current;
@@ -38,6 +49,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
     // Move focus into the dialog unless a field already took it (autoFocus).
     if (node && !node.contains(document.activeElement)) node.querySelector<HTMLElement>('.modal-body ' + FOCUSABLE.split(', ').join(', .modal-body '))?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (stack[stack.length - 1] !== me.current) return;
       if (e.key === 'Escape') return onClose();
       if (e.key !== 'Tab' || !node) return;
       const items = [...node.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
@@ -70,6 +82,9 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
       ghost.classList.remove('dragging');
       const card = ghost.querySelector<HTMLElement>('.modal');
       if (!card) return;
+      // A picture of the dialog, not a second copy of it: no form labels, names or ids to match.
+      ghost.querySelectorAll('label').forEach((l) => { const d = document.createElement('div'); d.className = l.className; d.append(...l.childNodes); l.replaceWith(d); });
+      ghost.querySelectorAll('[aria-label], [id], [name]').forEach((e) => { e.removeAttribute('aria-label'); e.removeAttribute('id'); e.removeAttribute('name'); });
       card.classList.remove('modal', 'dragging');
       card.classList.add('sheet-ghost');
       card.removeAttribute('role');
