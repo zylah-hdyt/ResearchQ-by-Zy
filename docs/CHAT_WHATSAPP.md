@@ -51,7 +51,7 @@ Pengguna ──WhatsApp──► Bot (nomor yang sudah disiapkan) ──► Fonn
 
 ## Risiko
 - Fonnte tidak resmi: nomor disambungkan lewat QR seperti WhatsApp Web, WhatsApp bisa membatasi nomor yang dipakai bot. Pakai nomor khusus bot.
-- Isi pesan dan nomor melewati pihak ketiga. Kebijakan Privasi harus menyebutnya sebelum dibuka untuk pengguna lain (`app/src/lib/legal.ts`, naikkan `TERMS_VERSION`: semua pengguna diminta menyetujui ulang).
+- Isi pesan dan nomor melewati pihak ketiga (Fonnte). Kebijakan Privasi dan Syarat Layanan sudah menyebutnya (`app/src/lib/legal.ts`, `TERMS_VERSION` 2026-11-28; pengguna diminta menyetujui ulang saat masuk). Ubah teksnya dan naikkan lagi `TERMS_VERSION` kalau penyedia atau masa simpan berubah.
 - Mengubah kata kunci kategori: edit tabel `chat_keywords` (tanpa deploy ulang).
 
 ## Setup (urutan)

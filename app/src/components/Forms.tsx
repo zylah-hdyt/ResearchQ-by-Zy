@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { categoryIcon } from '../lib/categoryIcons';
+import { Plus, Tag } from 'lucide-react';
 import type { Budget, BudgetPeriod, CurrencyCode, Transaction, TxType, Wallet, WalletType } from '../data/types';
 import { CURRENCIES } from '../data/types';
 import { useData } from '../store/DataProvider';
@@ -10,6 +11,7 @@ import { toLocalDateTime } from '../lib/format';
 import { parseAmount, toInputText } from '../lib/money';
 import { AmountInput } from './AmountInput';
 import { Modal } from './Modal';
+import { CategoryForm } from './CategoryForm';
 import { useConfirm } from './Confirm';
 import { useToast } from './Toast';
 
@@ -35,6 +37,7 @@ export function TransactionForm({ initial, preset, duplicateOf, onClose }: {
   const [occurredAt, setOccurredAt] = useState(initial?.occurredAt ?? toLocalDateTime(new Date()));
   const [description, setDescription] = useState(seed?.description ?? '');
   const [notes, setNotes] = useState(seed?.notes ?? '');
+  const [newCategory, setNewCategory] = useState(false);
   const [err, setErr] = useState<{ field: 'amount' | 'category' | 'wallet' | 'toWallet' | 'toAmount'; key: MessageKey } | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
   // Show the problem where it is: scroll to the field with the error and move focus to it.
@@ -95,7 +98,7 @@ export function TransactionForm({ initial, preset, duplicateOf, onClose }: {
           <span id="cat-label">{t('tx.category')}</span>
           <div className="cat-grid" role="radiogroup" aria-labelledby="cat-label" aria-invalid={err?.field === 'category' || undefined}>
             {cats.map((c) => {
-              const Icon = categoryIcon(c);
+              const Icon = c.key ? categoryIcon(c) : Tag;
               const on = categoryId === c.id;
               return (
                 <button type="button" key={c.id} role="radio" aria-checked={on} className={`cat-pick${on ? ' on' : ''}`} onClick={() => { setCategoryId(c.id); if (err?.field === 'category') setErr(null); }}>
@@ -104,10 +107,15 @@ export function TransactionForm({ initial, preset, duplicateOf, onClose }: {
                 </button>
               );
             })}
+            <button type="button" className="cat-pick add" onClick={() => setNewCategory(true)}>
+              <span className="cat-pick-icon"><Plus size={18} aria-hidden /></span>
+              <span className="cat-pick-label">{t('cat.newInline')}</span>
+            </button>
           </div>
           {errFor('category')}
         </div>
       )}
+      {newCategory && <CategoryForm type={type === 'income' ? 'income' : 'expense'} onClose={() => setNewCategory(false)} onSaved={(id) => { setCategoryId(id); setErr(null); }} />}
       <div className="form-grid">
         <label className="field" data-field="wallet">{type === 'transfer' ? t('tx.fromWallet') : t('tx.wallet')}
           <select className="input" value={walletId} onChange={(e) => setWalletId(e.target.value)}>

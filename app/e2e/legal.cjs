@@ -32,7 +32,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await p.locator('form button[type=submit]').click();
   await p.getByText(/Selamat (pagi|siang|sore|malam), Dewi/).waitFor();
   const tv = await p.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.endsWith(':profile')); const j = JSON.parse(localStorage.getItem(k)); return j.termsVersion; });
-  ok(tv === '2026-11-22', 'consent version stored on the profile: ' + tv);
+  ok(tv === '2026-11-28', 'consent version stored on the profile: ' + tv);
   // 3. consent gate for an existing account that has not accepted
   await p.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.endsWith(':profile')); const j = JSON.parse(localStorage.getItem(k)); delete j.termsVersion; delete j.termsAcceptedAt; localStorage.setItem(k, JSON.stringify(j)); });
   await p.reload();

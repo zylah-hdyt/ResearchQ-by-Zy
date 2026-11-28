@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { EllipsisVertical, FileSpreadsheet, LogOut, Settings as SettingsIcon, User, Store } from 'lucide-react';
+import { EllipsisVertical, FileSpreadsheet, LogOut, Settings as SettingsIcon, User, Store, Tags } from 'lucide-react';
 import { greetingName, useAuth } from '../auth/AuthProvider';
 import { useI18n } from '../i18n';
 import type { Language } from '../data/types';
@@ -49,6 +49,7 @@ export function AccountMenu({ variant = 'dots' }: { variant?: 'dots' | 'avatar' 
             </div>
           </div>
           <Link to="/business" className="menu-item" role="menuitem"><Store size={17} />{t('nav.business')}</Link>
+          <Link to="/categories" className="menu-item" role="menuitem"><Tags size={17} />{t('nav.categories')}</Link>
           <Link to="/export" className="menu-item" role="menuitem"><FileSpreadsheet size={17} />{t('nav.export')}</Link>
           <Link to="/profile" className="menu-item" role="menuitem"><User size={17} />{t('nav.profile')}</Link>
           <Link to="/settings" className="menu-item" role="menuitem"><SettingsIcon size={17} />{t('nav.settings')}</Link>

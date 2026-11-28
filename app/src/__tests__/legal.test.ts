@@ -21,4 +21,10 @@ describe('legal documents', () => {
     const text = JSON.stringify(legalDocs('en').privacy) + JSON.stringify(legalDocs('id').privacy);
     for (const word of ['Supabase', 'Netlify']) expect(text).toContain(word);
   });
+  it('covers what the app stores about other people and the WhatsApp channel, in both languages', () => {
+    const id = JSON.stringify(legalDocs('id').privacy), en = JSON.stringify(legalDocs('en').privacy);
+    for (const word of ['Fonnte', 'WhatsApp', '90 hari', 'utang']) expect(id).toContain(word);
+    for (const word of ['Fonnte', 'WhatsApp', '90 days', 'debt']) expect(en).toContain(word);
+    expect(id).toMatch(/pihak lain/); expect(en).toMatch(/other people/);
+  });
 });

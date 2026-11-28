@@ -1,4 +1,4 @@
-import type { ExchangeRate, Transaction, UserData, Wallet, Budget } from '../data/types';
+import type { Category, ExchangeRate, Transaction, UserData, Wallet, Budget } from '../data/types';
 
 /**
  * The records that differ between two states, split into "before" and "after" halves. Stored on the device while a
@@ -6,8 +6,8 @@ import type { ExchangeRate, Transaction, UserData, Wallet, Budget } from '../dat
  * rates are matched by id (code for rates); notification reads only ever grow.
  */
 export interface Change {
-  prev: { wallets: Wallet[]; transactions: Transaction[]; budgets: Budget[]; rates: ExchangeRate[]; readNotifications: string[] };
-  next: { wallets: Wallet[]; transactions: Transaction[]; budgets: Budget[]; rates: ExchangeRate[]; readNotifications: string[] };
+  prev: { wallets: Wallet[]; transactions: Transaction[]; budgets: Budget[]; rates: ExchangeRate[]; readNotifications: string[]; categories?: Category[] };
+  next: { wallets: Wallet[]; transactions: Transaction[]; budgets: Budget[]; rates: ExchangeRate[]; readNotifications: string[]; categories?: Category[] };
 }
 
 type Slice<T> = { prev: T[]; next: T[] };
@@ -32,15 +32,16 @@ export function changeSet(base: UserData, target: UserData): Change {
   const t = slice(base.transactions, target.transactions, (x) => x.id);
   const b = slice(base.budgets, target.budgets, (x) => x.id);
   const r = slice(base.rates, target.rates, (x) => x.code);
+  const c = slice(base.categories, target.categories, (x) => x.id);
   const seen = new Set(base.readNotifications);
   return {
-    prev: { wallets: w.prev, transactions: t.prev, budgets: b.prev, rates: r.prev, readNotifications: [] },
-    next: { wallets: w.next, transactions: t.next, budgets: b.next, rates: r.next, readNotifications: target.readNotifications.filter((x) => !seen.has(x)) },
+    prev: { wallets: w.prev, transactions: t.prev, budgets: b.prev, rates: r.prev, readNotifications: [], categories: c.prev },
+    next: { wallets: w.next, transactions: t.next, budgets: b.next, rates: r.next, readNotifications: target.readNotifications.filter((x) => !seen.has(x)), categories: c.next },
   };
 }
 
 export const isEmptyChange = (c: Change) =>
-  (['wallets', 'transactions', 'budgets', 'rates', 'readNotifications'] as const).every((k) => c.prev[k].length === 0 && c.next[k].length === 0);
+  (['wallets', 'transactions', 'budgets', 'rates', 'readNotifications', 'categories'] as const).every((k) => (c.prev[k]?.length ?? 0) === 0 && (c.next[k]?.length ?? 0) === 0);
 
 function merge<T>(current: T[], prev: T[], next: T[], key: (x: T) => string): T[] {
   const gone = new Set(prev.map(key));
@@ -59,6 +60,20 @@ function merge<T>(current: T[], prev: T[], next: T[], key: (x: T) => string): T[
   return out;
 }
 
+const sameKeyed = <T,>(a: T[], b: T[], key: (x: T) => string) => {
+  if (a.length !== b.length) return false;
+  const m = new Map(b.map((x) => [key(x), x]));
+  return a.every((x) => { const y = m.get(key(x)); return y === x || (y !== undefined && JSON.stringify(y) === JSON.stringify(x)); });
+};
+
+/** Same content, whatever the order (a reload sorts differently from what was typed in). */
+export function sameData(a: UserData, b: UserData): boolean {
+  return sameKeyed(a.transactions, b.transactions, (x) => x.id) && sameKeyed(a.wallets, b.wallets, (x) => x.id)
+    && sameKeyed(a.budgets, b.budgets, (x) => x.id) && sameKeyed(a.categories, b.categories, (x) => x.id)
+    && sameKeyed(a.rates, b.rates, (x) => x.code) && a.readNotifications.length === b.readNotifications.length
+    && a.readNotifications.every((x) => b.readNotifications.includes(x));
+}
+
 /** Replay a stored change onto `data` (typically just loaded from the server). Anything else in `data` is kept. */
 export function applyChange(data: UserData, c: Change): UserData {
   return {
@@ -67,6 +82,7 @@ export function applyChange(data: UserData, c: Change): UserData {
     transactions: merge(data.transactions, c.prev.transactions, c.next.transactions, (x) => x.id),
     budgets: merge(data.budgets, c.prev.budgets, c.next.budgets, (x) => x.id),
     rates: merge(data.rates, c.prev.rates, c.next.rates, (x) => x.code),
+    categories: merge(data.categories, c.prev.categories ?? [], c.next.categories ?? [], (x) => x.id),
     readNotifications: [...new Set([...data.readNotifications, ...c.next.readNotifications])],
   };
 }
