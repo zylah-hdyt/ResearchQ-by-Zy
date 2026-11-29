@@ -50,7 +50,6 @@
   .identity { gap: 8px; }
   .identity h1 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2; }
   .identity-actions { gap: 0; flex: none; }
-  .identity-actions .icon-btn { width: 36px; }
   .identity-main { gap: 10px; }
 }
 .chart-wrap { min-width: 0; }

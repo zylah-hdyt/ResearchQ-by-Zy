@@ -122,3 +122,33 @@
   :root:not([data-theme="dark"]) .art-chip.c2 { color: #15803d; } :root:not([data-theme="dark"]) .art-chip.c1 { color: #b7791f; }
   :root:not([data-theme="dark"]) .art-chip.c3 { color: #c2417a; } :root:not([data-theme="dark"]) .art-chip.c4 { color: #2563c9; } :root:not([data-theme="dark"]) .art-chip.c5 { color: #c2410c; }
 }
+
+/* ── Phone comfort ── */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, summary, label, select, [role=button] { touch-action: manipulation; }
+@media (pointer: coarse) {
+  /* No rubber-band bounce or pull-to-refresh while scrolling the app. */
+  html, body { overscroll-behavior-y: none; }
+  /* Buttons are not text: long-press must not select their labels or pop up the callout. */
+  button, .btn, .segmented, .bottom-nav, .icon-btn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* Every control is at least 44 pt, the size a thumb can hit reliably. */
+  .icon-btn, .search-trigger, .topbar-actions > *, .identity-actions > * { flex: none; min-width: 44px; min-height: 44px; }
+  .btn.sm, .btn:not(.sm) { min-height: 44px; }
+  .segmented button { min-height: 44px; min-width: 44px; }
+  .check { min-height: 44px; align-items: center; }
+  .check input { width: 22px; height: 22px; margin-top: 0; }
+  .legal-links a, .auth-links a, a.link { display: inline-block; padding: 12px 4px; }
+  .chip.interactive, button.chip, .pick, .period-pill { min-height: 44px; }
+  /* Small text links keep their look but get a 44 pt hit area (padding that the negative margin takes back). */
+  .link-quiet, .hero-sub { position: relative; padding: 12px 8px; margin: -12px -8px; }
+  input[type=checkbox], input[type=radio] { min-width: 22px; min-height: 22px; }
+}
+/* Dashboard header on a phone: the icons sit on their own row (like every other page), the greeting gets the full width. */
+@media (max-width: 600px) {
+  .identity { flex-wrap: wrap; row-gap: 4px; }
+  .identity-actions { order: -1; width: 100%; justify-content: flex-end; }
+  .identity-main { width: 100%; }
+  .identity h1 { -webkit-line-clamp: 2; font-size: 1.25rem; }
+}
+/* The unread count sits on the corner of the bell, not over it. */
+.icon-btn .dot { top: 0; right: -3px; min-width: 15px; height: 15px; font-size: 10px; }
