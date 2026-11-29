@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeftRight, Plus, Search, SlidersHorizontal, Wallet as WalletIcon, X } from 'lucide-react';
+import { ArrowLeftRight, Plus, Repeat, Search, SlidersHorizontal, Wallet as WalletIcon, X } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
 import { useData } from '../store/DataProvider';
 import { categoryLabel, useI18n } from '../i18n';
@@ -111,6 +111,7 @@ export function Transactions() {
       <div className="page-head">
         <div><h1>{t('tx.title')}</h1><div className="sub">{t('tx.count', { n: list.length })}</div></div>
         <div className="page-actions">
+          <Link className="btn" to="/recurring"><Repeat size={16} aria-hidden />{t('rec.open')}</Link>
           <ExportButton context="transactions" defaults={exportDefaults} />
           <button className="btn primary desktop-only" onClick={() => openAdd()}><Plus size={16} aria-hidden />{t('tx.add')}</button>
         </div>

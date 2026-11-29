@@ -30,5 +30,5 @@ export function makeData(n: number, seed = 7, today = new Date(2026, 10, 22), cu
       txs.push({ ...base, type: 'transfer', toWalletId: to.id, toAmount: to.currency === w.currency ? amount : Math.round(amount) });
     }
   }
-  return { wallets, categories: cats, transactions: txs, budgets: [], rates: [{ code: 'USD', rate: 16000 }], readNotifications: [] };
+  return { wallets, categories: cats, transactions: txs, budgets: [], recurring: [], rates: [{ code: 'USD', rate: 16000 }], readNotifications: [] };
 }

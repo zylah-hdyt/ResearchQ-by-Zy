@@ -4,7 +4,7 @@ import type { Category, Transaction, UserData, Wallet } from '../data/types';
 
 const w = (id: string, name = id): Wallet => ({ id, userId: 'u', name, type: 'cash', currency: 'IDR', initialBalance: 0, color: '#000', archived: false, createdAt: '' });
 const tx = (id: string, amount = 100): Transaction => ({ id, userId: 'u', type: 'expense', walletId: 'w1', categoryId: 'c', amount, occurredAt: '2026-11-01T10:00', description: id, notes: '', createdAt: '' });
-const data = (over: Partial<UserData> = {}): UserData => ({ wallets: [w('w1')], categories: [], transactions: [tx('a'), tx('b')], budgets: [], rates: [], readNotifications: [], ...over });
+const data = (over: Partial<UserData> = {}): UserData => ({ wallets: [w('w1')], categories: [], transactions: [tx('a'), tx('b')], budgets: [], recurring: [], rates: [], readNotifications: [], ...over });
 
 describe('changeSet / applyChange', () => {
   it('only carries records that changed, matched by id', () => {

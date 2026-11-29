@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Budget, Category, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
+import type { Budget, Category, ExchangeRate, RecurringRule, Transaction, UserData, Wallet } from '../data/types';
 import { dataBackend } from '../data';
 import { isTransientError } from '../data/backend';
 import { useAuth } from '../auth/AuthProvider';
@@ -7,6 +7,7 @@ import { useToast } from '../components/Toast';
 import { translator, useI18n } from '../i18n';
 import { uid } from '../lib/id';
 import { dedupe } from '../lib/finance';
+import { generateDue } from '../lib/recurring';
 import { buildSampleData, sampleIds } from './sample';
 import { supabase } from '../lib/supabase';
 import { chatEnabled } from '../lib/chatLink';
@@ -29,6 +30,9 @@ interface DataValue extends UserData {
   deleteCategory: (id: string, moveTo?: string) => boolean;
   /** Add many transactions (and the new categories they use) in one step; returns how many were added. One Undo removes them all. */
   importBatch: (txs: Transaction[], categories: Category[]) => number;
+  /** Create (no id) or change a repeating transaction. */
+  saveRecurring: (r: Omit<RecurringRule, 'id' | 'userId' | 'createdAt'> & { id?: string }) => void;
+  deleteRecurring: (id: string) => void;
   setRates: (r: ExchangeRate[]) => void;
   markNotificationsRead: (ids: string[]) => void;
   loadSample: () => void;
@@ -49,7 +53,7 @@ function journalFor(userId: string): Journal {
     write: (c) => { try { if (c && !isEmptyChange(c)) localStorage.setItem(key, JSON.stringify(c)); else localStorage.removeItem(key); } catch { /* storage full or blocked */ } },
   };
 }
-const EMPTY: UserData = { wallets: [], categories: [], transactions: [], budgets: [], rates: [], readNotifications: [] };
+const EMPTY: UserData = { wallets: [], categories: [], transactions: [], budgets: [], recurring: [], rates: [], readNotifications: [] };
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const { profile } = useAuth();
@@ -182,6 +186,24 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const now = () => new Date().toISOString();
 
+  // Repeating transactions that have fallen due are recorded when the app opens, when it comes back to the front,
+  // and when a rule is added or changed. Nothing is written when nothing is due.
+  const dueSig = useMemo(() => data.recurring.map((r) => `${r.id}${r.nextDate}${r.active}${r.endDate ?? ''}`).join('|'), [data.recurring]);
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const run = () => {
+      const t = new Date();
+      const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+      const next = generateDue(dataRef.current, today);
+      if (next) commit(() => next);
+    };
+    run();
+    const onVisible = () => { if (document.visibilityState === 'visible') run(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [status, dueSig, commit]);
+
+
   const value = useMemo<DataValue>(
     () => ({
       ...data,
@@ -192,7 +214,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         }),
       deleteWallet: (id) => {
         if (dataRef.current.transactions.some((x) => x.walletId === id || x.toWalletId === id)) return false;
-        commit((d) => ({ ...d, wallets: d.wallets.filter((w) => w.id !== id) }));
+        commit((d) => ({ ...d, wallets: d.wallets.filter((w) => w.id !== id), recurring: d.recurring.filter((x) => x.walletId !== id && x.toWalletId !== id) }));
         return true;
       },
       saveTransaction: (tx) =>
@@ -234,6 +256,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           categories: d.categories.filter((x) => x.id !== id),
           transactions: dest ? d.transactions.map((x) => (x.categoryId === id ? { ...x, categoryId: dest.id } : x)) : d.transactions,
           budgets: d.budgets.filter((b) => b.categoryId !== id),
+          recurring: d.recurring.map((x) => (x.categoryId === id ? { ...x, categoryId: dest ? dest.id : x.categoryId } : x)),
         }));
         return true;
       },
@@ -244,6 +267,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
         toast(translator(lang)('import.done', { n: txs.length }), { label: translator(lang)('tx.undo'), onClick: () => commit(() => before) });
         return txs.length;
       },
+      saveRecurring: (r) =>
+        commit((d) => {
+          const clean = { ...r, ...(r.type === 'transfer' ? { categoryId: undefined } : { toWalletId: undefined }) };
+          if (r.id) return { ...d, recurring: d.recurring.map((x) => (x.id === r.id ? { ...x, ...clean, id: x.id } : x)) };
+          return { ...d, recurring: [...d.recurring, { ...clean, id: uid('rr_'), userId, createdAt: now() }] };
+        }),
+      deleteRecurring: (id) => commit((d) => ({ ...d, recurring: d.recurring.filter((x) => x.id !== id) })),
       setRates: (rates) => commit((d) => ({ ...d, rates })),
       markNotificationsRead: (ids) =>
         commit((d) => ({ ...d, readNotifications: [...new Set([...d.readNotifications, ...ids])] })),
@@ -266,7 +296,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         });
         toast(translator(lang)('dash.sampleRemoved'));
       },
-      clearAll: () => commit((d) => ({ ...d, wallets: [], transactions: [], budgets: [], readNotifications: [] })),
+      clearAll: () => commit((d) => ({ ...d, wallets: [], transactions: [], budgets: [], recurring: [], readNotifications: [] })),
     }),
     [data, commit, userId, profile],
   );
