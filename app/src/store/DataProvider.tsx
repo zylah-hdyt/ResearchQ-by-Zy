@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Budget, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
+import type { Budget, Category, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
 import { dataBackend } from '../data';
 import { isTransientError } from '../data/backend';
 import { useAuth } from '../auth/AuthProvider';
@@ -27,6 +27,8 @@ interface DataValue extends UserData {
   saveCategory: (c: { id?: string; name: string; type: 'income' | 'expense'; color: string }) => string;
   /** Remove a category of your own. Its transactions move to `moveTo` (required when it is in use); its budgets are removed. */
   deleteCategory: (id: string, moveTo?: string) => boolean;
+  /** Add many transactions (and the new categories they use) in one step; returns how many were added. One Undo removes them all. */
+  importBatch: (txs: Transaction[], categories: Category[]) => number;
   setRates: (r: ExchangeRate[]) => void;
   markNotificationsRead: (ids: string[]) => void;
   loadSample: () => void;
@@ -234,6 +236,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
           budgets: d.budgets.filter((b) => b.categoryId !== id),
         }));
         return true;
+      },
+      importBatch: (txs, cats) => {
+        if (!txs.length) return 0;
+        const before = dataRef.current;
+        commit((d) => ({ ...d, categories: [...d.categories, ...cats], transactions: [...txs, ...d.transactions] }));
+        toast(translator(lang)('import.done', { n: txs.length }), { label: translator(lang)('tx.undo'), onClick: () => commit(() => before) });
+        return txs.length;
       },
       setRates: (rates) => commit((d) => ({ ...d, rates })),
       markNotificationsRead: (ids) =>

@@ -166,6 +166,12 @@ A page (`/business`) for small-business trading and for debts and receivables. E
 - The last loaded data and profile are kept in IndexedDB on the device (unencrypted; disclosed in the privacy policy). When the server cannot be reached, the app opens with that copy, shows "Offline. Showing the data from your last visit." and refreshes by itself when the connection returns. Changes made meanwhile follow 4.13.
 - The copy is removed on sign-out and account deletion.
 
+### 4.15 Import from CSV / Excel (NEW)
+- Import page (from the export hub): pick a .csv/.txt/.xlsx (max 5 MB, 20,000 rows; Excel library loads only then), or download an example file.
+- Column names are matched in Indonesian and English, including the app's own export headers. Date and amount are required; type, category, account, currency, notes and time are optional. Without a type column the sign of the amount decides; Debit/Credit columns are understood.
+- Lenient reading: dates (2026-11-21, 21/11/2026, Excel serials), amounts (1.250.000, Rp 25.000,50, $1,234.56, (500)). Transfers use "A -> B" in the account column, same currency only.
+- Preview before saving: rows ready / already in MyFi (skipped, matched one for one on date, type, account, amount, description) / unreadable with the reason and row number. Unknown categories can be created. One step adds everything and one Undo removes it all.
+
 ## 5. Non-functional requirements
 - Responsive from 320 px; floating bottom navigation on mobile with quick-add in the header (nothing floats over content); bottom-sheet dialogs.
 - Dark (default) and light themes; text contrast ≥ 4.5:1 and control borders ≥ 3:1 in both.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronRight, FileSpreadsheet, ListOrdered, PieChart, Wallet as WalletIcon, BarChart3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronRight, FileSpreadsheet, Upload, ListOrdered, PieChart, Wallet as WalletIcon, BarChart3 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/en';
 import { useData } from '../store/DataProvider';
@@ -24,6 +25,7 @@ export function ExportHub() {
       <div className="page-head">
         <div><h1>{t('hub.title')}</h1><div className="sub">{t('hub.sub')}</div></div>
         <div className="page-actions">
+          <Link className="btn" to="/import"><Upload size={16} aria-hidden />{t('import.open')}</Link>
           <button className="btn primary" onClick={() => setOpen({ context: 'reports', defaults: { preset: 'thisYear' } })} disabled={transactions.length === 0}>
             <FileSpreadsheet size={16} aria-hidden />{t('hub.year')}
           </button>
