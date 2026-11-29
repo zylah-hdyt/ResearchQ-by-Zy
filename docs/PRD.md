@@ -172,6 +172,11 @@ A page (`/business`) for small-business trading and for debts and receivables. E
 - Lenient reading: dates (2026-11-21, 21/11/2026, Excel serials), amounts (1.250.000, Rp 25.000,50, $1,234.56, (500)). Transfers use "A -> B" in the account column, same currency only.
 - Preview before saving: rows ready / already in MyFi (skipped, matched one for one on date, type, account, amount, description) / unreadable with the reason and row number. Unknown categories can be created. One step adds everything and one Undo removes it all.
 
+### 4.16 Repeating transactions (NEW)
+- Page `#/recurring` (button on Transactions): income, expense or same-currency transfer that repeats weekly, monthly or yearly, with a first date, optional end date, pause and delete.
+- A rule is turned into ordinary transactions (id `tx_r_<rule>_<date>`) when the app opens, returns to the front, or a rule changes. Missed dates are caught up (up to 120 per run). Fixed ids make two devices write the same records; a transaction you delete stays deleted because the rule has moved past that date.
+- Monthly/yearly rules keep their day (a 31st clamps to short months and returns). A rule whose account or category is gone waits; a rule past its end date switches itself off. Rules sync like other data (table `recurring_rules`, RLS owner policy) and ride the offline queue.
+
 ## 5. Non-functional requirements
 - Responsive from 320 px; floating bottom navigation on mobile with quick-add in the header (nothing floats over content); bottom-sheet dialogs.
 - Dark (default) and light themes; text contrast ≥ 4.5:1 and control borders ≥ 3:1 in both.

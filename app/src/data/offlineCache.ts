@@ -71,7 +71,7 @@ export function withOfflineCache(inner: DataBackend, store: KV = defaultKV, dela
         const cached = await store.get<UserData>(`data:${userId}`);
         if (!cached) throw e;
         backend.lastFromCache = true;
-        return cached;
+        return { ...cached, recurring: cached.recurring ?? [] }; // copies saved by an older version have no rules
       }
     },
     async save(userId, prev, next) {

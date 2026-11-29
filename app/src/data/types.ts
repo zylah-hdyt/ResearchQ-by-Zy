@@ -106,11 +106,38 @@ export interface ExchangeRate {
   rate: number;
 }
 
+export type Frequency = 'weekly' | 'monthly' | 'yearly';
+
+/** A transaction that repeats. The app turns it into ordinary transactions (id `tx_r_<rule>_<date>`) as each date arrives. */
+export interface RecurringRule {
+  id: string;
+  userId: string;
+  type: TxType;
+  walletId: string;
+  /** Transfers only (same currency as `walletId`). */
+  toWalletId?: string;
+  /** Income/expense only. */
+  categoryId?: string;
+  /** Minor units, in the currency of `walletId`. */
+  amount: number;
+  description: string;
+  notes: string;
+  frequency: Frequency;
+  /** The next date (YYYY-MM-DD) that has not been recorded yet. */
+  nextDate: string;
+  /** Day of month the series keeps to (a 31st clamps to short months and comes back). */
+  anchorDay: number;
+  endDate?: string;
+  active: boolean;
+  createdAt: string;
+}
+
 export interface UserData {
   wallets: Wallet[];
   categories: Category[];
   transactions: Transaction[];
   budgets: Budget[];
+  recurring: RecurringRule[];
   rates: ExchangeRate[];
   readNotifications: string[];
 }

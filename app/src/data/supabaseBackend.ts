@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_CATEGORIES } from './seed';
 import { saveErrorFrom, type DataBackend } from './backend';
-import type { Budget, Category, CurrencyCode, ExchangeRate, Transaction, Wallet } from './types';
+import type { Budget, Category, CurrencyCode, ExchangeRate, RecurringRule, Transaction, Wallet } from './types';
 
 const PAGE = 1000;
 const CHUNK = 500;
@@ -12,6 +12,18 @@ const walletFrom = (r: Row): Wallet => ({
   id: r.id as string, userId: r.user_id as string, name: r.name as string, type: r.type as Wallet['type'],
   currency: r.currency as CurrencyCode, initialBalance: Number(r.initial_balance), color: r.color as string,
   archived: r.archived as boolean, createdAt: r.created_at as string,
+});
+const recurringTo = (r: RecurringRule, uid: string): Row => ({
+  user_id: uid, id: r.id, type: r.type, wallet_id: r.walletId, to_wallet_id: r.toWalletId ?? null, category_id: r.categoryId ?? null,
+  amount: r.amount, description: r.description, notes: r.notes, frequency: r.frequency, next_date: r.nextDate, anchor_day: r.anchorDay,
+  end_date: r.endDate ?? null, active: r.active,
+});
+const recurringFrom = (r: Row): RecurringRule => ({
+  id: r.id as string, userId: r.user_id as string, type: r.type as RecurringRule['type'], walletId: r.wallet_id as string,
+  toWalletId: (r.to_wallet_id as string) ?? undefined, categoryId: (r.category_id as string) ?? undefined, amount: Number(r.amount),
+  description: (r.description as string) ?? '', notes: (r.notes as string) ?? '', frequency: r.frequency as RecurringRule['frequency'],
+  nextDate: r.next_date as string, anchorDay: Number(r.anchor_day), endDate: (r.end_date as string) ?? undefined, active: !!r.active,
+  createdAt: r.created_at as string,
 });
 const categoryTo = (c: Category, uid: string): Row => ({ user_id: uid, id: c.id, key: c.key ?? null, name: c.name ?? null, type: c.type, color: c.color });
 const walletTo = (w: Wallet, uid: string): Row => ({
@@ -85,9 +97,9 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
 
   return {
     async load(uid) {
-      const [w, c, t, b, r, n] = await Promise.all([
+      const [w, c, t, b, r, n, rr] = await Promise.all([
         fetchAll('wallets', 'created_at'), fetchAll('categories', 'id'), fetchAll('transactions', 'occurred_at'),
-        fetchAll('budgets', 'created_at'), fetchAll('exchange_rates', 'code'), fetchAll('notification_reads', 'notification_key'),
+        fetchAll('budgets', 'created_at'), fetchAll('exchange_rates', 'code'), fetchAll('notification_reads', 'notification_key'), fetchAll('recurring_rules', 'created_at'),
       ]);
       // Built-in categories added after an account was created (e.g. business and debts) are created on first load.
       const have = new Set(c.map((x) => x.id as string));
@@ -103,6 +115,7 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
         categories: c.map(categoryFrom),
         transactions: t.map(txFrom).sort((a, b2) => b2.occurredAt.localeCompare(a.occurredAt)),
         budgets: b.map(budgetFrom),
+        recurring: rr.map(recurringFrom),
         rates: r.map((x): ExchangeRate => ({ code: x.code as CurrencyCode, rate: Number(x.rate) })),
         readNotifications: n.map((x) => x.notification_key as string),
       };
@@ -113,18 +126,21 @@ export function createSupabaseBackend(db: SupabaseClient): DataBackend {
       const tx = diff(prev.transactions, next.transactions, (x) => x.id);
       const wal = diff(prev.wallets, next.wallets, (x) => x.id);
       const bud = diff(prev.budgets, next.budgets, (x) => x.id);
+      const rec = diff(prev.recurring, next.recurring, (x) => x.id);
       const rate = diff(prev.rates, next.rates, (x) => x.code);
       const read = next.readNotifications.filter((x) => !prev.readNotifications.includes(x));
 
       // Order matters for foreign keys: parents first when adding, children first when removing.
       // Categories: added/renamed before anything uses them; removed last, after their transactions were moved or removed.
       await upsert('categories', cat.upserts.map((x) => categoryTo(x, uid)), 'user_id,id');
+      await removeIds('recurring_rules', uid, 'id', rec.removed);
       await removeIds('transactions', uid, 'id', tx.removed);
       await removeIds('budgets', uid, 'id', bud.removed);
       await removeIds('wallets', uid, 'id', wal.removed);
       await upsert('wallets', wal.upserts.map((x) => walletTo(x, uid)), 'user_id,id');
       await upsert('transactions', tx.upserts.map((x) => txTo(x, uid)), 'user_id,id');
       await upsert('budgets', bud.upserts.map((x) => budgetTo(x, uid)), 'user_id,id');
+      await upsert('recurring_rules', rec.upserts.map((x) => recurringTo(x, uid)), 'user_id,id');
       await removeIds('categories', uid, 'id', cat.removed);
       await removeIds('exchange_rates', uid, 'code', rate.removed);
       await upsert('exchange_rates', rate.upserts.map((x) => ({ user_id: uid, code: x.code, rate: x.rate })), 'user_id,code');

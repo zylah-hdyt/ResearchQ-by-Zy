@@ -36,6 +36,7 @@ export const storage = {
     const d = read<UserData | null>(k('u', userId, 'data'), null);
     if (d) {
       const have = new Set(d.categories.map((c) => c.id));
+      d.recurring ??= [];
       const add = DEFAULT_CATEGORIES.filter((c) => !have.has(c.id)).map((c) => ({ ...c, userId }));
       return add.length ? { ...d, categories: [...d.categories, ...add] } : d;
     }
@@ -44,6 +45,7 @@ export const storage = {
       categories: DEFAULT_CATEGORIES.map((c) => ({ ...c, userId })),
       transactions: [],
       budgets: [],
+      recurring: [],
       rates: [],
       readNotifications: [],
     };

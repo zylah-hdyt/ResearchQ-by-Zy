@@ -5,7 +5,7 @@ import { SaveError, isTransientError, saveErrorFrom } from '../data/backend';
 import type { Transaction, UserData } from '../data/types';
 
 const tx = (id: string): Transaction => ({ id, userId: 'u', type: 'expense', walletId: 'w1', categoryId: 'c', amount: 100, occurredAt: '2026-11-01T10:00', description: id, notes: '', createdAt: '' });
-const state = (ids: string[]): UserData => ({ wallets: [], categories: [], transactions: ids.map(tx), budgets: [], rates: [], readNotifications: [] });
+const state = (ids: string[]): UserData => ({ wallets: [], categories: [], transactions: ids.map(tx), budgets: [], recurring: [], rates: [], readNotifications: [] });
 const ids = (d: UserData) => d.transactions.map((x) => x.id);
 
 function setup() {

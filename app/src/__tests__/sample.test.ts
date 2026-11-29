@@ -3,7 +3,7 @@ import { buildSampleData, sampleIds } from '../store/sample';
 import { DEFAULT_CATEGORIES } from '../data/seed';
 import type { UserData } from '../data/types';
 
-const empty = (): UserData => ({ wallets: [], categories: DEFAULT_CATEGORIES.map((c) => ({ ...c, userId: 'u' })), transactions: [], budgets: [], rates: [], readNotifications: [] });
+const empty = (): UserData => ({ wallets: [], categories: DEFAULT_CATEGORIES.map((c) => ({ ...c, userId: 'u' })), transactions: [], budgets: [], recurring: [], rates: [], readNotifications: [] });
 const strip = (id: string) => id.replace('_s_', '_');
 
 describe('sampleIds', () => {
