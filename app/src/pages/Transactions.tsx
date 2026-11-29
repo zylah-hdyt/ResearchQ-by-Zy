@@ -119,7 +119,7 @@ export function Transactions() {
       <div className="tx-toolbar">
         <label className="input-affix grow">
           <Search size={17} aria-hidden />
-          <input className="input" type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t('tx.searchPlaceholder')} aria-label={t('common.search')} />
+          <input className="input" type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t(window.matchMedia('(max-width: 600px)').matches ? 'tx.searchShort' : 'tx.searchPlaceholder')} aria-label={t('common.search')} />
         </label>
         <button className="btn filter-btn" onClick={() => setSheet(true)} aria-haspopup="dialog" title={t('tx.filters')} aria-label={badge > 0 ? `${t('tx.filters')} (${badge})` : t('tx.filters')}><SlidersHorizontal size={18} aria-hidden />{badge > 0 && <span className="count-badge">{badge}</span>}</button>
       </div>

@@ -198,6 +198,7 @@ export const en = {
   'common.apply': 'Apply',
   'common.reset': 'Reset',
   'common.edit2': 'Edit',
+  'tx.searchShort': 'Search transactions',
   'tx.searchPlaceholder': 'Search description, notes, category, wallet or amount',
   'tx.filters': 'Filters',
   'tx.filterTitle': 'Filter transactions',

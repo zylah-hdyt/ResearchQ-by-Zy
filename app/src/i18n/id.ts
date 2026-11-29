@@ -200,6 +200,7 @@ export const id: Record<MessageKey, string> = {
   'common.apply': 'Terapkan',
   'common.reset': 'Atur ulang',
   'common.edit2': 'Ubah',
+  'tx.searchShort': 'Cari transaksi',
   'tx.searchPlaceholder': 'Cari deskripsi, catatan, kategori, dompet, atau jumlah',
   'tx.filters': 'Filter',
   'tx.filterTitle': 'Filter transaksi',
