@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Budget, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
+import type { Budget, Category, ExchangeRate, Transaction, UserData, Wallet } from '../data/types';
 import { dataBackend } from '../data';
 import { isTransientError } from '../data/backend';
 import { useAuth } from '../auth/AuthProvider';
@@ -27,6 +27,8 @@ interface DataValue extends UserData {
   saveCategory: (c: { id?: string; name: string; type: 'income' | 'expense'; color: string }) => string;
   /** Remove a category of your own. Its transactions move to `moveTo` (required when it is in use); its budgets are removed. */
   deleteCategory: (id: string, moveTo?: string) => boolean;
+  /** Add many transactions (and the new categories they use) in one step; returns how many were added. One Undo removes them all. */
+  importBatch: (txs: Transaction[], categories: Category[]) => number;
   setRates: (r: ExchangeRate[]) => void;
   markNotificationsRead: (ids: string[]) => void;
   loadSample: () => void;
@@ -100,12 +102,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, [engine]);
 
   const lastLoad = useRef(Date.now());
+  /** True while what is shown is the copy kept on this device because the server could not be reached. */
+  const [fromCache, setFromCache] = useState(false);
 
   const reload = useCallback(async () => {
     setStatus('loading');
     try {
       const d = await dataBackend.load(userId);
       lastLoad.current = Date.now();
+      setFromCache(!!dataBackend.lastFromCache);
       // Changes that never reached the server in an earlier visit are put back on top of what was just loaded.
       const recovered = engine.recover(d);
       if (!recovered) engine.setBaseline(d);
@@ -128,6 +133,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     try {
       const d = await dataBackend.load(userId);
       lastLoad.current = Date.now();
+      setFromCache(!!dataBackend.lastFromCache);
       if (engine.hasPending()) return; // something was changed while loading: keep it
       if (sameData(dataRef.current, d)) { engine.setBaseline(dataRef.current); return; } // nothing new: no re-render
       dataRef.current = d;
@@ -140,12 +146,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
   // at most every 15 s so switching tabs back and forth does not reload everything each time.
   useEffect(() => {
     if (status !== 'ready') return;
-    const soft = () => { if (document.visibilityState === 'visible' && Date.now() - lastLoad.current > 15_000) void refresh(); };
+    const soft = () => { if (document.visibilityState === 'visible' && (fromCache || Date.now() - lastLoad.current > 15_000)) void refresh(); };
     document.addEventListener('visibilitychange', soft);
     window.addEventListener('focus', soft);
     window.addEventListener('online', soft);
     return () => { document.removeEventListener('visibilitychange', soft); window.removeEventListener('focus', soft); window.removeEventListener('online', soft); };
-  }, [status, refresh]);
+  }, [status, refresh, fromCache]);
 
   // Messages recorded through chat arrive in the database, not through this app: pick them up live (Realtime on the
   // user's own chat_inbox rows).
@@ -231,6 +237,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
         }));
         return true;
       },
+      importBatch: (txs, cats) => {
+        if (!txs.length) return 0;
+        const before = dataRef.current;
+        commit((d) => ({ ...d, categories: [...d.categories, ...cats], transactions: [...txs, ...d.transactions] }));
+        toast(translator(lang)('import.done', { n: txs.length }), { label: translator(lang)('tx.undo'), onClick: () => commit(() => before) });
+        return txs.length;
+      },
       setRates: (rates) => commit((d) => ({ ...d, rates })),
       markNotificationsRead: (ids) =>
         commit((d) => ({ ...d, readNotifications: [...new Set([...d.readNotifications, ...ids])] })),
@@ -278,6 +291,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
+      {fromCache && sync !== 'offline' && (
+        <div className="sync-bar" role="status">
+          <CloudOff size={16} aria-hidden />
+          <span>{t('sync.cached')}</span>
+          <button onClick={() => void refresh()}>{t('sync.retry')}</button>
+        </div>
+      )}
       {sync === 'offline' && (
         <div className="sync-bar" role="status">
           <CloudOff size={16} aria-hidden />

@@ -27,6 +27,7 @@ const LegalPage = named(() => import('./pages/Legal'), 'LegalPage');
 const ExportHub = named(() => import('./pages/ExportHub'), 'ExportHub');
 const Business = named(() => import('./pages/Business'), 'Business');
 const Categories = named(() => import('./pages/Categories'), 'Categories');
+const ImportPage = named(() => import('./pages/Import'), 'ImportPage');
 
 function Gate() {
   const { profile, ready, recovery, fromAuthLink } = useAuth();
@@ -46,6 +47,7 @@ function Gate() {
           <Route path="budgets" element={<Budgets />} />
           <Route path="reports" element={<Reports />} />
           <Route path="export" element={<ExportHub />} />
+          <Route path="import" element={<ImportPage />} />
           <Route path="business" element={<Business />} />
           <Route path="categories" element={<Categories />} />
           <Route path="profile" element={<Profile />} />

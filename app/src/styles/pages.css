@@ -297,3 +297,12 @@
 .card.empty.compact { padding: var(--s-5); }
 .biz-entry { display: flex; align-items: center; gap: var(--s-3); color: inherit; }
 @media (hover: hover) and (pointer: fine) { .biz-entry:hover { background: var(--surface-2); } }
+
+/* Import */
+.import-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin: 0; }
+.import-counts div { display: flex; flex-direction: column; gap: 2px; }
+.import-counts dt { font-size: var(--fs-sm, 12px); color: var(--muted); }
+.import-counts dd { margin: 0; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.import-problems { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--fs-base); }
+.import-go { display: flex; justify-content: flex-end; padding-bottom: var(--s-4); }
+@media (max-width: 600px) { .import-go .btn { width: 100%; } }

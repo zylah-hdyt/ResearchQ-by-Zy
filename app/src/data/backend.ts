@@ -5,6 +5,8 @@ export interface DataBackend {
   load(userId: string): Promise<UserData>;
   /** Persist the change from `prev` to `next`. Rejects if the change could not be saved. */
   save(userId: string, prev: UserData, next: UserData): Promise<void>;
+  /** Set by backends that can serve a device copy: true when the last load came from it (offline). */
+  lastFromCache?: boolean;
 }
 
 /** A save that failed. `transient` = worth retrying later (no connection, server busy); otherwise the server refused it. */
