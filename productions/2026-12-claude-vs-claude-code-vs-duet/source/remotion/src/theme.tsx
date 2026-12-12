@@ -197,18 +197,20 @@ export const Icon: React.FC<{ name: IconName; size?: number; color?: string; str
 export const ClaudeLogo: React.FC<{ height?: number; light?: boolean }> = ({ height = 80, light }) => (
   <Img src={staticFile(`brand/${light ? "claude-logo-light" : "claude-logo"}.png`)} style={{ height, width: "auto" }} />
 );
+/** Claude Code tile: black app tile with an orange pixel-block ">_" prompt, in the style of the pixel CLAUDE CODE logo. */
+const CODE_PX: [number, number][] = [[2, 2], [3, 3], [4, 4], [3, 5], [2, 6], [5, 6], [6, 6], [7, 6]];
 export const CodeIcon: React.FC<{ size?: number; style?: React.CSSProperties }> = ({ size = 90, style }) => (
-  <Img src={staticFile("brand/claude-code-icon.svg")} style={{ width: size, height: size, filter: "drop-shadow(0 8px 18px #0000002A)", flexShrink: 0, ...style }} />
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ flexShrink: 0, filter: "drop-shadow(0 8px 18px #0000002A)", ...style }}>
+    <rect x="2" y="2" width="96" height="96" rx="24" fill={P.ink} />
+    {CODE_PX.map(([c, r], i) => <rect key={`s${i}`} x={10 + c * 8 + 2.4} y={14 + r * 8 + 2.4} width={8} height={8} fill="#000000" />)}
+    {CODE_PX.map(([c, r], i) => <rect key={i} x={10 + c * 8} y={14 + r * 8} width={8} height={8} fill={P.orange} stroke="#9E4A2E" strokeWidth={0.6} />)}
+  </svg>
 );
 export const CodePixel: React.FC<{ width?: number }> = ({ width = 600 }) => <Img src={staticFile("brand/claude-code-pixel.png")} style={{ width, height: "auto" }} />;
 
-/** Neutral Duet mark (own drawing, not an official logo): two overlapping rings. */
+/** Claude Duet app icon (official SVG from assets.claude.com). */
 export const DuetMark: React.FC<{ size?: number }> = ({ size = 90 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" style={{ flexShrink: 0, filter: "drop-shadow(0 8px 18px #0000002A)" }}>
-    <rect x="2" y="2" width="96" height="96" rx="24" fill={P.ivory} />
-    <circle cx="40" cy="50" r="21" fill="none" stroke={P.orange} strokeWidth="9" />
-    <circle cx="60" cy="50" r="21" fill="none" stroke={P.sky} strokeWidth="9" />
-  </svg>
+  <Img src={staticFile("brand/claude-duet-icon.svg")} style={{ width: size, height: size, filter: "drop-shadow(0 8px 18px #0000002A)", flexShrink: 0 }} />
 );
 export const SparkTile: React.FC<{ size?: number }> = ({ size = 90 }) => (
   <div style={{ width: size, height: size, borderRadius: size * 0.24, background: P.ivory, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 18px #0000002A", flexShrink: 0 }}>

@@ -1,6 +1,6 @@
 # Aset yang perlu diunduh untuk memperkaya video
 
-Video revisi 2 sudah memakai logo Claude, logo pixel CLAUDE CODE, ikon app Claude Code (assets.claude.com),
+Video revisi 2 sudah memakai logo Claude, logo pixel CLAUDE CODE, ikon app Claude Duet (assets.claude.com),
 logo YouTube gambaran sendiri, dan foto Unsplash yang diolah jadi kolase halftone. Bagian di bawah ini yang **belum bisa saya
 buat sendiri** karena harus berupa rekaman atau aset resmi. Taruh file di `source/remotion/public/` (atau kirim di chat)
 dan saya pasang di scene yang tertulis.
@@ -12,7 +12,7 @@ dan saya pasang di scene yang tertulis.
 | 1 | Rekaman layar **claude.ai**: ketik pertanyaan, jawaban muncul (10–15 dtk) | MP4 1080p+ | 0:35 Claude (ganti ilustrasi chat) | Penonton lihat produk aslinya, bukan ilustrasi |
 | 2 | Rekaman **Claude Code di terminal**: kasih tugas, lihat langkahnya jalan (15–20 dtk) | MP4 | 1:47 Agentic coding | Momen "wow" paling penting di video |
 | 3 | Rekaman **Claude Code di VS Code** dan **tab Code di aplikasi desktop** (5–8 dtk masing-masing) | MP4 | 2:00 Surfaces | Bukti nyata "bisa dipakai di mana saja" |
-| 4 | **Logo / ikon resmi Claude Duet** (PNG transparan atau SVG) | SVG/PNG | 2:24 dst. (ganti tanda dua lingkaran buatan saya) | Sekarang Duet pakai tanda netral karena belum ada logo resmi |
+| 4 | **Ikon app resmi Claude Code** (PNG transparan atau SVG), kalau ada | SVG/PNG | semua scene Claude Code (sekarang tile pixel `>_` buatan saya) | Logo pixel CLAUDE CODE sudah dipakai di 1:17; ikon kecilnya masih gambaran sendiri |
 | 5 | Screenshot / rekaman **aplikasi Duet**: ringkasan pagi, permintaan konfirmasi, tugas terjadwal | PNG/MP4 | 2:49 Sehari dengan Duet, 3:21 Kendali | Menggantikan ilustrasi antarmuka |
 | 6 | Screenshot **halaman harga Claude** (paket Free, Pro, Max, Ultra, Team) dari akun lo | PNG | 3:42–4:08 Ketersediaan & kuota | Angka dan nama paket langsung dari sumbernya |
 | 7 | Screenshot **pengumuman Duet keluar dari uji coba** (blog/newsroom Anthropic) | PNG | 3:42 "Per Desember 2026" | Jadi bukti visual untuk klaim tanggal |

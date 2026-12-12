@@ -24,11 +24,11 @@ Produced under `docs/notyourlecture/PRODUCTION_STANDARD.md`.
 ## Revision 2 — Claude-style look (owner override, 12 December 2026)
 
 The owner overrode the standard palette for this video (standard §10): no dark backgrounds; Claude-like cream, white,
-black and orange surfaces. Added: Claude logo, pixel CLAUDE CODE logo, Claude Code app icon (assets.claude.com),
+black and orange surfaces. Added: Claude logo, pixel CLAUDE CODE logo, Claude Duet app icon (assets.claude.com),
 YouTube logo, NotYourLecture watermark and chapter indicator, subscribe pop-ups at 0:29 and 3:14 plus an animated
 like/subscribe/bell end screen, halftone paper-collage B-roll (gbro-collage-broll style, built in Remotion), spring
 entrances and five transition types (iris, stripes, wipe, push, zoom) following onetake's motion principles.
-Claude Duet uses a neutral own-drawn mark until an official logo is supplied. Audio: `source/scripts/mix_v2.sh`.
+Claude Code's small app tile is an own drawing (orange pixel `>_` on black) in the style of the pixel logo. Audio: `source/scripts/mix_v2.sh`.
 
 QC of the v2 file:
 - Video 10,632 frames, 354.4 s; audio 354.4 s; both streams start at 0.000 s.
