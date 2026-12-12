@@ -147,3 +147,23 @@ B-roll photos: Unsplash — Zoshua Colah, Gustavo Tambani, LinkedIn Sales Soluti
 
 #ClaudeDuet #Claude #ClaudeCode
 ```
+
+## 5. English dub audio track (Studio → Languages → Add language → English → Dub)
+
+The video is not re-rendered. The dub is one audio file that replaces the whole soundtrack when a viewer picks
+English, so it carries the same music and SFX as the original.
+
+| File (in `final/`, not in git) | Voice | Fit |
+|---|---|---|
+| `NotYourLecture_Claude-Duet_dub-EN_af_heart.wav` / `.m4a` | Kokoro `af_heart` (US female) | 12 of 72 sentences sped up, max ×1.23; max drift 0.36 s |
+| `NotYourLecture_Claude-Duet_dub-EN_am_michael.wav` / `.m4a` | Kokoro `am_michael` (US male) | 31 of 72 sentences sped up, max ×1.35; max drift 0.25 s |
+
+- **Length:** both files are exactly 354.4 s, the same as the video.
+- **Loudness:** the English VO is matched to the Indonesian VO's level. The mixes measure −14.4 LUFS (female) and −15.3 LUFS (male); the Indonesian mix is −13.9.
+- **Speech check:** each track was transcribed with Whisper large-v3-turbo and compared with `subtitles_en.srt`. Word error rate was about 1% for both, and the only differences were spellings ("app's" heard as "apps", "NotYourLecture" heard as "Not Your Lecture").
+- **Timing:** sentences start at the same moments as the Indonesian VO, so the on-screen animation still lines up. Per-sentence logs are in `dub_en/`.
+- **Rebuild:**
+  1. `source/scripts/dub_build.py subtitles_en.srt <kokoro dir> <voice> vo_en.wav`
+  2. `source/scripts/mix_dub_en.sh <audio dir> vo_en.wav out.wav`
+- **TTS model:** Kokoro-82M (Apache-2.0) via kokoro-onnx, run locally, with no API key.
+- **Disclosure:** the voice is synthetic. If YouTube asks during the dub upload, label it as AI-generated audio.

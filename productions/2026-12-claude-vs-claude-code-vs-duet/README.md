@@ -9,6 +9,7 @@ Produced under `docs/notyourlecture/PRODUCTION_STANDARD.md`.
 | Assets to download to enrich the video | `DOWNLOAD_LIST.md` |
 | Indonesian subtitles | `subtitles_id.srt` (also burned into the video) |
 | English subtitles | `subtitles_en.srt` (same timings, CC upload only) |
+| English dub | `final/NotYourLecture_Claude-Duet_dub-EN_*.wav` (Kokoro TTS + original music/SFX, 354.4 s); build logs in `dub_en/`, scripts `dub_build.py`, `mix_dub_en.sh`, `dub_qc.py` |
 | Storyboard with timestamps | `STORYBOARD.md`, `style-frames/` (v2: `style-frames/v2-claude-look/`) |
 | Transcript | `transcript.txt` |
 | Production source | `source/remotion` (Remotion 4), `source/scripts` (transcription, subtitles, music, SFX, chunked render) |

@@ -1,1 +1,3 @@
 __pycache__/
+# Rendered videos and audio exports (large binaries; kept out of git)
+productions/*/final/
