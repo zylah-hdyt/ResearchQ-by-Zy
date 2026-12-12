@@ -47,19 +47,19 @@ Boundaries come from the VO timeline (section cuts in the edit). They were check
 
 ## 3. Description, tags (yt-seo)
 
-### Query test
+### Query test (for the Duet-first title)
 
 | Query this video should win | In the title | In description lines 1–2 |
 |---|---|---|
-| perbedaan claude dan claude code | "Claude vs Claude Code … Bedanya" | "Perbedaan Claude, Claude Code, dan Claude Duet" |
 | apa itu claude duet | "Claude Duet Itu Apa?" | "Claude Duet itu apa" |
-| claude vs claude code | "Claude & Claude Code" (exact match in title #2) | yes |
+| perbedaan claude dan claude code | "Beda dari Claude & Claude Code" | "perbedaan Claude, Claude Code, dan Claude Duet" |
+| claude duet vs claude code | "Claude Duet … Claude Code" | "bedanya dari Claude dan Claude Code" |
 
 ### Description (copy everything inside the block)
 
 ```
-Perbedaan Claude, Claude Code, dan Claude Duet: mana yang buat ngobrol, mana yang buat ngoding, dan mana yang kerja proaktif.
-Claude Duet itu apa, Claude Code itu apa, dan apakah lo perlu berlangganan semuanya? Kita bedah satu per satu.
+Claude Duet itu apa, dan apa bedanya dari Claude dan Claude Code? Duet adalah agen kerja proaktif dari Anthropic yang nggak harus selalu nunggu perintah lo.
+Kita bedah perbedaan Claude, Claude Code, dan Claude Duet satu per satu: mana yang buat ngobrol, mana yang buat ngoding, dan apakah lo perlu berlangganan semuanya.
 
 Cek harga dan ketersediaan di negara lo sebelum berlangganan: https://claude.com/pricing
 
@@ -85,13 +85,13 @@ Lo paling sering pakai yang mana, dan buat apa? Cerita dong di kolom komentar.
 
 Foto B-roll: Unsplash — Zoshua Colah, Gustavo Tambani, LinkedIn Sales Solutions, Christin Hume, Chris Ried, Compagnons, Dastan Eraliev, Windows.
 
-#Claude #ClaudeCode #ClaudeDuet
+#ClaudeDuet #Claude #ClaudeCode
 ```
 
 ### Tags (15, comma-separated for YouTube Studio)
 
 ```
-Claude, Claude Code, Claude Duet, Anthropic, Claude AI, Claude vs Claude Code, perbedaan Claude dan Claude Code, apa itu Claude Duet, Claude Code bahasa Indonesia, agentic coding, coding agent, AI agent, Claude Pro, Claude Max, NotYourLecture
+Claude Duet, apa itu Claude Duet, Claude Duet Indonesia, Claude Code, Claude, Anthropic, Claude vs Claude Code, perbedaan Claude dan Claude Code, Claude AI, AI agent, proactive agent, coding agent, agentic coding, Claude Pro, NotYourLecture
 ```
 
 ### Studio settings
