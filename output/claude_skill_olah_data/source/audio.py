@@ -1,6 +1,6 @@
 """Soft SFX only (no boom/hit/spark/riser/noise swells). events from work/events.json"""
 import numpy as np, soundfile as sf, json
-R='../../ResearchQ_Studio_Pack/assets/sfx'; SR=48000
+R='../ResearchQ_Studio_Pack/assets/sfx'; SR=48000
 E=json.load(open('work/events.json')); END=E['END']
 OUT=np.zeros((int((END+1)*SR),2)); N_=len(OUT); rs=np.random.default_rng(7)
 def load(p):
