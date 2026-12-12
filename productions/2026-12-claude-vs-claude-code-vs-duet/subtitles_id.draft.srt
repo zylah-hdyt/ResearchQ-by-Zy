@@ -1,0 +1,577 @@
+1
+00:00:00,000 --> 00:00:02,950
+Claude, Claude Code, dan Claude Duet.
+
+2
+00:00:03,020 --> 00:00:05,650
+Namanya mirip, sama-sama dari Anthropic.
+
+3
+00:00:05,740 --> 00:00:08,590
+Tapi jangan sampai lo mengira
+ketiganya punya fungsi yang sama.
+
+4
+00:00:08,920 --> 00:00:11,350
+Bayangin, satu bisa jadi teman diskusi,
+
+5
+00:00:11,520 --> 00:00:14,210
+satu bisa mengerjakan coding
+langsung di proyek lo,
+
+6
+00:00:14,380 --> 00:00:17,360
+dan satu lagi bisa membantu
+mengelola pekerjaan secara proaktif
+
+7
+00:00:17,380 --> 00:00:19,190
+tanpa harus selalu menunggu perintah.
+
+8
+00:00:19,400 --> 00:00:21,970
+Nah, sebenarnya apa perbedaan ketiganya?
+
+9
+00:00:22,080 --> 00:00:23,750
+Mana yang cocok buat kebutuhan lo?
+
+10
+00:00:23,860 --> 00:00:26,150
+Dan apakah lo perlu berlangganan semuanya?
+
+11
+00:00:26,240 --> 00:00:28,360
+Di video ini, kita bakal
+bedah satu per satu,
+
+12
+00:00:28,380 --> 00:00:30,830
+mulai dari fungsi, cara kerja,
+
+13
+00:00:30,880 --> 00:00:33,190
+sampai siapa yang paling
+cocok menggunakannya.
+
+14
+00:00:33,340 --> 00:00:35,210
+Oke, langsung kita bahas.
+
+15
+00:00:35,440 --> 00:00:37,850
+Kita mulai dari yang paling
+dikenal, yaitu Claude.
+
+16
+00:00:37,980 --> 00:00:42,210
+Ini adalah aplikasi AI yang bisa lo
+ajak ngobrol untuk berbagai kebutuhan.
+
+17
+00:00:42,460 --> 00:00:44,400
+Misalnya, lo lagi ngerjain skripsi.
+
+18
+00:00:44,420 --> 00:00:46,910
+Lo bisa minta Claude
+bantu memahami jurnal,
+
+19
+00:00:46,940 --> 00:00:51,210
+menyusun kerangka penelitian, menganalisis
+dokumen, sampai brainstorming ide.
+
+20
+00:00:51,300 --> 00:00:55,440
+Kalau lo seorang pekerja, lo juga bisa
+memanfaatkannya untuk menyusun laporan,
+
+21
+00:00:55,460 --> 00:00:58,360
+merangkum dokumen, atau
+membantu pekerjaan sehari-hari.
+
+22
+00:00:58,380 --> 00:01:02,230
+Claude tersedia melalui browser,
+aplikasi desktop untuk Mac dan Windows,
+
+23
+00:01:02,260 --> 00:01:04,790
+serta aplikasi mobile
+untuk iOS dan Android.
+
+24
+00:01:04,940 --> 00:01:08,400
+Dan dari tiga produk ini, Claude punya
+paket gratis yang bisa lo gunakan
+
+25
+00:01:08,420 --> 00:01:10,250
+untuk mulai mengenal kemampuannya.
+
+26
+00:01:10,640 --> 00:01:13,150
+Kuncinya, di Claude,
+lo yang pegang kendali.
+
+27
+00:01:13,300 --> 00:01:17,170
+Lo nanya, dia jawab, lalu lo sendiri
+yang menentukan langkah berikutnya.
+
+28
+00:01:17,420 --> 00:01:19,210
+Sekarang kita masuk ke Claude Code.
+
+29
+00:01:19,360 --> 00:01:23,030
+Dari namanya, mungkin lo berpikir ini
+cuma AI untuk membantu menulis kode.
+
+30
+00:01:23,120 --> 00:01:25,470
+Padahal kemampuannya jauh lebih dari itu.
+
+31
+00:01:25,540 --> 00:01:27,580
+Kalau lo menggunakan
+Claude biasa untuk coding,
+
+32
+00:01:27,600 --> 00:01:29,730
+umumnya lo memberikan pertanyaan,
+
+33
+00:01:29,760 --> 00:01:33,610
+mendapatkan potongan kode, lalu lo sendiri
+yang harus memasukkannya ke proyek.
+
+34
+00:01:33,900 --> 00:01:36,180
+Nah, Claude Code bekerja
+dengan cara berbeda.
+
+35
+00:01:36,200 --> 00:01:37,820
+Lo bisa memberikan instruksi langsung
+
+36
+00:01:37,840 --> 00:01:39,850
+terhadap proyek yang sedang lo kerjakan.
+
+37
+00:01:40,020 --> 00:01:44,410
+Dia bisa membaca struktur folder, memahami
+hubungan antar file, mengedit kode,
+
+38
+00:01:44,560 --> 00:01:47,750
+menjalankan perintah, sampai
+membantu membuat commit di Git.
+
+39
+00:01:47,920 --> 00:01:51,300
+Jadi, lo bukan sekadar
+meminta AI menuliskan kode.
+
+40
+00:01:51,320 --> 00:01:55,260
+Lo memberikan sebuah tugas, lalu Claude
+Code bisa menjalankan serangkaian langkah
+
+41
+00:01:55,280 --> 00:01:56,930
+untuk membantu menyelesaikannya.
+
+42
+00:01:57,020 --> 00:01:59,410
+Inilah yang disebut agentic coding.
+
+43
+00:02:00,100 --> 00:02:02,490
+Claude Code bisa digunakan
+melalui terminal,
+
+44
+00:02:02,620 --> 00:02:05,030
+editor kode seperti VS Code dan JetBrains,
+
+45
+00:02:05,060 --> 00:02:07,870
+aplikasi desktop Claude lewat
+tab Code, serta browser.
+
+46
+00:02:08,200 --> 00:02:10,380
+Bahkan, sesi Claude
+Code juga bisa dipantau
+
+47
+00:02:10,400 --> 00:02:11,850
+dari aplikasi Claude di HP.
+
+48
+00:02:12,260 --> 00:02:14,860
+Untuk menggunakannya, lo
+membutuhkan paket Claude berbayar
+
+49
+00:02:14,880 --> 00:02:18,360
+yang mendukung Claude Code, atau akun
+developer melalui Anthropic Console.
+
+50
+00:02:18,380 --> 00:02:22,520
+Jadi, Claude Code paling cocok buat
+lo yang ngoding, bikin aplikasi,
+
+51
+00:02:22,540 --> 00:02:24,220
+atau sedang mengembangkan website.
+
+52
+00:02:24,240 --> 00:02:27,010
+Nah, sekarang kita masuk ke Claude Duet.
+
+53
+00:02:27,040 --> 00:02:29,510
+Ini konsepnya berbeda dari
+dua produk sebelumnya.
+
+54
+00:02:29,600 --> 00:02:32,440
+Kalau Claude dan Claude
+Code umumnya bekerja
+
+55
+00:02:32,460 --> 00:02:36,600
+setelah lo memberikan instruksi, Claude
+Duet dirancang sebagai agen proaktif
+
+56
+00:02:36,620 --> 00:02:38,050
+untuk membantu pekerjaan.
+
+57
+00:02:38,260 --> 00:02:42,050
+Caranya begini, lo hubungkan Duet
+dengan tools kerja yang tersedia,
+
+58
+00:02:42,080 --> 00:02:43,770
+misalnya email dan kalender.
+
+59
+00:02:43,980 --> 00:02:46,640
+Setelah itu, dia bisa
+memantau konteks pekerjaan
+
+60
+00:02:46,660 --> 00:02:49,470
+dan membantu menindaklanjuti
+hal-hal yang perlu diperhatikan.
+
+61
+00:02:49,620 --> 00:02:51,420
+Misalnya, setiap pagi,
+
+62
+00:02:51,440 --> 00:02:54,840
+dia bisa menyiapkan ringkasan
+prioritas hari ini, kabar yang masuk,
+
+63
+00:02:54,860 --> 00:02:56,010
+dan persiapan meeting.
+
+64
+00:02:56,240 --> 00:02:59,940
+Di tengah hari, dia bisa membantu
+mengidentifikasi mana yang mendesak
+
+65
+00:02:59,960 --> 00:03:01,430
+dan mana yang masih bisa menunggu.
+
+66
+00:03:01,520 --> 00:03:05,230
+Dia juga bisa menyiapkan draft,
+misalnya usulan jadwal di kalender,
+
+67
+00:03:05,420 --> 00:03:09,170
+slide presentasi, atau prototipe
+website berdasarkan catatan meeting.
+
+68
+00:03:09,240 --> 00:03:11,920
+Yang membuat Claude Duet semakin menarik,
+
+69
+00:03:11,940 --> 00:03:14,230
+dia punya komputer dan
+browser sendiri di cloud.
+
+70
+00:03:14,400 --> 00:03:16,980
+Artinya, dia bisa tetap
+menjalankan pekerjaan
+
+71
+00:03:17,000 --> 00:03:18,640
+meskipun laptop lo sedang mati
+
+72
+00:03:18,660 --> 00:03:20,890
+atau lo sedang tidak
+berada di depan komputer.
+
+73
+00:03:21,280 --> 00:03:24,530
+Tapi bukan berarti dia bisa
+melakukan semuanya tanpa kendali.
+
+74
+00:03:24,720 --> 00:03:27,360
+Untuk tindakan penting,
+seperti mengirim email
+
+75
+00:03:27,380 --> 00:03:31,250
+atau melakukan pembelian, Duet dapat
+meminta konfirmasi terlebih dahulu.
+
+76
+00:03:31,480 --> 00:03:33,900
+Sementara itu, tugas
+yang sudah lo jadwalkan
+
+77
+00:03:33,920 --> 00:03:36,070
+lo bisa berjalan sesuai
+instruksi yang diberikan.
+
+78
+00:03:36,260 --> 00:03:39,060
+Jadi, lo tetap memegang
+kendali, sementara Duet
+
+79
+00:03:39,080 --> 00:03:41,230
+membantu memastikan
+pekerjaan terus berjalan.
+
+80
+00:03:42,080 --> 00:03:47,070
+Claude Duet merupakan aplikasi terpisah
+yang tersedia di iOS, Android, Mac, dan web.
+
+81
+00:03:47,220 --> 00:03:50,340
+Per Desember 2026, Duet sudah
+keluar dari masa uji coba
+
+82
+00:03:50,360 --> 00:03:54,140
+dan bisa digunakan oleh pelanggan
+Pro, Max, Ultra, dan Team
+
+83
+00:03:54,160 --> 00:03:56,410
+di lebih dari 150 negara.
+
+84
+00:03:56,700 --> 00:03:59,020
+Tapi, ketersediaannya bergantung pada
+
+85
+00:03:59,040 --> 00:04:00,410
+negara penagihan akun lo.
+
+86
+00:04:00,580 --> 00:04:03,290
+Jadi, cek dulu halaman harga
+Claude sebelum berlangganan.
+
+87
+00:04:03,440 --> 00:04:06,180
+Satu hal lagi, penggunaan
+Duet mengambil kuota
+
+88
+00:04:06,200 --> 00:04:08,050
+yang sama dengan Claude dan Claude Code.
+
+89
+00:04:08,340 --> 00:04:11,950
+Jadi, kalau masih bingung membedakan
+ketiganya, gampangnya begini.
+
+90
+00:04:12,000 --> 00:04:13,690
+Claude adalah thinking partner.
+
+91
+00:04:13,740 --> 00:04:18,020
+Lo bisa mengajak dia berdiskusi,
+mencari ide, belajar,
+
+92
+00:04:18,040 --> 00:04:19,970
+dan menyelesaikan berbagai persoalan.
+
+93
+00:04:20,900 --> 00:04:22,910
+Claude Code adalah coding agent.
+
+94
+00:04:23,140 --> 00:04:26,080
+Lo memberikan instruksi, dan
+dia bisa bekerja langsung
+
+95
+00:04:26,100 --> 00:04:27,530
+di dalam proyek coding lo.
+
+96
+00:04:27,800 --> 00:04:30,950
+Sedangkan Claude Duet
+adalah proactive work agent.
+
+97
+00:04:31,300 --> 00:04:33,290
+Dia membantu memantau pekerjaan,
+
+98
+00:04:33,420 --> 00:04:35,460
+menemukan hal yang perlu ditindaklanjuti,
+
+99
+00:04:35,480 --> 00:04:38,970
+dan mengambil inisiatif tanpa harus
+selalu menunggu perintah dari lo.
+
+100
+00:04:39,460 --> 00:04:41,730
+Dan ketiganya bisa saling melengkapi.
+
+101
+00:04:42,060 --> 00:04:44,020
+Paket berbayar yang memenuhi syarat
+
+102
+00:04:44,040 --> 00:04:46,260
+dapat memberikan akses
+ke Claude Code dan Duet
+
+103
+00:04:46,280 --> 00:04:49,310
+selama Duet sudah tersedia
+di negara penagihan akun lo.
+
+104
+00:04:49,820 --> 00:04:52,910
+Duet juga dapat membantu
+mengkoordinasikan sesi Claude Code.
+
+105
+00:04:53,260 --> 00:04:56,670
+Terus, dari ketiganya, mana yang
+sebenarnya paling cocok buat lo?
+
+106
+00:04:57,140 --> 00:05:01,680
+Kalau kebutuhan lo lebih banyak untuk
+belajar, menulis, menganalisis dokumen,
+
+107
+00:05:01,700 --> 00:05:05,010
+atau mencari ide, Claude
+biasa sudah lebih dari cukup.
+
+108
+00:05:05,040 --> 00:05:07,310
+Bahkan, lo bisa mulai
+dari versi gratisnya.
+
+109
+00:05:07,980 --> 00:05:11,400
+Kalau lo seorang developer,
+programmer, atau sedang belajar
+
+110
+00:05:11,420 --> 00:05:14,220
+membuat aplikasi dan website,
+Claude Code bisa menjadi
+
+111
+00:05:14,240 --> 00:05:16,050
+partner kerja yang sangat membantu.
+
+112
+00:05:16,760 --> 00:05:18,360
+Sementara, kalau pekerjaan lo
+
+113
+00:05:18,380 --> 00:05:21,420
+banyak berkaitan dengan
+email, meeting, dokumen,
+
+114
+00:05:21,440 --> 00:05:25,440
+dan berbagai tugas administratif, Claude
+Duet bisa menjadi pilihan menarik,
+
+115
+00:05:25,460 --> 00:05:28,050
+karena dia mampu bekerja
+secara lebih proaktif.
+
+116
+00:05:28,840 --> 00:05:30,980
+Jadi, sebenarnya, lo
+nggak harus menggunakan
+
+117
+00:05:31,000 --> 00:05:32,220
+ketiganya sekaligus.
+
+118
+00:05:32,240 --> 00:05:33,920
+Pilih berdasarkan pekerjaan
+
+119
+00:05:33,940 --> 00:05:35,040
+yang ingin lo selesaikan.
+
+120
+00:05:35,060 --> 00:05:39,470
+Itu dia perbedaan Claude,
+Claude Code, dan Claude Duet.
+
+121
+00:05:39,560 --> 00:05:41,950
+Kalau lo sudah pernah
+mencoba salah satunya,
+
+122
+00:05:42,060 --> 00:05:45,610
+cerita dong di kolom komentar, lo
+paling sering menggunakannya untuk apa.
+
+123
+00:05:45,860 --> 00:05:49,900
+Jangan lupa like, dan subscribe,
+NotYourLecture, supaya lo nggak ketinggalan
+
+124
+00:05:49,920 --> 00:05:52,010
+pembahasan AI dan teknologi berikutnya.
+
+125
+00:05:52,080 --> 00:05:54,080
+Sampai ketemu di video selanjutnya.
+

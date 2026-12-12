@@ -1,0 +1,210 @@
+[00:00] Claude, Claude Code, dan Claude Duet.
+[00:03] Namanya mirip, sama-sama dari Anthropic.
+[00:05] Tapi jangan sampai lo mengira ketiganya punya fungsi yang sama.
+[00:08] Bayangin, satu bisa jadi teman diskusi,
+[00:11] satu bisa mengerjakan coding langsung di proyek lo,
+[00:14] dan satu lagi bisa membantu mengelola pekerjaan secara proaktif
+[00:17] tanpa harus selalu menunggu perintah.
+[00:19] Nah, sebenarnya apa perbedaan ketiganya?
+[00:22] Mana yang cocok buat kebutuhan lo?
+[00:23] Dan apakah lo perlu berlangganan semuanya?
+[00:26] Di video ini, kita bakal bedah satu per satu,
+[00:28] mulai dari fungsi, cara kerja,
+[00:30] sampai siapa yang paling cocok menggunakannya.
+[00:33] Oke, langsung kita bahas.
+[00:35] Kita mulai dari yang paling dikenal, yaitu Claude.
+[00:37] Ini adalah aplikasi AI yang bisa lo ajak ngobrol untuk berbagai kebutuhan.
+[00:42] Misalnya, lo lagi ngerjain skripsi.
+[00:44] Lo bisa minta Claude bantu memahami jurnal,
+[00:46] menyusun kerangka penelitian,
+[00:48] menganalisis dokumen, sampai brainstorming ide.
+[00:51] Kalau lo seorang pekerja,
+[00:52] lo juga bisa memanfaatkannya untuk menyusun laporan,
+[00:55] merangkum dokumen, atau membantu pekerjaan sehari-hari.
+[00:58] Claude tersedia melalui browser,
+[01:00] aplikasi desktop untuk Mac dan Windows,
+[01:02] serta aplikasi mobile untuk iOS dan Android.
+[01:04] Dan dari tiga produk ini,
+[01:06] Claude punya paket gratis yang bisa lo gunakan
+[01:08] untuk mulai mengenal kemampuannya.
+[01:10] Kuncinya, di Claude, lo yang pegang kendali.
+[01:13] Lo nanya, dia jawab,
+[01:14] lalu lo sendiri yang menentukan langkah berikutnya.
+[01:17] Sekarang kita masuk ke Claude Code.
+[01:19] Dari namanya, mungkin lo berpikir
+[01:20] ini cuma AI untuk membantu menulis kode.
+[01:23] Padahal kemampuannya jauh lebih dari itu.
+[01:25] Kalau lo menggunakan Claude biasa untuk coding,
+[01:27] umumnya lo memberikan pertanyaan,
+[01:29] mendapatkan potongan kode,
+[01:31] lalu lo sendiri yang harus memasukkannya ke proyek.
+[01:33] Nah, Claude Code bekerja dengan cara berbeda.
+[01:36] Lo bisa memberikan instruksi langsung
+[01:37] terhadap proyek yang sedang lo kerjakan.
+[01:40] Dia bisa membaca struktur folder,
+[01:41] memahami hubungan antar file,
+[01:43] mengedit kode,
+[01:44] menjalankan perintah,
+[01:45] sampai membantu membuat commit di Git.
+[01:47] Jadi, lo bukan sekadar meminta AI menuliskan kode.
+[01:51] Lo memberikan sebuah tugas,
+[01:52] lalu Claude Code bisa menjalankan serangkaian langkah
+[01:55] untuk membantu menyelesaikannya.
+[01:57] Inilah yang disebut agentic coding.
+[02:00] Claude Code bisa digunakan melalui terminal,
+[02:02] editor kode seperti VS Code dan JetBrains,
+[02:05] aplikasi desktop Claude lewat tab Code,
+[02:07] serta browser.
+[02:08] Bahkan, sesi Claude Code juga bisa dipantau
+[02:10] dari aplikasi Claude di HP.
+[02:12] Untuk menggunakannya,
+[02:13] lo membutuhkan paket Claude berbayar
+[02:14] yang mendukung Claude Code,
+[02:16] atau akun developer melalui Anthropic Console.
+[02:18] Jadi, Claude Code paling cocok
+[02:20] buat lo yang ngoding,
+[02:21] bikin aplikasi,
+[02:22] atau sedang mengembangkan website.
+[02:24] Nah, sekarang kita masuk ke Claude Duet.
+[02:27] Ini konsepnya berbeda dari dua produk sebelumnya.
+[02:29] Kalau Claude dan Claude Code umumnya bekerja
+[02:32] setelah lo memberikan instruksi,
+[02:34] Claude Duet dirancang sebagai agen proaktif
+[02:36] untuk membantu pekerjaan.
+[02:38] Caranya begini,
+[02:39] lo hubungkan Duet dengan tools kerja yang tersedia,
+[02:42] misalnya email dan kalender.
+[02:43] Setelah itu,
+[02:45] dia bisa memantau konteks pekerjaan
+[02:46] dan membantu menindaklanjuti hal-hal yang perlu diperhatikan.
+[02:49] Misalnya,
+[02:50] setiap pagi,
+[02:51] dia bisa menyiapkan ringkasan prioritas hari ini,
+[02:53] kabar yang masuk,
+[02:54] dan persiapan meeting.
+[02:56] Di tengah hari,
+[02:57] dia bisa membantu mengidentifikasi
+[02:59] mana yang mendesak
+[02:59] dan mana yang masih bisa menunggu.
+[03:01] Dia juga bisa menyiapkan draft,
+[03:03] misalnya usulan jadwal di kalender,
+[03:05] slide presentasi,
+[03:06] atau prototipe website berdasarkan catatan meeting.
+[03:09] Yang membuat Claude Duet semakin menarik,
+[03:11] dia punya komputer dan browser sendiri di cloud.
+[03:14] Artinya,
+[03:14] dia bisa tetap menjalankan pekerjaan
+[03:17] meskipun laptop lo sedang mati
+[03:18] atau lo sedang tidak berada di depan komputer.
+[03:21] Tapi bukan berarti
+[03:22] dia bisa melakukan semuanya tanpa kendali.
+[03:24] Untuk tindakan penting,
+[03:26] seperti mengirim email
+[03:27] atau melakukan pembelian,
+[03:29] Duet dapat meminta konfirmasi terlebih dahulu.
+[03:31] Sementara itu,
+[03:32] tugas yang sudah lo jadwalkan
+[03:33] lo bisa berjalan sesuai instruksi yang diberikan.
+[03:36] Jadi,
+[03:36] lo tetap memegang kendali,
+[03:38] sementara Duet
+[03:39] membantu memastikan pekerjaan terus berjalan.
+[03:42] Claude Duet merupakan aplikasi terpisah
+[03:43] yang tersedia di iOS,
+[03:45] Android,
+[03:46] Mac,
+[03:46] dan web.
+[03:47] Per Desember 2026,
+[03:48] Duet sudah keluar dari masa uji coba
+[03:50] dan bisa digunakan oleh pelanggan Pro,
+[03:52] Max,
+[03:53] Ultra,
+[03:53] dan Team
+[03:54] di lebih dari 150 negara.
+[03:56] Tapi,
+[03:57] ketersediaannya bergantung pada
+[03:59] negara penagihan akun lo.
+[04:00] Jadi,
+[04:01] cek dulu halaman harga Claude
+[04:02] sebelum berlangganan.
+[04:03] Satu hal lagi,
+[04:04] penggunaan Duet mengambil kuota
+[04:06] yang sama dengan Claude dan Claude Code.
+[04:08] Jadi,
+[04:09] kalau masih bingung
+[04:09] membedakan ketiganya,
+[04:10] gampangnya begini.
+[04:12] Claude adalah thinking partner.
+[04:13] Lo bisa mengajak dia berdiskusi,
+[04:16] mencari ide,
+[04:17] belajar,
+[04:18] dan menyelesaikan berbagai persoalan.
+[04:20] Claude Code adalah coding agent.
+[04:23] Lo memberikan instruksi,
+[04:24] dan dia bisa bekerja langsung
+[04:26] di dalam proyek coding lo.
+[04:27] Sedangkan Claude Duet
+[04:29] adalah proactive work agent.
+[04:31] Dia membantu memantau pekerjaan,
+[04:33] menemukan hal yang perlu
+[04:34] ditindaklanjuti,
+[04:35] dan mengambil inisiatif
+[04:36] tanpa harus selalu menunggu
+[04:37] perintah dari lo.
+[04:39] Dan ketiganya bisa saling melengkapi.
+[04:42] Paket berbayar yang memenuhi syarat
+[04:44] dapat memberikan akses
+[04:45] ke Claude Code dan Duet
+[04:46] selama Duet sudah tersedia
+[04:47] di negara penagihan akun lo.
+[04:49] Duet juga dapat membantu
+[04:51] mengkoordinasikan sesi Claude Code.
+[04:53] Terus, dari ketiganya,
+[04:54] mana yang sebenarnya
+[04:55] paling cocok buat lo?
+[04:57] Kalau kebutuhan lo
+[04:58] lebih banyak untuk belajar,
+[04:59] menulis,
+[05:00] menganalisis dokumen,
+[05:01] atau mencari ide,
+[05:03] Claude biasa sudah lebih dari cukup.
+[05:05] Bahkan, lo bisa mulai
+[05:06] dari versi gratisnya.
+[05:07] Kalau lo seorang developer,
+[05:09] programmer,
+[05:10] atau sedang belajar
+[05:11] membuat aplikasi dan website,
+[05:13] Claude Code bisa menjadi
+[05:14] partner kerja yang sangat membantu.
+[05:16] Sementara,
+[05:17] kalau pekerjaan lo
+[05:18] banyak berkaitan dengan email,
+[05:20] meeting,
+[05:20] dokumen,
+[05:21] dan berbagai tugas administratif,
+[05:23] Claude Duet bisa menjadi
+[05:24] pilihan menarik,
+[05:25] karena dia mampu bekerja
+[05:26] secara lebih proaktif.
+[05:28] Jadi,
+[05:29] sebenarnya,
+[05:30] lo nggak harus menggunakan
+[05:31] ketiganya sekaligus.
+[05:32] Pilih berdasarkan pekerjaan
+[05:33] yang ingin lo selesaikan.
+[05:35] Itu dia perbedaan Claude,
+[05:37] Claude Code,
+[05:38] dan Claude Duet.
+[05:39] Kalau lo sudah pernah mencoba
+[05:40] salah satunya,
+[05:42] cerita dong di kolom komentar,
+[05:43] lo paling sering
+[05:44] menggunakannya untuk apa.
+[05:45] Jangan lupa like,
+[05:47] dan subscribe,
+[05:47] NotYourLecture,
+[05:48] supaya lo nggak ketinggalan
+[05:49] pembahasan AI
+[05:50] dan teknologi berikutnya.
+[05:52] Sampai ketemu
+[05:52] di video selanjutnya.
