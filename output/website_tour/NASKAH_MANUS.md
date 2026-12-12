@@ -1,83 +1,70 @@
-# Konten "Website ResearchQ" — Naskah VO untuk Manus
+# Konten Brand Film Website ResearchQ: naskah final (dari user)
 
-Durasi target: ±60 detik · Format 9:16 · Visual: rekaman layar website (Playwright, 1080x1920) full layar + teks & motion + maskot di hook, rehook, CTA.
+Durasi perkiraan: ±40-48 detik (tempo sedang, ada jeda natural) · Format 9:16 · Visual: rekaman website (Playwright, 1080x1920).
 
----
-
-## 1. PROMPT TONE & STYLE (copas ke Manus)
+## Naskah VO
 
 ```
-Buatkan voice over Bahasa Indonesia dari naskah di bawah.
+Memulai penelitian itu tidak selalu mudah.
 
-Karakter suara: laki-laki atau perempuan usia 20-an, terdengar seperti kakak tingkat yang paham riset. Santai tapi profesional, ramah, percaya diri, tidak menggurui.
+Ada banyak hal yang harus dipahami, dipelajari, dan diselesaikan.
 
-Tempo: cepat dan mengalir, sekitar 160 kata per menit. Jeda antar kalimat pendek saja (0,2-0,3 detik). Jangan dibaca seperti iklan radio atau pembaca berita.
+Mulai dari menentukan topik, menyusun metodologi, mengolah data, hingga memahami hasil analisis.
 
-Intonasi:
-- Kalimat pembuka dibaca dengan nada bertanya yang relatable, sedikit ekspresif.
-- Kalimat "Tapi yang paling sering bikin panik..." diberi jeda kecil sebelumnya dan nada sedikit turun, seperti mau cerita rahasia.
-- Bagian "jujur aja" dibaca tulus, lebih pelan sedikit.
-- Penutup dibaca hangat dan mengajak, bukan memaksa.
+Tapi bagaimana jika semua kebutuhan itu bisa kamu temukan dalam satu ekosistem?
 
-Pelafalan:
-- "ResearchQ" dibaca "ri-sérc kyu".
-- "SPSS" dibaca per huruf: "es-pe-es-es".
-- "SmartPLS" dibaca "smart pi-el-es".
-- "HTMT" dibaca per huruf: "ha-te-em-te".
-- "Claude" dibaca "klod".
-- "researchq.id" dibaca "ri-sérc kyu titik ai-di".
+Inilah ResearchQ.
 
-Tanpa musik, tanpa efek suara, tanpa noise. Output WAV, mono atau stereo, 44,1 atau 48 kHz.
+Menghadirkan 44 AI Research Skills, tools analisis SPSS dan SmartPLS, practical playbook, template penelitian, hingga layanan konsultasi dan mentoring.
+
+Karena setiap penelitian membutuhkan proses yang tepat.
+
+ResearchQ. Your Research Journey Simplified.
+
+Kunjungi ResearchQ Official sekarang.
 ```
 
----
-
-## 2. NASKAH (copas ke Manus)
+## Prompt suara (Manus)
 
 ```
-Bingung mulai riset dari mana? Tenang, sekarang semuanya ada di satu website.
+Female voice-over, premium cinematic brand narration.
 
-Ini website ResearchQ. Dari cari judul sampai siap sidang, kamu tinggal pilih yang kamu butuhin.
+Use a warm, elegant, sophisticated female voice with a medium to slightly low pitch. The voice should sound mature, intelligent, naturally confident, and reassuring.
 
-Mau olah data SPSS atau SmartPLS? Pilih analisisnya, harganya langsung muncul. Dan sebelum bayar, kamu bisa konsultasi dulu, gratis.
+Delivery should feel like a premium technology brand commercial, similar to a polished international brand campaign.
 
-Laptop belum ada SPSS-nya? Ada panduan instalasi sampai jalan. Kuesioner belum dicek? Ada pilot test sebelum kamu sebar.
+Speak in fluent, natural Bahasa Indonesia with clear articulation and authentic Indonesian pronunciation.
 
-Tapi yang paling sering bikin panik itu ini.
+Maintain a medium-paced delivery with subtle emotional progression:
 
-Hasil SmartPLS merah semua. Outer loading di bawah nol koma tujuh, HTMT ketinggian. Di website ini ada contoh sebelum dan sesudahnya. Dan jujur aja, kalau datanya memang nggak signifikan, kami bantu bahas apa adanya.
+* Opening: Thoughtful, intriguing, and relatable.
+* Story development: Warm, engaging, and empathetic.
+* Brand reveal: Confident, clear, and authoritative.
+* Closing: Inspiring, memorable, and elegant.
 
-Mau ngerjain sendiri? Ada empat puluh empat Claude Skill dalam sembilan sistem. Sekali beli, tanpa langganan.
+Use natural pauses between sentences. Add subtle emphasis to important phrases without sounding theatrical.
 
-Dan ini bukan baru kemarin. Sejak dua ribu dua puluh satu, lebih dari lima ribu mahasiswa sudah kami bantu. Chat aslinya bisa kamu cek sendiri.
+Avoid: overly cheerful presenter voices, exaggerated advertising energy, robotic narration, excessive enthusiasm, childish tones, or dramatic acting.
 
-Link-nya ada di bio. Konsultasi gratis lewat WhatsApp. Follow researchq.id, biar riset kamu nggak jalan sendirian.
+The overall impression should be premium, modern, intelligent, and trustworthy.
 ```
 
-(±150 kata → ±58-62 detik di tempo 160 kpm)
+Tambahan opsional untuk prompt (pelafalan):
 
----
+```
+Pronounce "ResearchQ" as "ri-SERCH kyu", "SPSS" letter by letter "es-pe-es-es", "SmartPLS" as "smart pi-el-es", "44" as "empat puluh empat". Read "Your Research Journey Simplified" in natural English.
+```
 
-## 3. STORYBOARD (visual dari website)
+## Rencana visual (brand film, bukan gaya caption TikTok)
 
-| Detik | Visual (rekaman website full layar + overlay) | VO |
-|---|---|---|
-| 0-4 | Animasi intro website "BINGUNG MULAI RISET DARI MANA?" berubah jadi "ResearchQ". Maskot besar muncul dari bawah, pose bingung → menunjuk. | Bingung mulai riset dari mana? … satu website. |
-| 4-10 | Hero "Research shouldn't be complicated." Enam tombol layanan menyala satu per satu (highlight emas). | Ini website ResearchQ … yang kamu butuhin. |
-| 10-20 | Kartu Olah Data SPSS: tap "Regresi Berganda" → harga muncul (highlight). Highlight "Konsultasi gratis sebelum bayar". Geser ke kartu SmartPLS. | Mau olah data … konsultasi dulu, gratis. |
-| 20-27 | Geser carousel ke Panduan Instalasi Software lalu Pilot Test. Kartu judul kecil di bawah. | Laptop belum ada … sebelum kamu sebar. |
-| 27-30 | Rehook: layar gelap + spotlight, maskot bubble pose waspada. Teks "yang bikin panik". | Tapi yang paling sering bikin panik itu ini. |
-| 30-40 | Bagian "Hasil SmartPLS merah?": zoom tabel outer loading merah → geser ke tabel target (semua > 0,7) → HTMT < 0,9. Teks kecil disclaimer kejujuran dari website. | Hasil SmartPLS merah … bahas apa adanya. |
-| 40-47 | Bagian Claude Skill: tap folder GENESIS → kartu skill keluar. Angka besar "44" dan "9". | Mau ngerjain sendiri … tanpa langganan. |
-| 47-54 | "Trusted since 2021": counter 41K+ TikTok, 5.000+ mahasiswa. Scroll cepat chat testimoni asli. | Dan ini bukan baru kemarin … cek sendiri. |
-| 54-60 | CTA website "Your research journey starts here." → tap "Konsultasi gratis via WhatsApp". Maskot bubble kedip + kartu Follow @researchq.id. | Link-nya ada di bio … nggak jalan sendirian. |
-
-Gaya sama dengan video Claude Skill v3: rekaman website full layar tanpa bingkai, hanya teks dan motion di atasnya, SFX swish/tick tipis, zona aman TikTok/IG dijaga.
-
-## Catatan fakta (semua diambil dari website per hari ini)
-- Harga muncul setelah analisis dipilih; konsultasi gratis sebelum bayar.
-- Panduan instalasi "dipandu sampai berhasil"; pilot test sebelum survei utama.
-- Contoh SmartPLS sebelum/sesudah + kalimat "tidak semua hipotesis pasti jadi signifikan".
-- 44 Claude Skill, 9 sistem, sekali beli tanpa langganan.
-- Sejak 2021, 5.000+ mahasiswa terbantu, testimoni dari chat asli.
-- Harga tidak disebut di VO (hanya terlihat sekilas di layar saat demo "harga langsung muncul").
+| Kalimat | Visual |
+|---|---|
+| Memulai penelitian itu tidak selalu mudah. | Animasi intro website "BINGUNG MULAI RISET DARI MANA?" pelan, gelap, grain halus. |
+| Ada banyak hal yang harus dipahami… | Potongan cepat tabel SmartPLS merah dari website, blur dan tumpang tindih. |
+| Mulai dari menentukan topik … hasil analisis. | Empat kata kunci muncul bergantian, tiap kata disertai potongan website (folder GENESIS, CATALYST, kartu SPSS, tabel HTMT). |
+| Tapi bagaimana jika … satu ekosistem? | Semua potongan menyatu ke tengah, layar menjadi terang. |
+| Inilah ResearchQ. | Hero website "Research shouldn't be complicated." + logo ResearchQ reveal. |
+| Menghadirkan 44 AI Research Skills … mentoring. | Montase full layar: katalog 44 skill, kartu SPSS/SmartPLS, playbook, bimbingan 1:1, tiap item diberi label teks singkat. |
+| Karena setiap penelitian … proses yang tepat. | Counter "Sejak 2021 · 5.000+ mahasiswa" + chat testimoni bergerak pelan. |
+| ResearchQ. Your Research Journey Simplified. | Logo + tagline, gerak kamera lambat. |
+| Kunjungi ResearchQ Official sekarang. | Halaman CTA website + teks "Link di bio" dan @researchq.id. |
