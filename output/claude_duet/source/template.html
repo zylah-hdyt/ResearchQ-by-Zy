@@ -53,6 +53,8 @@ svg{display:block}
 .bub{position:absolute;max-width:620px;padding:24px 30px;border-radius:32px;font-size:32px;line-height:42px;font-weight:500}
 .row{position:absolute;left:0;right:0;display:flex;align-items:center}
 .tr{position:absolute;left:0;right:0;height:38px;display:flex;align-items:center;gap:10px;padding:0 14px;font-family:JBM;font-size:18px;color:#CFCBC4;border-radius:8px}
+.hb{border:5px solid #EE9A78;border-radius:30px;box-shadow:0 0 0 3px rgba(238,154,120,.25),0 0 46px rgba(238,154,120,.6),inset 0 0 36px rgba(238,154,120,.18)}
+.rw{box-shadow:0 0 0 300px #0E0E0E}
 .cl{font-family:JBM;font-size:18px;line-height:30px;white-space:pre;color:#D8D4CC}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -114,10 +116,8 @@ svg{display:block}
   <div class="ab chip gl" id="l_this" style="left:640px;top:870px;font-size:26px;padding:12px 22px;color:var(--ink)"></div>
  </div></div>
 
- <!-- S4 DUET -->
+ <!-- S4a DUET INTRO -->
  <div class="sc" id="s4" data-th="dark"><div class="bgl"></div><div class="pt"></div><div class="cam">
-  <svg class="ab" id="d_svg" width="1080" height="1400" style="left:0;top:0;overflow:visible"></svg>
-  <div class="ab" id="d_icons"></div>
   <div class="phone" id="d_ph" style="left:340px;top:300px;width:400px;height:820px"><div class="scr" style="background:#151412"><div class="isl"></div>
     <div class="ab" id="d_home" style="inset:0;display:flex;flex-direction:column;align-items:center;padding-top:200px">
       <div class="tile" style="width:150px;height:150px;border-radius:40px;background:#FBF9F6"><img src="{{ICON}}" style="width:122px"></div>
@@ -125,12 +125,27 @@ svg{display:block}
       <div class="m" style="font-size:22px;color:#9c968c;margin-top:10px">Halo! Ada yang bisa dibantu?</div>
       <div class="ab" style="left:22px;right:22px;bottom:34px;height:66px;border-radius:34px;background:#252321;color:#8e887e;font-size:21px;display:flex;align-items:center;padding:0 26px">Message Claude Duet</div>
     </div>
-    <div class="ab" id="d_rec" style="inset:0;background:#000"></div>
   </div></div>
   <div class="ab chip gd" id="d_asst" style="left:320px;top:206px;color:#fff"></div>
-  <div class="ab chip gd" id="d_sync" style="left:350px;top:1160px;color:#fff"></div>
+  <div class="ab" id="d_orbit" style="left:190px;top:360px;width:700px;height:700px"></div>
  </div></div>
 
+ <!-- S4b FULL-SCREEN RECORDING: plugins -->
+ <div class="sc" id="s4b" data-th="dark"><div class="ab" style="inset:0;background:#0E0E0E"></div><div class="cam">
+  <div class="ab rw" id="r4_w" style="left:0;top:0;width:1080px;height:3400px;background:#0E0E0E;transform-origin:0 0">
+    <img class="ab" id="r4_img" style="left:0;top:0;width:1080px;height:2022px">
+    <div class="ab hb" id="r4_h3" style="left:14px;top:150px;width:560px;height:230px"></div>
+    <div class="ab hb" id="r4_h0" style="left:22px;top:1030px;width:1036px;height:165px"></div>
+    <div class="ab hb" id="r4_h1" style="left:22px;top:1030px;width:1036px;height:165px"></div>
+    <div class="ab hb" id="r4_h2" style="left:22px;top:1620px;width:1036px;height:130px"></div>
+    <div class="ab bdg" id="r4_bd" style="left:890px;top:662px"></div>
+  </div>
+  <div class="ab" id="r4_st" style="left:0;top:0;width:1080px;height:600px;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0))"></div>
+  <div class="ab" style="left:0;top:1080px;width:1080px;height:840px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9) 38%)"></div>
+  <div class="ab" id="r4_labs" style="left:0;top:236px;width:1080px;height:150px"></div>
+  <div class="ab" id="r4_row" style="left:0;top:240px;width:1080px;height:100px"></div>
+  <div class="ab" id="r4_sy" style="left:0;top:360px;width:1080px;height:100px;display:flex;justify-content:center"></div>
+ </div></div>
  <!-- S5 MORNING -->
  <div class="sc" id="s5" data-th="sky"><div class="bgl"></div><div class="pt"></div><div class="cam">
   <div class="ab" id="m_sun" style="left:390px;top:900px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#FFE2B8 0%,#FFB980 45%,rgba(255,170,110,0) 70%)"></div>
@@ -169,28 +184,38 @@ svg{display:block}
   <div class="ab chip" id="t_call" style="left:40px;top:1090px;font-size:26px;background:var(--ink);color:#fff"></div>
  </div></div>
 
- <!-- S7 PHONE TO COMPUTER -->
- <div class="sc" id="s7" data-th="dark"><div class="bgl"></div><div class="pt"></div><div class="cam">
-  <div class="ab" style="left:0;top:0;width:1080px;height:800px;perspective:1600px">
-   <div class="ab" id="p_lid" style="left:380px;top:250px;width:650px;height:410px;border-radius:26px 26px 6px 6px;background:#1A1A1A;padding:13px;transform-origin:50% 100%">
-     <div class="ab" id="p_scr" style="left:13px;top:13px;right:13px;bottom:13px;border-radius:12px;background:#0a0a0a;overflow:hidden">
-       <div class="row" style="top:0;height:36px;background:#1E1D1B;padding:0 14px;gap:8px"><i style="width:11px;height:11px;border-radius:50%;background:#FF5F57"></i><i style="width:11px;height:11px;border-radius:50%;background:#FEBC2E"></i><i style="width:11px;height:11px;border-radius:50%;background:#28C840"></i><span class="mono" style="color:#8f8a80;font-size:15px;margin-left:12px">~/konten — Claude Code</span></div>
-       <div class="ab" id="p_term" style="left:20px;right:20px;top:52px;bottom:10px"></div>
+ <!-- S7a FULL-SCREEN RECORDING: chat -->
+ <div class="sc" id="s7" data-th="dark"><div class="ab" style="inset:0;background:#000"></div><div class="cam">
+  <div class="ab rw" id="r7_w" style="left:0;top:0;width:1080px;height:3400px;background:#000;transform-origin:0 0">
+    <img class="ab" id="r7_img" style="left:0;top:0;width:1080px;height:2022px">
+    <div class="ab hb" id="r7_h" style="left:30px;top:1030px;width:990px;height:275px"></div>
+    <div class="ab bdg" id="r7_bd" style="left:890px;top:662px"></div>
+  </div>
+  <div class="ab" style="left:0;top:0;width:1080px;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0))"></div>
+  <div class="ab" style="left:0;top:1080px;width:1080px;height:840px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9) 38%)"></div>
+  <svg class="ab" id="r7_svg" width="1080" height="1920" style="left:0;top:0;overflow:visible"></svg>
+  <div class="ab" id="r7_labs" style="left:0;top:236px;width:1080px;height:150px"></div>
+ </div></div>
+
+ <!-- S7b LAPTOP -->
+ <div class="sc" id="s7b" data-th="dark"><div class="bgl"></div><div class="pt"></div><div class="cam">
+  <div class="ab" style="left:0;top:0;width:1080px;height:900px;perspective:1700px;perspective-origin:540px 860px">
+   <div class="ab" id="p_halo" style="left:40px;top:200px;width:1000px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,119,87,.38),rgba(217,119,87,0))"></div>
+   <div class="ab" id="p_lid" style="left:130px;top:300px;width:820px;height:520px;border-radius:30px 30px 8px 8px;background:#1A1A1A;padding:16px;transform-origin:50% 100%">
+     <div class="ab" id="p_scr" style="left:16px;top:16px;right:16px;bottom:16px;border-radius:14px;background:#0a0a0a;overflow:hidden">
+       <div class="row" style="top:0;height:42px;background:#1E1D1B;padding:0 16px;gap:9px"><i style="width:13px;height:13px;border-radius:50%;background:#FF5F57"></i><i style="width:13px;height:13px;border-radius:50%;background:#FEBC2E"></i><i style="width:13px;height:13px;border-radius:50%;background:#28C840"></i><span class="mono" style="color:#8f8a80;font-size:17px;margin-left:14px">~/konten — Claude Code</span></div>
+       <div class="ab" id="p_term" style="left:26px;right:26px;top:66px;bottom:14px"></div>
        <div class="ab" id="p_off" style="inset:0;background:linear-gradient(135deg,#0c0c0c 0%,#1d1c1a 50%,#0c0c0c 100%)"></div>
      </div>
    </div>
-   <div class="ab" style="left:340px;top:660px;width:730px;height:26px;border-radius:3px 3px 24px 24px;background:linear-gradient(180deg,#5b5853,#34322f)"></div>
-   <div class="ab" id="p_halo" style="left:330px;top:180px;width:750px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,119,87,.35),rgba(217,119,87,0));"></div>
+   <div class="ab" style="left:80px;top:820px;width:920px;height:32px;border-radius:4px 4px 30px 30px;background:linear-gradient(180deg,#5b5853,#34322f)"><div class="ab" style="left:380px;top:0;width:160px;height:11px;border-radius:0 0 11px 11px;background:#2a2826"></div></div>
   </div>
-  <svg class="ab" id="p_svg" width="1080" height="1400" style="left:0;top:0;overflow:visible"></svg>
-  <div class="phone" id="p_ph" style="left:56px;top:700px;width:300px;height:620px;border-radius:50px;padding:11px"><div class="scr" style="border-radius:40px;background:#000"><div class="isl" style="width:84px;height:24px;margin-left:-42px;top:10px"></div>
-     <div class="ab" id="p_rec" style="inset:0"></div></div></div>
-  <div class="ab gd" id="p_sess" style="left:410px;top:800px;width:610px;height:190px;padding:26px 30px;color:#fff">
-     <div style="display:flex;align-items:center;gap:14px"><i id="p_dot" style="width:16px;height:16px;border-radius:50%;background:#5EE07A"></i><span style="font-weight:700;font-size:30px">Sesi Claude Code aktif</span></div>
-     <div class="mono" style="font-size:22px;color:#b8b2a8;margin-top:18px">dipicu dari HP · <span id="p_tm">00:00</span></div></div>
-  <div class="ab chip" id="p_from" style="left:410px;top:1030px;background:var(--or);color:#fff"></div>
+  <svg class="ab" id="p_svg" width="1080" height="1920" style="left:0;top:0;overflow:visible"></svg>
+  <div class="ab gd" id="p_sess" style="left:150px;top:930px;width:780px;height:170px;padding:28px 34px;color:#fff">
+     <div style="display:flex;align-items:center;gap:14px"><i id="p_dot" style="width:16px;height:16px;border-radius:50%;background:#5EE07A"></i><span style="font-weight:700;font-size:32px">Sesi Claude Code aktif</span></div>
+     <div class="mono" style="font-size:23px;color:#b8b2a8;margin-top:16px">dipicu dari HP · <span id="p_tm">00:00</span></div></div>
+  <div class="ab chip" id="p_from" style="left:330px;top:1146px;background:var(--or);color:#fff"></div>
  </div></div>
-
  <!-- S8 PERMISSION -->
  <div class="sc" id="s8" data-th="light"><div class="bgl"></div><div class="pt"></div><div class="cam">
   <div class="ab gl" id="q_send" style="left:90px;top:268px;width:420px;height:230px;padding:34px 34px"></div>
@@ -279,20 +304,19 @@ function IN(el,t,a,o={}){if(!el)return 0;const {b=1e9,d=.5,dx=0,dy=50,s0=.7,r0=0
 const TH={light:{a:'#FAF7F2',b:'#EFE7DC',b1:'rgba(217,119,87,.30)',b2:'rgba(255,210,170,.55)',dot:'rgba(60,45,30,.10)',pp:'rgba(217,119,87,',sub:'#1C1B19',kw:'#D97757',sh:'0 0 18px rgba(250,247,242,.95),0 0 4px rgba(250,247,242,.9)',wm:'#1C1B19'},
  dark:{a:'#23211E',b:'#121110',b1:'rgba(217,119,87,.32)',b2:'rgba(120,90,70,.35)',dot:'rgba(255,255,255,.06)',pp:'rgba(255,200,170,',sub:'#FFFFFF',kw:'#F09A77',sh:'0 3px 18px rgba(0,0,0,.75),0 0 4px rgba(0,0,0,.6)',wm:'#F7F3EE'}};
 TH.sky=TH.dark;
-const SC=[['s1',0,5.05,'light'],['s2',5.05,11.45,'dark'],['s3',11.45,20.25,'light'],['s4',20.25,28.75,'dark'],['s5',28.75,32.75,'sky'],['s6',32.75,37.4,'light'],['s7',37.4,42.35,'dark'],['s8',42.35,46.35,'light'],['s9',46.35,50.85,'dark'],['s10',50.85,END+1,'light']].map(([id,a,b,th],i)=>({id,a,b,th,i,el:$('#'+id)}));
-const TR=[null,{k:'morph',d:.62,ox:210,oy:575},{k:'whip',d:.5,dir:1},{k:'glitch',d:.36},{k:'swipe',d:.6,cx:880,cy:300},{k:'whipv',d:.5},{k:'zoom',d:.6},{k:'diag',d:.58},{k:'whip',d:.5,dir:-1},{k:'zoomout',d:.62}];
+const SC=[['s1',0,5.05,'light'],['s2',5.05,11.45,'dark'],['s3',11.45,20.25,'light'],['s4',20.25,24.5,'dark'],['s4b',24.5,28.75,'dark'],['s5',28.75,32.75,'sky'],['s6',32.75,37.4,'light'],['s7',37.4,39.35,'dark'],['s7b',39.35,42.35,'dark'],['s8',42.35,46.35,'light'],['s9',46.35,50.85,'dark'],['s10',50.85,END+1,'light']].map(([id,a,b,th],i)=>({id,a,b,th,i,el:$('#'+id)}));
+const TR=[null,{k:'morph',d:.62,ox:210,oy:575},{k:'whip',d:.5,dir:1},{k:'glitch',d:.36},{k:'phone',d:.62},{k:'swipe',d:.6,cx:880,cy:300},{k:'whipv',d:.5},{k:'zoom',d:.6},{k:'whip',d:.45,dir:1},{k:'diag',d:.58},{k:'whip',d:.5,dir:-1},{k:'zoomout',d:.62}];
 // backgrounds + particles + blur filters
-SC.forEach((s,i)=>{const T=TH[s.th];const bg=s.el.querySelector('.bgl');
+SC.forEach((s,i)=>{const T=TH[s.th];const bg=s.el.querySelector('.bgl');$('#mbdefs').insertAdjacentHTML('beforeend',`<filter id="mb${i}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0 0"/></filter>`);if(!bg)return;
  bg.innerHTML=`<div class="ab" style="inset:0;background:radial-gradient(120% 80% at 50% 20%,${T.a},${T.b})"></div><div class="ab sky2" style="inset:0;opacity:0"></div><div class="blob b1" style="width:760px;height:760px;background:${T.b1}"></div><div class="blob b2" style="width:640px;height:640px;background:${T.b2}"></div><div class="grid" style="background-image:radial-gradient(${T.dot} 2px,transparent 2.6px);background-size:44px 44px"></div>`;
- const pt=s.el.querySelector('.pt');let h='';for(let k=0;k<26;k++){const z=3+hs(i*50+k)*7;h+=`<div class="pp" style="width:${z}px;height:${z}px;background:${T.pp}${(.18+hs(k*3+i)*.3).toFixed(2)})"></div>`}pt.innerHTML=h;
- $('#mbdefs').insertAdjacentHTML('beforeend',`<filter id="mb${i}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0 0"/></filter>`)});
-function BGF(s,t){const bg=s.el.querySelector('.bgl'),b1=bg.querySelector('.b1'),b2=bg.querySelector('.b2'),g=bg.querySelector('.grid');const k=s.i*1.7;
+ const pt=s.el.querySelector('.pt');let h='';for(let k=0;k<26;k++){const z=3+hs(i*50+k)*7;h+=`<div class="pp" style="width:${z}px;height:${z}px;background:${T.pp}${(.18+hs(k*3+i)*.3).toFixed(2)})"></div>`}pt.innerHTML=h});
+function BGF(s,t){const bg=s.el.querySelector('.bgl');if(!bg)return;const b1=bg.querySelector('.b1'),b2=bg.querySelector('.b2'),g=bg.querySelector('.grid');const k=s.i*1.7;
  b1.style.transform=`translate(${(-200+160*Math.sin(t*.35+k)).toFixed(1)}px,${(-150+120*Math.cos(t*.28+k)).toFixed(1)}px)`;
  b2.style.transform=`translate(${(520+150*Math.cos(t*.3+k)).toFixed(1)}px,${(1250+140*Math.sin(t*.33+k)).toFixed(1)}px)`;
  g.style.transform=`translate(${((t*9)%44).toFixed(1)}px,${((-t*14)%44).toFixed(1)}px)`;
  const pp=s.el.querySelectorAll('.pp');pp.forEach((p,k)=>{const vx=(hs(k+7)-.5)*30,vy=18+hs(k+13)*40;const x=((hs(k+s.i*31)*1200+t*vx)%1200+1200)%1200-60,y=((hs(k*7+s.i)*2040-t*vy)%2040+2040)%2040-60;p.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})}
 function TRF(s,t){// returns {tf,f,clip,z,vis}
- let tf='',f=[],clip='none',z=1,op=1;const i=s.i;
+ let tf='',f=[],clip='none',z=1,op=1,rad=null;const i=s.i;
  const tin=TR[i],tout=TR[i+1];
  const win=(tr,T)=>({p:P(t,T-tr.d/2,T+tr.d/2),on:t>=T-tr.d/2&&t<=T+tr.d/2});
  let bx=0,by=0;
@@ -304,6 +328,7 @@ function TRF(s,t){// returns {tf,f,clip,z,vis}
    else if(tin.k==='morph'){const q=eio(P(p,.25,1));clip=`circle(${(L(120,1500,q)).toFixed(0)}px at ${tin.ox}px ${tin.oy}px)`;tf+=`scale(${L(1.18,1,q).toFixed(4)})`;op=P(p,.2,.4);s.el.style.transformOrigin=`${tin.ox}px ${tin.oy}px`}
    else if(tin.k==='swipe'){clip=`circle(${(L(0,2300,eio(p))).toFixed(0)}px at ${tin.cx}px ${tin.cy}px)`}
    else if(tin.k==='diag'){const k=L(-1100,3100,eio(p));clip=`polygon(0 ${1920}px,${k}px 1920px,${k-1300}px 0,0 0)`;if(k-1300<0)clip=`polygon(0 1920px,${k}px 1920px,0 ${1920-k*1920/1300}px)`}
+   else if(tin.k==='phone'){tf+=`scale(${L(.361,1,e).toFixed(4)})`;s.el.style.transformOrigin='540px 696px';op=P(p,0,.22);rad=L(150,0,e)}
    else if(tin.k==='zoomout'){const q=eo(p);tf+=`scale(${L(1.3,1,q).toFixed(4)})`;op=P(p,0,.5);bx=by=14*(1-q)}
   }}
  if(tout){const T=s.b,{p,on}=win(tout,T);if(t>T+tout.d/2&&tout.k!=='glitch')return null;if(tout.k==='glitch'&&t>=T)return null;
@@ -313,13 +338,14 @@ function TRF(s,t){// returns {tf,f,clip,z,vis}
    else if(tout.k==='zoom'){const q=ei(P(p,0,.75));tf+=`scale(${L(1,3.2,q).toFixed(4)})`;op=1-P(p,.35,.7);z=3;bx=by=16*q}
    else if(tout.k==='morph'){const q=ei(P(p,0,.8));s.el.style.transformOrigin=`${tout.ox}px ${tout.oy}px`;tf+=`scale(${L(1,4.2,q).toFixed(4)})`;op=1-P(p,.45,.8);bx=by=10*q}
    else if(tout.k==='swipe'||tout.k==='diag'){tf+=`scale(${L(1,.93,e).toFixed(4)})`}
+   else if(tout.k==='phone'){s.el.style.transformOrigin='540px 696px';tf+=`scale(${L(1,2.77,e).toFixed(4)})`;op=1-P(p,.55,.9)}
    else if(tout.k==='zoomout'){tf+=`scale(${L(1,.55,eo(p)).toFixed(4)})`;op=1-P(p,.2,.65);z=3}
   }}
- return {tf,bx,by,clip,z,op}}
+ return {tf,bx,by,clip,z,op,rad}}
 function SCENES(t){const act=[];SC.forEach(s=>{const r=TRF(s,t);if(!r){s.el.style.display='none';return}
   s.el.style.display='block';act.push(s);s.el.style.zIndex=r.z;s.el.style.opacity=cl(r.op).toFixed(3);s.el.style.transform=r.tf||'none';
   if(!r.tf.includes('scale'))s.el.style.transformOrigin='540px 960px';else if(!s.el.style.transformOrigin)s.el.style.transformOrigin='540px 960px';
-  s.el.style.clipPath=r.clip;s.el.style.borderRadius=r.tf.includes('scale(0')?'90px':'0';const g=$('#mb'+s.i+' feGaussianBlur');if(r.bx>.6||r.by>.6){g.setAttribute('stdDeviation',`${r.bx.toFixed(1)} ${r.by.toFixed(1)}`);s.el.style.filter=`url(#mb${s.i})`}else s.el.style.filter='none';
+  s.el.style.clipPath=r.clip;s.el.style.borderRadius=r.rad!=null?r.rad.toFixed(1)+'px':(r.tf.includes('scale(0')?'90px':'0');const g=$('#mb'+s.i+' feGaussianBlur');if(r.bx>.6||r.by>.6){g.setAttribute('stdDeviation',`${r.bx.toFixed(1)} ${r.by.toFixed(1)}`);s.el.style.filter=`url(#mb${s.i})`}else s.el.style.filter='none';
   BGF(s,t);const cam=s.el.querySelector('.cam');const lp=P(t,s.a,s.b);const cz=CAMX[s.id]?CAMX[s.id](t):{x:0,y:0,s:1};
   cam.style.transform=`translate(${(cz.x+6*Math.sin(t*.7)).toFixed(1)}px,${(cz.y-14*lp).toFixed(1)}px) scale(${(cz.s*(1+.05*lp)).toFixed(4)})`;
   FN[s.id](t)});
@@ -399,26 +425,51 @@ FN.s3=t=>{
  IN($('#l_this'),t,17.9,{d:.45,s0:.4,dy:0,dx:30,bob:6,bf:3});
 };
 CAMX.s3=t=>{const z=eio(P(t,16.25,16.85))*(1-eio(P(t,19.2,20.0)));return {x:L(0,-30,z),y:L(0,-40,z),s:L(1,1.1,z)}};
-// ================= SCENE 4
-const DI=[['mail','Email',70,400,25.34,'M220 478 C 290 478 280 520 352 520'],['cal','Kalender',860,560,25.98,'M860 638 C 790 638 800 690 728 690'],['drive','Google Drive',70,860,26.6,'M220 938 C 290 938 280 880 352 880']];
-$('#d_icons').innerHTML=DI.map((d,i)=>`<div class="ab" id="d_i${i}" style="left:${d[2]}px;top:${d[3]}px;width:150px;text-align:center"><div class="tile gd" style="width:150px;height:150px;color:#fff;border-radius:40px">${SV(d[0],70,1.9)}</div><div style="color:#fff;font-weight:700;font-size:25px;margin-top:14px;white-space:nowrap;margin-left:-40px;margin-right:-40px">${d[1]}</div></div>`).join('');
-$('#d_svg').innerHTML=DI.map((d,i)=>`<path id="d_p${i}" d="${d[5]}" fill="none" stroke="#F09A77" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/><circle id="d_q${i}" r="9" fill="#fff" filter="url(#glow)"/>`).join('');
-$$('#d_svg path').forEach(p=>{const l=p.getTotalLength();p.dataset.l=l;p.style.strokeDasharray=l});
-$('#d_rec').innerHTML=REC.a.map((u,i)=>`<img src="${u}" style="position:absolute;left:0;top:0;width:100%;display:none">`).join('');
-$('#d_asst').innerHTML=SV('phone',34,2.2,'#F09A77')+'Asisten pribadi';$('#d_sync').innerHTML=`<span id="d_syi" style="display:inline-block">${SV('sync',34,2.2,'#F09A77')}</span>Cek berkala`;
+// ================= SCENE 4a (duet intro)
+$('#d_asst').innerHTML=SV('phone',34,2.2,'#F09A77')+'Asisten pribadi';
+$('#d_ph').style.zIndex=1;
+const ORB=[['mail','Email'],['cal','Kalender'],['drive','Drive']];
+$('#d_orbit').innerHTML=ORB.map((o,i)=>`<div class="ab" id="d_o${i}" style="left:0;top:0;width:120px;height:120px"><div class="tile gd" style="width:120px;height:120px;border-radius:34px;color:#fff;background:rgba(40,37,34,.85)">${SV(o[0],58,1.9)}</div></div>`).join('');
 FN.s4=t=>{
  const ph=$('#d_ph'),fp=P(t,20.3,21.05),e=sp(fp,1.2);V(ph,fp>0?1:0);
  ph.style.transform=`translate(${L(520,0,e).toFixed(1)}px,${(L(1100,0,e)+8*Math.sin(t*1.4)).toFixed(1)}px) rotate(${L(34,0,e).toFixed(2)}deg) scale(${L(.45,1,e).toFixed(4)})`;
- const rv=P(t,24.5,24.75);$('#d_rec').style.opacity=rv;
- const rt=Math.min(8.9,3.2+(t-24.5)*1.45),idx=Math.max(0,Math.min(REC.a.length-1,Math.round((rt-REC.a0)*15)));$$('#d_rec img').forEach((im,i)=>im.style.display=i===idx&&rv>0?'block':'none');
  IN($('#d_asst'),t,23.0,{d:.5,s0:.5,dy:30,bob:5,bf:2});
- DI.forEach((d,i)=>{IN($('#d_i'+i),t,d[4]-.3,{d:.5,s0:.4,dy:0,dx:i==1?60:-60,bob:7,bf:1.5,bp:i*2});const p=$('#d_p'+i),l=+p.dataset.l,k=eio(P(t,d[4],d[4]+.35));p.style.strokeDashoffset=(l*(1-k)).toFixed(1);p.style.opacity=k>0?1:0;
-  const q=$('#d_q'+i);let u=-1;if(t>d[4]&&t<d[4]+.5)u=P(t,d[4],d[4]+.45);else if(t>27.7){u=((t-27.7+i*.27)%0.8)/0.8}
-  if(u>=0){const pt=p.getPointAtLength(l*u);q.setAttribute('cx',pt.x);q.setAttribute('cy',pt.y);q.style.opacity=Math.sin(Math.PI*u).toFixed(2)}else q.style.opacity=0});
- IN($('#d_sync'),t,27.68,{d:.45,s0:.5,dy:30});$('#d_syi').style.transform=`rotate(${(t*260)%360}deg)`;
- LAB(t,24.6,28.75,'Rekaman layar asli');
+ ORB.forEach((o,i)=>{const el=$('#d_o'+i),a0=23.5+i*.15,v=P(t,a0,a0+.4);const ang=t*1.25+i*2.094;const x=350+400*Math.cos(ang)-60,y=350+330*Math.sin(ang)-60+30;const dep=Math.sin(ang);
+  el.style.zIndex=dep>0?3:0;V(el,v*(dep>0?1:.75));el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(sp(v,1.6)*(.82+.2*dep)).toFixed(3)})`});
 };
 CAMX.s4=t=>({x:0,y:0,s:L(.92,1,eo(P(t,20.3,21.3)))});
+// ================= recording helpers
+function PW(pts,t){if(t<=pts[0][0])return pts[0][1];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(t<=b[0])return L(a[1],b[1],(t-a[0])/(b[0]-a[0]))}return pts[pts.length-1][1]}
+function RCAMF(K,t){if(t<=K[0][0])return{x:K[0][1],y:K[0][2],s:K[0][3]};for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(t<=b[0]){const e=eio((t-a[0])/(b[0]-a[0]));return{x:L(a[1],b[1],e),y:L(a[2],b[2],e),s:Math.exp(L(Math.log(a[3]),Math.log(b[3]),e))}}}const l=K[K.length-1];return{x:l[1],y:l[2],s:l[3]}}
+const R4=[[24.2,3.0],[25.12,3.6],[25.34,5.45],[25.85,5.85],[25.98,6.4],[26.45,6.7],[26.6,11.6],[28.9,12.3]];
+const R7=[[37.0,12.95],[39.7,13.6]];
+const RK4=[[24.5,540,900,1.0],[25.15,540,880,1.05],[25.42,540,1112,1.24],[25.88,540,1112,1.28],[26.04,540,1112,1.22],[26.48,540,1112,1.26],[26.7,540,1590,1.18],[27.6,540,1610,1.23],[28.02,540,920,1.0],[28.8,540,900,1.05]];
+const RK7=[[37.4,540,900,1.0],[38.1,540,1060,1.14],[39.4,540,1100,1.2]];
+function recIdx(rt){return Math.max(1,Math.min(553,Math.round(rt*30)+1))}
+function recWant(t){const o=[];if(t>=24.0&&t<29.2)o.push(['#r4_img',recIdx(PW(R4,t))]);if(t>=36.9&&t<40)o.push(['#r7_img',recIdx(PW(R7,t))]);return o}
+const recURL=n=>`recf/r_${String(n).padStart(4,'0')}.jpg`;
+window.PREP=async t=>{for(const [id,n] of recWant(t)){const im=$(id),u=recURL(n);if(im.dataset.u!==u){im.src=u;im.dataset.u=u;try{await im.decode()}catch(e){}}}};
+function RECSET(t){for(const [id,n] of recWant(t)){const im=$(id),u=recURL(n);if(im.dataset.u!==u){im.src=u;im.dataset.u=u}}}
+function RWRAP(w,K,R,t){const c=RCAMF(K,t),c2=RCAMF(K,t+1/30);w.style.transform=`translate(${(540-c.x*c.s).toFixed(1)}px,${(900-c.y*c.s).toFixed(1)}px) scale(${c.s.toFixed(4)})`;
+ const v=Math.abs(c2.y-c.y)*c.s+Math.abs(Math.log(c2.s/c.s))*900+Math.max(0,(PW(R,t+1/30)-PW(R,t))*30-2.5)*3;const b=Math.min(8,Math.max(0,v-10)*.25);w.style.filter=b>.5?`blur(${b.toFixed(1)}px)`:'none'}
+const BDG=`<div class="tile" style="width:180px;height:180px;border-radius:46px;background:#FBF9F6;box-shadow:0 20px 50px -12px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.12)"><img src="${ICONURL}" style="width:140px"></div>`;
+$('#r4_bd').innerHTML=BDG;$('#r7_bd').innerHTML=BDG;
+const PILL=(ic,txt,sz=58)=>`<div style="display:flex;justify-content:center"><div class="gd" style="display:flex;align-items:center;gap:22px;padding:20px 40px 20px 22px;border-radius:999px;background:rgba(30,28,26,.72)"><div class="tile" style="width:96px;height:96px;border-radius:50%;background:var(--or);color:#fff">${SV(ic,52,2.1)}</div><span class="h" style="font-size:${sz}px;color:#fff">${txt}</span></div></div>`;
+// ================= SCENE 4b (full-screen recording: plugins)
+const L4=[['mail','Email',25.34,25.94],['cal','Kalender',25.98,26.55],['drive','Google Drive',26.6,27.62]];
+$('#r4_labs').innerHTML=L4.map((l,i)=>`<div class="ab" id="r4_l${i}" style="left:0;top:0;width:1080px">${PILL(l[0],l[1])}</div>`).join('');
+$('#r4_row').innerHTML=`<div style="display:flex;justify-content:center;gap:16px">${L4.map((l,i)=>`<div class="chip gd" id="r4_m${i}" style="position:relative;color:#fff;font-size:30px;font-weight:700;background:rgba(30,28,26,.72)">${SV(l[0],34,2.1,'#F09A77')}${l[1]}</div>`).join('')}</div>`;
+$('#r4_sy').innerHTML=`<div class="chip" id="r4_syc" style="position:relative;background:var(--or);color:#fff;font-size:32px;font-weight:800"><span id="r4_syi" style="display:inline-block">${SV('sync',38,2.4,'#fff')}</span>Cek berkala</div>`;
+FN.s4b=t=>{
+ RWRAP($('#r4_w'),RK4,R4,t);
+ [['r4_h3',24.72,25.15],['r4_h0',25.38,25.9],['r4_h1',26.02,26.5],['r4_h2',26.66,27.65]].forEach(([id,a,b])=>IN($('#'+id),t,a,{b,d:.4,s0:1.12,dy:0,out:.2,os:1.04,oy:0,c1:1.3}));
+ $('#r4_bd').style.transform=`rotate(${(3*Math.sin(t*1.7)).toFixed(2)}deg) scale(${(1.02+.02*Math.sin(t*2.3)).toFixed(3)})`;
+ $('#r4_st').style.opacity=(.35+.65*P(t,25.15,25.35)).toFixed(2);
+ L4.forEach((l,i)=>IN($('#r4_l'+i),t,l[2],{b:l[3],d:.42,s0:.45,dy:40,out:.16,oy:-70,os:.85,c1:1.7}));
+ L4.forEach((l,i)=>IN($('#r4_m'+i),t,27.66+i*.08,{d:.42,s0:.5,dy:40,bob:5,bf:2,bp:i}));
+ IN($('#r4_syc'),t,27.9,{d:.45,s0:.5,dy:40,c1:1.8});$('#r4_syi').style.transform=`rotate(${(t*300)%360}deg)`;
+};
+CAMX.s4b=t=>({x:0,y:0,s:1});
 // ================= SCENE 5
 $('#m_ticks').innerHTML=Array.from({length:12},(_,i)=>`<div class="ab" style="left:246px;top:18px;width:8px;height:${i%3?18:34}px;border-radius:4px;background:rgba(255,255,255,${i%3?.5:.9});transform-origin:4px 232px;transform:rotate(${i*30}deg)"></div>`).join('');
 const MIT=[['3 email penting','dari dosen & klien',30.78],['Rapat 10.00 pindah','jadi 13.00',31.3],['2 pesan perlu dibalas','Rina, Pak Budi',31.88]];
@@ -457,27 +508,36 @@ FN.s6=t=>{
  LAB(t,32.8,37.4,'UI ilustrasi');
 };
 CAMX.s6=t=>({x:0,y:0,s:1});
-// ================= SCENE 7
-$('#p_rec').innerHTML=REC.b.map(u=>`<img src="${u}" style="position:absolute;left:0;top:0;width:100%;display:none">`).join('');
-$('#p_svg').innerHTML=`<path id="p_ln" d="M300 700 C 300 470 330 430 470 470" fill="none" stroke="#F09A77" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/><circle id="p_cm" r="16" fill="#fff" filter="url(#glow)"/><circle id="p_c2" r="8" fill="#fff" filter="url(#glow)"/>`;
-{const p=$('#p_ln');const l=p.getTotalLength();p.dataset.l=l;p.style.strokeDasharray=l}
-const PL=[['› Sesi baru dari Duet (HP)','#E9A084',39.75],['› Brief: naskah 1 menit Claude Duet','#cfcac2',40.25],['● Menulis naskah.md …','#cfcac2',40.8],['+ naskah.md disimpan','#5EE07A',41.45]];
-$('#p_term').innerHTML=PL.map((l,i)=>`<div class="cl" id="p_l${i}" style="color:${l[1]};font-size:19px;line-height:36px"></div>`).join('');
-$('#p_from').innerHTML=SV('phone',34,2.2,'#fff')+'langsung dari HP'+SV('arrowup',28,2.8,'#fff').replace('<svg','<svg style="transform:rotate(90deg)"')+SV('laptop',36,2.2,'#fff');
+// ================= SCENE 7a (full-screen recording: chat)
+const L7=[['phone','Perintah dari HP',37.62,38.3],['laptop','Ke komputer kamu',38.36,39.6]];
+$('#r7_labs').innerHTML=L7.map((l,i)=>`<div class="ab" id="r7_l${i}" style="left:0;top:0;width:1080px">${PILL(l[0],l[1],54)}</div>`).join('');
+$('#r7_svg').innerHTML=`<path id="r7_ln" d="M880 900 C 1000 720 960 420 1200 90" fill="none" stroke="#F09A77" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/><circle id="r7_cm" r="18" fill="#fff" filter="url(#glow)"/>`;
+{const p=$('#r7_ln');const l=p.getTotalLength();p.dataset.l=l;p.style.strokeDasharray=l}
 FN.s7=t=>{
- IN($('#p_ph'),t,37.45,{d:.55,s0:.6,dy:200,r0:-12,rot:-5,bob:8,bf:1.4});
- const rt=10.6+(t-37.5)*1.3,idx=Math.max(0,Math.min(REC.b.length-1,Math.round((Math.min(rt,13.3)-REC.b0)*15)));$$('#p_rec img').forEach((im,i)=>im.style.display=i===idx?'block':'none');
- const lid=eo(P(t,37.55,38.1));$('#p_lid').style.transform=`rotateX(${L(-80,0,lid).toFixed(2)}deg)`;
- const p=$('#p_ln'),l=+p.dataset.l,k=eio(P(t,38.3,38.9));p.style.strokeDashoffset=(l*(1-k)).toFixed(1);V(p,k>0?1:0);
- const cm=$('#p_cm');if(t>38.3&&t<39.0){const pt=p.getPointAtLength(l*k);cm.setAttribute('cx',pt.x);cm.setAttribute('cy',pt.y);cm.style.opacity=1}else cm.style.opacity=0;
- const c2=$('#p_c2');if(t>39.0){const u=((t-39)%0.7)/0.7,pt=p.getPointAtLength(l*u);c2.setAttribute('cx',pt.x);c2.setAttribute('cy',pt.y);c2.style.opacity=Math.sin(Math.PI*u).toFixed(2)}else c2.style.opacity=0;
- const on=P(t,38.9,39.3);V($('#p_off'),1-on);$('#p_halo').style.opacity=(on*(.8+.2*Math.sin(t*4))).toFixed(2);
- PL.forEach((x,i)=>{const n=Math.floor(x[0].length*P(t,x[2],x[2]+.35));$('#p_l'+i).textContent=x[0].slice(0,n)});
- IN($('#p_sess'),t,40.05,{d:.5,s0:.6,dy:60,bob:6,bf:1.5});const el=Math.max(0,Math.floor((t-40.05)*9));$('#p_tm').textContent='00:'+String(el).padStart(2,'0');$('#p_dot').style.opacity=(.5+.5*Math.sin(t*8)).toFixed(2);
- IN($('#p_from'),t,41.5,{d:.45,s0:.5,dy:40,bob:5,bf:2.5});
- LAB(t,37.5,39.9,'Rekaman layar asli');
+ RWRAP($('#r7_w'),RK7,R7,t);
+ IN($('#r7_h'),t,37.9,{d:.45,s0:1.1,dy:0,c1:1.3});
+ $('#r7_bd').style.transform=`rotate(${(3*Math.sin(t*1.7)).toFixed(2)}deg) scale(${(1.02+.02*Math.sin(t*2.3)).toFixed(3)})`;
+ L7.forEach((l,i)=>IN($('#r7_l'+i),t,l[2],{b:l[3],d:.42,s0:.45,dy:40,out:.16,oy:-70,os:.85,c1:1.7}));
+ const p=$('#r7_ln'),ln=+p.dataset.l,k=eio(P(t,38.34,38.85));p.style.strokeDashoffset=(ln*(1-k)).toFixed(1);V(p,k>0?1-P(t,39.1,39.35):0);
+ const cm=$('#r7_cm');if(t>38.34&&t<38.95){const pt=p.getPointAtLength(ln*k);cm.setAttribute('cx',pt.x);cm.setAttribute('cy',pt.y);cm.style.opacity=1}else cm.style.opacity=0;
 };
-CAMX.s7=t=>({x:0,y:0,s:L(1.06,1,eo(P(t,37.4,38.4)))});
+CAMX.s7=t=>({x:0,y:0,s:1});
+// ================= SCENE 7b (laptop)
+$('#p_svg').innerHTML=`<path id="p_ln" d="M-80 1500 C 120 1000 250 640 540 560" fill="none" stroke="#F09A77" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/><circle id="p_cm" r="18" fill="#fff" filter="url(#glow)"/>`;
+{const p=$('#p_ln');const l=p.getTotalLength();p.dataset.l=l;p.style.strokeDasharray=l}
+const PL=[['› Sesi baru dari Duet (HP)','#E9A084',39.95],['› Brief: naskah 1 menit Claude Duet','#cfcac2',40.4],['● Menulis naskah.md …','#cfcac2',40.9],['+ naskah.md disimpan','#5EE07A',41.45]];
+$('#p_term').innerHTML=PL.map((l,i)=>`<div class="cl" id="p_l${i}" style="color:${l[1]};font-size:23px;line-height:46px"></div>`).join('');
+$('#p_from').innerHTML=SV('phone',34,2.2,'#fff')+'langsung dari HP'+SV('arrowup',28,2.8,'#fff').replace('<svg','<svg style="transform:rotate(90deg)"')+SV('laptop',36,2.2,'#fff');
+FN.s7b=t=>{
+ const lid=eo(P(t,39.3,39.85));$('#p_lid').style.transform=`rotateX(${L(-80,0,lid).toFixed(2)}deg)`;
+ const p=$('#p_ln'),l=+p.dataset.l,k=eio(P(t,39.42,39.85));p.style.strokeDashoffset=(l*(1-k)).toFixed(1);V(p,k>0?1-.6*P(t,40.2,40.6):0);
+ const cm=$('#p_cm');if(t>39.42&&t<39.9){const pt=p.getPointAtLength(l*k);cm.setAttribute('cx',pt.x);cm.setAttribute('cy',pt.y);cm.style.opacity=1}else cm.style.opacity=0;
+ const on=P(t,39.82,40.1);V($('#p_off'),1-on);$('#p_halo').style.opacity=(on*(.8+.2*Math.sin(t*4))).toFixed(2);
+ PL.forEach((x,i)=>{const n=Math.floor(x[0].length*P(t,x[2],x[2]+.35));$('#p_l'+i).textContent=x[0].slice(0,n)});
+ IN($('#p_sess'),t,40.1,{d:.5,s0:.6,dy:60,bob:6,bf:1.5});const el=Math.max(0,Math.floor((t-40.1)*9));$('#p_tm').textContent='00:'+String(el).padStart(2,'0');$('#p_dot').style.opacity=(.5+.5*Math.sin(t*8)).toFixed(2);
+ IN($('#p_from'),t,41.5,{d:.45,s0:.5,dy:40,bob:5,bf:2.5});
+};
+CAMX.s7b=t=>({x:0,y:0,s:L(1.06,1,eo(P(t,39.35,40.3)))});
 // ================= SCENE 8
 $('#q_send').innerHTML=`<div class="tile" id="q_si" style="width:84px;height:84px;background:var(--ink);color:#fff;border-radius:24px">${SV('send',44,2.2)}</div><div class="h" style="font-size:54px;margin-top:20px">Send</div><div class="m" style="font-size:24px;color:var(--mut)">Kirim pesan</div><div class="ab" id="q_l0" style="right:26px;top:26px"></div><div class="ab" id="q_ok" style="right:26px;bottom:30px;padding:8px 18px;border-radius:999px;background:#34C759;color:#fff;font-weight:800;font-size:24px">Terkirim</div>`;
 $('#q_pay').innerHTML=`<div class="tile" style="width:84px;height:84px;background:var(--ink);color:#fff;border-radius:24px">${SV('card',44,2.2)}</div><div class="h" style="font-size:54px;margin-top:20px">Pay</div><div class="m" style="font-size:24px;color:var(--mut)">Bayar sesuatu</div><div class="ab" id="q_l1" style="right:26px;top:26px"></div>`;
@@ -557,7 +617,7 @@ function SUB(t){let ci=-1;CUES.forEach((c,i)=>{if(t>=c.a-.08&&t<c.off+.14)ci=i})
    sp_.style.color=kw&&p>.35?T.kw:T.sub;sp_.style.textShadow=T.sh})};
  doW([...SUBID.children],c.w,1,2);doW([...SUBEN.children],c.en,2,1)}
 // ================= render
-function render(t){LABV=0;SCENES(t);MASC(t);SUB(t);const T=themeAt(t);$('#wm').style.color=T.wm;$('#wm').style.opacity=.55;
+function render(t){LABV=0;RECSET(t);SCENES(t);MASC(t);SUB(t);const T=themeAt(t);$('#wm').style.color=T.wm;$('#wm').style.opacity=.55;
  const lb=$('#lab');lb.style.opacity=LABV.toFixed(2);lb.style.color=T.sub;lb.style.background=T===TH.light?'rgba(255,255,255,.55)':'rgba(0,0,0,.35)'}
 window.render=render;window.END=END;
 window.READY=Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
