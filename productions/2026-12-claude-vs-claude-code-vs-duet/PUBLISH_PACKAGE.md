@@ -96,8 +96,54 @@ Claude Duet, apa itu Claude Duet, Claude Duet Indonesia, Claude Code, Claude, An
 
 ### Studio settings
 
-- Language and caption language: Indonesian. Upload `subtitles_id.srt` as the Indonesian caption track (the subtitles are also burned in; the uploaded track makes the transcript searchable).
+- Video language: Indonesian.
+- Captions (Studio → Subtitles):
+  - Indonesian: `subtitles_id.srt`. The subtitles are also burned into the video; the uploaded track makes the transcript searchable.
+  - English: `subtitles_en.srt`. Same timings, translated.
+  - Upload both with "With timing".
+- Overlap: the Indonesian subtitles are burned in at the bottom of the frame. A viewer who turns on English CC sees the English captions on top of them. On desktop, viewers can drag the caption box elsewhere.
 - Category: Science & Technology (or Education).
 - Altered or synthetic content: no. The visuals are motion graphics; no realistic person or event is generated.
 - End screen: 5:44–5:54. Put the subscribe element and one video element over the outro end card.
 - Before publishing, check that https://claude.com/pricing is still the right pricing link.
+
+## 4. English (Studio → Translations)
+
+Add English as a translation language, then paste the title and description below. Viewers whose YouTube is set to English see these instead of the Indonesian versions. The thumbnail stays Indonesian.
+
+Title (title.py 98/100, 53 chars):
+
+```
+Claude Duet Explained: vs Claude & Claude Code (2026)
+```
+
+Description:
+
+```
+What is Claude Duet, and how is it different from Claude and Claude Code? Duet is Anthropic's proactive work agent that doesn't always wait for your instructions.
+We break down the difference between Claude, Claude Code, and Claude Duet: which one is for chatting, which one is for coding, and whether you need to subscribe to all of them. (Video in Indonesian, English subtitles available.)
+
+Check pricing and availability in your country before you subscribe: https://claude.com/pricing
+
+0:00 Similar names, different jobs
+0:35 Claude: your thinking partner
+1:17 Claude Code: coding in your project
+2:24 Claude Duet: the proactive agent
+3:42 Duet: who can use it
+4:08 Recap: the simple version
+4:53 Which one fits you?
+5:35 Wrap-up
+
+What's covered:
+• Claude — thinking partner. For learning, writing, analyzing documents, and brainstorming. Has a free plan. Available in the browser, desktop apps for Mac & Windows, and iOS & Android apps.
+• Claude Code — coding agent. Works directly in your project: reads the folder structure, edits code, runs commands, and helps with Git commits. Available in the terminal, VS Code, JetBrains, the Code tab in the Claude desktop app, and the browser. Requires a paid Claude plan that includes Claude Code, or an Anthropic Console developer account.
+• Claude Duet — proactive work agent. Connects to work tools like email and calendar, has its own computer and browser in the cloud, and asks for confirmation before important actions. As of December 2026, available to Pro, Max, Ultra, and Team subscribers in more than 150 countries, depending on your account's billing country. It draws from the same usage as Claude and Claude Code.
+
+Prices and usage limits can change, so always check Claude's official pages.
+
+Which one do you use most, and for what? Tell us in the comments.
+
+B-roll photos: Unsplash — Zoshua Colah, Gustavo Tambani, LinkedIn Sales Solutions, Christin Hume, Chris Ried, Compagnons, Dastan Eraliev, Windows.
+
+#ClaudeDuet #Claude #ClaudeCode
+```

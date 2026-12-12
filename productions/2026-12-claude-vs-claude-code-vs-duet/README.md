@@ -8,6 +8,7 @@ Produced under `docs/notyourlecture/PRODUCTION_STANDARD.md`.
 | Final video v1 — dark navy (superseded) | `final/NotYourLecture_Claude-vs-ClaudeCode-vs-ClaudeDuet_1080p30.mp4` (not in git, 53.6 MB) |
 | Assets to download to enrich the video | `DOWNLOAD_LIST.md` |
 | Indonesian subtitles | `subtitles_id.srt` (also burned into the video) |
+| English subtitles | `subtitles_en.srt` (same timings, CC upload only) |
 | Storyboard with timestamps | `STORYBOARD.md`, `style-frames/` (v2: `style-frames/v2-claude-look/`) |
 | Transcript | `transcript.txt` |
 | Production source | `source/remotion` (Remotion 4), `source/scripts` (transcription, subtitles, music, SFX, chunked render) |

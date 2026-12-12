@@ -1,0 +1,576 @@
+1
+00:00:00,000 --> 00:00:02,950
+Claude, Claude Code, and Claude Duet.
+
+2
+00:00:03,020 --> 00:00:05,650
+Similar names, all made by Anthropic.
+
+3
+00:00:05,740 --> 00:00:08,590
+But don't assume
+all three do the same thing.
+
+4
+00:00:08,920 --> 00:00:11,350
+Picture this: one is a thinking partner,
+
+5
+00:00:11,520 --> 00:00:14,210
+one can write code
+directly in your project,
+
+6
+00:00:14,380 --> 00:00:17,360
+and one can help you
+manage your work proactively
+
+7
+00:00:17,380 --> 00:00:19,190
+without always waiting for instructions.
+
+8
+00:00:19,400 --> 00:00:21,970
+So what's actually the difference?
+
+9
+00:00:22,080 --> 00:00:23,750
+Which one fits what you need?
+
+10
+00:00:23,860 --> 00:00:26,150
+And do you need to subscribe to all of them?
+
+11
+00:00:26,240 --> 00:00:28,360
+In this video, we'll
+break them down one by one,
+
+12
+00:00:28,380 --> 00:00:30,830
+from what they do and how they work,
+
+13
+00:00:30,880 --> 00:00:33,190
+to who each one is
+best suited for.
+
+14
+00:00:33,340 --> 00:00:35,210
+Okay, let's get into it.
+
+15
+00:00:35,440 --> 00:00:37,850
+Let's start with the best-known
+one: Claude.
+
+16
+00:00:37,980 --> 00:00:42,210
+It's an AI app you can
+talk to for all kinds of things.
+
+17
+00:00:42,460 --> 00:00:44,400
+Say you're working on your thesis.
+
+18
+00:00:44,420 --> 00:00:46,910
+You can ask Claude
+to help you understand papers,
+
+19
+00:00:46,940 --> 00:00:51,210
+outline your research, analyze
+documents, or brainstorm ideas.
+
+20
+00:00:51,300 --> 00:00:55,440
+If you have a job, you can
+also use it to write reports,
+
+21
+00:00:55,460 --> 00:00:58,360
+summarize documents, or
+help with everyday tasks.
+
+22
+00:00:58,380 --> 00:01:02,230
+Claude is available in the browser,
+desktop apps for Mac and Windows,
+
+23
+00:01:02,260 --> 00:01:04,790
+and mobile apps
+for iOS and Android.
+
+24
+00:01:04,940 --> 00:01:08,400
+And of these three products, Claude
+has a free plan you can use
+
+25
+00:01:08,420 --> 00:01:10,250
+to start getting to know what it can do.
+
+26
+00:01:10,640 --> 00:01:13,150
+The key thing: with Claude,
+you're the one in control.
+
+27
+00:01:13,300 --> 00:01:17,170
+You ask, it answers, and then you
+decide what to do next.
+
+28
+00:01:17,420 --> 00:01:19,210
+Now let's move on to Claude Code.
+
+29
+00:01:19,360 --> 00:01:23,030
+From the name, you might think it's
+just an AI that helps you write code.
+
+30
+00:01:23,120 --> 00:01:25,470
+But it can do a lot more than that.
+
+31
+00:01:25,540 --> 00:01:27,580
+When you use
+regular Claude for coding,
+
+32
+00:01:27,600 --> 00:01:29,730
+you usually ask a question,
+
+33
+00:01:29,760 --> 00:01:33,610
+get a snippet of code, and then you
+have to put it into your project yourself.
+
+34
+00:01:33,900 --> 00:01:36,180
+Claude Code works
+differently.
+
+35
+00:01:36,200 --> 00:01:37,820
+You can give it instructions directly
+
+36
+00:01:37,840 --> 00:01:39,850
+on the project you're working on.
+
+37
+00:01:40,020 --> 00:01:44,410
+It can read the folder structure, understand
+how files connect, edit code,
+
+38
+00:01:44,560 --> 00:01:47,750
+run commands, and even
+help you make Git commits.
+
+39
+00:01:47,920 --> 00:01:51,300
+So you're not just
+asking AI to write code.
+
+40
+00:01:51,320 --> 00:01:55,260
+You give it a task, and Claude
+Code can carry out a series of steps
+
+41
+00:01:55,280 --> 00:01:56,930
+to help get it done.
+
+42
+00:01:57,020 --> 00:01:59,410
+This is what's called agentic coding.
+
+43
+00:02:00,100 --> 00:02:02,490
+You can use Claude Code
+in the terminal,
+
+44
+00:02:02,620 --> 00:02:05,030
+in code editors like VS Code and JetBrains,
+
+45
+00:02:05,060 --> 00:02:07,870
+in the Claude desktop app's
+Code tab, and in the browser.
+
+46
+00:02:08,200 --> 00:02:10,380
+You can even keep an eye
+on Claude Code sessions
+
+47
+00:02:10,400 --> 00:02:11,850
+from the Claude app on your phone.
+
+48
+00:02:12,260 --> 00:02:14,860
+To use it, you need
+a paid Claude plan
+
+49
+00:02:14,880 --> 00:02:18,360
+that includes Claude Code, or a
+developer account through Anthropic Console.
+
+50
+00:02:18,380 --> 00:02:22,520
+So Claude Code is best for
+people who code, build apps,
+
+51
+00:02:22,540 --> 00:02:24,220
+or develop websites.
+
+52
+00:02:24,240 --> 00:02:27,010
+Now let's get to Claude Duet.
+
+53
+00:02:27,040 --> 00:02:29,510
+The idea here is different
+from the other two.
+
+54
+00:02:29,600 --> 00:02:32,440
+While Claude and Claude
+Code usually work
+
+55
+00:02:32,460 --> 00:02:36,600
+after you give them instructions, Claude
+Duet is designed as a proactive agent
+
+56
+00:02:36,620 --> 00:02:38,050
+to help with your work.
+
+57
+00:02:38,260 --> 00:02:42,050
+Here's how it works: you connect Duet
+to the work tools you use,
+
+58
+00:02:42,080 --> 00:02:43,770
+like email and calendar.
+
+59
+00:02:43,980 --> 00:02:46,640
+After that, it can
+follow what's going on in your work
+
+60
+00:02:46,660 --> 00:02:49,470
+and help you follow up
+on things that need attention.
+
+61
+00:02:49,620 --> 00:02:51,420
+For example, every morning,
+
+62
+00:02:51,440 --> 00:02:54,840
+it can prepare a summary of
+today's priorities, new messages,
+
+63
+00:02:54,860 --> 00:02:56,010
+and meeting prep.
+
+64
+00:02:56,240 --> 00:02:59,940
+Midday, it can help you
+figure out what's urgent
+
+65
+00:02:59,960 --> 00:03:01,430
+and what can wait.
+
+66
+00:03:01,520 --> 00:03:05,230
+It can also prepare drafts,
+like suggested calendar slots,
+
+67
+00:03:05,420 --> 00:03:09,170
+presentation slides, or a website
+prototype based on meeting notes.
+
+68
+00:03:09,240 --> 00:03:11,920
+What makes Claude Duet more interesting:
+
+69
+00:03:11,940 --> 00:03:14,230
+it has its own computer
+and browser in the cloud.
+
+70
+00:03:14,400 --> 00:03:16,980
+That means it can keep
+working on tasks
+
+71
+00:03:17,000 --> 00:03:18,640
+even when your laptop is off
+
+72
+00:03:18,660 --> 00:03:20,890
+or you're away
+from your computer.
+
+73
+00:03:21,280 --> 00:03:24,530
+But that doesn't mean it can
+do everything without oversight.
+
+74
+00:03:24,720 --> 00:03:27,360
+For important actions,
+like sending an email
+
+75
+00:03:27,380 --> 00:03:31,250
+or making a purchase, Duet can
+ask for your confirmation first.
+
+76
+00:03:31,480 --> 00:03:33,900
+Meanwhile, tasks
+you've scheduled
+
+77
+00:03:33,920 --> 00:03:36,070
+can run according to
+the instructions you gave.
+
+78
+00:03:36,260 --> 00:03:39,060
+So you stay in
+control, while Duet
+
+79
+00:03:39,080 --> 00:03:41,230
+helps make sure
+the work keeps moving.
+
+80
+00:03:42,080 --> 00:03:47,070
+Claude Duet is a separate app,
+available on iOS, Android, Mac, and the web.
+
+81
+00:03:47,220 --> 00:03:50,340
+As of December 2026, Duet is
+out of its trial period
+
+82
+00:03:50,360 --> 00:03:54,140
+and available to subscribers on
+Pro, Max, Ultra, and Team plans
+
+83
+00:03:54,160 --> 00:03:56,410
+in more than 150 countries.
+
+84
+00:03:56,700 --> 00:03:59,020
+But availability depends on
+
+85
+00:03:59,040 --> 00:04:00,410
+your account's billing country.
+
+86
+00:04:00,580 --> 00:04:03,290
+So check Claude's pricing page
+before you subscribe.
+
+87
+00:04:03,440 --> 00:04:06,180
+One more thing: using Duet
+draws from the same usage
+
+88
+00:04:06,200 --> 00:04:08,050
+as Claude and Claude Code.
+
+89
+00:04:08,340 --> 00:04:11,950
+So if you're still mixing them up,
+here's the simple version.
+
+90
+00:04:12,000 --> 00:04:13,690
+Claude is a thinking partner.
+
+91
+00:04:13,740 --> 00:04:18,020
+You can discuss things with it,
+find ideas, learn,
+
+92
+00:04:18,040 --> 00:04:19,970
+and work through all kinds of problems.
+
+93
+00:04:20,900 --> 00:04:22,910
+Claude Code is a coding agent.
+
+94
+00:04:23,140 --> 00:04:26,080
+You give it instructions, and
+it works directly
+
+95
+00:04:26,100 --> 00:04:27,530
+inside your coding project.
+
+96
+00:04:27,800 --> 00:04:30,950
+And Claude Duet
+is a proactive work agent.
+
+97
+00:04:31,300 --> 00:04:33,290
+It helps keep track of your work,
+
+98
+00:04:33,420 --> 00:04:35,460
+spots what needs a follow-up,
+
+99
+00:04:35,480 --> 00:04:38,970
+and takes the initiative without
+always waiting for you to ask.
+
+100
+00:04:39,460 --> 00:04:41,730
+And the three can complement each other.
+
+101
+00:04:42,060 --> 00:04:44,020
+An eligible paid plan
+
+102
+00:04:44,040 --> 00:04:46,260
+can give you access
+to Claude Code and Duet,
+
+103
+00:04:46,280 --> 00:04:49,310
+as long as Duet is available
+in your account's billing country.
+
+104
+00:04:49,820 --> 00:04:52,910
+Duet can also help
+coordinate Claude Code sessions.
+
+105
+00:04:53,260 --> 00:04:56,670
+So, out of the three, which one
+actually suits you best?
+
+106
+00:04:57,140 --> 00:05:01,680
+If you mostly need it to
+learn, write, analyze documents,
+
+107
+00:05:01,700 --> 00:05:05,010
+or come up with ideas, regular
+Claude is more than enough.
+
+108
+00:05:05,040 --> 00:05:07,310
+You can even start
+with the free version.
+
+109
+00:05:07,980 --> 00:05:11,400
+If you're a developer,
+a programmer, or learning
+
+110
+00:05:11,420 --> 00:05:14,220
+to build apps and websites,
+Claude Code can be
+
+111
+00:05:14,240 --> 00:05:16,050
+a really helpful work partner.
+
+112
+00:05:16,760 --> 00:05:18,360
+Meanwhile, if your work
+
+113
+00:05:18,380 --> 00:05:21,420
+involves a lot of
+email, meetings, documents,
+
+114
+00:05:21,440 --> 00:05:25,440
+and admin tasks, Claude
+Duet is worth a look,
+
+115
+00:05:25,460 --> 00:05:28,050
+because it can work
+more proactively.
+
+116
+00:05:28,840 --> 00:05:30,980
+So really, you don't
+have to use
+
+117
+00:05:31,000 --> 00:05:32,220
+all three at once.
+
+118
+00:05:32,240 --> 00:05:33,920
+Pick based on the work
+
+119
+00:05:33,940 --> 00:05:35,040
+you want to get done.
+
+120
+00:05:35,060 --> 00:05:39,470
+That's the difference between Claude,
+Claude Code, and Claude Duet.
+
+121
+00:05:39,560 --> 00:05:41,950
+If you've already
+tried one of them,
+
+122
+00:05:42,060 --> 00:05:45,610
+tell us in the comments
+what you use it for most.
+
+123
+00:05:45,860 --> 00:05:49,900
+Don't forget to like and subscribe
+to NotYourLecture, so you don't miss
+
+124
+00:05:49,920 --> 00:05:52,010
+the next videos on AI and technology.
+
+125
+00:05:52,080 --> 00:05:54,080
+See you in the next video.
