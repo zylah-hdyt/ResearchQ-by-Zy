@@ -1,13 +1,14 @@
 import React from "react";
-import { AbsoluteFill, staticFile } from "remotion";
-import { loadFont } from "@remotion/fonts";
+import { AbsoluteFill } from "remotion";
+import { FONT_CSS } from "./fontcss";
 
-// Local font files (offline render, no network)
-for (const w of ["400", "500", "600", "700", "800"]) {
-  loadFont({ family: "Inter", url: staticFile(`fonts/inter-latin-${w}-normal.woff2`), weight: w });
-}
-for (const w of ["400", "600"]) {
-  loadFont({ family: "JetBrains Mono", url: staticFile(`fonts/jetbrains-mono-latin-${w}-normal.woff2`), weight: w });
+// Fonts embedded as base64 @font-face: no network and no render wait (waiting on font promises
+// hung in throttled renderer tabs). Data-URL fonts decode in milliseconds.
+if (typeof document !== "undefined" && !document.getElementById("nyl-fonts")) {
+  const el = document.createElement("style");
+  el.id = "nyl-fonts";
+  el.textContent = FONT_CSS;
+  document.head.appendChild(el);
 }
 export const fontFamily = "Inter, sans-serif";
 export const mono = "'JetBrains Mono', monospace";
