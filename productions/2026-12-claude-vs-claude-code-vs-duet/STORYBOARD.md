@@ -1,7 +1,7 @@
 # Storyboard — Claude vs Claude Code vs Claude Duet
 
 NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi 5:54 (mengikuti voiceover asli)
-Status: **draft, menunggu persetujuan** (standar §6: storyboard disetujui sebelum produksi penuh)
+Status: **disetujui** pemilik channel (12 Desember 2026): nama produk "Claude Duet", demo memakai ilustrasi UI, musik ambient original
 
 ## Ringkasan analisis audio
 
@@ -58,7 +58,7 @@ artinya cloud computing. Baris "selamat menikmati" di 5:54 adalah halusinasi tra
 ## Subtitle
 
 Bahasa Indonesia, mengikuti narasi apa adanya (termasuk "lo"). Maksimal 2 baris, 42 karakter per baris,
-125 cue. Draf: `subtitles_id.draft.srt`. Subtitle di-burn-in di MP4 dan juga dikirim sebagai file SRT terpisah.
+125 cue. File: `subtitles_id.srt`. Subtitle di-burn-in di MP4 dan juga dikirim sebagai file SRT terpisah.
 
 ## Audio
 
