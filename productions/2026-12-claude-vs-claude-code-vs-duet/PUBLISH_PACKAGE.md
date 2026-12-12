@@ -5,22 +5,30 @@ Nothing here is published. Copy the blocks into YouTube Studio.
 
 ## 1. Title + thumbnail (yt-package)
 
-Scored with `.claude/skills/yt-package/title.py` against thumbnail text `NGOBROL NGODING PROAKTIF`.
+The thumbnail focuses on Claude Duet (owner's direction). It was scored with `.claude/skills/yt-package/title.py`
+against both thumbnail texts below; every pairing passes "thumbnail and title carry different words".
 
 | # | Title | Score | Chars | Issue |
 |---|-------|-------|-------|-------|
-| 1 | **Claude vs Claude Code vs Duet (2026): Bedanya Apa?** | 100 | 50 | Mobile cuts after "(2026):", but the three product names stay visible |
-| 2 | 3 Produk Claude, 3 Fungsi Beda: Pilih yang Mana? | 100 | 48 | No product names beyond "Claude", so it is weaker in search |
-| 3 | Claude vs Claude Code vs Duet (2026) | 100 | 36 | Fully mobile-safe, but it has no question or hook |
+| 1 | **Claude Duet Itu Apa? Beda dari Claude & Claude Code (2026)** | 98 | 58 | Mobile shows "Claude Duet Itu Apa? Beda dari Claude &…"; Duet, the subject, survives. Matches the Duet thumbnail |
+| 2 | Claude vs Claude Code vs Duet (2026): Bedanya Apa? | 100 | 50 | Higher score, but it leads with the comparison while the thumbnail shows only Duet |
+| 3 | 3 Produk Claude, 3 Fungsi Beda: Pilih yang Mana? | 100 | 48 | No product names beyond "Claude", so it is weaker in search |
 
-The winner is #1. Use #2 as the A/B test (YouTube Studio → Test & compare) if you want to test it.
+The winner is #1, because the title and the thumbnail should make one promise and the thumbnail is now about Duet.
+#2 still works if you'd rather keep the comparison in the title.
 
-Thumbnail: `thumbnail.png` (1280×720). The source is the `Thumbnail` composition in `source/remotion/src/Thumbnail.tsx`.
+### Thumbnail
 
-- **Expression and framing:** no face, because the channel is faceless. Three equal columns, each with one product icon above one word.
-- **Three words:** NGOBROL / NGODING / PROAKTIF. They don't repeat the title: the title names the products, the thumbnail names what each one does.
-- **Contrast:** ivory, black and orange columns, with dark text on light and light text on dark. The Claude Code tile on black has an ivory ring so it doesn't vanish. At feed size (246×138) all three words are still readable.
-- **Safe area:** the bottom-right corner is left empty for the duration stamp.
+- **Main:** `thumbnail.png`. Orange background, KERJA / TANPA / DISURUH.
+- **A/B variant:** `thumbnail_b.png`. Black background, NGGAK / NUNGGU / PERINTAH. Test both in YouTube Studio → Test & compare.
+- **Source:** the `Thumbnail` composition in `source/remotion/src/Thumbnail.tsx`. Render a variant with `--props='{"variant":"a"}'` or `'{"variant":"b"}'`.
+
+Brief:
+
+- **Expression and framing:** no face, because the channel is faceless. A large Claude Duet icon on the left, with the work it handles orbiting it: email, calendar, browser, and a green check. The words sit on the right.
+- **Three words:** they name what sets Duet apart, being proactive, and do not repeat any title word. Variant B ("nggak nunggu perintah") is closer to the VO line "tanpa harus selalu menunggu perintah". Variant A is punchier but sounds a little more absolute.
+- **Contrast:** dark text on orange, with the last word in ivory (A), or ivory on black with the last word in orange (B). The Duet tile is white, so it stays visible on both. All three words still read at feed size (246×138).
+- **Safe area:** the text block ends above y≈530, leaving the bottom-right corner clear for the duration stamp.
 
 ## 2. Chapters (yt-chapters)
 
@@ -44,8 +52,8 @@ Boundaries come from the VO timeline (section cuts in the edit). They were check
 | Query this video should win | In the title | In description lines 1–2 |
 |---|---|---|
 | perbedaan claude dan claude code | "Claude vs Claude Code … Bedanya" | "Perbedaan Claude, Claude Code, dan Claude Duet" |
-| apa itu claude duet | "Duet" | "Claude Duet itu apa" |
-| claude vs claude code | exact match | yes |
+| apa itu claude duet | "Claude Duet Itu Apa?" | "Claude Duet itu apa" |
+| claude vs claude code | "Claude & Claude Code" (exact match in title #2) | yes |
 
 ### Description (copy everything inside the block)
 
