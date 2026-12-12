@@ -1,0 +1,522 @@
+[
+{
+"s": 0.0,
+"e": 3.62,
+"t": " Memulai penelitian itu tidak selalu mudah.",
+"w": [
+[
+"Memulai",
+0.0,
+0.64
+],
+[
+"penelitian",
+0.64,
+1.22
+],
+[
+"itu",
+1.22,
+1.9
+],
+[
+"tidak",
+1.9,
+2.32
+],
+[
+"selalu",
+2.32,
+2.66
+],
+[
+"mudah.",
+2.66,
+3.62
+]
+]
+},
+{
+"s": 3.88,
+"e": 5.86,
+"t": " Ada banyak hal yang harus dipahami,",
+"w": [
+[
+"Ada",
+3.88,
+4.0
+],
+[
+"banyak",
+4.0,
+4.38
+],
+[
+"hal",
+4.38,
+4.66
+],
+[
+"yang",
+4.66,
+4.88
+],
+[
+"harus",
+4.88,
+5.12
+],
+[
+"dipahami,",
+5.12,
+5.86
+]
+]
+},
+{
+"s": 6.44,
+"e": 8.78,
+"t": " dipelajari, dan diselesaikan.",
+"w": [
+[
+"dipelajari,",
+6.44,
+7.34
+],
+[
+"dan",
+7.76,
+7.88
+],
+[
+"diselesaikan.",
+7.88,
+8.78
+]
+]
+},
+{
+"s": 9.3,
+"e": 11.02,
+"t": " Mulai dari menentukan topik,",
+"w": [
+[
+"Mulai",
+9.3,
+9.56
+],
+[
+"dari",
+9.56,
+9.8
+],
+[
+"menentukan",
+9.8,
+10.24
+],
+[
+"topik,",
+10.24,
+11.02
+]
+]
+},
+{
+"s": 11.28,
+"e": 12.78,
+"t": " menyusun metodologi,",
+"w": [
+[
+"menyusun",
+11.28,
+11.58
+],
+[
+"metodologi,",
+11.58,
+12.78
+]
+]
+},
+{
+"s": 13.02,
+"e": 14.3,
+"t": " mengolah data,",
+"w": [
+[
+"mengolah",
+13.02,
+13.4
+],
+[
+"data,",
+13.4,
+14.3
+]
+]
+},
+{
+"s": 14.84,
+"e": 17.1,
+"t": " hingga memahami hasil analisis.",
+"w": [
+[
+"hingga",
+14.84,
+15.28
+],
+[
+"memahami",
+15.28,
+15.94
+],
+[
+"hasil",
+15.94,
+16.48
+],
+[
+"analisis.",
+16.48,
+17.1
+]
+]
+},
+{
+"s": 17.84,
+"e": 21.96,
+"t": " Tapi bagaimana jika semua kebutuhan itu",
+"w": [
+[
+"Tapi",
+17.84,
+18.36
+],
+[
+"bagaimana",
+18.36,
+19.58
+],
+[
+"jika",
+19.58,
+20.12
+],
+[
+"semua",
+20.12,
+20.58
+],
+[
+"kebutuhan",
+20.58,
+21.16
+],
+[
+"itu",
+21.16,
+21.96
+]
+]
+},
+{
+"s": 21.96,
+"e": 24.62,
+"t": " bisa kamu temukan dalam satu ekosistem?",
+"w": [
+[
+"bisa",
+21.96,
+22.4
+],
+[
+"kamu",
+22.4,
+22.66
+],
+[
+"temukan",
+22.66,
+23.04
+],
+[
+"dalam",
+23.04,
+23.58
+],
+[
+"satu",
+23.58,
+23.96
+],
+[
+"ekosistem?",
+23.96,
+24.62
+]
+]
+},
+{
+"s": 25.76,
+"e": 27.92,
+"t": " Inilah ResearchQ.",
+"w": [
+[
+"Inilah",
+25.76,
+26.32
+],
+[
+"ResearchQ.",
+26.32,
+27.92
+]
+]
+},
+{
+"s": 27.92,
+"e": 31.06,
+"t": " Menghadirkan 44 AI Research Skills,",
+"w": [
+[
+"Menghadirkan",
+27.92,
+28.84
+],
+[
+"44",
+28.84,
+29.48
+],
+[
+"AI",
+29.48,
+30.12
+],
+[
+"Research",
+30.12,
+30.54
+],
+[
+"Skills,",
+30.54,
+31.06
+]
+]
+},
+{
+"s": 31.68,
+"e": 34.38,
+"t": " tools analisis SPSS dan SmartPLS,",
+"w": [
+[
+"tools",
+31.68,
+31.8
+],
+[
+"analisis",
+31.8,
+32.42
+],
+[
+"SPSS",
+32.42,
+33.26
+],
+[
+"dan",
+33.26,
+33.52
+],
+[
+"SmartPLS,",
+33.52,
+34.38
+]
+]
+},
+{
+"s": 35.18,
+"e": 36.04,
+"t": " practical playbook,",
+"w": [
+[
+"practical",
+35.18,
+35.46
+],
+[
+"playbook,",
+35.46,
+36.04
+]
+]
+},
+{
+"s": 36.56,
+"e": 37.72,
+"t": " template penelitian,",
+"w": [
+[
+"template",
+36.56,
+36.8
+],
+[
+"penelitian,",
+36.8,
+37.72
+]
+]
+},
+{
+"s": 38.18,
+"e": 40.28,
+"t": " hingga layanan konsultasi dan mentoring.",
+"w": [
+[
+"hingga",
+38.18,
+38.48
+],
+[
+"layanan",
+38.48,
+38.84
+],
+[
+"konsultasi",
+38.84,
+39.54
+],
+[
+"dan",
+39.54,
+39.78
+],
+[
+"mentoring.",
+39.78,
+40.28
+]
+]
+},
+{
+"s": 41.12,
+"e": 42.72,
+"t": " Karena setiap penelitian",
+"w": [
+[
+"Karena",
+41.12,
+41.4
+],
+[
+"setiap",
+41.4,
+41.82
+],
+[
+"penelitian",
+41.82,
+42.72
+]
+]
+},
+{
+"s": 42.72,
+"e": 45.08,
+"t": " membutuhkan proses yang tepat.",
+"w": [
+[
+"membutuhkan",
+42.72,
+43.62
+],
+[
+"proses",
+43.62,
+44.0
+],
+[
+"yang",
+44.0,
+44.22
+],
+[
+"tepat.",
+44.22,
+45.08
+]
+]
+},
+{
+"s": 45.66,
+"e": 46.0,
+"t": " ResearchQ.",
+"w": [
+[
+"ResearchQ.",
+45.66,
+46.0
+]
+]
+},
+{
+"s": 46.62,
+"e": 48.74,
+"t": " Your Research Journey Simplified.",
+"w": [
+[
+"Your",
+46.62,
+46.88
+],
+[
+"Research",
+46.88,
+47.32
+],
+[
+"Journey",
+47.32,
+47.8
+],
+[
+"Simplified.",
+47.8,
+48.74
+]
+]
+},
+{
+"s": 49.3,
+"e": 51.24,
+"t": " Kunjungi ResearchQ official sekarang.",
+"w": [
+[
+"Kunjungi",
+49.3,
+49.76
+],
+[
+"ResearchQ",
+49.76,
+50.3
+],
+[
+"official",
+50.3,
+50.74
+],
+[
+"sekarang.",
+50.74,
+51.24
+]
+]
+}
+]

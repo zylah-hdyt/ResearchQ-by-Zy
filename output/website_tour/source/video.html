@@ -1,0 +1,238 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ResearchQ brand film</title>
+<style>
+@font-face{font-family:I;src:url(fonts/inter-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:I;src:url(fonts/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:I;src:url(fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:I;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+html,body{margin:0;background:#04060C;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#04060C;font-family:I;color:#fff;transform-origin:0 0}
+.ab{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#bg{background:radial-gradient(1300px 1000px at 50% 34%,#0E1D4E 0%,rgba(9,16,42,.75) 42%,rgba(4,6,12,0) 78%),linear-gradient(180deg,#05070F,#04060C 60%,#03040A)}
+#bgc{background:radial-gradient(900px 700px at 50% 42%,rgba(40,140,255,.22),rgba(40,140,255,0) 70%);opacity:0}
+.scn{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.ktx{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;letter-spacing:-.025em;line-height:1.08}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .08em}
+.w>span{display:inline-block;will-change:transform}
+.grad{background:linear-gradient(100deg,#FFFFFF 0%,#BFE6FF 45%,#4FC3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font:500 26px JB;letter-spacing:.32em;color:#8FD3FF;text-transform:uppercase}
+.pnl{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 1.5px rgba(160,210,255,.14),0 0 80px rgba(40,130,255,.18);background:#0b1020}
+.pnl img{display:block;width:100%}
+.sweep{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 62%);mix-blend-mode:screen;pointer-events:none}
+.hl{position:absolute;border-radius:14px;box-shadow:0 0 0 3px #4FC3FF,0 0 0 9px rgba(79,195,255,.18),0 0 40px rgba(79,195,255,.55);opacity:0}
+.p3{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px;perspective-origin:540px 900px}
+.p3>*{transform-style:preserve-3d}
+#grain{background:url(img/grain.png);opacity:.075;mix-blend-mode:overlay;pointer-events:none}
+#vig{background:radial-gradient(1100px 1500px at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+#flash{background:radial-gradient(800px 800px at 50% 44%,rgba(235,248,255,1) 0%,rgba(120,200,255,.8) 30%,rgba(40,120,255,0) 72%);opacity:0;pointer-events:none}
+.streak{position:absolute;left:-400px;width:1900px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(80,180,255,0),rgba(150,220,255,.95) 50%,rgba(80,180,255,0));box-shadow:0 0 18px rgba(90,190,255,.7);opacity:0;transform-origin:50% 50%}
+.node{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(70,150,255,.20),rgba(10,20,50,.65));box-shadow:0 0 0 1.5px rgba(130,200,255,.45),0 0 40px rgba(60,150,255,.25);display:flex;align-items:center;justify-content:center}
+.ico path,.ico rect,.ico circle,.ico line,.ico polyline{fill:none;stroke:#DFF3FF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ico .c{stroke:#4FC3FF}
+.pill{position:absolute;display:flex;align-items:center;gap:16px;padding:20px 30px;border-radius:60px;background:rgba(20,40,90,.45);box-shadow:0 0 0 1.5px rgba(130,200,255,.35),0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(10px)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+ <div class="full" id="bg"></div><div class="full" id="bgc"></div>
+ <canvas class="full" id="dust" width="1080" height="1920"></canvas>
+ <div class="full" id="floor" style="opacity:0;overflow:hidden"><div class="ab" id="floorg" style="left:-1200px;top:1180px;width:3480px;height:1600px;transform:perspective(700px) rotateX(74deg);transform-origin:50% 0;background-image:linear-gradient(rgba(90,170,255,.28) 2px,transparent 2px),linear-gradient(90deg,rgba(90,170,255,.28) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent)"></div>
+  <div class="ab" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(700px 900px at 50% 0%,rgba(90,170,255,.22),rgba(90,170,255,0) 70%)"></div></div>
+ <div id="scenes"></div>
+ <div class="full" id="streaks" style="pointer-events:none"></div>
+ <div class="full" id="flash"></div>
+ <div class="full" id="vig"></div>
+ <div class="full" id="grain"></div>
+ <div class="full" id="black" style="background:#000;opacity:1"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=v=>Math.max(0,Math.min(1,v)),P=(t,a,b)=>cl((t-a)/(b-a)),L=(a,b,e)=>a+(b-a)*e;
+const o3=x=>1-Math.pow(1-x,3),o5=x=>1-Math.pow(1-x,5),io3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,io2=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const END=53.0;
+// ---------- generic entry/exit
+function fx(el,t,a,b,o={}){if(typeof el==='string')el=$(el);const d=o.d||.9,od=o.od||.6;const p=o5(P(t,a,a+d)),q=io2(P(t,b,b+od));const op=p*(1-q);
+ el.style.opacity=op.toFixed(3);el.style.visibility=op<.003?'hidden':'visible';
+ const x=(o.x||0)*(1-p)+(o.ox||0)*q,y=(o.y??40)*(1-p)+(o.oy??-30)*q,s=L(o.s??1,1,p)*L(1,o.os??1,q),bl=(o.bl??14)*(1-p)+(o.obl??14)*q;
+ el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;el.style.filter=bl>.3?`blur(${bl.toFixed(1)}px)`:'none';return op}
+// kinetic words
+const kt=(txt,cls='')=>txt.split(' ').map(w=>`<span class="w"><span class="${cls}">${w}</span></span>`).join(' ');
+function KT(sel,t,a,b,st=.07,o={}){const el=$(sel);const ws=el.querySelectorAll('.w>span');let any=0;
+ ws.forEach((w,i)=>{const p=o5(P(t,a+i*st,a+i*st+.8)),q=io2(P(t,b,b+.5));w.style.transform=`translateY(${((1-p)*105).toFixed(1)}%)`;w.style.opacity=(p*(1-q)).toFixed(3);w.style.filter=`blur(${((1-p)*10+q*12).toFixed(1)}px)`;any+=p*(1-q)});
+ el.style.visibility=any<.003?'hidden':'visible';if(o.y!==undefined)el.style.transform=`translateY(${o.y}px)`}
+function sweep(el,t,a,d=.9){const p=io2(P(t,a,a+d));el.style.transform=`translateX(${L(-110,110,p)}%)`;el.style.opacity=(p>0&&p<1)?1:0}
+// ---------- scenes
+const SC={};function scene(id,a,b,html){$('#scenes').insertAdjacentHTML('beforeend',`<div class="scn" id="${id}">${html}</div>`);SC[id]=[a,b]}
+const img=(f,st='')=>`<img src="img/${f}" style="${st}">`;
+const pnl=(id,f,st,extra='')=>`<div class="pnl" id="${id}" style="${st}"><img src="img/${f}"><div class="sweep" id="${id}_sw"></div>${extra}</div>`;
+// icons
+const ICO={
+ topic:`<svg class="ico" viewBox="0 0 120 120"><line x1="18" y1="30" x2="80" y2="30"/><line x1="18" y1="46" x2="64" y2="46"/><line x1="18" y1="62" x2="52" y2="62"/><circle class="c" cx="72" cy="70" r="22"/><line class="c" x1="88" y1="86" x2="104" y2="102"/></svg>`,
+ method:`<svg class="ico" viewBox="0 0 120 120"><rect x="16" y="18" width="34" height="24" rx="5"/><rect x="70" y="18" width="34" height="24" rx="5"/><rect class="c" x="43" y="78" width="34" height="24" rx="5"/><path d="M33 42 V60 H87 V42"/><line x1="60" y1="60" x2="60" y2="78"/></svg>`,
+ data:`<svg class="ico" viewBox="0 0 120 120"><rect x="16" y="18" width="88" height="84" rx="8"/><line x1="16" y1="40" x2="104" y2="40"/><line x1="46" y1="18" x2="46" y2="102"/><line x1="16" y1="62" x2="104" y2="62"/><line x1="16" y1="82" x2="104" y2="82"/><line class="c" x1="62" y1="96" x2="62" y2="76"/><line class="c" x1="76" y1="96" x2="76" y2="66"/><line class="c" x1="90" y1="96" x2="90" y2="54"/></svg>`,
+ anal:`<svg class="ico" viewBox="0 0 120 120"><polyline points="16,20 16,102 104,102"/><polyline class="c" points="26,84 48,62 64,72 96,34"/><circle class="c" cx="96" cy="34" r="6"/><circle cx="48" cy="62" r="4"/><circle cx="64" cy="72" r="4"/></svg>`};
+// ===== A: opening
+scene('SA',0,4.0,`<div class="p3" style="perspective:1500px;perspective-origin:540px 820px"><div class="ab" id="a_pl" style="left:-280px;top:520px;width:1640px;height:1136px">
+   <img src="img/hasil-outer-merah.jpg" class="ab" style="left:0;top:0;width:100%;height:100%;filter:invert(1) hue-rotate(180deg) brightness(.95) saturate(1.3) blur(10px)">
+   <img src="img/hasil-outer-merah.jpg" id="a_sh" class="ab" style="left:0;top:0;width:100%;height:100%;filter:invert(1) hue-rotate(180deg) brightness(1.15) saturate(1.3)">
+   <div class="ab" style="inset:0;background:linear-gradient(180deg,rgba(4,6,12,.7),rgba(4,6,12,0) 25%,rgba(4,6,12,0) 75%,rgba(4,6,12,.85))"></div></div></div>
+ <div class="full" style="background:radial-gradient(760px 420px at 50% 47%,rgba(4,6,12,.75),rgba(4,6,12,0) 75%)"></div>
+ <div class="ktx" id="a_t1" style="top:800px;font:300 66px I;color:#C9D6EA">${kt('Memulai penelitian')}</div>
+ <div class="ktx" id="a_t2" style="top:890px;font:700 92px I">${kt('tidak selalu mudah.')}</div>`);
+function F_SA(t){const p=t/4;const pl=$('#a_pl');pl.style.transform=`translateZ(${L(-60,330,io2(p)).toFixed(1)}px) rotateX(${L(56,50,p).toFixed(2)}deg) rotateZ(${L(-12,-8,p).toFixed(2)}deg)`;
+ const c=L(30,64,io2(P(t,.2,3.8)));$('#a_sh').style.webkitMaskImage=`linear-gradient(180deg,transparent ${c-16}%,#000 ${c-5}%,#000 ${c+5}%,transparent ${c+16}%)`;
+ pl.style.opacity=(o3(P(t,0,1.2))*(1-P(t,3.6,4.0))).toFixed(3);KT('#a_t1',t,.15,3.45,.09);KT('#a_t2',t,1.85,3.5,.1)}
+// ===== B: many things to understand
+const BP=[['hasil-outer-merah.jpg',620,330,780,.9,5.12],['hasil-hipotesis-merah.jpg',500,770,1070,1.25,6.44],['model-utaut2-moderasi.jpg',600,500,1390,.7,7.88]];
+scene('SB',3.7,9.5,`<div class="p3">${BP.map((b,i)=>`<div class="ab" id="b_w${i}" style="left:${b[2]-b[1]/2}px;top:${b[3]}px;width:${b[1]}px">${pnl('b_p'+i,b[0],`position:relative;width:${b[1]}px;border-radius:22px;transform:translateY(-50%)`)}</div>`).join('')}</div>
+ ${['Dipahami.','Dipelajari.','Diselesaikan.'].map((w,i)=>`<div class="ktx" id="b_t${i}" style="top:${300+i*86}px;font:600 70px I">${kt(w)}</div>`).join('')}`);
+function F_SB(t){const fi=t<5.12?-1:t<6.44?0:t<7.88?1:2;
+ BP.forEach((b,i)=>{const w=$('#b_w'+i),a=3.75+i*.18;const p=o5(P(t,a,a+1.1)),q=io2(P(t,9.0,9.5));const dy=-(t-3.7)*28*b[4];
+  w.style.transform=`translate3d(0,${(dy+(1-p)*120*b[4]).toFixed(1)}px,${((1-p)*-300).toFixed(1)}px) rotateY(${((i%2?-1:1)*(6-2*p)+Math.sin(t*.6+i)*1.5).toFixed(2)}deg) rotateX(${(4*Math.sin(t*.5+i)).toFixed(2)}deg)`;
+  const f=fi===i?1:0;const fe=fi<0?0:o3(P(t,BP[Math.max(0,fi)][5],BP[Math.max(0,fi)][5]+.4));const blur=fi===i?L(7,0,fe):(fi<0?5:L(fi===i-1||fi===i+1?3:5,8,fe));
+  w.style.filter=`blur(${blur.toFixed(1)}px) brightness(${fi===i?L(.7,1.05,fe):.62})`;w.style.opacity=(p*(1-q)).toFixed(3)});
+ [5.12,6.44,7.88].forEach((a,i)=>{KT('#b_t'+i,t,a-.06,9.05,.05);const e=$('#b_t'+i);const act=t<([6.44,7.88,99][i]);e.style.color=act?'#fff':'rgba(200,220,255,.34)'});
+ for(let i=0;i<3;i++)sweep($('#b_p'+i+'_sw'),t,BP[i][5]+.05,.9)}
+// ===== C: the journey (4 stations)
+const ST=[['topic','01 — Topik','Menentukan topik',9.45,''],['method','02 — Metodologi','Menyusun metodologi',11.0,''],['data','03 — Data','Mengolah data',12.75,'model-kompleks.jpg'],['anal','04 — Analisis','Memahami hasil analisis',14.55,'hasil-htmt-hijau.jpg']];
+scene('SC',9.1,18.1,`<div class="ab" id="c_tr" style="left:0;top:0;width:${1080*4}px;height:1920px">
+ ${ST.map((s,i)=>`<div class="ab" style="left:${i*1080}px;top:0;width:1080px;height:1920px">
+   ${s[4]?`<img src="img/${s[4]}" class="ab" id="c_bg${i}" style="left:140px;top:430px;width:800px;opacity:.16;filter:${i===2?'invert(1) hue-rotate(180deg) ':''}blur(2px);border-radius:20px">`:''}
+   <div class="ab" style="left:390px;top:470px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(60,150,255,.22),rgba(60,150,255,0) 70%)"></div>
+   <div class="ab" id="c_i${i}" style="left:400px;top:480px;width:280px;height:280px">${ICO[s[0]]}</div>
+   <div class="ktx mono" id="c_l${i}" style="top:850px;font-size:28px">${s[1]}</div>
+   <div class="ktx" id="c_h${i}" style="top:910px;font:600 66px I">${kt(s[2])}</div></div>`).join('')}
+ <div class="ab" style="left:240px;top:1240px;width:${1080*3+600}px;height:2px;background:rgba(140,190,255,.18)"></div>
+ <div class="ab" id="c_prog" style="left:240px;top:1240px;width:0;height:2px;background:linear-gradient(90deg,#2F8CFF,#7FDBFF);box-shadow:0 0 14px rgba(79,195,255,.8)"></div>
+ ${ST.map((s,i)=>`<div class="ab" id="c_n${i}" style="left:${i*1080+540-11}px;top:1230px;width:22px;height:22px;border-radius:50%;background:#0B1430;box-shadow:0 0 0 2px rgba(140,190,255,.4)"></div>`).join('')}
+</div>`);
+const CK=[[9.1,0],[10.9,0],[11.4,1],[12.65,1],[13.15,2],[14.45,2],[14.95,3],[18.1,3]];
+function camC(t){for(let i=0;i<CK.length-1;i++){const a=CK[i],b=CK[i+1];if(t<=b[0])return L(a[1],b[1],io3(P(t,a[0],b[0])))}return 3}
+function F_SC(t){const c=camC(t),c2=camC(t+1/30);const tr=$('#c_tr');const out=io2(P(t,17.45,18.05));
+ tr.style.transform=`translateX(${(-c*1080).toFixed(1)}px)`;const v=Math.abs(c2-c)*1080;const g=$('#mbg');g.setAttribute('stdDeviation',`${Math.min(40,v*.35).toFixed(1)} 0`);tr.style.filter=v>2?'url(#mb)':'none';
+ $('#SC').style.opacity=(o3(P(t,9.1,9.6))*(1-out)).toFixed(3);$('#SC').style.transform=`scale(${L(1,.86,out)})`;
+ $('#c_prog').style.width=(c*1080+300*o3(P(t,9.2,10))).toFixed(1)+'px';
+ ST.forEach((s,i)=>{const a=s[3];const ic=$('#c_i'+i);ic.querySelectorAll('path,rect,circle,line,polyline').forEach((e,k)=>{const l=e.getTotalLength?e.getTotalLength():300;e.style.strokeDasharray=l;e.style.strokeDashoffset=(l*(1-io2(P(t,a+k*.06,a+.7+k*.06)))).toFixed(1)});
+  ic.style.transform=`scale(${L(.9,1,o5(P(t,a,a+1)))}) translateY(${(Math.sin(t*1.2+i)*6).toFixed(1)}px)`;
+  fx('#c_l'+i,t,a+.1,99,{y:16,bl:8});KT('#c_h'+i,t,a+.2,99,.07);const n=$('#c_n'+i),on=t>=a;n.style.background=on?'#7FDBFF':'#0B1430';n.style.boxShadow=on?'0 0 0 6px rgba(79,195,255,.18),0 0 24px rgba(79,195,255,.9)':'0 0 0 2px rgba(140,190,255,.4)';
+  const bg=$('#c_bg'+i);if(bg)bg.style.transform=`translateY(${(-(t-a)*14).toFixed(1)}px) scale(${L(1.08,1,o3(P(t,a,a+2)))})`})}
+// ===== D: one ecosystem (orbit)
+const DN=['topic','method','data','anal'];
+scene('SD',17.5,26.0,`<svg class="ab" id="d_rings" style="left:40px;top:300px" width="1000" height="1000" viewBox="-500 -500 1000 1000">
+  <circle r="330" fill="none" stroke="rgba(120,190,255,.35)" stroke-width="2" stroke-dasharray="3 12" id="d_r0"/>
+  <circle r="420" fill="none" stroke="rgba(120,190,255,.16)" stroke-width="1.5" id="d_r1"/>
+  <circle r="240" fill="none" stroke="rgba(120,190,255,.22)" stroke-width="1.5" stroke-dasharray="40 18" id="d_r2"/></svg>
+ <div class="ab" id="d_core" style="left:340px;top:600px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(230,248,255,1) 0%,rgba(120,205,255,.85) 14%,rgba(40,130,255,.25) 40%,rgba(40,130,255,0) 70%)"></div>
+ ${DN.map((k,i)=>`<div class="node" id="d_n${i}"><div style="width:110px;height:110px">${ICO[k]}</div></div>`).join('')}
+ <div class="ktx" id="d_t1" style="top:1250px;font:300 52px I;color:#C9D6EA">${kt('Bagaimana jika semua kebutuhan')}</div>
+ <div class="ktx" id="d_t2" style="top:1322px;font:800 104px I">${kt('satu ekosistem?','grad')}</div>`);
+function F_SD(t){const sc=$('#SD');sc.style.opacity=(o3(P(t,17.5,18.2))).toFixed(3);
+ const rin=o5(P(t,17.6,18.9)),col=io3(P(t,23.5,25.35));const R=L(560,330,rin)*(1-col);const rot=(t-17.5)*16+col*160;
+ DN.forEach((k,i)=>{const n=$('#d_n'+i);const a=(i*90-90+rot)*Math.PI/180;const x=540+R*Math.cos(a),y=800+R*Math.sin(a);const s=L(.75,1,rin)*L(1,.15,col);
+  n.style.transform=`translate(${(x-95).toFixed(1)}px,${(y-95).toFixed(1)}px) scale(${s.toFixed(3)})`;n.style.opacity=(rin*(1-P(t,24.9,25.35))).toFixed(3);n.style.filter=`blur(${((1-rin)*12+col*6).toFixed(1)}px)`;
+  n.querySelectorAll('path,rect,circle,line,polyline').forEach(e=>{e.style.strokeDasharray='none';e.style.strokeDashoffset=0})});
+ ['#d_r0','#d_r1','#d_r2'].forEach((r,i)=>{const e=$(r);e.setAttribute('transform',`rotate(${((i%2?-1:1)*(t-17.5)*(8+i*4)).toFixed(2)}) scale(${(L(1.25,1,rin)*L(1,.2,col)).toFixed(3)})`);e.style.opacity=(rin*(1-P(t,24.6,25.3))).toFixed(3)});
+ const core=$('#d_core');const cs=L(.25,.55,rin)+.08*Math.sin(t*3)+col*1.6;core.style.transform=`scale(${cs.toFixed(3)})`;core.style.opacity=(L(.5,.85,rin)).toFixed(3);
+ KT('#d_t1',t,18.3,24.95,.09);KT('#d_t2',t,23.5,24.95,.12)}
+// ===== E: website reveal
+scene('SE',25.4,28.6,`<div class="p3" style="perspective:2000px;perspective-origin:540px 860px">
+  <div class="ab" id="e_w" style="left:240px;top:400px;width:600px;height:1067px">${pnl('e_p','hero.jpg','left:0;top:0;width:600px;border-radius:36px')}
+   <div class="ab" style="left:0;top:1080px;width:600px;height:1067px;transform:scaleY(-1);opacity:.16;-webkit-mask-image:linear-gradient(0deg,#000,transparent 28%);border-radius:36px;overflow:hidden">${img('hero.jpg','width:600px;display:block')}</div></div></div>
+ <div class="ktx mono" id="e_lb" style="top:318px">ResearchQ Official</div>`);
+function F_SE(t){const w=$('#e_w');const p=o5(P(t,25.5,26.9)),q=io2(P(t,27.75,28.4));
+ w.style.transform=`translate3d(0,${L(260,0,p).toFixed(1)}px,${(L(-500,0,p)+(t-26.9)*40*(p>=1?1:0)+q*700).toFixed(1)}px) rotateX(${L(34,8,p)-q*8}deg) rotateY(${(L(-26,-7,p)+(t-25.5)*1.2).toFixed(2)}deg)`;
+ w.style.opacity=(o3(P(t,25.45,26.0))*(1-q)).toFixed(3);w.style.filter=`blur(${(q*16).toFixed(1)}px)`;sweep($('#e_p_sw'),t,26.25,1.1);fx('#e_lb',t,26.3,27.7,{y:14,bl:8})}
+// ===== F: 44 AI Research Skills
+scene('SF',27.8,31.7,`<div class="ktx" id="f_n" style="top:300px;font:800 250px I;letter-spacing:-.05em"><span class="grad" id="f_nv">44</span></div>
+ <div class="ktx" id="f_l" style="top:578px;font:500 50px I">${kt('AI Research Skills')}</div>
+ <div class="p3" style="perspective:1800px;perspective-origin:540px 560px"><div class="ab" id="f_w" style="left:180px;top:820px;width:720px;height:1200px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 70%,transparent)">
+  <div class="pnl" id="f_p" style="left:0;top:0;width:720px;border-radius:30px">${img('aisys.jpg','display:block;width:720px')}</div></div></div>`);
+function F_SF(t){const p=o5(P(t,27.85,28.9)),q=io2(P(t,31.25,31.7));const w=$('#f_w');
+ w.style.transform=`translate3d(0,${L(240,0,p).toFixed(1)}px,${L(-300,0,p).toFixed(1)}px) rotateX(${L(30,16,p).toFixed(2)}deg) scale(${L(1,.94,q)})`;w.style.opacity=(p*(1-q)).toFixed(3);w.style.filter=`blur(${(q*14).toFixed(1)}px)`;
+ $('#f_p').style.transform=`translateY(${(-(t-27.85)*330).toFixed(1)}px)`;
+ fx('#f_n',t,28.62,31.25,{y:30,s:.9,bl:18,d:1});$('#f_nv').textContent=String(Math.round(44*o3(P(t,28.66,29.5))));KT('#f_l',t,29.4,31.25,.08)}
+// ===== G: SPSS & SmartPLS
+scene('SG',31.4,35.4,`<div class="p3" style="perspective:1900px;perspective-origin:540px 920px">
+  <div class="ab" id="g_w0" style="left:80px;top:500px;width:440px;height:920px">${pnl('g_p0','spss.jpg','left:0;top:0;width:440px;height:920px;border-radius:28px')}</div>
+  <div class="ab" id="g_w1" style="left:560px;top:500px;width:440px;height:920px">${pnl('g_p1','pls.jpg','left:0;top:0;width:440px;height:920px;border-radius:28px')}</div></div>
+ <div class="ab" id="g_h0" style="left:120px;top:330px;width:360px;display:flex;align-items:center;justify-content:center;gap:18px">${img('logo_spss.png','width:92px;height:92px;border-radius:50%;box-shadow:0 0 30px rgba(60,150,255,.5)')}<span style="font:600 52px I;letter-spacing:-.02em">SPSS</span></div>
+ <div class="ab" id="g_h1" style="left:590px;top:330px;width:380px;display:flex;align-items:center;justify-content:center;gap:18px">${img('logo_pls.png','width:92px;height:92px;border-radius:50%;box-shadow:0 0 30px rgba(60,150,255,.5)')}<span style="font:600 52px I;letter-spacing:-.02em">SmartPLS</span></div>`);
+function F_SG(t){const q=io2(P(t,34.95,35.4));[[0,31.45,32.42,1],[1,31.6,33.52,-1]].forEach(([i,a,hi,sg])=>{const p=o5(P(t,a,a+1.1));const w=$('#g_w'+i);const act=t>=hi&&t<hi+1.6,ae=o3(P(t,hi,hi+.4))*(1-o3(P(t,hi+1.1,hi+1.6)));
+  w.style.transform=`translate3d(${(sg*-(1-p)*80).toFixed(1)}px,${L(200,0,p).toFixed(1)}px,${(L(-400,0,p)+ae*60-q*200).toFixed(1)}px) rotateY(${(sg*L(28,14,p)).toFixed(2)}deg)`;w.style.opacity=(p*(1-q)).toFixed(3);
+  $('#g_p'+i+' img').style.transform=`translateY(${(-(t-31.4)*22).toFixed(1)}px)`;$('#g_p'+i).style.boxShadow=`0 50px 110px rgba(0,0,0,.65),0 0 0 ${(1.5+ae*2).toFixed(1)}px rgba(${ae>.05?'79,195,255':'160,210,255'},${(.14+ae*.7).toFixed(2)}),0 0 ${(80+ae*60).toFixed(0)}px rgba(40,130,255,${(.18+ae*.3).toFixed(2)})`;
+  w.style.filter=`brightness(${L(.75,1,o3(P(t,hi-.1,hi+.3)))}) blur(${(q*12).toFixed(1)}px)`;fx('#g_h'+i,t,hi-.15,34.95,{y:24,bl:10});sweep($('#g_p'+i+'_sw'),t,hi,1)})}
+// ===== H: practical playbook
+scene('SH',35.0,36.8,`<div class="p3" style="perspective:1700px"><div class="ab" id="h_w0" style="left:150px;top:560px;width:420px">${pnl('h_p0','playbook-spss.jpg','position:relative;width:420px;border-radius:28px')}</div>
+  <div class="ab" id="h_w1" style="left:510px;top:610px;width:420px">${pnl('h_p1','playbook-smartpls.jpg','position:relative;width:420px;border-radius:28px')}</div></div>
+ <div class="ktx" id="h_t" style="top:1250px;font:600 72px I">${kt('Practical Playbook')}</div>`);
+function F_SH(t){const q=io2(P(t,36.35,36.75));[[0,35.05,-1],[1,35.18,1]].forEach(([i,a,sg])=>{const p=o5(P(t,a,a+1));const w=$('#h_w'+i);
+  w.style.transform=`translate3d(${(sg*(1-p)*120).toFixed(1)}px,${(L(160,0,p)-(t-35)*20-q*80).toFixed(1)}px,${(L(-300,0,p)).toFixed(1)}px) rotateY(${(sg*-L(26,12,p)).toFixed(2)}deg) rotateZ(${(sg*L(0,4,p)).toFixed(2)}deg)`;w.style.opacity=(p*(1-q)).toFixed(3);w.style.filter=`blur(${(q*14).toFixed(1)}px)`;sweep($('#h_p'+i+'_sw'),t,a+.35,.9)});
+ KT('#h_t',t,35.2,36.35,.08)}
+// ===== I: template penelitian
+const PBS=900/1164;
+scene('SI',36.3,38.5,`<div class="ktx" id="i_t" style="top:390px;font:600 72px I">${kt('Template penelitian')}</div>
+ <div class="ab" id="i_w0" style="left:90px;top:600px;width:900px">${pnl('i_p0','pbcard.jpg','position:relative;width:900px;border-radius:26px',`<div class="ab" id="i_hl" style="left:${(200*PBS).toFixed(0)}px;top:${(262*PBS).toFixed(0)}px;height:5px;width:0;border-radius:3px;background:linear-gradient(90deg,#2F8CFF,#7FDBFF);box-shadow:0 0 14px rgba(79,195,255,.9)"></div>`)}</div>
+ <div class="ab" id="i_w1" style="left:150px;top:900px;width:780px">${pnl('i_p1','knowledge.jpg','position:relative;width:780px;border-radius:26px')}</div>`);
+function F_SI(t){const q=io2(P(t,38.0,38.45));fx('#i_w0',t,36.45,38.0,{y:90,s:.96,bl:16,oy:-60,obl:16,d:1});fx('#i_w1',t,36.65,38.0,{y:110,s:.96,bl:16,oy:-60,obl:16,d:1});
+ $('#i_hl').style.width=(io2(P(t,36.9,37.6))*(742-200)*PBS).toFixed(1)+'px';KT('#i_t',t,36.5,38.0,.08);sweep($('#i_p0_sw'),t,36.8,.9)}
+// ===== J: consultation & mentoring
+const PMS=760/1296;
+scene('SJ',38.0,41.4,`<div class="ktx mono" id="j_lb" style="top:300px">Konsultasi · Mentoring</div>
+ <div class="p3" style="perspective:2000px"><div class="ab" id="j_w0" style="left:160px;top:360px;width:760px">${pnl('j_p0','premium.jpg','position:relative;width:760px;border-radius:30px',
+  `<div class="hl" id="j_h0" style="left:${(300*PMS).toFixed(0)}px;top:${(760*PMS).toFixed(0)}px;width:${(696*PMS).toFixed(0)}px;height:${(142*PMS).toFixed(0)}px;border-radius:12px"></div><div class="hl" id="j_h1" style="left:${(326*PMS).toFixed(0)}px;top:${(918*PMS).toFixed(0)}px;width:${(644*PMS).toFixed(0)}px;height:${(150*PMS).toFixed(0)}px;border-radius:12px"></div>`)}</div>
+ <div class="ab" id="j_w1" style="left:130px;top:1150px;width:300px">${pnl('j_p1','bimbel-online.jpg','position:relative;width:300px;border-radius:26px')}</div>
+ <div class="ab" id="j_w2" style="left:470px;top:1190px;width:480px">${pnl('j_p2','bimbeltxt.jpg','position:relative;width:480px;border-radius:26px')}</div></div>`);
+function F_SJ(t){const q=io2(P(t,40.95,41.4));fx('#j_lb',t,38.2,40.95,{y:14,bl:8});
+ [[0,38.1,0],[1,38.3,-1],[2,38.45,1]].forEach(([i,a,sg])=>{const p=o5(P(t,a,a+1.1));const w=$('#j_w'+i);w.style.transform=`translate3d(${(sg*(1-p)*90).toFixed(1)}px,${(L(150,0,p)-(t-38)*(10+i*8)).toFixed(1)}px,${(L(-350,0,p)-q*250).toFixed(1)}px) rotateX(${L(14,4,p).toFixed(2)}deg) rotateY(${(sg*L(14,6,p)).toFixed(2)}deg)`;
+  w.style.opacity=(p*(1-q)).toFixed(3);w.style.filter=`blur(${(q*14).toFixed(1)}px)`});
+ [[0,38.84],[1,39.78]].forEach(([i,a])=>{const e=$('#j_h'+i);e.style.opacity=(o3(P(t,a,a+.3))*(1-P(t,40.8,41.1))).toFixed(3);e.style.transform=`scale(${L(1.12,1,o3(P(t,a,a+.4)))})`});sweep($('#j_p0_sw'),t,38.5,1.1)}
+// ===== K: process wall
+scene('SK',40.9,45.9,`<div class="p3" style="perspective:1600px;perspective-origin:540px 700px"><div class="ab" id="k_wall" style="left:90px;top:-200px;width:900px;height:2600px">
+  ${[0,1,2].map(i=>`<div class="ab" style="left:${i*310}px;top:0;width:280px;height:2600px;overflow:hidden;border-radius:26px"><div class="pnl" id="k_c${i}" style="left:0;top:0;width:280px;border-radius:26px">${img('col'+i+'.jpg','display:block;width:280px')}</div></div>`).join('')}</div></div>
+ <div class="full" style="background:radial-gradient(1000px 460px at 50% 47%,rgba(4,6,12,.93),rgba(4,6,12,.7) 55%,rgba(4,6,12,.2) 90%),linear-gradient(180deg,rgba(4,6,12,.75),rgba(4,6,12,0) 25%,rgba(4,6,12,0) 75%,rgba(4,6,12,.85))"></div>
+ <div class="ktx" id="k_t1" style="top:800px;font:300 52px I;color:#C9D6EA">${kt('Karena setiap penelitian membutuhkan')}</div>
+ <div class="ktx" id="k_t2" style="top:880px;font:800 100px I">${kt('proses yang tepat.','grad')}</div>`);
+function F_SK(t){const p=o5(P(t,40.95,42.3)),q=io2(P(t,45.25,45.8));const w=$('#k_wall');
+ w.style.transform=`translate3d(0,${L(300,0,p).toFixed(1)}px,${(L(-500,-120,p)+(t-41)*30).toFixed(1)}px) rotateX(${L(48,36,p).toFixed(2)}deg) rotateZ(${L(-20,-12,p).toFixed(2)}deg)`;w.style.opacity=(p*(1-q)).toFixed(3);w.style.filter=`blur(${(q*12).toFixed(1)}px) brightness(.62)`;
+ [-1,1,-1].forEach((d,i)=>{$('#k_c'+i).style.transform=`translateY(${(d<0?-(t-40.9)*150:-1400+(t-40.9)*150).toFixed(1)}px)`});
+ KT('#k_t1',t,41.1,45.2,.07);KT('#k_t2',t,43.55,45.2,.1)}
+// ===== L/M: brand reveal + closing
+scene('SL',45.4,END+.1,`<svg class="ab" id="l_ring" style="left:290px;top:450px" width="500" height="500" viewBox="-250 -250 500 500"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2F8CFF"/><stop offset="1" stop-color="#9BE7FF"/></linearGradient></defs>
+  <circle id="l_rc" r="214" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/><circle r="236" fill="none" stroke="rgba(120,190,255,.18)" stroke-width="1.5" stroke-dasharray="2 10" id="l_rd"/></svg>
+ <div class="ab" id="l_glow" style="left:240px;top:400px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(60,150,255,.45),rgba(60,150,255,0) 65%)"></div>
+ <div class="ab" id="l_logo" style="left:365px;top:525px;width:350px;height:350px">${img('rq_logo.png','width:350px;height:350px;display:block;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.6)')}</div>
+ <div class="ktx" id="l_wm" style="top:930px;font:800 132px I;letter-spacing:-.045em">ResearchQ</div>
+ <div class="ktx" id="l_tg" style="top:1090px;font:600 64px I">${kt('Your Research,')} ${kt('Smarter.','grad')}</div>
+ <div class="pill" id="l_url" style="left:0;right:0;margin:auto;width:fit-content;top:1220px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8FD3FF" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="l_ut" style="font:500 24px JB;color:#E6F4FF;letter-spacing:.01em;white-space:pre"></span></div>`);
+const URL='researchqofficial.netlify.app/?lang=id#beranda';
+function F_SL(t){const up=io3(P(t,49.15,49.95));const dy=L(0,-150,up);
+ const lp=o5(P(t,45.55,46.6));const lg=$('#l_logo');lg.style.transform=`translateY(${dy}px) scale(${L(.6,1,lp)*L(1,.82,up)})`;lg.style.opacity=lp.toFixed(3);lg.style.filter=`blur(${((1-lp)*18).toFixed(1)}px)`;
+ const rc=$('#l_rc'),C=2*Math.PI*214;rc.style.strokeDasharray=C;rc.style.strokeDashoffset=(C*(1-io2(P(t,45.6,46.9)))).toFixed(1);
+ const rg=$('#l_ring');rg.style.transform=`translateY(${dy}px) rotate(${((t-45.5)*12).toFixed(2)}deg) scale(${L(1,.82,up)})`;rg.style.opacity=(o3(P(t,45.55,46))).toFixed(3);
+ $('#l_glow').style.transform=`translateY(${dy}px) scale(${(L(.4,1,lp)+.05*Math.sin(t*2)).toFixed(3)})`;$('#l_glow').style.opacity=lp.toFixed(3);
+ const wm=$('#l_wm'),wp=o5(P(t,45.95,47.2));wm.style.opacity=wp.toFixed(3);wm.style.letterSpacing=L(.08,-.045,wp).toFixed(3)+'em';wm.style.filter=`blur(${((1-wp)*16).toFixed(1)}px)`;
+ wm.style.transform=`translateY(${(L(30,0,wp)+L(0,-230,up)).toFixed(1)}px) scale(${L(1,.8,up)})`;
+ KT('#l_tg',t,49.5,99,.12,{y:-160});const u=$('#l_url');u.style.opacity=(o5(P(t,50.0,50.6))).toFixed(3);u.style.transform=`translateY(${(L(24,0,o5(P(t,50,50.6)))-170).toFixed(1)}px)`;
+ const n=Math.round(URL.length*io2(P(t,50.15,51.1)));$('#l_ut').textContent=URL.slice(0,n)+(t>50.1&&Math.floor(t*2.2)%2===0?'|':' ')}
+// ---------- global layers
+const STREAKS=[[.3,280,-24],[3.62,620,-22],[9.15,1300,-26],[17.45,760,-24],[25.35,980,-20],[27.75,540,-24],[31.35,1460,-26],[34.95,420,-22],[37.95,1500,-24],[40.85,700,-26],[45.45,1000,-22],[49.1,1380,-24]];
+$('#streaks').innerHTML=STREAKS.map((s,i)=>`<div class="streak" id="sk${i}" style="top:${s[1]}px"></div>`).join('');
+const DUST=[...Array(54)].map((_,i)=>{const r=k=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};return{x:r(1)*1080,y:r(2)*1920,s:.6+r(3)*2.4,v:4+r(4)*14,a:.15+r(5)*.45,ph:r(6)*6.28}});
+function glob(t){const sk=$$('.streak');STREAKS.forEach((s,i)=>{const p=P(t,s[0],s[0]+1.1);const e=sk[i];e.style.opacity=(Math.sin(p*Math.PI)*.75).toFixed(3);e.style.transform=`rotate(${s[2]}deg) translateX(${L(-900,900,io2(p)).toFixed(1)}px)`});
+ const c=$('#dust').getContext('2d');c.clearRect(0,0,1080,1920);for(const d of DUST){const y=((d.y-t*d.v)%1920+1920)%1920,x=d.x+Math.sin(t*.4+d.ph)*20;c.globalAlpha=d.a*(.6+.4*Math.sin(t*1.3+d.ph));c.fillStyle='#9FD4FF';c.beginPath();c.arc(x,y,d.s,0,6.283);c.fill()}
+ const fl=Math.max(Math.sin(P(t,25.05,25.95)*Math.PI)*.95,Math.sin(P(t,45.5,46.3)*Math.PI)*.22);$('#flash').style.opacity=fl.toFixed(3);
+ $('#floor').style.opacity=(o3(P(t,25.5,26.6))*(1-P(t,40.9,41.6))+o3(P(t,45.4,46.4))*.6).toFixed(3);$('#floorg').style.backgroundPosition=`0 ${(t*40).toFixed(1)}px`;
+ $('#bgc').style.opacity=(.35+.65*Math.max(P(t,22,25.3)*(1-P(t,26,27)),o3(P(t,45.5,47)))).toFixed(3);
+ $('#bg').style.transform=`scale(${(1.05+.04*Math.sin(t*.15)).toFixed(4)})`;
+ $('#grain').style.backgroundPosition=`${Math.floor(Math.sin(t*91.7)*400)}px ${Math.floor(Math.cos(t*57.3)*400)}px`;
+ $('#black').style.opacity=(1-o3(P(t,0,1.0))+P(t,END-.45,END)).toFixed(3)}
+const FN={SA:F_SA,SB:F_SB,SC:F_SC,SD:F_SD,SE:F_SE,SF:F_SF,SG:F_SG,SH:F_SH,SI:F_SI,SJ:F_SJ,SK:F_SK,SL:F_SL};
+function render(t){$('#mbg').setAttribute('stdDeviation','0 0');for(const id in SC){const [a,b]=SC[id];const on=t>=a-.05&&t<=b+.05;const el=$('#'+id);el.style.display=on?'block':'none';if(on)FN[id](t)}glob(t)}
+window.render=render;
+window.READY=(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));return true})();
+if(!location.search.includes('render')){const st=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${k})`};fit();addEventListener('resize',fit);
+ const T0=performance.now();const a=new Audio('work/vo.wav');a.play().catch(()=>{});(function loop(){const t=((performance.now()-T0)/1000)%END;render(t);requestAnimationFrame(loop)})()}else render(0);
+</script></body></html>
