@@ -1,0 +1,173 @@
+SEM-PLS GUIDE: From Zero to Proper Analysis!
+
+Memulai analisis SEM-PLS bukan sekadar membuka SmartPLS, memasukkan data, lalu menekan tombol Calculate.
+
+Ada tahapan yang harus dipahami. Ada pengujian yang harus dilakukan secara berurutan. Dan yang paling penting, setiap hasil pengujian punya tujuan yang berbeda.
+
+Karena salah satu kesalahan yang sering terjadi adalah melakukan pengujian tanpa benar-benar memahami apa yang sedang diuji.
+
+Nah, di video ini kita akan membahas alur analisis SEM-PLS dari awal sampai pengujian hipotesis, mengacu pada buku Hair dan kawan-kawan tahun 2022. Jadi, bukan cuma tahu cara menjalankannya, tetapi juga memahami apa yang harus dilakukan dan bagaimana membaca hasilnya.
+
+Sebelum masuk ke pengujian, kita perlu memahami dulu alur analisis SEM-PLS secara keseluruhan.
+
+Secara umum, prosesnya dimulai dari persiapan data dan model penelitian, dilanjutkan dengan menjalankan PLS Algorithm, mengevaluasi Outer Model, mengevaluasi Inner Model, kemudian melakukan Bootstrapping untuk pengujian hipotesis.
+
+Jika penelitian melibatkan mediasi atau moderasi, pengujiannya juga dilakukan pada tahap yang sesuai.
+
+Jadi, setiap tahapan punya fungsi masing-masing. Kita tidak bisa langsung melompat ke pengujian hipotesis tanpa memastikan model pengukurannya sudah memenuhi kriteria.
+
+Pertama, persiapkan data dan model penelitian.
+
+Pastikan data sudah bersih, tidak ada kesalahan input, dan seluruh indikator sudah sesuai dengan instrumen penelitian.
+
+Setelah itu, tentukan model penelitian yang akan dianalisis.
+
+Apakah hanya terdapat hubungan langsung antara variabel independen dan dependen? Apakah ada variabel mediasi? Atau justru terdapat variabel moderasi?
+
+Bentuk model ini penting karena akan menentukan jenis pengujian yang perlu dilakukan.
+
+Selanjutnya, kita masuk ke SmartPLS dan menjalankan PLS Algorithm.
+
+Tahap ini menghasilkan estimasi awal model yang akan digunakan untuk mengevaluasi kualitas pengukuran dan hubungan antarvariabel.
+
+Pengaturannya cukup gunakan path weighting scheme, dan jumlah iterasi maksimum biarkan sesuai bawaan SmartPLS 4.
+
+Pengujian pertama yang perlu diperhatikan adalah Outer Model.
+
+Outer Model digunakan untuk mengevaluasi apakah indikator yang kita gunakan sudah mampu mengukur konstruk atau variabel laten secara memadai.
+
+Untuk konstruk reflektif, ada beberapa aspek yang perlu diperhatikan.
+
+Pertama, Indicator Reliability melalui nilai Outer Loading.
+
+Outer Loading menunjukkan seberapa kuat hubungan antara indikator dengan konstruk yang diukurnya.
+
+Patokan yang direkomendasikan adalah 0,708, karena 0,708 dikuadratkan hasilnya 0,50. Dalam praktik, 0,70 dianggap sudah cukup dekat.
+
+Namun, jangan langsung menghapus indikator hanya karena nilainya berada di bawah 0,70. Indikator dengan loading antara 0,40 sampai 0,70 baru dipertimbangkan untuk dihapus kalau penghapusannya menaikkan reliabilitas atau AVE melewati batasnya. Kita juga tetap perlu mempertimbangkan validitas isi dan landasan teoritisnya. Yang di bawah 0,40, itu yang sebaiknya dihapus.
+
+Kedua, Internal Consistency Reliability.
+
+Pengujian ini digunakan untuk melihat konsistensi indikator dalam mengukur konstruk yang sama.
+
+Beberapa ukuran yang umum digunakan adalah Cronbach's Alpha, rho_A, dan Composite Reliability. Cronbach's Alpha cenderung terlalu rendah, Composite Reliability cenderung terlalu tinggi, dan rho_A berada di antara keduanya.
+
+Nilai 0,70 sampai 0,90 tergolong memuaskan. Untuk penelitian eksploratori, 0,60 sampai 0,70 masih dapat diterima. Tapi di atas 0,95 justru tidak diharapkan, karena itemnya kemungkinan terlalu mirip satu sama lain.
+
+Ketiga, Convergent Validity.
+
+Pengujian ini biasanya dilihat melalui nilai Average Variance Extracted atau AVE.
+
+Nilai AVE sebesar 0,50 atau lebih menunjukkan bahwa konstruk mampu menjelaskan setidaknya 50 persen varians indikator-indikatornya.
+
+Keempat, Discriminant Validity.
+
+Pengujian ini bertujuan memastikan bahwa suatu konstruk benar-benar berbeda dari konstruk lainnya.
+
+Pendekatan yang direkomendasikan adalah Heterotrait-Monotrait Ratio atau HTMT. Batasnya 0,90 untuk konstruk yang konsepnya mirip, dan 0,85 untuk konstruk yang konsepnya jelas berbeda.
+
+Setelah seluruh kriteria Outer Model dievaluasi, barulah kita melanjutkan ke tahap berikutnya.
+
+Namun, perlu diingat bahwa kriteria evaluasi tersebut tidak bisa diterapkan begitu saja pada semua jenis konstruk. Konstruk formatif memiliki pendekatan evaluasi yang berbeda dari konstruk reflektif.
+
+Selanjutnya, kita masuk ke Inner Model.
+
+Jika Outer Model berfokus pada kualitas pengukuran, Inner Model berfokus pada hubungan antarvariabel dalam model struktural penelitian.
+
+Ada beberapa hal yang perlu dievaluasi.
+
+Pertama, Collinearity Statistics atau VIF.
+
+Pengujian ini digunakan untuk melihat apakah terdapat masalah kolinearitas antarvariabel prediktor. Nilai VIF sebaiknya di bawah 5, dan idealnya di bawah 3.
+
+Kedua, Coefficient of Determination atau R-Square.
+
+Nilai R-Square menunjukkan seberapa besar varians konstruk endogen dapat dijelaskan oleh konstruk-konstruk yang memprediksinya.
+
+Semakin besar nilainya, semakin besar proporsi varians yang dapat dijelaskan oleh model. Namun, interpretasinya tetap harus mempertimbangkan konteks penelitian. R-Square yang terlalu tinggi malah bisa menjadi tanda model overfit.
+
+Ketiga, Effect Size atau F-Square.
+
+Berbeda dengan R-Square, F-Square digunakan untuk melihat kontribusi suatu konstruk prediktor terhadap nilai R-Square konstruk endogen ketika konstruk tersebut dimasukkan atau dikeluarkan dari model. Patokannya 0,02 kecil, 0,15 sedang, dan 0,35 besar.
+
+Keempat, Predictive Power.
+
+Pada tahap ini, kita mengevaluasi kemampuan prediksi model menggunakan PLSpredict. Nilai Q-Square predict harus di atas nol, lalu bandingkan nilai RMSE atau MAE model dengan benchmark regresi linear.
+
+Lalu bagaimana dengan SRMR? Hair dan kawan-kawan justru tidak menyarankan ukuran model fit seperti SRMR untuk PLS-SEM, karena batas 0,08 itu berasal dari CB-SEM. Kalau dosen tetap memintanya, laporkan sebagai informasi tambahan saja, bukan dasar keputusan.
+
+Ingat, setiap ukuran memiliki fungsi yang berbeda. Jangan sampai semua nilai tersebut hanya dicatat tanpa memahami maknanya.
+
+Sampai di sini, mungkin kalian mulai sadar. Setiap tahap punya patokan, punya pengecualian, dan punya sumber yang harus dikutip. Itu yang biasanya membuat BAB 4 lama, bukan karena SmartPLS-nya yang susah.
+
+Karena itu saya menyusun SEM-PLS Playbook. Isinya bukan satu file. Ada Template Interpretasi yang mengikuti urutan evaluasi Hair dan kawan-kawan tahun 2022, dari outer loading sampai moderasi, lengkap dengan decision tree dan template kalimatnya. Ada SEM-PLS Workflow untuk alur kerjanya, contoh BAB 4, outline BAB 4, dan prompt AI untuk membantu menyusun narasi.
+
+Linknya ada di deskripsi. Tapi lanjut dulu, karena bagian berikutnya adalah yang paling sering membuat revisi: pengujian hipotesis.
+
+Setelah evaluasi Outer Model dan Inner Model selesai, kita masuk ke tahap pengujian hipotesis menggunakan Bootstrapping. Di buku Hair, pengujian signifikansi jalur ini sebenarnya langkah kedua dalam evaluasi Inner Model, tepat setelah VIF. Di sini kita bahas terpisah supaya lebih jelas.
+
+Bootstrapping merupakan prosedur resampling yang digunakan untuk memperoleh hasil inferensial, seperti standard error, t-statistic, p-value, dan confidence interval.
+
+Hair dan kawan-kawan merekomendasikan minimal 10.000 subsamples, dan angka ini juga yang menjadi bawaan SmartPLS 4.
+
+Dari hasil Bootstrapping, kita dapat mengevaluasi hubungan antarvariabel melalui beberapa informasi utama.
+
+Pertama, Path Coefficient.
+
+Nilai ini menunjukkan arah dan besarnya hubungan antara konstruk prediktor dengan konstruk yang diprediksi.
+
+Kedua, T-Statistic.
+
+Nilai ini digunakan untuk mengevaluasi signifikansi hubungan berdasarkan pendekatan pengujian yang digunakan.
+
+Ketiga, P-Value.
+
+Nilai ini digunakan untuk menentukan apakah hasil pengujian memenuhi tingkat signifikansi yang telah ditetapkan.
+
+Kita juga perlu memperhatikan Confidence Interval untuk melihat rentang estimasi koefisien. Kalau rentangnya tidak melewati nol, hubungannya signifikan.
+
+Satu hal yang tidak boleh terlewat adalah menentukan apakah hipotesis menggunakan pengujian one-tailed atau two-tailed.
+
+Karena batas pengambilan keputusan harus disesuaikan dengan arah hipotesis dan rancangan pengujian yang digunakan. Pada taraf signifikansi 5 persen, batas t-statistic untuk two-tailed adalah 1,96, sedangkan untuk one-tailed 1,65.
+
+Jadi, jangan asal menggunakan satu batas signifikansi untuk semua penelitian.
+
+Berikutnya, bagaimana jika penelitian menggunakan variabel mediasi atau moderasi?
+
+Untuk mediasi, kita perlu mengevaluasi pengaruh tidak langsung atau indirect effect, yang di SmartPLS dilihat pada Specific Indirect Effects.
+
+Tujuannya adalah mengetahui apakah pengaruh suatu variabel terhadap variabel lainnya terjadi melalui variabel perantara. Jenis mediasinya kemudian ditentukan dengan pendekatan Zhao dan kawan-kawan, bukan lagi Baron dan Kenny.
+
+Sementara itu, moderasi digunakan untuk melihat apakah hubungan antara dua variabel berubah karena adanya variabel moderator.
+
+Pengujiannya dilakukan melalui interaction term dalam model. Hair dan kawan-kawan merekomendasikan two-stage approach untuk sebagian besar kasus.
+
+Hasilnya kemudian dievaluasi berdasarkan koefisien jalur, signifikansi, dan arah hubungan yang terbentuk.
+
+Perlu diingat, pengujian mediasi dan moderasi tidak wajib dilakukan pada semua penelitian. Keduanya hanya diperlukan jika memang sesuai dengan model dan hipotesis penelitian.
+
+Nah, dari seluruh tahapan tadi, ada beberapa kesalahan yang perlu dihindari.
+
+Pertama, langsung melakukan Bootstrapping tanpa mengevaluasi kualitas Outer Model dan Inner Model.
+
+Kedua, menghapus indikator hanya karena nilai Outer Loading berada di bawah 0,70 tanpa mempertimbangkan aspek lainnya.
+
+Ketiga, menganggap nilai R-Square yang tinggi otomatis membuat seluruh model penelitian menjadi baik.
+
+Keempat, menyimpulkan hipotesis diterima atau ditolak hanya berdasarkan satu angka tanpa memahami arah koefisien dan hasil signifikansinya.
+
+Dan kelima, melakukan pengujian mediasi atau moderasi tanpa memastikan bahwa model penelitian memang membutuhkan pengujian tersebut.
+
+Pada akhirnya, memahami SEM-PLS bukan hanya tentang menguasai fitur-fitur di SmartPLS.
+
+Yang jauh lebih penting adalah memahami alur analisisnya, mengetahui tujuan setiap pengujian, memahami kriteria evaluasinya, dan mampu mengambil keputusan berdasarkan hasil yang diperoleh.
+
+Karena analisis yang benar bukan dimulai dari seberapa cepat kita menjalankan software, tetapi dari seberapa tepat kita memahami proses analisisnya.
+
+Itulah panduan SEM-PLS dari nol sampai pengujian hipotesis.
+
+Kalau kalian ingin semua patokan tadi dalam satu paket, lengkap dengan template kalimat dan sumber kutipannya, SEM-PLS Playbook ada di link deskripsi.
+
+Semoga setelah menonton video ini, kalian tidak lagi sekadar mengikuti langkah-langkah di SmartPLS, tetapi benar-benar memahami apa yang sedang dilakukan dalam setiap tahap analisis.
+
+Sampai jumpa di video berikutnya!
