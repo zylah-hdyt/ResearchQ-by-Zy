@@ -86,12 +86,11 @@ Perbaiki ke `lynk.id/resq`, atau daftarkan `researchq`. Di profil Lynk ada juga 
 - Toolkit memakai "kamu"; channel memakai "lo". Video memakai "lo".
 - Judul Bagian G "SHORTCUT RAHASIA" memakai kata yang dihindari channel ("rahasia"). Video tidak memakainya.
 
-## Keputusan konten (v2, setelah masukan: tujuan video = order SEM-PLS Practical Playbook)
+## Keputusan konten (v3, arahan: edukasi dulu, soft selling, tanpa demo, Playbook di menit ke-5)
 
-- **Judul:** "Udah Olah Data SmartPLS tapi BAB 4 Kosong? Mulai dari Sini". Menyasar persis pembeli yang dituju halaman produk ("hanya untuk yang sudah selesai olah data").
-- **Teks thumbnail:** "TINGGAL GANTI ANGKA", dengan sampul Playbook terlihat.
-- **Isi:** demo sistem Playbook di tiap langkah (lihat → cocokkan → pakai kalimat → ganti angka) dengan contoh berjalan KL/KP/KEP/MBU. Lalu isi paket, untuk siapa (jujur: bukan untuk yang belum olah data, dan bukan pengganti pembimbing), dan satu ajakan ke link.
-- **Dihapus dari v1:** segmen "3 hal usang". Segmen itu menyerang isi Playbook sendiri selama Playbook belum diperbarui.
-- **Syarat sebelum tayang:** perbarui angka di Playbook (tabel di script.md) supaya pembeli tidak melihat angka yang berbeda dari video.
-- **Tidak dipakai:** Bagian K, data Outline BAB 4, dan Q² hasil blindfolding dari contoh Playbook.
-- **Klaim "90+ template kalimat"** di halaman produk tidak dipakai di VO sampai dihitung ulang. Hitungan kasar di Playbook dan Workflow, tanpa duplikat, sekitar 60–70.
+- **Judul:** "Cara Interpretasi Output SmartPLS untuk BAB 4 (Hair 2022)", skor 98. Pola tool + tindakan; judul "X Kesalahan…" dihindari karena video "7 Kesalahan PLS-SEM" di channel ini hanya 0,1× median.
+- **Thumbnail:** "ATURAN LAMA" (patokan lama dicoret vs patokan Hair 2022).
+- **Isi:** prasyarat data, lalu 9 kesalahan interpretasi berbasis Template Interpretasi Edisi 2 (Hair et al., 2022), urut dari outer model sampai moderasi.
+- **Playbook:** jembatan di ±5:15 (soft sell, cuplikan halaman statis, bukan demo), dan disebut lagi di penutup.
+- **Syarat sebelum tayang:** Playbook masih memuat patokan lama yang dikoreksi di video. Daftar perubahannya ada di script.md.
+- **Tidak dipakai:** Bagian K, data Outline BAB 4, dan klaim "90+ template" (belum dihitung ulang).
