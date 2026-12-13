@@ -9,7 +9,7 @@ from en_script import EN
 
 P, MODEL, VOICES = sys.argv[1:4]
 VOICE = sys.argv[4] if len(sys.argv) > 4 else 'am_michael'
-DUR = 658.06; SR = 24000; GAP = 0.12; MAXSPEED = 1.22; MAXC = 42
+DUR = 658.06; SR = 24000; GAP = 0.08; BASE = 1.08; MAXSPEED = 1.18; PREROLL = 0.25; MAXC = 42
 
 cues = json.load(open(f'{P}/source/remotion/src/cues.json'))
 sents, cur = [], None
@@ -31,10 +31,10 @@ cursor, report, subs = 0.0, [], []
 for i, (s, item) in enumerate(zip(sents, EN)):
     sub, say = (item, item) if isinstance(item, str) else item
     end = (sents[i + 1]['s'] if i + 1 < len(sents) else DUR - 0.4) - 0.08
-    start = max(s['s'], cursor + GAP)
-    a = synth(say, 1.0); d = len(a) / SR; speed = 1.0
+    start = max(s["s"] - PREROLL if i else 0.0, cursor + GAP)
+    a = synth(say, BASE); d = len(a) / SR; speed = BASE
     if d > end - start:
-        speed = min(MAXSPEED, d / max(end - start, 0.3) * 1.03)
+        speed = min(MAXSPEED, BASE * d / max(end - start, 0.3) * 1.03)
         a = synth(say, speed); d = len(a) / SR
     n0 = int(start * SR); track[n0:n0 + len(a)] += a
     cursor = start + d
