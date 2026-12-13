@@ -113,8 +113,8 @@ tepat di kata "Pertama/Kedua/…" sesuai timestamp per kata, jadi layarnya tidak
 
 ## Subtitle
 
-Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. Maksimal 2 baris dan
-42 karakter per baris. Di-burn-in di MP4 dan juga dikirim sebagai `subtitles_id.srt`.
+Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. Maksimal 2 baris, paling panjang
+52 karakter per baris. Di-burn-in di MP4 dan juga dikirim sebagai `subtitles_id.srt`.
 
 ## Audio
 
@@ -129,3 +129,15 @@ Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. M
   Dirender dari PDF owner, tidak di-commit.
 - Cuplikan Playbook: TI hlm 1, 11, 27; PB hlm 28; WF hlm 1. Dirender dari file owner, tidak di-commit.
 - B-roll: mahasiswa di laptop malam hari (scene 1) dan meja penuh catatan (scene 29).
+
+## Hasil render (QC 13 Des 2026)
+
+| Cek | Hasil |
+| --- | --- |
+| File | `final/SEM-PLS_GUIDE_NotYourLecture.mp4` (162 MB, tidak di-commit) |
+| Video | H.264 High, 1920×1080, 30 fps, yuv420p BT.709, 19.742 frame |
+| Audio | AAC LC 192 kbps, 48 kHz stereo |
+| Durasi | 10:58,07 (video) / 10:58,06 (audio), keduanya mulai di 0 |
+| Loudness | −14,1 LUFS terintegrasi, LRA 2,8 LU, peak −2,1 dBFS |
+| Decode | Bersih, tanpa error |
+| Sambungan chunk | Frame 164,5 / 329,0 / 493,6 detik dicek, tidak ada loncatan |
