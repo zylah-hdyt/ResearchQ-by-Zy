@@ -83,7 +83,7 @@ export const S30: React.FC = () => {
   const dock = lerp(t, w("isinya"), w("isinya") + 0.7, 0, 1);
   const tabIn = springAt(t, w("menyusun") - 0.1, 0.7, 9);
   const files: [string, string, number, string, boolean?][] = [
-    ["Template Interpretasi", "urutan Hair et al. (2022) · decision tree · template kalimat", w("template"), "description"],
+    ["SEM-PLS Playbook", "interpretasi output sesuai Hair et al. (2022) · template kalimat", w("template"), "description"],
     ["SEM-PLS Workflow", "alur kerja dari data sampai hipotesis", w("workflow"), "account_tree"],
     ["Contoh BAB 4", "di dalam SmartPLS Practical Playbook", w("contoh"), "auto_stories"],
     ["Outline BAB 4", "kerangka penulisan hasil", w("outline"), "checklist"],
@@ -91,7 +91,7 @@ export const S30: React.FC = () => {
   ];
   const active = files.reduce((a, f, i) => (t >= f[2] ? i : a), -1);
   const pages: [React.ReactNode, number][] = [
-    [<Img src={staticFile("private/docs/ti_cover.png")} style={{ width: "100%", display: "block" }} />, w("template")],
+    [<Img src={staticFile("private/docs/ti12.png")} style={{ width: "100%", display: "block" }} />, w("template")],
     [<Img src={staticFile("private/docs/ti03.png")} style={{ width: "100%", display: "block" }} />, w("mengikuti")],
     [<Img src={staticFile("private/docs/ti11.png")} style={{ width: "100%", display: "block" }} />, w("outer")],
     [<Img src={staticFile("private/docs/ti32.png")} style={{ width: "100%", display: "block" }} />, w("moderasi")],
@@ -518,7 +518,7 @@ export const S37: React.FC = () => {
       </Panel>
       {t >= tiA && t < tiB + 0.4 && (
         <AbsoluteFill style={{ opacity: win(t, tiA, tiB + 0.4, 0.35), background: "#FFFFFFE6", zIndex: 6 }}>
-          <PageShot src="ti27_tails" at={tiA} width={980} x={470} y={250} tilt={-0.8} label="Template Interpretasi · tabel two-tailed vs one-tailed" />
+          <PageShot src="ti27_tails" at={tiA} width={980} x={470} y={250} tilt={-0.8} label="SEM-PLS Playbook · tabel two-tailed vs one-tailed" />
         </AbsoluteFill>
       )}
     </>

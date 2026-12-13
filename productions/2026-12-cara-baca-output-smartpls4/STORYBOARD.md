@@ -3,6 +3,13 @@
 NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi **10:58** (mengikuti voiceover asli)
 Status: **diproduksi** (atas instruksi owner: owner hanya menyediakan VO dan bahan, sisanya dikerjakan Claude)
 
+## Revisi v3 (13 Des 2026, permintaan owner)
+
+Kata "Template Interpretasi" tidak lagi muncul di visual isi file. Semua cuplikan halaman diberi keterangan
+**SEM-PLS Playbook**: chip di 16 doc peek, daftar file di scene 30, label tabel two-tailed (scene 40), dan footer
+halaman ("Template Interpretasi Output SmartPLS" diganti "SEM-PLS Playbook" saat halaman dirender). Kartu cover
+TI di scene 30 diganti halaman 12 (template kalimat). Subtitle tetap mengikuti ucapan VO.
+
 ## Revisi v2 (13 Des 2026, permintaan owner)
 
 Owner secara eksplisit mengganti arah visual standar untuk video ini:

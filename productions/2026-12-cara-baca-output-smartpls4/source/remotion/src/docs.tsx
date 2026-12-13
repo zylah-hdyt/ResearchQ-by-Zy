@@ -4,7 +4,8 @@ import { P, Icon, fontFamily } from "./theme";
 import { useT, springAt, clamp } from "./lib";
 
 // Short "it's in the file" moments: the scene dims and a page from the owner's
-// Template Interpretasi (TI) or SEM-PLS Playbook (PB) slides in with its section label.
+// SEM-PLS Playbook toolkit slides in with its section label. Owner rule: every TI/PB page is
+// labelled "SEM-PLS Playbook"; the words "Template Interpretasi" never appear on screen.
 // [start (s), page image, source, section label, entry side]
 type Doc = [number, string, "TI" | "PB" | "WF", string, "right" | "left" | "bottom"];
 export const DOCS: Doc[] = [
@@ -26,7 +27,7 @@ export const DOCS: Doc[] = [
   [553.4, "ti32", "TI", "Bab 8 · Analisis moderasi", "left"],
 ];
 export const DOC_DUR = 3.2;
-const NAME = { TI: "Template Interpretasi", PB: "SEM-PLS Playbook", WF: "SEM-PLS Workflow" };
+const NAME = { TI: "SEM-PLS Playbook", PB: "SEM-PLS Playbook", WF: "SEM-PLS Workflow" };
 
 export const docDim = (t: number) => {
   for (const [s] of DOCS) {
@@ -48,7 +49,7 @@ const Peek: React.FC<{ d: Doc }> = ({ d: [s, src, kind, label, side] }) => {
   const shine = interpolate(t, [s + 0.35, s + 1.1], [-0.3, 1.3], clamp);
   const labX = side === "right" ? 150 : side === "left" ? 1110 : 0;
   const labO = interpolate(t, [s + 0.3, s + 0.6], [0, 1], clamp) * (1 - out);
-  const isPB = kind === "PB";
+  const isPB = kind !== "WF";
   return (
     <AbsoluteFill style={{ pointerEvents: "none", zIndex: 33, fontFamily }}>
       <div style={{ position: "absolute", left: cardX, top: 150, width: W, transform: `${enter} ${exit} rotate(${tilt}deg)`, opacity: Math.min(1, inP * 1.6) * (1 - out) }}>
