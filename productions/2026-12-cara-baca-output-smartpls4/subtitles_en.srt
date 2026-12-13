@@ -1,0 +1,1076 @@
+1
+00:00:00,080 --> 00:00:02,121
+SEM-PLS analysis is more
+
+2
+00:00:02,141 --> 00:00:04,090
+than opening SmartPLS.
+
+3
+00:00:04,110 --> 00:00:05,166
+Loading your data,
+
+4
+00:00:05,186 --> 00:00:06,730
+then clicking Calculate.
+
+5
+00:00:06,750 --> 00:00:08,670
+There are stages to understand.
+
+6
+00:00:08,690 --> 00:00:10,430
+There are tests to run in order.
+
+7
+00:00:11,670 --> 00:00:13,519
+And most importantly, every test
+
+8
+00:00:13,539 --> 00:00:15,550
+result has a different purpose.
+
+9
+00:00:15,770 --> 00:00:17,430
+Because a common mistake is
+
+10
+00:00:17,450 --> 00:00:19,172
+running tests without really
+
+11
+00:00:19,192 --> 00:00:21,570
+understanding what is being tested.
+
+12
+00:00:22,390 --> 00:00:25,023
+In this video, we'll walk through
+
+13
+00:00:25,043 --> 00:00:27,114
+the SEM-PLS analysis flow,
+
+14
+00:00:27,134 --> 00:00:30,089
+from the start to hypothesis testing,
+
+15
+00:00:30,109 --> 00:00:32,560
+based on Hair et al. (2022).
+
+16
+00:00:32,690 --> 00:00:34,461
+So it's not just knowing how to
+
+17
+00:00:34,481 --> 00:00:36,369
+run it, but understanding what to
+
+18
+00:00:36,389 --> 00:00:38,380
+do and how to read the results.
+
+19
+00:00:39,450 --> 00:00:41,746
+Before the tests, let's look at the
+
+20
+00:00:41,766 --> 00:00:44,150
+SEM-PLS analysis flow as a whole.
+
+21
+00:00:44,210 --> 00:00:46,978
+In general, it starts with preparing your
+
+22
+00:00:46,998 --> 00:00:49,767
+data and research model, then running the
+
+23
+00:00:49,787 --> 00:00:52,623
+PLS Algorithm, evaluating the Outer Model,
+
+24
+00:00:52,643 --> 00:00:55,276
+evaluating the Inner Model, and finally
+
+25
+00:00:55,296 --> 00:00:57,740
+Bootstrapping to test hypotheses.
+
+26
+00:00:58,550 --> 00:01:00,911
+Mediation or moderation, if any,
+
+27
+00:01:00,931 --> 00:01:03,140
+is tested at its own stage.
+
+28
+00:01:04,210 --> 00:01:06,380
+So every stage has its own role.
+
+29
+00:01:06,970 --> 00:01:09,128
+Don't jump to hypotheses before the
+
+30
+00:01:09,148 --> 00:01:11,650
+measurement model meets the criteria.
+
+31
+00:01:12,850 --> 00:01:13,921
+First, prepare your
+
+32
+00:01:13,941 --> 00:01:15,520
+data and research model.
+
+33
+00:01:16,050 --> 00:01:18,353
+Make sure the data is clean, there are
+
+34
+00:01:18,373 --> 00:01:20,553
+no input errors, and every indicator
+
+35
+00:01:20,573 --> 00:01:22,650
+matches your research instrument.
+
+36
+00:01:22,670 --> 00:01:24,085
+Then define the research
+
+37
+00:01:24,105 --> 00:01:25,560
+model you'll analyze.
+
+38
+00:01:26,030 --> 00:01:27,729
+Only direct effects between
+
+39
+00:01:27,749 --> 00:01:30,110
+independent and dependent variables?
+
+40
+00:01:30,130 --> 00:01:32,090
+Is there a mediating variable?
+
+41
+00:01:32,250 --> 00:01:34,060
+Or a moderating variable?
+
+42
+00:01:34,910 --> 00:01:36,571
+The shape of the model matters,
+
+43
+00:01:36,591 --> 00:01:38,910
+because it decides which tests you need.
+
+44
+00:01:38,930 --> 00:01:40,876
+Next, we go into SmartPLS
+
+45
+00:01:40,896 --> 00:01:43,140
+and run the PLS Algorithm.
+
+46
+00:01:43,750 --> 00:01:45,932
+It gives the initial estimates used to
+
+47
+00:01:45,952 --> 00:01:48,470
+judge measurement quality and the paths.
+
+48
+00:01:50,930 --> 00:01:53,124
+For the settings, just use the path
+
+49
+00:01:53,144 --> 00:01:55,590
+weighting scheme, and leave the maximum
+
+50
+00:01:55,610 --> 00:01:58,150
+iterations at the SmartPLS 4 default.
+
+51
+00:01:58,330 --> 00:01:59,645
+The first test to look
+
+52
+00:01:59,665 --> 00:02:01,200
+at is the Outer Model.
+
+53
+00:02:01,870 --> 00:02:04,003
+The Outer Model evaluates whether
+
+54
+00:02:04,023 --> 00:02:06,222
+your indicators adequately measure
+
+55
+00:02:06,242 --> 00:02:08,660
+the construct, or latent variable.
+
+56
+00:02:08,930 --> 00:02:10,333
+For reflective constructs,
+
+57
+00:02:10,353 --> 00:02:12,360
+there are a few aspects to check.
+
+58
+00:02:12,630 --> 00:02:14,397
+First, indicator reliability,
+
+59
+00:02:14,417 --> 00:02:16,280
+through the outer loadings.
+
+60
+00:02:16,610 --> 00:02:17,956
+Outer loading shows how
+
+61
+00:02:17,976 --> 00:02:19,678
+strongly an indicator relates
+
+62
+00:02:19,698 --> 00:02:21,490
+to the construct it measures.
+
+63
+00:02:21,510 --> 00:02:23,665
+The recommended threshold is 0.708,
+
+64
+00:02:23,685 --> 00:02:25,750
+because 0.708 squared is 0.50.
+
+65
+00:02:28,270 --> 00:02:30,820
+In practice, 0.70 is close enough.
+
+66
+00:02:31,390 --> 00:02:33,215
+But don't delete an indicator
+
+67
+00:02:33,235 --> 00:02:35,090
+just for being below 0.70.
+
+68
+00:02:35,770 --> 00:02:38,657
+Loadings of 0.40 to 0.70 are removed
+
+69
+00:02:38,677 --> 00:02:41,080
+only if that lifts reliability
+
+70
+00:02:41,100 --> 00:02:43,400
+or AVE past the threshold.
+
+71
+00:02:45,390 --> 00:02:47,800
+Also weigh content validity and theory.
+
+72
+00:02:49,490 --> 00:02:52,010
+Below 0.40 is what should be removed.
+
+73
+00:02:53,210 --> 00:02:55,190
+Second, internal consistency.
+
+74
+00:02:55,790 --> 00:02:57,704
+This checks how consistently the
+
+75
+00:02:57,724 --> 00:03:00,150
+indicators measure the same construct.
+
+76
+00:03:00,170 --> 00:03:02,782
+Common measures are Cronbach's alpha,
+
+77
+00:03:02,802 --> 00:03:05,350
+rho_A, and Composite Reliability.
+
+78
+00:03:05,730 --> 00:03:08,304
+Cronbach's alpha tends to be too low,
+
+79
+00:03:08,324 --> 00:03:10,477
+Composite Reliability too high,
+
+80
+00:03:10,497 --> 00:03:12,520
+and rho_A sits in between.
+
+81
+00:03:13,210 --> 00:03:15,770
+0.70 to 0.90 is satisfactory.
+
+82
+00:03:16,470 --> 00:03:18,291
+For exploratory research,
+
+83
+00:03:18,311 --> 00:03:20,500
+0.60 to 0.70 is acceptable.
+
+84
+00:03:20,870 --> 00:03:23,397
+But above 0.95 is not desirable,
+
+85
+00:03:23,417 --> 00:03:26,880
+because the items are likely too similar.
+
+86
+00:03:27,090 --> 00:03:28,830
+Third, convergent validity.
+
+87
+00:03:28,850 --> 00:03:30,949
+This is usually assessed through the
+
+88
+00:03:30,969 --> 00:03:33,230
+Average Variance Extracted, or AVE.
+
+89
+00:03:33,990 --> 00:03:35,927
+An AVE of 0.50 or more means
+
+90
+00:03:35,947 --> 00:03:38,094
+the construct explains at least
+
+91
+00:03:38,114 --> 00:03:40,550
+50% of its indicators' variance.
+
+92
+00:03:41,390 --> 00:03:43,270
+Fourth, discriminant validity.
+
+93
+00:03:43,350 --> 00:03:45,338
+This makes sure a construct is truly
+
+94
+00:03:45,358 --> 00:03:47,510
+distinct from the other constructs.
+
+95
+00:03:48,910 --> 00:03:50,684
+The recommended approach
+
+96
+00:03:50,704 --> 00:03:52,250
+is the HTMT ratio.
+
+97
+00:03:53,730 --> 00:03:55,518
+The threshold is 0.90 for
+
+98
+00:03:55,538 --> 00:03:57,398
+similar concepts, and 0.85
+
+99
+00:03:57,418 --> 00:03:59,570
+for clearly different ones.
+
+100
+00:04:02,090 --> 00:04:03,247
+Once the Outer Model
+
+101
+00:04:03,267 --> 00:04:04,820
+checks out, we move on.
+
+102
+00:04:06,870 --> 00:04:08,875
+But keep in mind, these criteria
+
+103
+00:04:08,895 --> 00:04:10,521
+can't simply be applied to
+
+104
+00:04:10,541 --> 00:04:12,260
+every type of construct.
+
+105
+00:04:13,710 --> 00:04:15,766
+Formative constructs are evaluated
+
+106
+00:04:15,786 --> 00:04:18,000
+differently from reflective ones.
+
+107
+00:04:18,110 --> 00:04:20,000
+Next, we move to the Inner Model.
+
+108
+00:04:21,790 --> 00:04:23,438
+While the Outer Model focuses
+
+109
+00:04:23,458 --> 00:04:24,760
+on measurement quality,
+
+110
+00:04:24,780 --> 00:04:26,485
+the Inner Model focuses on the
+
+111
+00:04:26,505 --> 00:04:28,890
+relationships in the structural model.
+
+112
+00:04:29,470 --> 00:04:31,430
+There are a few things to evaluate.
+
+113
+00:04:32,070 --> 00:04:35,100
+First, collinearity statistics, or VIF.
+
+114
+00:04:35,610 --> 00:04:37,655
+This checks for collinearity problems
+
+115
+00:04:37,675 --> 00:04:39,550
+among the predictor variables.
+
+116
+00:04:41,030 --> 00:04:42,833
+VIF should be below 5,
+
+117
+00:04:42,853 --> 00:04:44,710
+and ideally below 3.
+
+118
+00:04:45,110 --> 00:04:45,783
+Second, R², the coefficient
+
+119
+00:04:45,803 --> 00:04:46,603
+of determination.
+
+120
+00:04:48,110 --> 00:04:49,664
+R² shows how much of an
+
+121
+00:04:49,684 --> 00:04:51,786
+endogenous construct's variance
+
+122
+00:04:51,806 --> 00:04:53,580
+its predictors explain.
+
+123
+00:04:54,670 --> 00:04:56,455
+The higher the value, the more
+
+124
+00:04:56,475 --> 00:04:58,360
+variance the model explains.
+
+125
+00:04:59,270 --> 00:05:01,185
+But its interpretation still has
+
+126
+00:05:01,205 --> 00:05:03,400
+to consider the research context.
+
+127
+00:05:03,450 --> 00:05:06,320
+A very high R² may signal overfitting.
+
+128
+00:05:07,190 --> 00:05:09,310
+Third, effect size, or f².
+
+129
+00:05:09,830 --> 00:05:13,073
+Unlike R², f² shows how much one predictor
+
+130
+00:05:13,093 --> 00:05:15,636
+adds to an endogenous construct's
+
+131
+00:05:15,656 --> 00:05:18,420
+R² when it's included or dropped.
+
+132
+00:05:20,250 --> 00:05:22,755
+As a guide: 0.02 small,
+
+133
+00:05:22,775 --> 00:05:25,610
+0.15 medium, 0.35 large.
+
+134
+00:05:26,370 --> 00:05:27,870
+Fourth, predictive power.
+
+135
+00:05:27,890 --> 00:05:29,918
+Here, we evaluate the model's
+
+136
+00:05:29,938 --> 00:05:32,680
+predictive ability using PLSpredict.
+
+137
+00:05:33,090 --> 00:05:35,380
+Q²predict must be above zero.
+
+138
+00:05:35,400 --> 00:05:37,949
+Then compare the model's RMSE or MAE
+
+139
+00:05:37,969 --> 00:05:40,710
+with the linear regression benchmark.
+
+140
+00:05:40,730 --> 00:05:42,600
+So what about SRMR?
+
+141
+00:05:43,110 --> 00:05:45,430
+Hair et al. don't recommend fit
+
+142
+00:05:45,450 --> 00:05:47,850
+measures like SRMR for PLS-SEM.
+
+143
+00:05:47,870 --> 00:05:51,170
+Its 0.08 cutoff comes from CB-SEM.
+
+144
+00:05:51,190 --> 00:05:53,727
+If your supervisor asks for it, report
+
+145
+00:05:53,747 --> 00:05:56,370
+it as extra info, not for decisions.
+
+146
+00:05:56,570 --> 00:05:57,716
+Remember, every measure
+
+147
+00:05:57,736 --> 00:05:59,000
+has a different role.
+
+148
+00:05:59,670 --> 00:06:01,207
+Don't just record the values
+
+149
+00:06:01,227 --> 00:06:03,150
+without knowing what they mean.
+
+150
+00:06:03,550 --> 00:06:05,910
+By now, you might be starting to notice.
+
+151
+00:06:05,970 --> 00:06:08,367
+Every stage has a threshold, exceptions,
+
+152
+00:06:08,387 --> 00:06:10,400
+and a source you need to cite.
+
+153
+00:06:10,850 --> 00:06:13,270
+That's what usually makes Chapter
+
+154
+00:06:13,290 --> 00:06:15,560
+4 slow, not SmartPLS itself.
+
+155
+00:06:15,630 --> 00:06:17,980
+So I built the SEM-PLS Playbook.
+
+156
+00:06:18,050 --> 00:06:19,590
+It's not just one file.
+
+157
+00:06:19,610 --> 00:06:21,517
+There's an interpretation guide
+
+158
+00:06:21,537 --> 00:06:23,383
+in Hair et al.'s (2022) order,
+
+159
+00:06:23,403 --> 00:06:25,745
+from outer loading to moderation, with
+
+160
+00:06:25,765 --> 00:06:28,390
+a decision tree and sentence templates.
+
+161
+00:06:30,450 --> 00:06:32,335
+There's a SEM-PLS Workflow,
+
+162
+00:06:32,355 --> 00:06:34,522
+a sample Chapter 4, an outline,
+
+163
+00:06:34,542 --> 00:06:37,070
+and AI prompts for the narrative.
+
+164
+00:06:38,470 --> 00:06:39,830
+Link's in the description.
+
+165
+00:06:39,850 --> 00:06:40,960
+Let's keep going.
+
+166
+00:06:40,980 --> 00:06:43,460
+The next part causes the most revisions.
+
+167
+00:06:44,330 --> 00:06:45,770
+Hypothesis testing.
+
+168
+00:06:46,290 --> 00:06:48,372
+With the Outer and Inner Model done,
+
+169
+00:06:48,392 --> 00:06:50,810
+we test hypotheses with Bootstrapping.
+
+170
+00:06:52,570 --> 00:06:55,202
+In Hair's book, path significance is step
+
+171
+00:06:55,222 --> 00:06:58,010
+two of the Inner Model, right after VIF.
+
+172
+00:06:59,870 --> 00:07:01,194
+Here we cover it separately
+
+173
+00:07:01,214 --> 00:07:02,460
+to keep things clear.
+
+174
+00:07:02,630 --> 00:07:05,224
+Bootstrapping is a resampling procedure
+
+175
+00:07:05,244 --> 00:07:07,369
+used to get inferential results,
+
+176
+00:07:07,389 --> 00:07:09,714
+like standard errors, t-statistics,
+
+177
+00:07:09,734 --> 00:07:12,280
+p-values, and confidence intervals.
+
+178
+00:07:12,990 --> 00:07:15,285
+Hair et al. recommend at least
+
+179
+00:07:15,305 --> 00:07:17,369
+10,000 subsamples, which is
+
+180
+00:07:17,389 --> 00:07:19,750
+also the SmartPLS 4 default.
+
+181
+00:07:20,830 --> 00:07:22,590
+From the Bootstrapping results,
+
+182
+00:07:22,610 --> 00:07:24,943
+we can evaluate the relationships between
+
+183
+00:07:24,963 --> 00:07:27,230
+variables through a few key outputs.
+
+184
+00:07:28,010 --> 00:07:29,710
+First, the path coefficient.
+
+185
+00:07:30,230 --> 00:07:32,315
+It shows the direction and strength of
+
+186
+00:07:32,335 --> 00:07:34,308
+the relationship between a predictor
+
+187
+00:07:34,328 --> 00:07:36,150
+and the construct it predicts.
+
+188
+00:07:36,170 --> 00:07:37,790
+Second, the t-statistic.
+
+189
+00:07:38,590 --> 00:07:40,073
+It's used to evaluate the
+
+190
+00:07:40,093 --> 00:07:41,936
+significance of a relationship,
+
+191
+00:07:41,956 --> 00:07:44,260
+based on the testing approach used.
+
+192
+00:07:45,030 --> 00:07:46,440
+Third, the p-value.
+
+193
+00:07:46,890 --> 00:07:49,099
+It's used to decide whether the result
+
+194
+00:07:49,119 --> 00:07:51,430
+meets the chosen significance level.
+
+195
+00:07:52,970 --> 00:07:54,322
+We should also check the
+
+196
+00:07:54,342 --> 00:07:56,037
+confidence interval to see the
+
+197
+00:07:56,057 --> 00:07:58,200
+range of the coefficient estimate.
+
+198
+00:07:58,590 --> 00:08:01,040
+If it excludes zero, it's significant.
+
+199
+00:08:01,610 --> 00:08:03,976
+One thing you can't skip is deciding
+
+200
+00:08:03,996 --> 00:08:05,899
+whether the hypothesis uses a
+
+201
+00:08:05,919 --> 00:08:08,240
+one-tailed or a two-tailed test.
+
+202
+00:08:08,990 --> 00:08:10,802
+Because the decision threshold
+
+203
+00:08:10,822 --> 00:08:12,817
+has to match the direction of the
+
+204
+00:08:12,837 --> 00:08:14,930
+hypothesis and the test design.
+
+205
+00:08:15,190 --> 00:08:18,909
+At 5% significance, the t threshold is
+
+206
+00:08:18,929 --> 00:08:22,770
+1.96 two-tailed, and 1.65 one-tailed.
+
+207
+00:08:23,470 --> 00:08:25,331
+So don't just use one significance
+
+208
+00:08:25,351 --> 00:08:26,990
+threshold for every study.
+
+209
+00:08:28,870 --> 00:08:31,015
+Next, what if your study uses a
+
+210
+00:08:31,035 --> 00:08:33,540
+mediating or moderating variable?
+
+211
+00:08:33,610 --> 00:08:35,247
+For mediation, we need to
+
+212
+00:08:35,267 --> 00:08:37,390
+evaluate the indirect effect.
+
+213
+00:08:38,690 --> 00:08:40,459
+In SmartPLS, you'll find it
+
+214
+00:08:40,479 --> 00:08:42,730
+under Specific Indirect Effects.
+
+215
+00:08:42,750 --> 00:08:44,585
+The goal is to see whether one
+
+216
+00:08:44,605 --> 00:08:46,749
+variable's effect on another passes
+
+217
+00:08:46,769 --> 00:08:49,010
+through an intermediary variable.
+
+218
+00:08:50,050 --> 00:08:52,179
+The mediation type follows Zhao
+
+219
+00:08:52,199 --> 00:08:54,340
+et al., not Baron and Kenny.
+
+220
+00:08:55,110 --> 00:08:57,437
+Moderation, on the other hand, checks
+
+221
+00:08:57,457 --> 00:08:59,720
+whether the relationship between two
+
+222
+00:08:59,740 --> 00:09:02,540
+variables changes because of a moderator.
+
+223
+00:09:02,970 --> 00:09:04,126
+It's tested through an
+
+224
+00:09:04,146 --> 00:09:05,950
+interaction term in the model.
+
+225
+00:09:06,850 --> 00:09:08,495
+Hair et al. recommend the
+
+226
+00:09:08,515 --> 00:09:10,980
+two-stage approach for most cases.
+
+227
+00:09:11,510 --> 00:09:13,287
+Then judge the path coefficient,
+
+228
+00:09:13,307 --> 00:09:15,080
+significance, and direction.
+
+229
+00:09:17,590 --> 00:09:20,215
+Keep in mind, mediation and moderation
+
+230
+00:09:20,235 --> 00:09:23,080
+tests are not required in every study.
+
+231
+00:09:23,170 --> 00:09:25,076
+They're only needed if they fit
+
+232
+00:09:25,096 --> 00:09:27,470
+your research model and hypotheses.
+
+233
+00:09:28,210 --> 00:09:29,925
+Now, across all these stages,
+
+234
+00:09:29,945 --> 00:09:32,180
+there are a few mistakes to avoid.
+
+235
+00:09:32,830 --> 00:09:34,320
+First, jumping straight to
+
+236
+00:09:34,340 --> 00:09:36,180
+Bootstrapping without evaluating
+
+237
+00:09:36,200 --> 00:09:37,910
+the Outer and Inner Model.
+
+238
+00:09:38,570 --> 00:09:40,812
+Second, deleting indicators just
+
+239
+00:09:40,832 --> 00:09:43,074
+because loadings are below 0.70,
+
+240
+00:09:43,094 --> 00:09:44,920
+ignoring other aspects.
+
+241
+00:09:46,690 --> 00:09:49,332
+Third, assuming a high R² automatically
+
+242
+00:09:49,352 --> 00:09:52,010
+makes the whole research model good.
+
+243
+00:09:52,810 --> 00:09:54,846
+Fourth, accepting or rejecting a
+
+244
+00:09:54,866 --> 00:09:57,416
+hypothesis from one number, ignoring the
+
+245
+00:09:57,436 --> 00:10:00,270
+coefficient's direction and significance.
+
+246
+00:10:01,370 --> 00:10:03,299
+And fifth, running mediation or
+
+247
+00:10:03,319 --> 00:10:05,247
+moderation tests without making
+
+248
+00:10:05,267 --> 00:10:07,730
+sure your model actually needs them.
+
+249
+00:10:09,070 --> 00:10:11,556
+In the end, SEM-PLS isn't about
+
+250
+00:10:11,576 --> 00:10:14,040
+mastering SmartPLS features.
+
+251
+00:10:14,450 --> 00:10:16,686
+What matters is understanding the
+
+252
+00:10:16,706 --> 00:10:18,805
+flow, the purpose of each test,
+
+253
+00:10:18,825 --> 00:10:20,446
+the evaluation criteria,
+
+254
+00:10:20,466 --> 00:10:22,990
+and deciding based on the results.
+
+255
+00:10:25,690 --> 00:10:27,646
+Because a sound analysis doesn't
+
+256
+00:10:27,666 --> 00:10:29,560
+start with how fast you run the
+
+257
+00:10:29,580 --> 00:10:31,474
+software, but with how well you
+
+258
+00:10:31,494 --> 00:10:33,670
+understand the analysis process.
+
+259
+00:10:34,250 --> 00:10:36,017
+That's SEM-PLS, from zero
+
+260
+00:10:36,037 --> 00:10:37,710
+to hypothesis testing.
+
+261
+00:10:37,730 --> 00:10:39,629
+Want all these thresholds in
+
+262
+00:10:39,649 --> 00:10:41,410
+one package, with sentence
+
+263
+00:10:41,430 --> 00:10:43,535
+templates and citation sources?
+
+264
+00:10:43,555 --> 00:10:46,290
+The SEM-PLS Playbook is linked below.
+
+265
+00:10:46,330 --> 00:10:48,574
+I hope that after this video, you're
+
+266
+00:10:48,594 --> 00:10:50,900
+not just following steps in SmartPLS,
+
+267
+00:10:50,920 --> 00:10:53,164
+but really understanding what you're
+
+268
+00:10:53,184 --> 00:10:55,710
+doing at every stage of the analysis.
+
+269
+00:10:56,030 --> 00:10:57,630
+See you in the next video.
+

@@ -1,6 +1,6 @@
 # English dub: Kokoro TTS per VO sentence, placed on the Indonesian VO timeline so the visuals stay in sync.
 # usage: build_dub.py <production dir> <kokoro.onnx> <voices.bin> [voice]
-# Writes final/audio/vo_en.wav (48 kHz mono, full video length), subtitles_en.srt and final/audio/dub_report.json.
+# Writes final/audio/vo_en_24k.wav (full video length) and final/audio/dub_report.json.
 import sys, os, json, re
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -47,32 +47,6 @@ track = track[:int(DUR * SR)]
 sf.write(f'{P}/final/audio/vo_en_24k.wav', track, SR)
 json.dump(report, open(f'{P}/final/audio/dub_report.json', 'w'), indent=0)
 
-# one-line subtitles, split at punctuation when possible, timed by character share
-def pieces(text):
-    words, out, line = text.split(), [], ''
-    for w in words:
-        if line and len(line) + 1 + len(w) > MAXC: out.append(line); line = w
-        else: line = (line + ' ' + w).strip()
-    out.append(line)
-    # rebalance: prefer breaking after a comma near the middle of a two-piece split
-    if len(out) == 2 and ', ' in text:
-        cands = [m.end() for m in re.finditer(r', ', text) if len(text[:m.end()].strip()) <= MAXC and len(text[m.end():]) <= MAXC]
-        if cands:
-            c = min(cands, key=lambda x: abs(x - len(text) / 2)); out = [text[:c].strip(), text[c:].strip()]
-    return out
-def ts(x):
-    ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
-    return f'{h:02}:{m:02}:{s:02},{ms:03}'
-cues_en = []
-for st, en, text in subs:
-    ps = pieces(text); tot = sum(len(p) for p in ps); t = st
-    for p in ps:
-        e = t + (en - st) * len(p) / tot; cues_en.append([t, e, p]); t = e
-for j in range(len(cues_en)):  # hold each cue a little longer when there is room
-    nxt = cues_en[j + 1][0] if j + 1 < len(cues_en) else DUR
-    cues_en[j][1] = min(max(cues_en[j][1] + 0.2, cues_en[j][0] + 0.8), nxt - 0.02)
-with open(f'{P}/subtitles_en.srt', 'w') as f:
-    for j, (a, b, t) in enumerate(cues_en, 1): f.write(f'{j}\n{ts(a)} --> {ts(b)}\n{t}\n\n')
-print('cues', len(cues_en), 'max chars', max(len(c[2]) for c in cues_en),
-      'max drift', max(r['drift'] for r in report), 'overflows', sum(r['over'] > 0 for r in report),
+# subtitles: source/scripts/build_srt_en.py reads dub_report.json
+print('max drift', max(r['drift'] for r in report), 'overflows', sum(r['over'] > 0 for r in report),
       'speed>1.15', sum(r['speed'] > 1.15 for r in report))

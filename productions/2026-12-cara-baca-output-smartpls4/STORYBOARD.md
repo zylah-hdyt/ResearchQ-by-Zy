@@ -3,6 +3,21 @@
 NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi **10:58** (mengikuti voiceover asli)
 Status: **diproduksi** (atas instruksi owner: owner hanya menyediakan VO dan bahan, sisanya dikerjakan Claude)
 
+## Dub dan subtitle English (13 Des 2026)
+
+- **Naskah**: `source/scripts/en_script.py`, 128 kalimat, satu per kalimat VO Indonesia, dipadatkan supaya muat di slot
+  waktunya. Nama file "Template Interpretasi" diganti "interpretation guide". BAB 4 = Chapter 4.
+- **Suara**: Kokoro-82M (open-source, Apache 2.0), voice `am_michael` (pria, VO asli median ±130 Hz), kecepatan dasar 1,08×,
+  maksimal 1,18× (hanya 2 kalimat di atas 1,15×). Angka dibaca gaya statistik ("point seven oh eight").
+- **Sinkron**: tiap kalimat mulai di waktu kalimat Indonesia-nya (paling cepat 0,25 detik lebih awal), selisih maksimal
+  0,1 detik, jadi visual dan doc peek tetap pas.
+- **Mix**: VO English + musik + SFX yang sama dengan versi Indonesia, −14,1 LUFS, peak −1,3 dBFS, 10:58,06, AAC 48 kHz stereo
+  (`final/SEM-PLS_GUIDE_EN_dub.m4a`, untuk "Add audio track" di YouTube Studio).
+- **Subtitle**: `subtitles_en.srt`, 269 cue, satu baris, maksimal 42 karakter, mengikuti waktu dub.
+- **QC**: transkrip Whisper large-v3-turbo dari VO English cocok 92,8% kata dengan naskah; selisihnya hanya
+  penulisan angka/singkatan dan homofon (Hair/hare). Decode bersih.
+- Catatan: subtitle Indonesia dan teks layar tetap ter-burn di video.
+
 ## Revisi v3 (13 Des 2026, permintaan owner)
 
 Kata "Template Interpretasi" tidak lagi muncul di visual isi file. Semua cuplikan halaman diberi keterangan
