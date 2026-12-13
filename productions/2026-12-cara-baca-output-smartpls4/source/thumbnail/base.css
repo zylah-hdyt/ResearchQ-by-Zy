@@ -8,3 +8,14 @@ body { background:var(--bg); color:var(--ink); font-family:"Inter Display","Inte
 .hl::before { content:""; position:absolute; left:-12px; right:-12px; top:16%; bottom:6%; background:var(--yellow); z-index:-1; border-radius:6px; transform:skewX(-6deg); }
 .eyebrow { font-size:24px; font-weight:700; letter-spacing:6px; text-transform:uppercase; color:var(--gray); display:flex; align-items:center; gap:14px; }
 .eyebrow::before { content:""; width:12px; height:12px; border-radius:50%; background:var(--blue); }
+
+.win { position:absolute; width:700px; height:470px; border-radius:22px; background:#FFFFFF; overflow:hidden;
+  box-shadow: 0 2px 0 #ffffff inset, 0 60px 120px -30px rgba(15,23,42,.35), 0 18px 40px -12px rgba(15,23,42,.18), 0 0 0 1px rgba(15,23,42,.06); }
+.win .bar { height:46px; display:flex; align-items:center; gap:9px; padding:0 18px; background:#F3F4F7; border-bottom:1px solid #E5E7EB; }
+.win .bar i { width:13px; height:13px; border-radius:50%; display:block; }
+.win .bar span { margin-left:14px; font:600 16px Inter; color:#6B7280; }
+.win .cv { position:absolute; inset:46px 0 0 0; padding:18px 24px; background-image: radial-gradient(#E3E7EE 1.2px, transparent 1.2px); background-size: 22px 22px; }
+.win.dark { background:#16181D; box-shadow: 0 60px 140px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+.win.dark .bar { background:#1E2128; border-color:#2A2E37; } .win.dark .bar span { color:#8B93A1; }
+.win.dark .cv { background-image: radial-gradient(#262A33 1.2px, transparent 1.2px); }
+.tag { display:inline-block; background:var(--yellow); color:#111827; padding:2px 22px 6px; border-radius:10px; }
