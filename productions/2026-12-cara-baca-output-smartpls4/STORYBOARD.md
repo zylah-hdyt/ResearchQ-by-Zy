@@ -1,0 +1,136 @@
+# Storyboard — SEM-PLS GUIDE: From Zero to Proper Analysis!
+
+NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi **10:58** (mengikuti voiceover asli)
+Status: **menunggu persetujuan** pemilik channel
+
+## Ringkasan analisis audio
+
+| Item | Hasil |
+| --- | --- |
+| File | `SEM-PLS Guide.wav` (dari Google Drive owner, 13 Des 2026) |
+| Durasi | 658,5 detik (10:58) |
+| Format | WAV PCM 16-bit, mono, 48 kHz |
+| Loudness | −16,7 LUFS terintegrasi, LRA 2,8 LU |
+| True peak | −1,0 dBTP. Aman; tinggal dinaikkan ke −14 LUFS dengan limiter −1 dBTP |
+| Tempo | 1.432 kata dalam 10:58, sekitar 130 kata/menit |
+| Jeda panjang | Hanya 1 jeda di atas 1,2 detik (1:57, sebelum "Outer Model"); jeda ±0,9 detik di tiap pergantian bagian |
+| Transkrip | 127 segmen dengan timestamp per kata (`transcript.txt`) |
+
+## Cek VO terhadap naskah final
+
+Semua kalimat di `naskah_vo_manus.txt` terucap lengkap dan berurutan. Revisi Hair 2022 juga terucap semua
+(SRMR, 10.000 subsamples, Predictive Power, 0,708, HTMT 0,85/0,90, Zhao, two-stage).
+
+**Perlu tindakan:**
+
+1. **3:00–3:06 — VO mengucapkan "Rho Underscore A".** Dua kali transkripsi memberi hasil yang sama
+   dengan keyakinan 0,8–0,85, jadi ini memang terucap, bukan salah dengar. Di kalimat sesudahnya (3:06),
+   suaranya sudah benar ("Rho A").
+   - **Saran:** generate ulang di Manus, dengan suara yang sama, satu kalimat ini saja:
+     "Beberapa ukuran yang umum digunakan adalah Cronbach's Alpha, rho A, dan Composite Reliability."
+     Tulis "rho A" tanpa garis bawah. Gw sambung ke VO utama di jeda sebelum dan sesudahnya
+     (3:00,4 dan 3:06,0). Kalau durasi kalimat barunya berbeda, scene sesudahnya digeser otomatis
+     mengikuti timestamp per kata.
+2. **"Hair" — tolong dengarkan sendiri.** Transkripsi mendengarnya sebagai "Hair", "Hire", dan "Herr",
+   dengan keyakinan rendah (0,2–0,5). Kalau terdengar seperti "hai-er" atau "hayer", masih wajar.
+   Kalau jelas "Hire", sebaiknya diperbaiki. Lokasinya: 0:30, 5:43, 6:23, 6:53, 7:13, 9:07.
+
+Koreksi transkrip untuk subtitle (salah dengar ASR, bukan salah ucap):
+- PLS algoritm → PLS Algorithm; Smart PLS → SmartPLS; SEM PLS → SEM-PLS
+- variable → variabel; AV → AVE; Cronbox → Cronbach's; Diskriminan → Discriminant
+- Heterothreat Monothreat → Heterotrait-Monotrait; autor model evaluasi → Outer Model dievaluasi
+- FX Size → Effect Size; MAI → MAE; Hire/Herr → Hair; BAP4 → BAB 4; Zao → Zhao; potokan → patokan
+
+## Kode visual
+
+- **UI** = ilustrasi antarmuka SmartPLS 4 (§3 A, E). Digambar ulang dengan gaya channel dan data fiktif,
+  bukan screenshot proyek orang lain.
+- **MG** = motion graphics / diagram (§3 B)
+- **BR** = B-roll sinematik (§3 C). Sumber Pexels/Unsplash; kredit dicatat di `CREDITS_broll.txt`.
+- **KT** = kinetic typography (§3 D)
+- **📖** = potongan Primer Hair et al. (2022): satu kalimat atau satu tabel, di-crop dan disorot, ±3 detik,
+  dengan sitasi di layar. Diagram dari buku digambar ulang, diberi label "diadaptasi dari Hair et al. (2022)".
+- **📘** = cuplikan statis halaman SEM-PLS Playbook (TI = Template Interpretasi, PB = SmartPLS Playbook,
+  WF = SEM-PLS Workflow). Tidak menampilkan PB hlm 24 ("SHORTCUT RAHASIA") atau Bagian K.
+
+## Gaya
+
+- Palet standar: Dark Navy (latar), Charcoal (kartu), Electric Blue (aksen utama), Cyan (sorotan angka/ambang),
+  putih dan abu terang untuk teks. Hijau/kuning/merah hanya untuk zona ambang (lolos / perhatikan / gagal).
+- Struktur 6 bagian bernomor (01 Data & Model … 06 Mediasi & Moderasi). Roadmap 5 kotak muncul di
+  awal, dipakai lagi sebagai penanda bagian, lalu dicentang di penutup.
+- Angka ambang selalu tampil persis seperti diucapkan, dengan koma desimal (0,708; 0,85; 1,96).
+- Semua angka contoh (loading, R², tabel bootstrap) adalah **data fiktif** dan diberi label kecil "contoh".
+
+## Scene
+
+| # | Waktu | Bagian | Narasi (inti) | Visual | Tipe | Audio |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0:00–0:07 | Hook | bukan sekadar buka SmartPLS, masukkan data, tekan Calculate | B-roll mahasiswa di depan laptop malam hari → cut ke ilustrasi UI SmartPLS 4 (data fiktif); kursor menekan Calculate, layar membeku, tanda tanya muncul | BR + UI | Musik masuk pelan; klik halus di Calculate |
+| 2 | 0:07–0:16 | Hook | ada tahapan… berurutan… tujuan berbeda | Tiga baris kinetic muncul satu per satu: Tahapan · Urutan · Tujuan | KT | 3 tick halus |
+| 3 | 0:16–0:23 | Hook | menguji tanpa paham apa yang diuji | Satu kalimat besar, kata "apa yang diuji" disorot cyan | KT | — |
+| 4 | 0:23–0:40 | Hook | alur dari awal sampai hipotesis, mengacu Hair dkk. 2022 | Kartu judul "SEM-PLS GUIDE: From Zero to Proper Analysis!"; sampul Primer edisi ke-3 masuk dari kanan (2 dtk) dengan label "Hair et al. (2022)" | KT + MG | Whoosh judul |
+| 5 | 0:40–0:59 | Alur besar | alur SEM-PLS secara keseluruhan | Roadmap 5 kotak dibangun kiri→kanan, tiap kotak menyala saat disebut: Data & Model → PLS Algorithm → Outer Model → Inner Model → Bootstrapping | MG | Tick per kotak |
+| 6 | 0:59–1:04 | Alur besar | mediasi/moderasi di tahap yang sesuai | Cabang kecil "Mediasi / Moderasi" tumbuh dari kotak Bootstrapping, garis putus-putus (opsional) | MG | — |
+| 7 | 1:04–1:13 | Alur besar | tidak bisa lompat ke hipotesis | Panah mencoba melompat dari Data langsung ke Bootstrapping, tertahan gembok di Outer Model. Pojok: potongan Exhibit 4.1 Primer (p144) | MG + 📖 | Bunyi "lock" halus |
+| 8 | 1:13–1:23 | 01 Data & Model | data bersih, tidak ada salah input, indikator sesuai instrumen | Judul bagian "01 · Data & Model". Ilustrasi spreadsheet (data fiktif), 3 checklist tercentang | MG + KT | Transisi bagian |
+| 9 | 1:23–1:39 | 01 Data & Model | langsung? mediasi? moderasi? | Tiga mini-diagram muncul sinkron: X→Y, X→M→Y, X→Y dengan Z menembak panah | MG | — |
+| 10 | 1:39–1:51 | 02 PLS Algorithm | jalankan PLS Algorithm → estimasi awal | Judul bagian "02 · PLS Algorithm". Ilustrasi dialog PLS Algorithm SmartPLS 4, model jalur mendapat angka loading & koefisien | UI + MG | Transisi bagian |
+| 11 | 1:51–1:59 | 02 PLS Algorithm | path weighting, iterasi biarkan bawaan | Zoom ke pengaturan: Weighting scheme = Path · Max iterations = 3000. Potongan Primer p127 "at least 300" (3 dtk) | UI + 📖 | — |
+| 12 | 1:59–2:13 | 03 Outer Model | Outer Model: indikator mengukur konstruk? | Judul bagian "03 · Outer Model". Diagram satu konstruk (lingkaran) dengan 4 indikator (kotak), panah reflektif keluar | MG | Transisi bagian |
+| 13 | 2:13–2:22 | 03 Outer Model | indicator reliability lewat outer loading | Angka loading muncul di tiap panah (fiktif): 0,82 · 0,77 · 0,64 · 0,35; ketebalan panah mengikuti nilai | MG | — |
+| 14 | 2:22–2:32 | 03 Outer Model | 0,708 karena 0,708² = 0,50; 0,70 cukup dekat | Kinetic: 0,708² = 0,50 (persamaan terbentuk). Potongan Primer p150, sorot "0.708 or higher… close enough" | KT + 📖 | — |
+| 15 | 2:32–2:53 | 03 Outer Model | 0,40–0,70 hapus hanya jika reliabilitas/AVE naik; <0,40 hapus | Decision tree digambar ulang dari Exhibit 4.5 (≥0,708 pertahankan / 0,40–0,70 evaluasi / <0,40 hapus); indikator 0,35 memudar. Split-screen sebentar dengan TI hlm 11 | MG + 📘 | — |
+| 16 | 2:53–3:14 | 03 Outer Model | α, rho_A, CR; α terlalu rendah, CR terlalu tinggi | Tiga gauge berjajar: Cronbach's α (rendah) · rho_A (tengah) · CR (tinggi), panah "di antaranya" ke rho_A | MG | — |
+| 17 | 3:14–3:28 | 03 Outer Model | 0,70–0,90 memuaskan; 0,60–0,70 eksploratori; >0,95 tidak diharapkan | Skala horizontal berzona: 0,60 kuning · 0,70–0,90 hijau · >0,95 merah "item redundan". Potongan Primer p152 | MG + 📖 | — |
+| 18 | 3:28–3:42 | 03 Outer Model | AVE ≥ 0,50 = ≥50% varians | Lingkaran konstruk terisi 50%+, label "AVE ≥ 0,50". Potongan Primer p154 | MG + 📖 | — |
+| 19 | 3:42–4:03 | 03 Outer Model | konstruk berbeda; HTMT 0,90 mirip / 0,85 berbeda | Dua lingkaran konstruk awalnya bertumpuk lalu bergeser terpisah; dua garis batas HTMT 0,85 & 0,90. Potongan Primer p156 | MG + 📖 | — |
+| 20 | 4:03–4:19 | 03 Outer Model | lalu lanjut… formatif dievaluasi berbeda | Perbandingan arah panah: Reflektif (konstruk → indikator) vs Formatif (indikator → konstruk), label "Bab 5 Hair: kriteria berbeda" | MG | — |
+| 21 | 4:19–4:33 | 04 Inner Model | Inner Model = hubungan antarvariabel | Judul bagian "04 · Inner Model". Kamera mundur dari konstruk ke model struktural penuh (3 konstruk, panah jalur menyala) | MG | Transisi bagian |
+| 22 | 4:33–4:46 | 04 Inner Model | VIF < 5, idealnya < 3 | Meter VIF: hijau < 3, kuning 3–5, merah ≥ 5; jarum di 1,8. Potongan Primer p217 | MG + 📖 | — |
+| 23 | 4:46–4:55 | 04 Inner Model | R² = varians endogen yang dijelaskan | Konstruk endogen terisi seperti bar sampai R² = 0,48 (fiktif) | MG | — |
+| 24 | 4:55–5:08 | 04 Inner Model | pertimbangkan konteks; terlalu tinggi = overfit | Tiga kartu konteks: Return saham (0,10 bisa memuaskan) · Kepuasan pelanggan ACSI (> 0,65) · R² 0,95 sikap/persepsi → label "overfit?". Potongan Primer p221 | MG + 📖 | — |
+| 25 | 5:08–5:27 | 04 Inner Model | f² = kontribusi prediktor; 0,02/0,15/0,35 | Satu panah prediktor dicabut, bar R² turun; skala f² kecil/sedang/besar | MG | — |
+| 26 | 5:27–5:41 | 04 Inner Model | PLSpredict: Q²predict > 0, RMSE/MAE vs regresi linear | Ilustrasi tabel PLSpredict (fiktif): kolom Q²predict > 0 dicentang; bar RMSE PLS vs LM, PLS lebih rendah | UI + MG | — |
+| 27 | 5:41–5:57 | 04 Inner Model | Hair tidak menyarankan SRMR; 0,08 dari CB-SEM | Kartu "SRMR < 0,08" dengan label "dari CB-SEM" → dicoret. Potongan Primer p216, kalimat "we advise against" disorot (momen terkuat) | KT + 📖 | Bunyi "strike" halus |
+| 28 | 5:57–6:04 | 04 Inner Model | jangan cuma dicatat tanpa paham maknanya | Grid rekap Inner Model: VIF · R² · f² · PLSpredict, masing-masing dengan satu kata fungsi | MG | — |
+| 29 | 6:04–6:16 | Playbook | patokan, pengecualian, sumber… BAB 4 lama | B-roll meja penuh catatan / mahasiswa begadang; angka-angka patokan dari bagian sebelumnya melayang di atasnya | BR + KT | Musik sedikit naik |
+| 30 | 6:16–6:39 | Playbook | Template Interpretasi (urutan Hair 2022), Workflow, contoh BAB 4, outline, prompt AI | 5 kartu file muncul sinkron dengan ucapan. Cuplikan statis: TI hlm 1 (struktur 8 BAB) → TI hlm 11 berdampingan Exhibit 4.5 → PB hlm 28 (contoh BAB 4) → WF hlm 1. JANGAN tampilkan PB hlm 24 & Bagian K | 📘 + MG | — |
+| 31 | 6:39–6:47 | Playbook | link di deskripsi; lanjut ke hipotesis | Lower third "SEM-PLS Playbook · lynk.id/resq"; teaser "Berikutnya: Pengujian Hipotesis" | KT | — |
+| 32 | 6:47–7:03 | 05 Bootstrapping | bootstrapping; di Hair: langkah ke-2 Inner Model | Judul bagian "05 · Bootstrapping & Hipotesis". Catatan kecil: "Hair 2022: Stage 6 · Step 2" | KT + MG | Transisi bagian |
+| 33 | 7:03–7:14 | 05 Bootstrapping | resampling → SE, t, p, CI | Animasi: dataset → banyak subsample kecil → histogram distribusi koefisien terbentuk | MG | — |
+| 34 | 7:14–7:22 | 05 Bootstrapping | minimal 10.000, bawaan SmartPLS 4 | Penghitung 0 → 10.000. Ilustrasi dialog Bootstrapping, Subsamples = 10000. Potongan Primer p185 | MG + UI + 📖 | — |
+| 35 | 7:22–7:54 | 05 Bootstrapping | path coefficient, t, p | Ilustrasi tabel Path Coefficients (fiktif); sorotan bergeser kolom demi kolom: β (arah & besar) → t → p | UI + MG | Tick per kolom |
+| 36 | 7:54–8:02 | 05 Bootstrapping | CI tidak melewati nol = signifikan | Dua bar CI pada sumbu dengan garis nol: satu tidak melewati nol (✓), satu melewati (✕) | MG | — |
+| 37 | 8:02–8:24 | 05 Bootstrapping | one-tailed vs two-tailed; 1,96 vs 1,65 | Kurva distribusi: dua ekor (±1,96) → satu ekor (1,65). Sekilas TI hlm 27 | MG + 📘 | — |
+| 38 | 8:24–8:30 | 05 Bootstrapping | jangan satu batas untuk semua | Kinetic statement satu baris | KT | — |
+| 39 | 8:30–8:43 | 06 Mediasi & Moderasi | mediasi = indirect effect, Specific Indirect Effects | Judul bagian "06 · Mediasi & Moderasi". Diagram X → M → Y, jalur tidak langsung menyala; ilustrasi tabel Specific Indirect Effects | MG + UI | Transisi bagian |
+| 40 | 8:43–8:56 | 06 Mediasi & Moderasi | jenis mediasi pakai Zhao, bukan Baron & Kenny | Pohon tipologi Zhao et al. (2010) digambar ulang: complementary · competitive · indirect-only · direct-only · no-effect; label "Baron & Kenny" memudar. Potongan Primer p257 | MG + 📖 | — |
+| 41 | 8:56–9:18 | 06 Mediasi & Moderasi | moderasi = interaction term; two-stage approach | Diagram X → Y dengan Z; 2 langkah two-stage approach; simple slope plot (fiktif). Potongan Primer p274 | MG + 📖 | — |
+| 42 | 9:18–9:29 | 06 Mediasi & Moderasi | tidak wajib, sesuai hipotesis | Label "Opsional · hanya jika sesuai hipotesis" di atas cabang roadmap | KT | — |
+| 43 | 9:29–10:10 | Kesalahan | lima kesalahan yang perlu dihindari | Lima kartu bernomor dengan ikon ✕ muncul satu per satu sinkron "Pertama… kelima"; label halaman Primer kecil di pojok tiap kartu | KT + MG | Tick per kartu |
+| 44 | 10:10–10:38 | Penutup | pahami alur, tujuan, kriteria, keputusan | Roadmap 5 kotak kembali, dicentang satu per satu | MG | Musik naik pelan |
+| 45 | 10:38–10:47 | Penutup | SEM-PLS Playbook di link deskripsi | Kartu CTA: SEM-PLS Playbook + lynk.id/resq | KT + 📘 | — |
+| 46 | 10:47–10:58 | Penutup | bukan sekadar ikut langkah… sampai jumpa | End screen NotYourLecture (2 slot video + subscribe) | KT + MG | Musik fade out |
+
+Scene 35 (path coefficient → t → p) dan scene 43 (lima kesalahan) punya sub-ketukan. Tiap elemen muncul
+tepat di kata "Pertama/Kedua/…" sesuai timestamp per kata, jadi layarnya tidak diam selama 30–40 detik.
+
+## Subtitle
+
+Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. Maksimal 2 baris dan
+42 karakter per baris. Di-burn-in di MP4 dan juga dikirim sebagai `subtitles_id.srt`.
+
+## Audio
+
+- Voiceover asli dinaikkan ke −14 LUFS dengan true peak −1 dBTP, tanpa memotong narasi.
+  Satu-satunya pengecualian: sambungan kalimat rho_A (3:00–3:06), kalau versi barunya dikirim.
+- Musik latar ambient elektronik pelan, original, di-duck sekitar −20 dB di bawah suara.
+- SFX halus hanya di pergantian bagian, sorotan langkah, dan coretan SRMR (lihat kolom Audio).
+
+## Aset yang disiapkan setelah storyboard disetujui
+
+- Potongan Primer: p127, p144, p150, p152, p154, p156, p185, p216, p217, p221, p257, p274.
+  Dirender dari PDF owner, tidak di-commit.
+- Cuplikan Playbook: TI hlm 1, 11, 27; PB hlm 28; WF hlm 1. Dirender dari file owner, tidak di-commit.
+- B-roll: mahasiswa di laptop malam hari (scene 1) dan meja penuh catatan (scene 29).

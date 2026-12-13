@@ -1,0 +1,462 @@
+[
+ {
+  "anchor": "memulai analisis sem -pls bukan sekadar",
+  "section": "Hook",
+  "narasi": "bukan sekadar buka SmartPLS, masukkan data, tekan Calculate",
+  "visual": "B-roll mahasiswa di depan laptop malam hari → cut ke ilustrasi UI SmartPLS 4 (data fiktif); kursor menekan Calculate, layar membeku, tanda tanya muncul",
+  "tipe": "BR + UI",
+  "audio": "Musik masuk pelan; klik halus di Calculate",
+  "start": 0.0,
+  "end": 7.0
+ },
+ {
+  "anchor": "ada tahapan yang harus dipahami",
+  "section": "Hook",
+  "narasi": "ada tahapan… berurutan… tujuan berbeda",
+  "visual": "Tiga baris kinetic muncul satu per satu: Tahapan · Urutan · Tujuan",
+  "tipe": "KT",
+  "audio": "3 tick halus",
+  "start": 7.0,
+  "end": 16.02
+ },
+ {
+  "anchor": "karena salah satu kesalahan yang sering",
+  "section": "Hook",
+  "narasi": "menguji tanpa paham apa yang diuji",
+  "visual": "Satu kalimat besar, kata \"apa yang diuji\" disorot cyan",
+  "tipe": "KT",
+  "audio": "—",
+  "start": 16.02,
+  "end": 22.64
+ },
+ {
+  "anchor": "nah di video ini kita akan",
+  "section": "Hook",
+  "narasi": "alur dari awal sampai hipotesis, mengacu Hair dkk. 2022",
+  "visual": "Kartu judul \"SEM-PLS GUIDE: From Zero to Proper Analysis!\"; sampul Primer edisi ke-3 masuk dari kanan (2 dtk) dengan label \"Hair et al. (2022)\"",
+  "tipe": "KT + MG",
+  "audio": "Whoosh judul",
+  "start": 22.64,
+  "end": 39.7
+ },
+ {
+  "anchor": "sebelum masuk ke pengujian kita perlu",
+  "section": "Alur besar",
+  "narasi": "alur SEM-PLS secara keseluruhan",
+  "visual": "Roadmap 5 kotak dibangun kiri→kanan, tiap kotak menyala saat disebut: Data & Model → PLS Algorithm → Outer Model → Inner Model → Bootstrapping",
+  "tipe": "MG",
+  "audio": "Tick per kotak",
+  "start": 39.7,
+  "end": 58.8
+ },
+ {
+  "anchor": "jika penelitian melibatkan mediasi atau moderasi",
+  "section": "Alur besar",
+  "narasi": "mediasi/moderasi di tahap yang sesuai",
+  "visual": "Cabang kecil \"Mediasi / Moderasi\" tumbuh dari kotak Bootstrapping, garis putus-putus (opsional)",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 58.8,
+  "end": 64.46
+ },
+ {
+  "anchor": "jadi setiap tahapan punya fungsi",
+  "section": "Alur besar",
+  "narasi": "tidak bisa lompat ke hipotesis",
+  "visual": "Panah mencoba melompat dari Data langsung ke Bootstrapping, tertahan gembok di Outer Model. Pojok: potongan Exhibit 4.1 Primer (p144)",
+  "tipe": "MG + 📖",
+  "audio": "Bunyi \"lock\" halus",
+  "start": 64.46,
+  "end": 73.1
+ },
+ {
+  "anchor": "pertama persiapkan data dan model",
+  "section": "01 Data & Model",
+  "narasi": "data bersih, tidak ada salah input, indikator sesuai instrumen",
+  "visual": "Judul bagian \"01 · Data & Model\". Ilustrasi spreadsheet (data fiktif), 3 checklist tercentang",
+  "tipe": "MG + KT",
+  "audio": "Transisi bagian",
+  "start": 73.1,
+  "end": 82.72
+ },
+ {
+  "anchor": "setelah itu tentukan model penelitian",
+  "section": "01 Data & Model",
+  "narasi": "langsung? mediasi? moderasi?",
+  "visual": "Tiga mini-diagram muncul sinkron: X→Y, X→M→Y, X→Y dengan Z menembak panah",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 82.72,
+  "end": 99.18
+ },
+ {
+  "anchor": "selanjutnya kita masuk ke smart pls dan menjalankan",
+  "section": "02 PLS Algorithm",
+  "narasi": "jalankan PLS Algorithm → estimasi awal",
+  "visual": "Judul bagian \"02 · PLS Algorithm\". Ilustrasi dialog PLS Algorithm SmartPLS 4, model jalur mendapat angka loading & koefisien",
+  "tipe": "UI + MG",
+  "audio": "Transisi bagian",
+  "start": 99.18,
+  "end": 111.18
+ },
+ {
+  "anchor": "pengaturannya cukup gunakan path weighting",
+  "section": "02 PLS Algorithm",
+  "narasi": "path weighting, iterasi biarkan bawaan",
+  "visual": "Zoom ke pengaturan: Weighting scheme = Path · Max iterations = 3000. Potongan Primer p127 \"at least 300\" (3 dtk)",
+  "tipe": "UI + 📖",
+  "audio": "—",
+  "start": 111.18,
+  "end": 118.58
+ },
+ {
+  "anchor": "pengujian pertama yang perlu diperhatikan adalah outer model",
+  "section": "03 Outer Model",
+  "narasi": "Outer Model: indikator mengukur konstruk?",
+  "visual": "Judul bagian \"03 · Outer Model\". Diagram satu konstruk (lingkaran) dengan 4 indikator (kotak), panah reflektif keluar",
+  "tipe": "MG",
+  "audio": "Transisi bagian",
+  "start": 118.58,
+  "end": 132.88
+ },
+ {
+  "anchor": "pertama indikator reliability melalui",
+  "section": "03 Outer Model",
+  "narasi": "indicator reliability lewat outer loading",
+  "visual": "Angka loading muncul di tiap panah (fiktif): 0,82 · 0,77 · 0,64 · 0,35; ketebalan panah mengikuti nilai",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 132.88,
+  "end": 141.76
+ },
+ {
+  "anchor": "patokan yang direkomendasikan adalah",
+  "section": "03 Outer Model",
+  "narasi": "0,708 karena 0,708² = 0,50; 0,70 cukup dekat",
+  "visual": "Kinetic: 0,708² = 0,50 (persamaan terbentuk). Potongan Primer p150, sorot \"0.708 or higher… close enough\"",
+  "tipe": "KT + 📖",
+  "audio": "—",
+  "start": 141.76,
+  "end": 151.64
+ },
+ {
+  "anchor": "namun jangan langsung menghapus indikator",
+  "section": "03 Outer Model",
+  "narasi": "0,40–0,70 hapus hanya jika reliabilitas/AVE naik; <0,40 hapus",
+  "visual": "Decision tree digambar ulang dari Exhibit 4.5 (≥0,708 pertahankan / 0,40–0,70 evaluasi / <0,40 hapus); indikator 0,35 memudar. Split-screen sebentar dengan TI hlm 11",
+  "tipe": "MG + 📘",
+  "audio": "—",
+  "start": 151.64,
+  "end": 173.46
+ },
+ {
+  "anchor": "kedua internal consistency reliability",
+  "section": "03 Outer Model",
+  "narasi": "α, rho_A, CR; α terlalu rendah, CR terlalu tinggi",
+  "visual": "Tiga gauge berjajar: Cronbach's α (rendah) · rho_A (tengah) · CR (tinggi), panah \"di antaranya\" ke rho_A",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 173.46,
+  "end": 193.9
+ },
+ {
+  "anchor": "nilai 0 70 sampai 0 90 tergolong memuaskan",
+  "section": "03 Outer Model",
+  "narasi": "0,70–0,90 memuaskan; 0,60–0,70 eksploratori; >0,95 tidak diharapkan",
+  "visual": "Skala horizontal berzona: 0,60 kuning · 0,70–0,90 hijau · >0,95 merah \"item redundan\". Potongan Primer p152",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 193.9,
+  "end": 207.78
+ },
+ {
+  "anchor": "ketiga convergent validity",
+  "section": "03 Outer Model",
+  "narasi": "AVE ≥ 0,50 = ≥50% varians",
+  "visual": "Lingkaran konstruk terisi 50%+, label \"AVE ≥ 0,50\". Potongan Primer p154",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 207.78,
+  "end": 222.08
+ },
+ {
+  "anchor": "keempat diskriminan validity",
+  "section": "03 Outer Model",
+  "narasi": "konstruk berbeda; HTMT 0,90 mirip / 0,85 berbeda",
+  "visual": "Dua lingkaran konstruk awalnya bertumpuk lalu bergeser terpisah; dua garis batas HTMT 0,85 & 0,90. Potongan Primer p156",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 222.08,
+  "end": 242.78
+ },
+ {
+  "anchor": "setelah seluruh kriteria autor model",
+  "section": "03 Outer Model",
+  "narasi": "lalu lanjut… formatif dievaluasi berbeda",
+  "visual": "Perbandingan arah panah: Reflektif (konstruk → indikator) vs Formatif (indikator → konstruk), label \"Bab 5 Hair: kriteria berbeda\"",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 242.78,
+  "end": 258.8
+ },
+ {
+  "anchor": "selanjutnya kita masuk ke inner model",
+  "section": "04 Inner Model",
+  "narasi": "Inner Model = hubungan antarvariabel",
+  "visual": "Judul bagian \"04 · Inner Model\". Kamera mundur dari konstruk ke model struktural penuh (3 konstruk, panah jalur menyala)",
+  "tipe": "MG",
+  "audio": "Transisi bagian",
+  "start": 258.8,
+  "end": 272.76
+ },
+ {
+  "anchor": "pertama collinearity statistic atau vif",
+  "section": "04 Inner Model",
+  "narasi": "VIF < 5, idealnya < 3",
+  "visual": "Meter VIF: hijau < 3, kuning 3–5, merah ≥ 5; jarum di 1,8. Potongan Primer p217",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 272.76,
+  "end": 285.8
+ },
+ {
+  "anchor": "kedua coefficient of determination",
+  "section": "04 Inner Model",
+  "narasi": "R² = varians endogen yang dijelaskan",
+  "visual": "Konstruk endogen terisi seperti bar sampai R² = 0,48 (fiktif)",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 285.8,
+  "end": 295.36
+ },
+ {
+  "anchor": "semakin besar nilainya semakin besar",
+  "section": "04 Inner Model",
+  "narasi": "pertimbangkan konteks; terlalu tinggi = overfit",
+  "visual": "Tiga kartu konteks: Return saham (0,10 bisa memuaskan) · Kepuasan pelanggan ACSI (> 0,65) · R² 0,95 sikap/persepsi → label \"overfit?\". Potongan Primer p221",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 295.36,
+  "end": 307.88
+ },
+ {
+  "anchor": "ketiga fx size atau",
+  "section": "04 Inner Model",
+  "narasi": "f² = kontribusi prediktor; 0,02/0,15/0,35",
+  "visual": "Satu panah prediktor dicabut, bar R² turun; skala f² kecil/sedang/besar",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 307.88,
+  "end": 327.06
+ },
+ {
+  "anchor": "keempat predictive power",
+  "section": "04 Inner Model",
+  "narasi": "PLSpredict: Q²predict > 0, RMSE/MAE vs regresi linear",
+  "visual": "Ilustrasi tabel PLSpredict (fiktif): kolom Q²predict > 0 dicentang; bar RMSE PLS vs LM, PLS lebih rendah",
+  "tipe": "UI + MG",
+  "audio": "—",
+  "start": 327.06,
+  "end": 341.42
+ },
+ {
+  "anchor": "lalu bagaimana dengan srmr",
+  "section": "04 Inner Model",
+  "narasi": "Hair tidak menyarankan SRMR; 0,08 dari CB-SEM",
+  "visual": "Kartu \"SRMR < 0,08\" dengan label \"dari CB-SEM\" → dicoret. Potongan Primer p216, kalimat \"we advise against\" disorot (momen terkuat)",
+  "tipe": "KT + 📖",
+  "audio": "Bunyi \"strike\" halus",
+  "start": 341.42,
+  "end": 357.26
+ },
+ {
+  "anchor": "ingat setiap ukuran memiliki fungsi",
+  "section": "04 Inner Model",
+  "narasi": "jangan cuma dicatat tanpa paham maknanya",
+  "visual": "Grid rekap Inner Model: VIF · R² · f² · PLSpredict, masing-masing dengan satu kata fungsi",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 357.26,
+  "end": 364.24
+ },
+ {
+  "anchor": "sampai di sini mungkin kalian mulai sadar",
+  "section": "Playbook",
+  "narasi": "patokan, pengecualian, sumber… BAB 4 lama",
+  "visual": "B-roll meja penuh catatan / mahasiswa begadang; angka-angka patokan dari bagian sebelumnya melayang di atasnya",
+  "tipe": "BR + KT",
+  "audio": "Musik sedikit naik",
+  "start": 364.24,
+  "end": 376.32
+ },
+ {
+  "anchor": "karena itu saya menyusun sem pls playbook",
+  "section": "Playbook",
+  "narasi": "Template Interpretasi (urutan Hair 2022), Workflow, contoh BAB 4, outline, prompt AI",
+  "visual": "5 kartu file muncul sinkron dengan ucapan. Cuplikan statis: TI hlm 1 (struktur 8 BAB) → TI hlm 11 berdampingan Exhibit 4.5 → PB hlm 28 (contoh BAB 4) → WF hlm 1. JANGAN tampilkan PB hlm 24 & Bagian K",
+  "tipe": "📘 + MG",
+  "audio": "—",
+  "start": 376.32,
+  "end": 399.16
+ },
+ {
+  "anchor": "linknya ada di deskripsi",
+  "section": "Playbook",
+  "narasi": "link di deskripsi; lanjut ke hipotesis",
+  "visual": "Lower third \"SEM-PLS Playbook · lynk.id/resq\"; teaser \"Berikutnya: Pengujian Hipotesis\"",
+  "tipe": "KT",
+  "audio": "—",
+  "start": 399.16,
+  "end": 406.98
+ },
+ {
+  "anchor": "setelah evaluasi outer model dan inner model selesai",
+  "section": "05 Bootstrapping",
+  "narasi": "bootstrapping; di Hair: langkah ke-2 Inner Model",
+  "visual": "Judul bagian \"05 · Bootstrapping & Hipotesis\". Catatan kecil: \"Hair 2022: Stage 6 · Step 2\"",
+  "tipe": "KT + MG",
+  "audio": "Transisi bagian",
+  "start": 406.98,
+  "end": 423.32
+ },
+ {
+  "anchor": "bootstrapping merupakan prosedur resampling",
+  "section": "05 Bootstrapping",
+  "narasi": "resampling → SE, t, p, CI",
+  "visual": "Animasi: dataset → banyak subsample kecil → histogram distribusi koefisien terbentuk",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 423.32,
+  "end": 433.68
+ },
+ {
+  "anchor": "hire dan kawan -kawan merekomendasikan minimal",
+  "section": "05 Bootstrapping",
+  "narasi": "minimal 10.000, bawaan SmartPLS 4",
+  "visual": "Penghitung 0 → 10.000. Ilustrasi dialog Bootstrapping, Subsamples = 10000. Potongan Primer p185",
+  "tipe": "MG + UI + 📖",
+  "audio": "—",
+  "start": 433.68,
+  "end": 441.52
+ },
+ {
+  "anchor": "dari hasil bootstrapping kita dapat",
+  "section": "05 Bootstrapping",
+  "narasi": "path coefficient, t, p",
+  "visual": "Ilustrasi tabel Path Coefficients (fiktif); sorotan bergeser kolom demi kolom: β (arah & besar) → t → p",
+  "tipe": "UI + MG",
+  "audio": "Tick per kolom",
+  "start": 441.52,
+  "end": 473.66
+ },
+ {
+  "anchor": "kita juga perlu memperhatikan confidence interval",
+  "section": "05 Bootstrapping",
+  "narasi": "CI tidak melewati nol = signifikan",
+  "visual": "Dua bar CI pada sumbu dengan garis nol: satu tidak melewati nol (✓), satu melewati (✕)",
+  "tipe": "MG",
+  "audio": "—",
+  "start": 473.66,
+  "end": 482.3
+ },
+ {
+  "anchor": "satu hal yang tidak boleh terlewat",
+  "section": "05 Bootstrapping",
+  "narasi": "one-tailed vs two-tailed; 1,96 vs 1,65",
+  "visual": "Kurva distribusi: dua ekor (±1,96) → satu ekor (1,65). Sekilas TI hlm 27",
+  "tipe": "MG + 📘",
+  "audio": "—",
+  "start": 482.3,
+  "end": 504.16
+ },
+ {
+  "anchor": "jadi jangan asal menggunakan",
+  "section": "05 Bootstrapping",
+  "narasi": "jangan satu batas untuk semua",
+  "visual": "Kinetic statement satu baris",
+  "tipe": "KT",
+  "audio": "—",
+  "start": 504.16,
+  "end": 509.56
+ },
+ {
+  "anchor": "berikutnya bagaimana jika penelitian menggunakan",
+  "section": "06 Mediasi & Moderasi",
+  "narasi": "mediasi = indirect effect, Specific Indirect Effects",
+  "visual": "Judul bagian \"06 · Mediasi & Moderasi\". Diagram X → M → Y, jalur tidak langsung menyala; ilustrasi tabel Specific Indirect Effects",
+  "tipe": "MG + UI",
+  "audio": "Transisi bagian",
+  "start": 509.56,
+  "end": 523.44
+ },
+ {
+  "anchor": "tujuannya adalah mengetahui apakah",
+  "section": "06 Mediasi & Moderasi",
+  "narasi": "jenis mediasi pakai Zhao, bukan Baron & Kenny",
+  "visual": "Pohon tipologi Zhao et al. (2010) digambar ulang: complementary · competitive · indirect-only · direct-only · no-effect; label \"Baron & Kenny\" memudar. Potongan Primer p257",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 523.44,
+  "end": 535.8
+ },
+ {
+  "anchor": "sementara itu moderasi digunakan",
+  "section": "06 Mediasi & Moderasi",
+  "narasi": "moderasi = interaction term; two-stage approach",
+  "visual": "Diagram X → Y dengan Z; 2 langkah two-stage approach; simple slope plot (fiktif). Potongan Primer p274",
+  "tipe": "MG + 📖",
+  "audio": "—",
+  "start": 535.8,
+  "end": 558.28
+ },
+ {
+  "anchor": "perlu diingat pengujian mediasi dan moderasi tidak wajib",
+  "section": "06 Mediasi & Moderasi",
+  "narasi": "tidak wajib, sesuai hipotesis",
+  "visual": "Label \"Opsional · hanya jika sesuai hipotesis\" di atas cabang roadmap",
+  "tipe": "KT",
+  "audio": "—",
+  "start": 558.28,
+  "end": 568.9
+ },
+ {
+  "anchor": "nah dari seluruh tahapan tadi",
+  "section": "Kesalahan",
+  "narasi": "lima kesalahan yang perlu dihindari",
+  "visual": "Lima kartu bernomor dengan ikon ✕ muncul satu per satu sinkron \"Pertama… kelima\"; label halaman Primer kecil di pojok tiap kartu",
+  "tipe": "KT + MG",
+  "audio": "Tick per kartu",
+  "start": 568.9,
+  "end": 609.76
+ },
+ {
+  "anchor": "pada akhirnya memahami sempls bukan hanya",
+  "section": "Penutup",
+  "narasi": "pahami alur, tujuan, kriteria, keputusan",
+  "visual": "Roadmap 5 kotak kembali, dicentang satu per satu",
+  "tipe": "MG",
+  "audio": "Musik naik pelan",
+  "start": 609.76,
+  "end": 638.42
+ },
+ {
+  "anchor": "kalau kalian ingin semua potokan tadi",
+  "section": "Penutup",
+  "narasi": "SEM-PLS Playbook di link deskripsi",
+  "visual": "Kartu CTA: SEM-PLS Playbook + lynk.id/resq",
+  "tipe": "KT + 📘",
+  "audio": "—",
+  "start": 638.42,
+  "end": 647.02
+ },
+ {
+  "anchor": "semoga setelah menonton video ini",
+  "section": "Penutup",
+  "narasi": "bukan sekadar ikut langkah… sampai jumpa",
+  "visual": "End screen NotYourLecture (2 slot video + subscribe)",
+  "tipe": "KT + MG",
+  "audio": "Musik fade out",
+  "start": 647.02,
+  "end": 658.5
+ }
+]
