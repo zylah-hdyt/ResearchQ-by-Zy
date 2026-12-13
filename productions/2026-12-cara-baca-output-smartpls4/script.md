@@ -1,315 +1,304 @@
-# Naskah — Cara Baca Output SmartPLS 4 untuk BAB 4 (2026)
+# Naskah v2 — Udah Olah Data SmartPLS tapi BAB 4 Kosong? Mulai dari Sini
 
-NotYourLecture · faceless VO + motion graphics + UI SmartPLS 4 · target 10:00 · 16:9 1080p30
-Sumber isi: SEM-PLS Toolkit ResearchQ.id (SmartPLS Playbook, Template Interpretasi Edisi 2, Workflow,
-Prompt AI, Outline BAB 4), dikoreksi ke dokumentasi resmi smartpls.com (dicek 13 Des 2026).
-Contoh berjalan: model Playbook Bagian H — Kualitas Layanan (KL), Kualitas Produk (KP) → Kepuasan
-Pelanggan (KEP) → Minat Beli Ulang (MBU), n = 116, mediasi.
+NotYourLecture · faceless VO + motion graphics + UI SmartPLS 4 + halaman Playbook · target ±10:00 · 16:9 1080p30
 
-Status: DRAF untuk disetujui. Storyboard dan produksi menunggu persetujuan naskah ini.
+**Tujuan video:** penonton yang sudah punya output SmartPLS memesan **SEM-PLS Practical Playbook**
+(lynk.id/resq/ymljmkqv26zj). Video memberi nilai nyata lewat demo sistemnya: lihat output → cocokkan
+kondisi → pakai template → ganti angka. Penawaran muncul di awal (singkat), di tiap langkah (visual
+halaman Playbook), dan di akhir (isi paket + untuk siapa + link).
+
+**Contoh berjalan:** model Playbook Bagian H. Kualitas Layanan (KL) dan Kualitas Produk (KP) →
+Kepuasan Pelanggan (KEP) → Minat Beli Ulang (MBU), n = 116, mediasi.
+
+**Status:** DRAF v2 untuk disetujui (v1 "Cara Baca Output SmartPLS 4" diganti karena tujuan video adalah penjualan Playbook). Lihat "Syarat sebelum tayang" di bawah: ada angka di Playbook
+yang harus diperbarui dulu supaya video dan produk tidak bertentangan.
 
 ---
 
-## Hook terpilih (0:00–0:15)
+## Packaging
 
-> Kemungkinan besar, yang pertama lo cari di output SmartPLS itu P-value.
-> Nah, kebiasaan itu yang bikin BAB 4 balik dengan coretan,
-> bahkan sebelum ada yang baca hipotesis lo.
+| | Pilihan | Skor title.py |
+|---|---|---|
+| **Judul utama** | Udah Olah Data SmartPLS tapi BAB 4 Kosong? Mulai dari Sini | 98 (58 karakter) |
+| Judul A/B | Stuck di BAB 4 SmartPLS? Ini Alur dan Template Kalimatnya | 98 (57 karakter) |
+| **Teks thumbnail** | TINGGAL GANTI ANGKA | pasangan 100 (kata berbeda dari judul) |
 
-[ON SCREEN: layar output SmartPLS 4 penuh tabel; kursor langsung lari ke kolom P Values; tabel lain
-(Outer Loadings, HTMT, R-square) memudar abu-abu. Teks kecil: "urutan baca ≠ urutan tabel".]
+**Brief thumbnail:**
+- Kiri: tabel output SmartPLS yang buram dan abu.
+- Panah ke kanan: sampul SEM-PLS Practical Playbook (navy-emas) yang dimiringkan sedikit, dengan halaman template kalimat menyembul di belakangnya.
+- Teks 3 kata di atas: "TINGGAL GANTI ANGKA". Kata "ANGKA" diberi warna cyan dan dikelilingi angka kecil 0,708 / 0,05 / 1,96.
+- Latar dark navy supaya sampul emasnya kontras di ukuran feed.
 
-## 0:11 — Belokan
+**Deskripsi, baris pertama:** link Playbook (lynk.id/resq/ymljmkqv26zj). Link yang sama dipasang di komentar yang disematkan.
 
-> Di video ini kita baca output SmartPLS 4 dengan urutan yang benar: lima langkah,
-> pakai satu contoh model yang sama dari awal sampai akhir.
-> Tiap langkah ada angka batasnya, dan ada kalimat yang bisa lo tulis di BAB 4.
-> Plus, ada tiga hal yang masih sering ditulis di BAB 4 padahal sudah usang di SmartPLS 4.
+---
 
-[ON SCREEN: roadmap 5 langkah muncul satu per satu — 0 Model · 1 Outer · 2 Inner · 3 Hipotesis ·
-4 Mediasi/Moderasi. Ikon kecil "3 hal usang" di pojok, dikunci gembok sampai menit 8.]
+## Hook (0:00)
 
-## 0:34 — Contoh model kita
+> Lo udah selesai olah data di SmartPLS. Outputnya udah keluar.
+> Tapi halaman BAB 4 lo masih kosong.
+> Di video ini gue tunjukin cara ngubah output itu jadi BAB 4, dari angka pertama sampai kalimat terakhir.
+
+[ON SCREEN: kiri, layar output SmartPLS 4 penuh tabel; kanan, dokumen Word "BAB IV" dengan kursor berkedip di
+halaman kosong. Lalu cut cepat 1 detik ke halaman BAB 4 yang sudah terisi (bukti hasil akhirnya ada).]
+
+## 0:14 — Belokan
+
+> Caranya empat gerakan: lihat angkanya, cocokkan kondisinya, pakai kalimat yang sesuai, lalu ganti angka dan nama variabelnya.
+> Kita praktikkan pakai satu contoh model dari awal sampai akhir.
+> Semua tabel kondisi dan kalimat yang muncul di video ini gue ambil dari SEM-PLS Practical Playbook.
+> Di bagian akhir gue tunjukin isi lengkapnya, dan buat siapa playbook ini cocok.
+
+[ON SCREEN: empat ikon muncul berurutan dengan panah: 👁 Lihat → ⇄ Cocokkan → ¶ Pakai kalimat → ✎ Ganti angka.
+Sampul SEM-PLS Practical Playbook muncul kecil di pojok kanan bawah dan tetap di sana sebagai "watermark" produk.]
+
+## 0:36 — Contoh model
 
 > Contohnya begini. Ada 116 responden.
 > Kualitas Layanan dan Kualitas Produk memengaruhi Kepuasan Pelanggan,
 > lalu Kepuasan memengaruhi Minat Beli Ulang.
 > Jadi ini model mediasi: Kepuasan jadi jalur perantara.
 
-[ON SCREEN: diagram jalur animasi — KL dan KP di kiri, KEP di tengah, MBU di kanan; panah muncul
-berurutan; label "n = 116". Panah KL→MBU dan KP→MBU putus-putus (direct effect).]
+[ON SCREEN: diagram jalur animasi KL, KP → KEP → MBU; panah langsung KL→MBU dan KP→MBU putus-putus; label "n = 116".]
 
-## 0:44 — Langkah 0: tentukan model dan kenali tiga menu
+## 0:47 — Langkah 0: kenali model lo dulu
 
-> Sebelum buka tabel apa pun, tentukan dulu model lo yang mana.
-> Cuma X ke Y? Ada mediator? Ada moderator? Atau dua-duanya?
-> Jawabannya menentukan tabel mana yang nanti lo baca di langkah terakhir.
+> Langkah nol: tentukan dulu model lo yang mana.
+> Cuma X ke Y? Ada mediator? Ada moderator? Atau mediasi yang dimoderasi?
+> Ini menentukan tabel mana yang nanti lo baca, dan bagian mana yang lo pakai.
+> Di playbook, ini ada di satu halaman alur: pilih model lo, lalu ikuti jalurnya dari atas ke bawah.
 >
-> Lalu kenali tiga menu di SmartPLS 4.
-> PLS Algorithm buat angka alat ukur dan model.
-> Bootstrapping buat uji signifikansi.
-> PLSpredict buat kemampuan prediksi.
-> Urutannya juga begitu. Kalau lo hapus satu indikator, ulang dari PLS Algorithm.
+> Sebelum itu, satu cek cepat di data lo.
+> Ada responden yang jawabannya sama semua dari awal sampai akhir?
+> Di Excel, bikin kolom standar deviasi per responden. Kalau nilainya nol, itu jawaban asal isi. Keluarkan dulu sebelum run ulang.
 
-[ON SCREEN: kartu 4 jenis model (X→Y · X→M→Y · X×Z→Y · Med+Mod), yang mediasi menyala. Lalu UI
-SmartPLS 4: menu Calculate dibuka, tiga item disorot berurutan: PLS Algorithm, Bootstrapping, PLSpredict.]
+[ON SCREEN: halaman Workflow (diagram alur) dengan empat cabang model; cabang "X → M → Y" menyala dan jalurnya
+turun ke langkah 01–05. Lalu spreadsheet responden, kolom "SD per responden", satu baris SD = 0 dicoret.]
 
-> Satu lagi sebelum klik apa pun: cek datanya.
-> Ada responden yang jawabannya sama semua, misalnya empat semua dari awal sampai akhir?
-> Gampangnya, di Excel bikin kolom standar deviasi per responden. Kalau nilainya nol, itu jawaban asal isi. Keluarkan.
-> Lalu cek data kosong. Kalau satu responden atau satu item kosongnya lebih dari 15 persen, keluarkan juga.
-> Dan cek jumlah sampelnya. Pegangan praktis untuk skripsi: minimal 100 responden.
-> Kalau model lo banyak jalurnya, lebih aman 150 sampai 200.
+## 1:23 — Langkah 1: Outer model
 
-[ON SCREEN: spreadsheet responden; kolom "SD per responden" ditambahkan; satu baris SD = 0 menyala merah
-lalu dicoret. Dua badge: "kosong > 15% → keluarkan" · "n ≥ 100 (model kompleks 150–200)".]
-
-## 1:42 — Langkah 1: Outer model (alat ukur)
-
-> Langkah pertama: cek alat ukurnya dulu.
+> Langkah pertama: cek alat ukurnya.
 > Kalau kuesioner lo nggak valid dan reliabel, hasil hipotesis apa pun nggak bisa dipercaya.
 > Gampangnya begini: timbangan rusak, angka beratnya nggak ada artinya.
 
-[ON SCREEN: metafora timbangan dengan jarum goyang → berubah jadi ikon kuesioner.]
+[ON SCREEN: timbangan dengan jarum goyang → berubah jadi ikon kuesioner.]
 
-> Pertama, outer loading. Ini seberapa kuat tiap item mewakili variabelnya.
-> Patokannya 0,708, sering dibulatkan jadi 0,70.
-> Di contoh kita, semua loading ada di rentang 0,718 sampai 0,909. Aman.
-> Kalau ada yang di bawah 0,40, hapus.
-> Yang di antara 0,40 dan 0,70 baru dihapus kalau penghapusannya menaikkan AVE atau CR.
+> Ada empat angka yang lo cek, berurutan.
+> Outer loading, patokannya 0,708, sering dibulatkan 0,70.
+> Cronbach's Alpha dan Composite Reliability, di atas 0,70.
+> AVE, di atas 0,50.
+> Dan HTMT, di bawah 0,85.
 
-[ON SCREEN: tabel Outer Loadings, baris disorot hijau; skala batang horizontal 0 — 0,40 — 0,708 — 1,
-tiap zona berwarna (merah: hapus, kuning: pertimbangkan, hijau: valid).]
+[ON SCREEN: empat "gerbang" berjejer dengan angka batas masing-masing; tiap gerbang terbuka saat disebut.]
 
-> Kedua, reliabilitas.
-> Cronbach's Alpha dan Composite Reliability idealnya di atas 0,70.
-> Tapi hati-hati kalau di atas 0,95: itu tanda item-itemnya terlalu mirip, kayak pertanyaan yang diulang.
-> Di contoh kita, CR Kualitas Layanan 0,971. Ini angka yang layak lo siapin jawabannya kalau ditanya penguji.
+> Sekarang kita praktikkan empat gerakan tadi.
+> Lihat: di contoh kita, semua loading ada di rentang 0,718 sampai 0,909.
+> Cocokkan: kondisinya "semua loading di atas 0,70".
+> Pakai kalimatnya, lalu ganti angkanya.
+> Jadinya begini: "Seluruh indikator memiliki outer loading di atas 0,70, dengan rentang 0,718 hingga 0,909,
+> sehingga setiap indikator mampu merefleksikan konstruknya dengan baik."
 
-[ON SCREEN: tabel Construct Reliability and Validity; kolom Alpha dan CR; angka 0,971 diberi
-lingkaran kuning dan catatan kecil "> 0,95 → siap-siap ditanya".]
+[ON SCREEN: split screen. Kiri: tabel Outer Loadings, rentang 0,718–0,909 disorot. Tengah: tabel kondisi di
+halaman Playbook, baris "Semua loading > 0,70" menyala. Kanan: template dengan placeholder [nilai min] dan
+[nilai max] → placeholder berubah jadi 0,718 dan 0,909 dengan animasi ketik.]
 
-> Ketiga, AVE, harus di atas 0,50.
-> Artinya variabel lo menjelaskan lebih dari separuh variasi item-itemnya.
+> Dan kalau kondisinya beda, kalimatnya juga beda.
+> Ada loading 0,38? Itu kondisi lain: hapus item, jalankan ulang PLS Algorithm, cek lagi dari awal.
+> Dan item yang dihapus juga ditulis di BAB 4, lengkap dengan alasannya.
+> Itu sebabnya playbook-nya disusun per kondisi, bukan satu kalimat untuk semua.
+
+[ON SCREEN: baris kondisi "Ada loading < 0,40 → dihapus" menyala; item KP4 0,38 merah → dihapus → tombol
+PLS Algorithm diklik lagi → tabel ter-refresh. Teks kecil: "kondisi beda = kalimat beda".]
+
+> Satu lagi: CR Kualitas Layanan di contoh kita 0,971. Di atas 0,95 itu tanda item-itemnya terlalu mirip.
+> Ini angka yang layak lo siapin jawabannya kalau ditanya penguji.
 > Di contoh kita, AVE terendah 0,668. Lolos.
-
-[ON SCREEN: kolom AVE; garis batas 0,50; empat batang semua melewati garis.]
-
-> Keempat, validitas diskriminan: apakah dua variabel benar-benar beda.
-> Metode utamanya sekarang HTMT, batasnya di bawah 0,85.
-> Boleh sampai 0,90, tapi hanya kalau dua konsepnya memang mirip.
-> Fornell-Larcker boleh lo lampirkan kalau dosen minta, tapi bukan alat utama lagi.
-> Di contoh kita, HTMT tertinggi 0,735, antara Kepuasan dan Kualitas Produk. Lolos.
-
-[ON SCREEN: matriks HTMT segitiga; sel 0,735 menyala; label "batas 0,85 (0,90 jika konsep mirip)".]
-
-> Terus, kalau gagal gimana?
-> Misalnya ada item dengan loading 0,38. Hapus item itu, jalankan ulang PLS Algorithm,
-> lalu cek lagi dari loading. Jangan langsung lompat ke hasil hipotesis lama, karena semua angkanya ikut berubah.
-> Kalau yang gagal HTMT, artinya dua variabel lo mungkin mengukur hal yang sama.
-> Cek item-item yang mirip di dua variabel itu, dan diskusikan dengan pembimbing sebelum menghapus.
-> Dan catat semua item yang lo hapus. Itu juga ditulis di BAB 4, lengkap dengan alasannya.
-
-[ON SCREEN: animasi loop — item KP4 0,38 merah → dihapus → tombol "PLS Algorithm" diklik lagi → tabel
-loading ter-refresh. Lalu kartu kecil "catat: item dihapus + alasan".]
-
-> Kalimat BAB 4-nya kira-kira begini.
-
-[ON SCREEN: kartu kalimat, kata kunci angka disorot: "Seluruh indikator memiliki outer loading di atas
-0,70 (0,718–0,909) dan AVE seluruh konstruk di atas 0,50, sehingga validitas konvergen terpenuhi
-(Hair et al., 2022)."]
-
-> Empat gerbang ini lolos? Baru boleh lanjut.
-
-## 3:34 — Langkah 2: Inner model (kualitas model)
-
-> Langkah kedua: cek model strukturalnya.
 >
-> Mulai dari VIF di level konstruk, yang sering kelewat.
-> Ini cek apakah dua prediktor saling tumpang tindih.
-> Idealnya di bawah 3, dan di atas 5 itu masalah.
+> Lalu HTMT, untuk memastikan dua variabel benar-benar beda.
+> HTMT tertinggi di contoh kita 0,735, antara Kepuasan dan Kualitas Produk.
+> Cocokkan: kondisinya "semua HTMT di bawah 0,85". Kalimatnya: "Seluruh nilai HTMT berada di bawah 0,85,
+> dengan nilai tertinggi 0,735 antara Kepuasan Pelanggan dan Kualitas Produk, sehingga validitas diskriminan terpenuhi."
+> Fornell-Larcker boleh lo lampirkan kalau dosen minta, tapi alat utamanya sekarang HTMT.
 
-[ON SCREEN: tabel Collinearity statistics (VIF) – inner model; garis batas 3 dan 5. Badge "sering kelewat".]
+[ON SCREEN: angka 0,971 dilingkari kuning "siap-siap ditanya"; lalu AVE 0,668 ✓ dan HTMT 0,735 ✓.]
 
-> Lalu R kuadrat: seberapa besar variasi Y yang dijelaskan model.
-> Di contoh kita, R kuadrat Kepuasan 0,574 dan Minat Beli Ulang 0,579.
-> Artinya model menjelaskan sekitar 57 sampai 58 persen variasinya. Itu kategori moderat.
+## 3:04 — Langkah 2: Inner model
 
-[ON SCREEN: dua batang R² 0,574 dan 0,579; skala 0,25 lemah · 0,50 moderat · 0,75 kuat.]
-
-> Kalimatnya bisa begini: "Kualitas Layanan dan Kualitas Produk menjelaskan 57,4 persen variasi Kepuasan Pelanggan,
+> Langkah kedua: cek kualitas modelnya.
+> Mulai dari VIF di level konstruk, yang sering kelewat. Idealnya di bawah 3, dan di atas 5 itu masalah.
+>
+> Lalu R kuadrat. Di contoh kita, Kepuasan 0,574 dan Minat Beli Ulang 0,579. Kategori moderat.
+> Kalimatnya: "Kualitas Layanan dan Kualitas Produk menjelaskan 57,4 persen variasi Kepuasan Pelanggan,
 > sisanya dijelaskan variabel lain di luar model."
-> Dan hati-hati juga kalau R kuadrat lo terlalu tinggi, misalnya di atas 0,90.
-> Itu bukan prestasi. Biasanya tanda ada item yang terlalu mirip antar variabel, atau modelnya overfit.
+> Dan kalau R kuadrat lo malah di atas 0,90, jangan senang dulu.
+> Itu biasanya tanda ada item yang terlalu mirip antar variabel. Cek dulu sebelum ditulis.
 
-[ON SCREEN: kartu kalimat R²; lalu batang R² 0,93 berkedip kuning dengan label "terlalu tinggi → cek dulu".]
+[ON SCREEN: tabel VIF dengan garis 3 dan 5; lalu dua batang R² 0,574 dan 0,579 pada skala 0,25 · 0,50 · 0,75;
+kartu kalimat R² dengan angka 57,4 persen diketik.]
 
-> Lalu f kuadrat: prediktor mana yang paling besar kontribusinya.
-> Patokannya 0,02 kecil, 0,15 sedang, 0,35 besar.
-> Di contoh kita, Kualitas Produk ke Kepuasan dapat 0,607. Itu efek besar, prediktor paling dominan.
+> Lalu f kuadrat: siapa prediktor paling kuat.
+> Kualitas Produk ke Kepuasan dapat 0,607. Itu efek besar, prediktor paling dominan.
+>
+> Terakhir, kemampuan prediksi lewat PLSpredict. Lihat nilai Q kuadrat predict-nya.
+> Di atas nol artinya model lo memprediksi lebih baik daripada sekadar pakai rata-rata.
+> SRMR boleh lo laporkan sebagai pelengkap, idealnya di bawah 0,08. Tapi jangan jadikan itu satu-satunya alasan model lo bagus.
 
-[ON SCREEN: tabel f-square; baris KP → KEP 0,607 menyala; tiga baris lain redup dengan label kategori.]
+[ON SCREEN: tabel f-square, baris KP → KEP 0,607 menyala "besar". Lalu UI SmartPLS 4 menu Calculate → PLSpredict,
+setting Number of folds 10 · Number of repetitions 10; kolom Q²predict "> 0 ✓".]
 
-> Terakhir, kemampuan prediksi lewat PLSpredict.
-> Yang lo baca: nilai Q kuadrat predict. Asal di atas nol, model lo memprediksi lebih baik
-> daripada sekadar pakai rata-rata.
-> SRMR boleh lo laporkan sebagai pelengkap, di bawah 0,08, tapi jangan jadikan alasan utama model lo bagus.
-
-[ON SCREEN: UI SmartPLS 4 PLSpredict — setting Number of folds 10, Number of repetitions 10 (default);
-hasil kolom Q²predict dengan nilai contoh disamarkan "> 0 ✓". SRMR kecil di sudut sebagai "opsional".]
-
-## 4:50 — Langkah 3: Uji hipotesis
+## 4:02 — Langkah 3: Uji hipotesis
 
 > Nah, baru sekarang P-value.
-> Jalankan bootstrapping. Default SmartPLS 4 itu 10.000 subsample, dan SmartPLS menyarankan
-> 10.000 untuk hasil final.
-> Dan tulis jumlahnya di BAB 4, karena ini yang sering ditanya.
-
-[ON SCREEN: dialog Bootstrapping SmartPLS 4 — Subsamples 10000; Test type disorot.]
-
-> Lalu satu keputusan yang harus lo ambil sebelum lihat hasil: one-tailed atau two-tailed.
-> Kalau hipotesis lo bilang arahnya, misalnya "berpengaruh positif", boleh one-tailed,
-> batas T-nya 1,65.
-> Kalau cuma "berpengaruh signifikan", pakai two-tailed, batasnya 1,96.
-> Jangan ganti pilihan setelah lihat hasilnya.
-
-[ON SCREEN: split screen — kiri "berpengaruh positif…" → one-tailed, T > 1,65; kanan "berpengaruh
-signifikan…" → two-tailed, T > 1,96. Ikon gembok: "putuskan sebelum run".]
-
-> Cara bacanya, tiga kolom.
-> Original sample itu koefisien: lihat tandanya, positif atau negatif.
-> T statistics dan P values: signifikan kalau P di bawah 0,05.
-> Dan kalau ada confidence interval, intervalnya nggak boleh melewati nol.
+> Jalankan bootstrapping. Default SmartPLS 4 itu 10.000 subsample, dan tulis jumlahnya di BAB 4.
 >
-> Contoh: Kualitas Layanan ke Minat Beli Ulang. Koefisien 0,361, T 3,946, P 0,000.
-> Positif dan signifikan. H1 diterima.
-> Contoh ini pakai one-tailed, karena hipotesisnya berarah.
+> Sebelum lihat hasil, putuskan dulu: one-tailed atau two-tailed.
+> Kalau hipotesis lo menyebut arah, misalnya "berpengaruh positif", boleh one-tailed, batas T-nya 1,65.
+> Kalau cuma "berpengaruh signifikan", pakai two-tailed, batasnya 1,96.
 
-[ON SCREEN: tabel Path Coefficients bootstrapping; kolom Original sample, T statistics, P values disorot
-berurutan; baris H1 menyala; lalu kartu kalimat: "Kualitas Layanan berpengaruh positif dan signifikan
-terhadap Minat Beli Ulang (β = 0,361; T = 3,946; p < 0,001). H1 diterima."]
+[ON SCREEN: dialog Bootstrapping SmartPLS 4, Subsamples 10000; split "berpengaruh positif → one-tailed, T > 1,65" vs
+"berpengaruh signifikan → two-tailed, T > 1,96"; ikon gembok "putuskan sebelum run".]
 
-> Nah, gimana kalau hasilnya nggak signifikan?
-> Misalnya T 1,20 dan P 0,12. Tulis apa adanya: "tidak berpengaruh signifikan, H ditolak."
+> Contoh: Kualitas Layanan ke Minat Beli Ulang. Koefisien 0,361, T 3,946, P di bawah 0,001.
+> Cocokkan: koefisien positif, P di bawah 0,05. Kondisinya "positif dan signifikan".
+> Kalimatnya: "Kualitas Layanan berpengaruh positif dan signifikan terhadap Minat Beli Ulang. H1 diterima."
+
+[ON SCREEN: tabel Path Coefficients; kolom Original sample → T statistics → P values disorot berurutan; baris H1
+menyala; di samping, baris kondisi Playbook "P < 0,05, koefisien + → berpengaruh positif" menyala; kartu kalimat terketik.]
+
+> Kalau hasilnya nggak signifikan, misalnya T 1,20 dan P 0,12, itu kondisi lain dengan kalimat lain:
+> "tidak berpengaruh signifikan, H ditolak."
 > Hipotesis ditolak itu bukan berarti penelitian lo gagal.
-> Yang dicari penguji itu penjelasan lo di pembahasan: kenapa hasilnya begitu di konteks responden lo,
-> dan apakah sejalan atau berbeda dengan penelitian sebelumnya.
-> Yang bermasalah justru kalau angkanya diakal-akali supaya semua hipotesis diterima.
+> Yang dicari penguji itu penjelasan lo di pembahasan: kenapa hasilnya begitu di konteks responden lo.
+>
+> Di bagian ini, ada tiga kesalahan yang paling sering bikin BAB 4 balik dengan coretan.
+> Satu, nggak menyebut jumlah subsample bootstrapping.
+> Dua, cuma nulis "berpengaruh" tanpa arah, positif atau negatif.
+> Tiga, nggak menulis kesimpulan per hipotesis secara eksplisit: H1 diterima, H2 ditolak, dan seterusnya.
+> Daftar kesalahan seperti ini ada di akhir setiap bagian playbook, jadi bisa lo cek sebelum kirim ke pembimbing.
 
-[ON SCREEN: baris contoh T 1,20 · P 0,12 berwarna abu; kartu kalimat "tidak berpengaruh signifikan … H ditolak";
-lalu dua bubble "kenapa di konteks ini?" · "sejalan / beda dengan riset sebelumnya?".]
+[ON SCREEN: baris contoh T 1,20 · P 0,12 berwarna abu; baris kondisi "Tidak signifikan" menyala; kartu kalimat
+"tidak berpengaruh signifikan … H ditolak"; bubble "kenapa di konteks ini?". Lalu kotak merah "Kesalahan yang bikin BAB 4 ditolak dosen" dari halaman
+Playbook Bagian C, tiga butir dicentang satu per satu saat disebut.]
 
-> Satu catatan lagi: signifikan belum tentu besar.
-> Makanya f kuadrat tadi tetap lo bahas di pembahasan.
-
-## 6:12 — Langkah 4: Mediasi dan moderasi
+## 5:19 — Langkah 4: Mediasi, moderasi, dan moderated mediation
 
 > Langkah terakhir, sesuai model lo.
-> Kalau ada mediasi, buka Specific Indirect Effects, bukan Total Indirect Effects.
-> Yang total itu menggabungkan semua jalur, jadi kalau mediator lo lebih dari satu, angkanya campur.
-
-[ON SCREEN: panel hasil bootstrapping, tab Specific indirect effects disorot hijau; Total indirect effects dicoret.]
-
-> Di contoh kita, jalur Kualitas Produk lewat Kepuasan ke Minat Beli Ulang:
-> indirect effect 0,176, signifikan, P 0,000.
+> Mediasi: buka Specific Indirect Effects, bukan Total Indirect Effects.
+> Di contoh kita, Kualitas Produk lewat Kepuasan ke Minat Beli Ulang: indirect effect 0,176, signifikan.
 > Efek langsungnya juga tetap signifikan, 0,230.
 > Dua-duanya signifikan dan searah, jadi ini mediasi parsial.
-> Banyak dosen masih minta VAF. Hitungannya indirect dibagi total: 0,176 dibagi 0,406, jadi 43,3 persen. Juga parsial.
+> Kalau dosen lo minta VAF: 0,176 dibagi 0,406, jadi 43,3 persen. Juga parsial.
+> Beda halnya kalau efek langsungnya jadi nggak signifikan setelah mediator masuk. Itu mediasi penuh, dan kalimatnya juga beda.
 
-[ON SCREEN: diagram KP→KEP→MBU dengan angka 0,176 di jalur tidak langsung dan 0,230 di jalur
-langsung; rumus VAF terbentuk: 0,176 ÷ (0,176 + 0,230) = 43,3% → "Partial".]
+[ON SCREEN: tab Specific indirect effects disorot, Total indirect effects dicoret; diagram KP→KEP→MBU dengan 0,176 dan
+0,230; rumus VAF terbentuk → "Partial"; baris kondisi Playbook "Partial mediation" menyala.]
 
-> Kalau model lo pakai moderasi, yang dibaca baris interaksinya, X kali Z ke Y.
-> Koefisien positif artinya memperkuat, negatif artinya memperlemah.
-> Dan tulis arahnya. "Memoderasi" doang belum cukup.
-> Untuk membuat variabel interaksinya, pakai pendekatan two-stage, yang memang disarankan Hair dan kawan-kawan.
-> Lalu tambahkan simple slope plot di BAB 4, biar pembaca langsung lihat bedanya saat Z rendah dan Z tinggi.
-
-[ON SCREEN: diagram X×Z→Y; baris interaction term di tabel; dua mini-plot simple slope: garis
-makin curam (memperkuat) vs makin landai (memperlemah).]
-
-## 7:08 — Tiga hal usang yang masih sering ditulis
-
-> Sekarang tiga hal yang tadi gue janjiin.
+> Moderasi: yang dibaca baris interaksinya, X kali Z ke Y.
+> Koefisien positif artinya memperkuat, negatif artinya memperlemah. Tulis arahnya, "memoderasi" doang belum cukup.
 >
-> Satu: blindfolding. Di SmartPLS 4 menu ini sudah nggak ada.
-> SmartPLS sendiri menyebutnya prosedur lama yang digantikan PLSpredict.
-> Jadi kalau tabel Q kuadrat lo masih pakai kolom SSO dan SSE, itu cara SmartPLS 3.
+> Dan kalau model lo mediasi yang dimoderasi, yang lo laporkan index of moderated mediation-nya.
+> Bagian ini yang paling jarang ada contohnya, dan di playbook ada tabel kondisi plus kalimatnya sendiri.
 
-[ON SCREEN: kartu "USANG #1" — tabel SSO/SSE dicoret, panah ke PLSpredict Q²predict. Sumber kecil:
-"smartpls.com/documentation — Blindfolding (legacy)".]
+[ON SCREEN: diagram X×Z→Y dengan dua mini simple slope (memperkuat vs memperlemah); lalu diagram moderated mediation;
+halaman Playbook Bagian F dengan tabel conditional indirect effect di tiga tingkat Z.]
 
-> Dua: patokan R kuadrat 0,67, 0,33, 0,19.
-> Itu patokan Chin tahun 1998. Hair dan kawan-kawan pakai 0,75, 0,50, dan 0,25.
-> Boleh pakai yang mana pun, asal sitasinya sesuai sumber angkanya.
-
-[ON SCREEN: kartu "USANG #2" — dua skala berdampingan: Chin (1998) vs Hair et al. (2019, 2022);
-tanda "= sitasi harus cocok".]
-
-> Tiga: Fornell-Larcker sebagai bukti utama validitas diskriminan.
-> Sekarang yang utama HTMT. Fornell-Larcker jadi pendukung saja.
-
-[ON SCREEN: kartu "USANG #3" — Fornell-Larcker turun ke posisi kedua, HTMT naik ke atas.]
-
-## 7:42 — Susunan subbab BAB 4
+## 6:10 — Susunan BAB 4
 
 > Terus, semua ini ditaruh di mana di BAB 4?
 > Susunan yang umum begini.
-> Pertama, gambaran responden: jenis kelamin, usia, dan profil lain yang relevan.
-> Kedua, analisis deskriptif tiap variabel: rata-rata dan standar deviasi tiap item.
-> Ketiga, evaluasi outer model: loading, reliabilitas, AVE, dan HTMT, masing-masing dengan tabelnya sendiri.
-> Keempat, evaluasi inner model: VIF, R kuadrat, f kuadrat, dan PLSpredict.
-> Kelima, uji hipotesis, termasuk mediasi atau moderasi.
-> Baru setelah itu pembahasan, satu hipotesis satu subbab.
-> Satu tips kecil: nomor tabel dan judul tabel sering ketuker waktu copy-paste.
-> Misalnya tabel Q kuadrat masih berjudul f kuadrat. Kelihatannya sepele, tapi itu yang pertama dilihat penguji.
+> Gambaran responden, lalu analisis deskriptif tiap variabel.
+> Lalu evaluasi outer model, tiap uji dengan tabelnya sendiri.
+> Lalu inner model, lalu uji hipotesis, termasuk mediasi atau moderasi.
+> Baru pembahasan, satu hipotesis satu subbab.
+> Satu tips kecil: judul tabel sering ketuker waktu copy-paste. Misalnya tabel Q kuadrat masih berjudul f kuadrat.
+> Kelihatannya sepele, tapi itu hal pertama yang dilihat penguji waktu membuka BAB 4 lo.
+> Contoh BAB 4 lengkap dengan susunan seperti ini juga ada di dalam paketnya.
 
-[ON SCREEN: daftar isi BAB 4 terbentuk baris demi baris (4.1 Responden · 4.2 Deskriptif · 4.3 Outer Model ·
-4.4 Inner Model · 4.5 Hipotesis · 4.6 Pembahasan), tiap baris diberi ikon tabel. Lalu contoh judul tabel salah
-"Tabel 4.21 Hasil Uji F Square" di atas tabel Q² dengan coretan merah.]
+[ON SCREEN: daftar isi BAB 4 terbentuk baris demi baris (4.1 Responden · 4.2 Deskriptif · 4.3 Outer Model · 4.4 Inner Model ·
+4.5 Hipotesis · 4.6 Pembahasan). Lalu cuplikan halaman "Contoh BAB 4 Lengkap" dari Playbook Bagian H; contoh judul tabel salah
+"Hasil Uji F Square" di atas tabel Q² dicoret merah.]
 
-## 8:23 — Payoff: dari angka ke kalimat, dengan AI
+## 6:45 — Langkah 5: Biar lebih cepat, pakai AI dengan benar
 
-> Jadi urutannya: model, alat ukur, kualitas model, hipotesis, lalu mediasi atau moderasi.
->
-> Kalau mau lebih cepat, lo bisa upload semua tabel ke ChatGPT atau Claude,
-> dan minta interpretasi per tabel.
+> Kalau mau lebih cepat, upload semua tabel lo ke ChatGPT atau Claude.
 > Kasih konteksnya dulu: nama variabel X, mediator, Y, dan jumlah responden.
-> Lalu minta tiga versi untuk tiap tabel: ringkas, standar satu paragraf, dan detail.
-> Dan minta tiap variabel dijelaskan terpisah, jangan digabung, biar nggak ada tabel yang kelewat.
+> Minta tiga versi untuk tiap tabel: ringkas, standar satu paragraf, dan detail.
 > Tapi yang pegang kendali tetap lo.
-> AI bisa salah salin angka, atau salah pakai patokan.
-> Cocokkan setiap angka di kalimat dengan angka di tabel, satu per satu, sebelum dikirim ke pembimbing.
+> AI bisa salah salin angka atau salah pakai patokan, jadi cocokkan setiap angka di kalimat dengan tabel, satu per satu.
 
-[ON SCREEN: checklist 5 langkah tercentang berurutan. Lalu layar chat AI: tabel di-upload → paragraf
-muncul; satu angka di paragraf disorot dan dicocokkan dengan tabel (garis penghubung).]
+[ON SCREEN: prompt Playbook Bagian G ditempel di jendela chat AI; tabel di-upload; tiga blok jawaban muncul
+(Ringkas · Standar · Detail); satu angka di paragraf disorot dan ditarik garis ke tabel sumbernya ✓.]
 
-> Tabel batas angka, template kalimat untuk tiap kondisi, dan prompt AI-nya
-> gue rangkum di SEM-PLS Toolkit. Link-nya ada di deskripsi.
+## 7:10 — Isi playbook
 
-[ON SCREEN: mockup sampul SmartPLS Practical Playbook + 4 file toolkit; teks "Link di deskripsi".]
+> Jadi itu alurnya: model, alat ukur, kualitas model, hipotesis, lalu mediasi atau moderasi.
+> Dan di setiap langkah, gerakannya sama: lihat angkanya, cocokkan kondisinya, pakai kalimatnya, ganti angkanya.
+> Yang bikin lama biasanya bukan analisisnya, tapi mencari kalimat yang pas untuk tiap kondisi,
+> apalagi kalau hasil lo campur: ada yang lolos, ada yang nggak signifikan, ada mediasi.
+> Semua yang tadi lo lihat, gue rangkum di SEM-PLS Practical Playbook.
+>
+> Di dalamnya ada tabel kondisi dan template kalimat untuk empat jenis model:
+> pengaruh langsung, mediasi, moderasi, dan moderated mediation.
+> Ada daftar kesalahan yang paling sering bikin BAB 4 direvisi, di tiap bagian.
+> Ada prompt AI yang tadi, siap copy-paste.
+> Ada contoh BAB 4 lengkap, buat lo lihat alur penulisannya dari awal sampai akhir.
+> Ada jadwal kerja sehari, jam per jam: pagi outer model, siang hipotesis, sore mediasi atau moderasi,
+> lalu malamnya cek ulang semua angka di kalimat dengan angka di tabel.
+> Ada panduan kalau data lo data sekunder, misalnya laporan keuangan perusahaan.
+> Dan bonusnya: alur satu halaman dan template interpretasi yang sudah mengikuti Hair 2022.
 
-## 9:11 — Penutup
+[ON SCREEN: sampul Playbook membesar ke tengah; lalu "value stack" — kartu muncul satu per satu, tiap kartu
+menampilkan cuplikan halaman aslinya: Template per kondisi (A–F) · Kesalahan fatal · Prompt AI · Contoh BAB 4 ·
+Jadwal 1 hari · Data sekunder · BONUS: Workflow 1 halaman · Template Interpretasi Edisi 2.]
 
-> Model lo yang mana: mediasi, moderasi, atau dua-duanya?
-> Cerita dong di kolom komentar, nanti gue bahas yang paling banyak diminta.
-> Kalau video ini membantu, like dan subscribe. Sampai ketemu di video selanjutnya.
+## 8:18 — Untuk siapa
 
-[ON SCREEN: empat kartu jenis model sebagai "polling"; end screen dengan video Install SmartPLS 4 dan
-Olah Data SEM-PLS Mediasi.]
+> Playbook ini buat lo yang sudah selesai olah data dan tinggal nulis BAB 4.
+> Kalau lo belum run SmartPLS sama sekali, mulai dulu dari video install SmartPLS 4 di channel ini.
+> Dan playbook ini nggak menggantikan pembimbing lo.
+> Fungsinya bikin lo datang bimbingan dengan BAB 4 yang sudah tertulis rapi, bukan halaman kosong.
+
+[ON SCREEN: dua kolom — ✓ "Sudah selesai olah data, BAB 4 belum ditulis" · ✗ "Belum run SmartPLS → tonton video
+Install SmartPLS 4" (thumbnail video lama). Lalu ilustrasi map BAB 4 tebal di meja bimbingan.]
+
+## 8:39 — Penutup (satu ajakan)
+
+> Link playbook-nya ada di deskripsi dan di komentar yang gue sematkan.
+> Buka, lihat daftar isinya, lalu cocokkan dengan model lo.
+> Sampai ketemu di video selanjutnya.
+
+[ON SCREEN: sampul Playbook + teks besar "Link di deskripsi" + panah ke bawah; tombol "lynk.id/resq"; end screen
+dengan video Install SmartPLS 4 dan Olah Data SEM-PLS Mediasi.]
 
 ---
+
+## Syarat sebelum tayang (produk harus cocok dengan video)
+
+Video memakai angka yang sesuai SmartPLS 4 dan Hair et al. (2022). Beberapa bagian Playbook masih memakai
+angka lama. Pembeli yang baru menonton akan langsung melihat perbedaannya, jadi perbarui dulu:
+
+| Halaman Playbook | Sekarang | Ubah jadi |
+|---|---|---|
+| J.0 PLS Algorithm | Maximum Iterations = 300 | Biarkan default SmartPLS 4 (3.000) |
+| J.0 Bootstrapping, Bagian C | 5000 subsample "standar minimum" | 10.000 (default SmartPLS 4, disarankan untuk hasil final) |
+| J.0 Blindfolding / PLS Predict, B.3 | Blindfolding, "Omission Distance 7" | PLSpredict: Number of folds 10, Number of repetitions 10; baca Q²predict |
+| B.1 R² | 0,67/0,33/0,19 disitasi Hair 2019 | 0,75/0,50/0,25 (Hair et al.), atau tetap 0,67/0,33/0,19 tapi disitasi Chin (1998) |
+| A.3 Alpha | > 0,60 | ≥ 0,70 (0,60–0,70 untuk riset eksploratori) |
+| B (inner model) | Tidak ada VIF | Tambah VIF inner < 3 (ideal), ≥ 5 bermasalah |
+| Hlm. 31 | Lynk.id/researchq (akun tidak ada) | lynk.id/resq |
+| Halaman produk Lynk | "Q-Square" | "Q²predict (PLSpredict)" |
+
+Contoh Q² 0,541/0,511 di Bagian H berasal dari blindfolding. Video tidak menampilkannya.
 
 ## Catatan sumber (untuk QC fakta)
 
 | Klaim di naskah | Sumber |
 |---|---|
-| Blindfolding tidak ada di SmartPLS 4; prosedur lama yang digantikan PLSpredict dan CVPAT | smartpls.com/documentation/algorithms-and-techniques/ ("legacy procedure… superseded by PLSpredict and CVPAT"); forum.smartpls.com t=30485 |
-| PLSpredict default: Number of folds 10, Number of repetitions 10; Q²predict > 0 = lebih baik dari prediksi rata-rata | smartpls.com/documentation/…/prediction-and-segmentation/predict/ |
-| Bootstrapping default 10.000 subsample; 10.000 disarankan untuk hasil final | smartpls.com/documentation/…/resampling-and-inference/bootstrapping/ |
-| Loading 0,708; reliabilitas ≥ 0,70 dan > 0,95 bermasalah; AVE ≥ 0,50; HTMT 0,85/0,90; VIF < 3 / ≥ 5; Fornell-Larcker bukan metode utama | Template Interpretasi Edisi 2 (mengutip Hair et al., 2022) |
-| R² 0,75/0,50/0,25 (Hair et al.) vs 0,67/0,33/0,19 (Chin, 1998) | Hair et al. (2019), European Business Review 31(1) — perlu dicek ulang di naskah aslinya sebelum rekam |
-| Semua angka contoh (loading, CR, AVE, HTMT, R², f², koefisien, indirect, VAF) | SmartPLS Playbook Bagian A–D dan H; VAF dan indirect sudah dihitung ulang dan cocok (0,316×0,312 = 0,099; 0,565×0,312 = 0,176) |
-| P-value contoh sesuai one-tailed (T 2,755 → p 0,003) | dihitung ulang; two-tailed akan memberi ≈ 0,006 |
+| PLSpredict default: folds 10, repetitions 10; Q²predict > 0 = lebih baik dari prediksi rata-rata | smartpls.com/documentation/…/prediction-and-segmentation/predict/ |
+| Blindfolding tidak ada di SmartPLS 4 (digantikan PLSpredict dan CVPAT) | smartpls.com/documentation/algorithms-and-techniques/; forum.smartpls.com t=30485 |
+| Bootstrapping default 10.000 subsample | smartpls.com/documentation/…/resampling-and-inference/bootstrapping/ |
+| Loading 0,708; reliabilitas ≥ 0,70, > 0,95 bermasalah; AVE ≥ 0,50; HTMT 0,85; VIF < 3 / ≥ 5 | Template Interpretasi Edisi 2 (Hair et al., 2022) |
+| Angka contoh (loading, CR, AVE, HTMT, R², f², koefisien, indirect, VAF) | Playbook Bagian A–D dan H. Indirect dan VAF sudah dihitung ulang dan cocok. P-value contoh adalah one-tailed. |
+| Isi paket dan target pembeli ("sudah selesai olah data") | lynk.id/resq/ymljmkqv26zj (dicek 13 Des 2026) |
 
-Perkiraan durasi: 1409 kata VO. Pada 150 kata/menit (tempo tutorial) ≈ 9:24, ditambah jeda baca tabel ±20–30 detik ≈ 10 menit. Pada tempo video Claude vs Duet (±186 kata/menit) ≈ 7:35; kalau dibaca secepat itu, video jadi ±8 menit.
+Perkiraan durasi: 1323 kata VO. Pada 150 kata/menit (tempo tutorial) ≈ 8:49; ditambah jeda baca tabel dan cuplikan halaman Playbook (±40–60 detik) ≈ 10 menit. Pada tempo video Claude vs Duet (±186 kata/menit) ≈ 7:07.
