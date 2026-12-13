@@ -1,63 +1,108 @@
 [
 {
 "s": 0.0,
-"e": 4.15,
-"t": "Memulai analisis SEM-PLS bukan\nsekadar membuka SmartPLS."
+"e": 2.18,
+"t": "Memulai analisis SEM-PLS bukan"
+},
+{
+"s": 2.2,
+"e": 4.1,
+"t": "sekadar membuka SmartPLS."
 },
 {
 "s": 4.18,
-"e": 6.79,
-"t": "Memasukkan data, lalu\nmenekan tombol Calculate."
+"e": 5.14,
+"t": "Memasukkan data,"
+},
+{
+"s": 5.22,
+"e": 6.74,
+"t": "lalu menekan tombol Calculate."
 },
 {
 "s": 7.0,
-"e": 8.77,
+"e": 8.72,
 "t": "Ada tahapan yang harus dipahami."
 },
 {
 "s": 8.94,
-"e": 11.89,
-"t": "Ada pengujian yang harus\ndilakukan secara berurutan."
+"e": 10.22,
+"t": "Ada pengujian yang harus"
+},
+{
+"s": 10.24,
+"e": 11.84,
+"t": "dilakukan secara berurutan."
 },
 {
 "s": 11.92,
-"e": 16.0,
-"t": "Dan yang paling penting, setiap hasil\npengujian punya tujuan yang berbeda."
+"e": 14.0,
+"t": "Dan yang paling penting, setiap hasil"
+},
+{
+"s": 14.02,
+"e": 15.98,
+"t": "pengujian punya tujuan yang berbeda."
 },
 {
 "s": 16.02,
+"e": 18.14,
+"t": "Karena salah satu kesalahan yang sering"
+},
+{
+"s": 18.16,
 "e": 20.52,
-"t": "Karena salah satu kesalahan yang sering\nterjadi adalah melakukan pengujian tanpa"
+"t": "terjadi adalah melakukan pengujian tanpa"
 },
 {
 "s": 20.54,
 "e": 22.62,
-"t": "benar-benar memahami\napa yang sedang diuji."
+"t": "benar-benar memahami apa yang sedang diuji."
 },
 {
 "s": 22.64,
+"e": 25.44,
+"t": "Nah, di video ini, kita akan membahas"
+},
+{
+"s": 25.46,
 "e": 28.26,
-"t": "Nah, di video ini, kita akan membahas\nalur analisis SEM-PLS dari awal sampai"
+"t": "alur analisis SEM-PLS dari awal sampai"
 },
 {
 "s": 28.28,
-"e": 32.61,
-"t": "pengujian hipotesis, mengacu pada\nbuku Hair dan kawan-kawan tahun 2022."
+"e": 30.12,
+"t": "pengujian hipotesis, mengacu pada"
+},
+{
+"s": 30.14,
+"e": 32.56,
+"t": "buku Hair dan kawan-kawan tahun 2022."
 },
 {
 "s": 32.94,
+"e": 35.28,
+"t": "Jadi, bukan cuma tahu cara menjalankannya,"
+},
+{
+"s": 35.3,
 "e": 37.18,
-"t": "Jadi, bukan cuma tahu cara menjalankannya,\ntetapi juga memahami apa yang harus"
+"t": "tetapi juga memahami apa yang harus"
 },
 {
 "s": 37.2,
-"e": 39.61,
+"e": 39.56,
 "t": "dilakukan dan bagaimana membaca hasilnya."
 },
 {
 "s": 39.7,
+"e": 41.5,
+"t": "Sebelum masuk ke pengujian, kita perlu"
+},
+{
+"s": 41.52,
 "e": 43.62,
-"t": "Sebelum masuk ke pengujian, kita perlu\nmemahami dulu alur analisis SEM-PLS"
+"t": "memahami dulu alur analisis SEM-PLS"
 },
 {
 "s": 43.64,
@@ -66,43 +111,68 @@
 },
 {
 "s": 44.46,
-"e": 48.91,
-"t": "Secara umum, prosesnya dimulai dari\npersiapan data dan model penelitian,"
+"e": 46.82,
+"t": "Secara umum, prosesnya dimulai dari"
+},
+{
+"s": 46.84,
+"e": 48.86,
+"t": "persiapan data dan model penelitian,"
 },
 {
 "s": 48.98,
-"e": 51.75,
-"t": "dilanjutkan dengan\nmenjalankan PLS Algorithm,"
+"e": 51.7,
+"t": "dilanjutkan dengan menjalankan PLS Algorithm,"
 },
 {
 "s": 52.1,
-"e": 53.61,
+"e": 53.56,
 "t": "mengevaluasi Outer Model,"
 },
 {
 "s": 53.9,
-"e": 58.31,
-"t": "mengevaluasi Inner Model, kemudian melakukan\nBootstrapping untuk pengujian hipotesis."
+"e": 56.3,
+"t": "mengevaluasi Inner Model, kemudian melakukan"
+},
+{
+"s": 56.32,
+"e": 58.26,
+"t": "Bootstrapping untuk pengujian hipotesis."
 },
 {
 "s": 58.8,
+"e": 60.9,
+"t": "Jika penelitian melibatkan mediasi atau"
+},
+{
+"s": 60.92,
 "e": 62.84,
-"t": "Jika penelitian melibatkan mediasi atau\nmoderasi, pengujiannya juga dilakukan"
+"t": "moderasi, pengujiannya juga dilakukan"
 },
 {
 "s": 62.86,
-"e": 64.23,
+"e": 64.18,
 "t": "pada tahap yang sesuai."
 },
 {
 "s": 64.46,
-"e": 67.17,
-"t": "Jadi, setiap tahapan punya\nfungsi masing-masing."
+"e": 66.02,
+"t": "Jadi, setiap tahapan punya"
+},
+{
+"s": 66.04,
+"e": 67.12,
+"t": "fungsi masing-masing."
 },
 {
 "s": 67.22,
+"e": 68.96,
+"t": "Kita tidak bisa langsung melompat ke"
+},
+{
+"s": 68.98,
 "e": 71.24,
-"t": "Kita tidak bisa langsung melompat ke\npengujian hipotesis tanpa memastikan model"
+"t": "pengujian hipotesis tanpa memastikan model"
 },
 {
 "s": 71.26,
@@ -111,28 +181,43 @@
 },
 {
 "s": 73.1,
-"e": 76.23,
-"t": "Pertama, persiapkan data\ndan model penelitian."
+"e": 76.18,
+"t": "Pertama, persiapkan data dan model penelitian."
 },
 {
 "s": 76.3,
+"e": 78.28,
+"t": "Pastikan data sudah bersih, tidak ada"
+},
+{
+"s": 78.3,
 "e": 80.48,
-"t": "Pastikan data sudah bersih, tidak ada\nkesalahan input, dan seluruh indikator"
+"t": "kesalahan input, dan seluruh indikator"
 },
 {
 "s": 80.5,
-"e": 82.63,
+"e": 82.58,
 "t": "sudah sesuai dengan instrumen penelitian."
 },
 {
 "s": 82.72,
-"e": 86.19,
-"t": "Setelah itu, tentukan model\npenelitian yang akan dianalisis."
+"e": 84.46,
+"t": "Setelah itu, tentukan model"
+},
+{
+"s": 84.48,
+"e": 86.14,
+"t": "penelitian yang akan dianalisis."
 },
 {
 "s": 86.28,
+"e": 88.28,
+"t": "Apakah hanya terdapat hubungan langsung"
+},
+{
+"s": 88.3,
 "e": 90.36,
-"t": "Apakah hanya terdapat hubungan langsung\nantara variabel independen dan dependen?"
+"t": "antara variabel independen dan dependen?"
 },
 {
 "s": 90.38,
@@ -141,123 +226,218 @@
 },
 {
 "s": 92.5,
-"e": 94.89,
+"e": 94.84,
 "t": "Atau justru terdapat variabel moderasi?"
 },
 {
 "s": 95.16,
+"e": 96.44,
+"t": "Bentuk model ini penting"
+},
+{
+"s": 96.46,
+"e": 97.48,
+"t": "karena akan menentukan"
+},
+{
+"s": 97.5,
 "e": 99.16,
-"t": "Bentuk model ini penting karena akan menentukan\njenis pengujian yang perlu dilakukan."
+"t": "jenis pengujian yang perlu dilakukan."
 },
 {
 "s": 99.18,
-"e": 103.98,
-"t": "Selanjutnya, kita masuk ke SmartPLS\ndan menjalankan PLS Algorithm."
+"e": 102.0,
+"t": "Selanjutnya, kita masuk ke SmartPLS"
+},
+{
+"s": 102.02,
+"e": 103.94,
+"t": "dan menjalankan PLS Algorithm."
 },
 {
 "s": 104.0,
+"e": 106.24,
+"t": "Tahap ini menghasilkan estimasi awal model"
+},
+{
+"s": 106.26,
 "e": 108.36,
-"t": "Tahap ini menghasilkan estimasi awal model\nyang akan digunakan untuk mengevaluasi"
+"t": "yang akan digunakan untuk mengevaluasi"
 },
 {
 "s": 108.38,
-"e": 110.87,
-"t": "kualitas pengukuran dan\nhubungan antarvariabel."
+"e": 109.62,
+"t": "kualitas pengukuran dan"
+},
+{
+"s": 109.64,
+"e": 110.82,
+"t": "hubungan antarvariabel."
 },
 {
 "s": 111.18,
+"e": 113.28,
+"t": "Pengaturannya cukup gunakan path weighting"
+},
+{
+"s": 113.3,
 "e": 115.16,
-"t": "Pengaturannya cukup gunakan path weighting\nscheme dan jumlah iterasi maksimum"
+"t": "scheme dan jumlah iterasi maksimum"
 },
 {
 "s": 115.18,
-"e": 117.29,
+"e": 117.24,
 "t": "biarkan sesuai bawaan SmartPLS 4."
 },
 {
 "s": 118.58,
-"e": 121.79,
-"t": "Pengujian pertama yang perlu\ndiperhatikan adalah Outer Model."
+"e": 119.96,
+"t": "Pengujian pertama yang perlu"
+},
+{
+"s": 119.98,
+"e": 121.74,
+"t": "diperhatikan adalah Outer Model."
 },
 {
 "s": 122.12,
+"e": 124.22,
+"t": "Outer Model digunakan untuk mengevaluasi"
+},
+{
+"s": 124.24,
 "e": 126.02,
-"t": "Outer Model digunakan untuk mengevaluasi\napakah indikator yang kita gunakan sudah"
+"t": "apakah indikator yang kita gunakan sudah"
 },
 {
 "s": 126.04,
-"e": 129.11,
-"t": "mampu mengukur konstruk atau\nvariabel laten secara memadai."
+"e": 127.42,
+"t": "mampu mengukur konstruk atau"
+},
+{
+"s": 127.44,
+"e": 129.06,
+"t": "variabel laten secara memadai."
 },
 {
 "s": 129.18,
-"e": 132.81,
-"t": "Untuk konstruk reflektif, ada beberapa\naspek yang perlu diperhatikan."
+"e": 130.94,
+"t": "Untuk konstruk reflektif,"
+},
+{
+"s": 130.96,
+"e": 132.76,
+"t": "ada beberapa aspek yang perlu diperhatikan."
 },
 {
 "s": 132.88,
-"e": 134.03,
+"e": 133.8,
 "t": "Pertama,"
 },
 {
 "s": 134.14,
-"e": 136.55,
-"t": "Indicator Reliability\nmelalui nilai outer loading."
+"e": 134.88,
+"t": "Indicator Reliability"
+},
+{
+"s": 134.9,
+"e": 136.5,
+"t": "melalui nilai outer loading."
 },
 {
 "s": 136.86,
+"e": 138.76,
+"t": "Outer loading menunjukkan seberapa kuat"
+},
+{
+"s": 138.78,
 "e": 140.62,
-"t": "Outer loading menunjukkan seberapa kuat\nhubungan antara indikator dengan konstruk"
+"t": "hubungan antara indikator dengan konstruk"
 },
 {
 "s": 140.64,
-"e": 141.74,
+"e": 141.54,
 "t": "yang diukurnya."
 },
 {
 "s": 141.76,
-"e": 148.21,
-"t": "Patokan yang direkomendasikan adalah 0,708\nkarena 0,708 dikuadratkan hasilnya 0,50."
+"e": 144.34,
+"t": "Patokan yang direkomendasikan adalah 0,708"
+},
+{
+"s": 144.36,
+"e": 148.16,
+"t": "karena 0,708 dikuadratkan hasilnya 0,50."
 },
 {
 "s": 148.52,
-"e": 151.41,
-"t": "Dalam praktik, 0,70\ndianggap sudah cukup dekat."
+"e": 149.38,
+"t": "Dalam praktik,"
+},
+{
+"s": 149.4,
+"e": 151.36,
+"t": "0,70 dianggap sudah cukup dekat."
 },
 {
 "s": 151.64,
+"e": 153.76,
+"t": "Namun, jangan langsung menghapus indikator"
+},
+{
+"s": 153.78,
 "e": 156.0,
-"t": "Namun, jangan langsung menghapus indikator\nhanya karena nilainya berada di bawah 0,70."
+"t": "hanya karena nilainya berada di bawah 0,70."
 },
 {
 "s": 156.02,
+"e": 158.72,
+"t": "Indikator dengan loading antara 0,40"
+},
+{
+"s": 158.74,
 "e": 161.06,
-"t": "Indikator dengan loading antara 0,40\nsampai 0,70 baru dipertimbangkan untuk"
+"t": "sampai 0,70 baru dipertimbangkan untuk"
 },
 {
 "s": 161.08,
-"e": 165.41,
-"t": "dihapus kalau penghapusannya menaikkan\nreliability atau AVE melewati batasnya."
+"e": 163.0,
+"t": "dihapus kalau penghapusannya menaikkan"
+},
+{
+"s": 163.02,
+"e": 165.36,
+"t": "reliability atau AVE melewati batasnya."
 },
 {
 "s": 165.64,
-"e": 169.51,
-"t": "Kita juga tetap perlu mempertimbangkan\nvaliditas isi dan landasan teoritisnya."
+"e": 167.3,
+"t": "Kita juga tetap perlu mempertimbangkan"
+},
+{
+"s": 167.32,
+"e": 169.46,
+"t": "validitas isi dan landasan teoritisnya."
 },
 {
 "s": 169.74,
-"e": 172.87,
-"t": "Yang di bawah 0,40 itu\nyang sebaiknya dihapus."
+"e": 172.82,
+"t": "Yang di bawah 0,40 itu yang sebaiknya dihapus."
 },
 {
 "s": 173.46,
-"e": 175.69,
+"e": 175.64,
 "t": "Kedua, internal consistency reliability."
 },
 {
 "s": 176.04,
+"e": 177.84,
+"t": "Pengujian ini digunakan untuk melihat"
+},
+{
+"s": 177.86,
 "e": 179.58,
-"t": "Pengujian ini digunakan untuk melihat\nkonsistensi indikator dalam mengukur"
+"t": "konsistensi indikator dalam mengukur"
 },
 {
 "s": 179.6,
@@ -266,37 +446,62 @@
 },
 {
 "s": 180.42,
-"e": 185.81,
-"t": "Beberapa ukuran yang umum digunakan adalah\nCronbach's Alpha, rho_A, dan Composite Reliability."
+"e": 182.74,
+"t": "Beberapa ukuran yang umum digunakan adalah"
+},
+{
+"s": 182.76,
+"e": 184.44,
+"t": "Cronbach's Alpha, rho_A,"
+},
+{
+"s": 184.46,
+"e": 185.76,
+"t": "dan Composite Reliability."
 },
 {
 "s": 185.98,
+"e": 188.48,
+"t": "Cronbach's Alpha cenderung terlalu rendah,"
+},
+{
+"s": 188.5,
 "e": 190.16,
-"t": "Cronbach's Alpha cenderung terlalu rendah,\nComposite Reliability cenderung terlalu"
+"t": "Composite Reliability cenderung terlalu"
 },
 {
 "s": 190.18,
-"e": 192.85,
-"t": "tinggi, dan rho_A berada\ndi antara keduanya."
+"e": 192.8,
+"t": "tinggi, dan rho_A berada di antara keduanya."
 },
 {
 "s": 193.46,
-"e": 196.65,
-"t": "Nilai 0,70 sampai 0,90\ntergolong memuaskan."
+"e": 196.6,
+"t": "Nilai 0,70 sampai 0,90 tergolong memuaskan."
 },
 {
 "s": 196.72,
-"e": 200.95,
-"t": "Untuk penelitian eksploratori, 0,60\nsampai 0,70 masih dapat diterima."
+"e": 198.46,
+"t": "Untuk penelitian eksploratori,"
+},
+{
+"s": 198.48,
+"e": 200.9,
+"t": "0,60 sampai 0,70 masih dapat diterima."
 },
 {
 "s": 201.12,
+"e": 204.18,
+"t": "Tapi di atas 0,95 justru tidak diharapkan"
+},
+{
+"s": 204.2,
 "e": 205.86,
-"t": "Tapi di atas 0,95 justru tidak diharapkan\nkarena itemnya kemungkinan terlalu"
+"t": "karena itemnya kemungkinan terlalu"
 },
 {
 "s": 205.88,
-"e": 207.03,
+"e": 206.9,
 "t": "mirip satu sama lain."
 },
 {
@@ -306,28 +511,43 @@
 },
 {
 "s": 209.0,
-"e": 213.77,
-"t": "Pengujian ini biasanya dilihat melalui\nnilai Average Variance Extracted atau AVE."
+"e": 211.34,
+"t": "Pengujian ini biasanya dilihat melalui"
+},
+{
+"s": 211.36,
+"e": 213.72,
+"t": "nilai Average Variance Extracted atau AVE."
 },
 {
 "s": 214.24,
+"e": 216.18,
+"t": "Nilai AVE sebesar 0,50 atau lebih"
+},
+{
+"s": 216.2,
 "e": 218.2,
-"t": "Nilai AVE sebesar 0,50 atau lebih\nmenunjukkan bahwa konstruk mampu menjelaskan"
+"t": "menunjukkan bahwa konstruk mampu menjelaskan"
 },
 {
 "s": 218.22,
-"e": 221.05,
-"t": "setidaknya 50% varians\nindikator-indikatornya."
+"e": 221.0,
+"t": "setidaknya 50% varians indikator-indikatornya."
 },
 {
 "s": 221.64,
-"e": 223.55,
+"e": 223.5,
 "t": "Keempat, Discriminant Validity."
 },
 {
 "s": 223.6,
+"e": 226.24,
+"t": "Pengujian ini bertujuan memastikan bahwa"
+},
+{
+"s": 226.26,
 "e": 228.32,
-"t": "Pengujian ini bertujuan memastikan bahwa\nsuatu konstruk benar-benar berbeda dari"
+"t": "suatu konstruk benar-benar berbeda dari"
 },
 {
 "s": 228.34,
@@ -336,123 +556,208 @@
 },
 {
 "s": 229.16,
+"e": 231.32,
+"t": "Pendekatan yang direkomendasikan adalah"
+},
+{
+"s": 231.34,
 "e": 233.96,
-"t": "Pendekatan yang direkomendasikan adalah\nHeterotrait-Monotrait Ratio atau HTMT."
+"t": "Heterotrait-Monotrait Ratio atau HTMT."
 },
 {
 "s": 233.98,
+"e": 237.18,
+"t": "Batasnya 0,90 untuk konstruk yang"
+},
+{
+"s": 237.2,
 "e": 240.32,
-"t": "Batasnya 0,90 untuk konstruk yang\nkonsepnya mirip dan 0,85 untuk konstruk"
+"t": "konsepnya mirip dan 0,85 untuk konstruk"
 },
 {
 "s": 240.34,
-"e": 241.95,
+"e": 241.9,
 "t": "yang konsepnya jelas berbeda."
 },
 {
 "s": 242.34,
+"e": 243.54,
+"t": "Setelah seluruh kriteria"
+},
+{
+"s": 243.56,
+"e": 245.12,
+"t": "Outer Model dievaluasi,"
+},
+{
+"s": 245.14,
 "e": 247.1,
-"t": "Setelah seluruh kriteria Outer Model dievaluasi,\nbarulah kita melanjutkan ke tahap berikutnya."
+"t": "barulah kita melanjutkan ke tahap berikutnya."
 },
 {
 "s": 247.12,
+"e": 249.74,
+"t": "Namun, perlu diingat bahwa kriteria"
+},
+{
+"s": 249.76,
 "e": 251.66,
-"t": "Namun, perlu diingat bahwa kriteria\nevaluasi tersebut tidak bisa diterapkan"
+"t": "evaluasi tersebut tidak bisa diterapkan"
 },
 {
 "s": 251.68,
-"e": 253.87,
+"e": 253.82,
 "t": "begitu saja pada semua jenis konstruk."
 },
 {
 "s": 253.96,
+"e": 256.06,
+"t": "Konstruk formatif memiliki pendekatan"
+},
+{
+"s": 256.08,
 "e": 258.34,
-"t": "Konstruk formatif memiliki pendekatan\nevaluasi yang berbeda dari konstruk reflektif."
+"t": "evaluasi yang berbeda dari konstruk reflektif."
 },
 {
 "s": 258.36,
-"e": 261.63,
+"e": 261.58,
 "t": "Selanjutnya, kita masuk ke Inner Model."
 },
 {
 "s": 262.04,
+"e": 263.98,
+"t": "Jika Outer Model berfokus pada kualitas"
+},
+{
+"s": 264.0,
 "e": 266.22,
-"t": "Jika Outer Model berfokus pada kualitas\npengukuran, Inner Model berfokus pada"
+"t": "pengukuran, Inner Model berfokus pada"
 },
 {
 "s": 266.24,
-"e": 269.51,
-"t": "hubungan antarvariabel dalam\nmodel struktural penelitian."
+"e": 267.92,
+"t": "hubungan antarvariabel dalam"
+},
+{
+"s": 267.94,
+"e": 269.46,
+"t": "model struktural penelitian."
 },
 {
 "s": 269.72,
-"e": 272.01,
+"e": 271.96,
 "t": "Ada beberapa hal yang perlu dievaluasi."
 },
 {
 "s": 272.32,
-"e": 273.47,
+"e": 273.22,
 "t": "Pertama,"
 },
 {
 "s": 273.56,
-"e": 275.77,
+"e": 275.72,
 "t": "Collinearity Statistics atau VIF."
 },
 {
 "s": 275.86,
+"e": 277.62,
+"t": "Pengujian ini digunakan untuk melihat"
+},
+{
+"s": 277.64,
 "e": 279.5,
-"t": "Pengujian ini digunakan untuk melihat\napakah terdapat masalah kolinearitas"
+"t": "apakah terdapat masalah kolinearitas"
 },
 {
 "s": 279.52,
-"e": 281.03,
+"e": 280.98,
 "t": "antarvariabel prediktor."
 },
 {
 "s": 281.28,
-"e": 284.93,
-"t": "Nilai VIF sebaiknya di bawah\n5 dan idealnya di bawah 3."
+"e": 282.98,
+"t": "Nilai VIF sebaiknya di bawah"
+},
+{
+"s": 283.0,
+"e": 284.88,
+"t": "5 dan idealnya di bawah 3."
 },
 {
 "s": 285.36,
-"e": 288.33,
-"t": "Kedua, Coefficient of\nDetermination atau R-Square."
+"e": 286.6,
+"t": "Kedua, Coefficient of"
+},
+{
+"s": 286.62,
+"e": 288.28,
+"t": "Determination atau R-Square."
 },
 {
 "s": 288.36,
+"e": 290.58,
+"t": "Nilai R-Square menunjukkan seberapa besar"
+},
+{
+"s": 290.6,
 "e": 292.78,
-"t": "Nilai R-Square menunjukkan seberapa besar\nvarians konstruk endogen dapat dijelaskan"
+"t": "varians konstruk endogen dapat dijelaskan"
 },
 {
 "s": 292.8,
-"e": 294.87,
-"t": "oleh konstruk-konstruk\nyang memprediksinya."
+"e": 294.82,
+"t": "oleh konstruk-konstruk yang memprediksinya."
 },
 {
 "s": 294.92,
-"e": 299.35,
-"t": "Semakin besar nilainya, semakin besar proporsi\nvarians yang dapat dijelaskan oleh model."
+"e": 297.48,
+"t": "Semakin besar nilainya, semakin besar proporsi"
+},
+{
+"s": 297.5,
+"e": 299.3,
+"t": "varians yang dapat dijelaskan oleh model."
 },
 {
 "s": 299.52,
-"e": 303.57,
-"t": "Namun, interpretasinya tetap harus\nmempertimbangkan konteks penelitian."
+"e": 301.7,
+"t": "Namun, interpretasinya tetap harus"
+},
+{
+"s": 301.72,
+"e": 303.52,
+"t": "mempertimbangkan konteks penelitian."
 },
 {
 "s": 303.7,
-"e": 306.91,
-"t": "R-Square yang terlalu tinggi malah\nbisa menjadi tanda model overfit."
+"e": 305.38,
+"t": "R-Square yang terlalu tinggi malah"
+},
+{
+"s": 305.4,
+"e": 306.86,
+"t": "bisa menjadi tanda model overfit."
 },
 {
 "s": 307.44,
-"e": 309.87,
+"e": 309.82,
 "t": "Ketiga, Effect Size atau F-Square."
 },
 {
 "s": 310.08,
+"e": 312.72,
+"t": "Berbeda dengan R-Square, F-Square digunakan"
+},
+{
+"s": 312.74,
+"e": 313.94,
+"t": "untuk melihat kontribusi"
+},
+{
+"s": 313.96,
 "e": 314.78,
-"t": "Berbeda dengan R-Square, F-Square digunakan\nuntuk melihat kontribusi suatu konstruk prediktor"
+"t": "suatu konstruk prediktor"
 },
 {
 "s": 314.8,
@@ -461,13 +766,23 @@
 },
 {
 "s": 316.64,
-"e": 320.19,
-"t": "ketika konstruk tersebut dimasukkan\natau dikeluarkan dari model."
+"e": 318.74,
+"t": "ketika konstruk tersebut dimasukkan"
+},
+{
+"s": 318.76,
+"e": 320.14,
+"t": "atau dikeluarkan dari model."
 },
 {
 "s": 320.5,
-"e": 325.97,
-"t": "Patokannya, 0,02 kecil,\n0,15 sedang, dan 0,35 besar."
+"e": 323.02,
+"t": "Patokannya, 0,02 kecil,"
+},
+{
+"s": 323.04,
+"e": 325.92,
+"t": "0,15 sedang, dan 0,35 besar."
 },
 {
 "s": 326.62,
@@ -476,28 +791,43 @@
 },
 {
 "s": 328.14,
-"e": 333.11,
-"t": "Pada tahap ini, kita mengevaluasi kemampuan\nprediksi model menggunakan PLSpredict."
+"e": 330.9,
+"t": "Pada tahap ini, kita mengevaluasi kemampuan"
+},
+{
+"s": 330.92,
+"e": 333.06,
+"t": "prediksi model menggunakan PLSpredict."
 },
 {
 "s": 333.34,
-"e": 335.49,
+"e": 335.44,
 "t": "Nilai Q-Square predict harus di atas nol."
 },
 {
 "s": 335.54,
-"e": 340.53,
-"t": "Lalu, bandingkan nilai RMSE atau MAE\nmodel dengan benchmark regresi linear."
+"e": 338.52,
+"t": "Lalu, bandingkan nilai RMSE atau MAE"
+},
+{
+"s": 338.54,
+"e": 340.48,
+"t": "model dengan benchmark regresi linear."
 },
 {
 "s": 340.98,
-"e": 342.89,
+"e": 342.84,
 "t": "Lalu bagaimana dengan SRMR?"
 },
 {
 "s": 343.36,
+"e": 344.64,
+"t": "Hair dan kawan-kawan justru tidak"
+},
+{
+"s": 344.66,
 "e": 346.88,
-"t": "Hair dan kawan-kawan justru tidak\nmenyarankan ukuran model fit seperti SRMR"
+"t": "menyarankan ukuran model fit seperti SRMR"
 },
 {
 "s": 346.9,
@@ -506,78 +836,128 @@
 },
 {
 "s": 347.78,
-"e": 351.33,
+"e": 351.28,
 "t": "Karena batas 0,08 itu berasal dari CB-SEM."
 },
 {
 "s": 351.44,
+"e": 353.76,
+"t": "Kalau dosen tetap memintanya, laporkan"
+},
+{
+"s": 353.78,
 "e": 355.58,
-"t": "Kalau dosen tetap memintanya, laporkan\nsebagai informasi tambahan saja, bukan"
+"t": "sebagai informasi tambahan saja, bukan"
 },
 {
 "s": 355.6,
-"e": 356.75,
+"e": 356.52,
 "t": "dasar keputusan."
 },
 {
 "s": 356.82,
-"e": 359.89,
-"t": "Ingat, setiap ukuran\nmemiliki fungsi yang berbeda."
+"e": 358.38,
+"t": "Ingat, setiap ukuran"
+},
+{
+"s": 358.4,
+"e": 359.84,
+"t": "memiliki fungsi yang berbeda."
 },
 {
 "s": 359.92,
-"e": 363.57,
-"t": "Jangan sampai semua nilai tersebut\nhanya dicatat tanpa memahami maknanya."
+"e": 361.32,
+"t": "Jangan sampai semua nilai tersebut"
+},
+{
+"s": 361.34,
+"e": 363.52,
+"t": "hanya dicatat tanpa memahami maknanya."
 },
 {
 "s": 363.8,
 "e": 366.2,
-"t": "Sampai di sini, mungkin\nkalian mulai sadar."
+"t": "Sampai di sini, mungkin kalian mulai sadar."
 },
 {
 "s": 366.22,
+"e": 368.36,
+"t": "Setiap tahap punya patokan,"
+},
+{
+"s": 368.42,
+"e": 369.62,
+"t": "punya pengecualian,"
+},
+{
+"s": 369.64,
 "e": 371.08,
-"t": "Setiap tahap punya patokan, punya pengecualian,\ndan punya sumber yang harus dikutip."
+"t": "dan punya sumber yang harus dikutip."
 },
 {
 "s": 371.1,
-"e": 375.79,
-"t": "Itu yang biasanya membuat BAB 4 lama,\nbukan karena SmartPLS-nya yang susah."
+"e": 373.66,
+"t": "Itu yang biasanya membuat BAB 4 lama,"
+},
+{
+"s": 373.68,
+"e": 375.74,
+"t": "bukan karena SmartPLS-nya yang susah."
 },
 {
 "s": 375.88,
-"e": 378.23,
+"e": 378.18,
 "t": "Karena itu saya menyusun SEM-PLS Playbook."
 },
 {
 "s": 378.3,
-"e": 379.83,
+"e": 379.78,
 "t": "Isinya bukan satu file."
 },
 {
 "s": 379.86,
+"e": 382.46,
+"t": "Ada Template Interpretasi yang mengikuti"
+},
+{
+"s": 382.48,
 "e": 384.34,
-"t": "Ada Template Interpretasi yang mengikuti\nurutan evaluasi Hair dan kawan-kawan"
+"t": "urutan evaluasi Hair dan kawan-kawan"
 },
 {
 "s": 384.36,
+"e": 386.38,
+"t": "tahun 2022, dari outer"
+},
+{
+"s": 386.4,
+"e": 387.78,
+"t": "loading sampai moderasi,"
+},
+{
+"s": 387.88,
 "e": 389.28,
-"t": "tahun 2022, dari outer loading sampai\nmoderasi, lengkap dengan decision tree dan"
+"t": "lengkap dengan decision tree dan"
 },
 {
 "s": 389.3,
-"e": 390.53,
+"e": 390.48,
 "t": "template kalimatnya."
 },
 {
 "s": 390.7,
-"e": 393.23,
+"e": 393.18,
 "t": "Ada SEM-PLS Workflow untuk alur kerjanya,"
 },
 {
 "s": 393.5,
-"e": 398.57,
-"t": "contoh BAB 4, outline BAB 4, dan prompt\nAI untuk membantu menyusun narasi."
+"e": 396.04,
+"t": "contoh BAB 4, outline BAB 4,"
+},
+{
+"s": 396.06,
+"e": 398.52,
+"t": "dan prompt AI untuk membantu menyusun narasi."
 },
 {
 "s": 398.72,
@@ -591,58 +971,88 @@
 },
 {
 "s": 401.1,
+"e": 402.5,
+"t": "Karena bagian berikutnya adalah"
+},
+{
+"s": 402.52,
 "e": 404.56,
-"t": "Karena bagian berikutnya adalah\nyang paling sering membuat revisi."
+"t": "yang paling sering membuat revisi."
 },
 {
 "s": 404.58,
-"e": 406.11,
+"e": 406.06,
 "t": "Pengujian hipotesis."
 },
 {
 "s": 406.54,
+"e": 408.74,
+"t": "Setelah evaluasi Outer Model dan Inner"
+},
+{
+"s": 408.76,
 "e": 410.52,
-"t": "Setelah evaluasi Outer Model dan Inner\nModel selesai, kita masuk ke tahap"
+"t": "Model selesai, kita masuk ke tahap"
 },
 {
 "s": 410.54,
-"e": 412.67,
-"t": "pengujian hipotesis\nmenggunakan Bootstrapping."
+"e": 412.62,
+"t": "pengujian hipotesis menggunakan Bootstrapping."
 },
 {
 "s": 412.82,
+"e": 414.78,
+"t": "Di buku Hair, pengujian signifikansi"
+},
+{
+"s": 414.8,
 "e": 417.2,
-"t": "Di buku Hair, pengujian signifikansi\njalur ini sebenarnya langkah kedua dalam"
+"t": "jalur ini sebenarnya langkah kedua dalam"
 },
 {
 "s": 417.22,
-"e": 419.93,
+"e": 419.88,
 "t": "evaluasi Inner Model, tepat setelah VIF."
 },
 {
 "s": 420.12,
-"e": 422.35,
-"t": "Di sini kita bahas terpisah\nsupaya lebih jelas."
+"e": 421.44,
+"t": "Di sini kita bahas terpisah"
+},
+{
+"s": 421.46,
+"e": 422.36,
+"t": "supaya lebih jelas."
 },
 {
 "s": 422.88,
+"e": 425.22,
+"t": "Bootstrapping merupakan prosedur resampling"
+},
+{
+"s": 425.24,
 "e": 427.26,
-"t": "Bootstrapping merupakan prosedur resampling\nyang digunakan untuk memperoleh hasil"
+"t": "yang digunakan untuk memperoleh hasil"
 },
 {
 "s": 427.28,
-"e": 429.71,
+"e": 429.66,
 "t": "inferensial, seperti standard error,"
 },
 {
 "s": 429.96,
 "e": 433.22,
-"t": "t-statistic, p-value,\ndan confidence interval."
+"t": "t-statistic, p-value, dan confidence interval."
 },
 {
 "s": 433.24,
+"e": 435.68,
+"t": "Hair dan kawan-kawan merekomendasikan"
+},
+{
+"s": 435.7,
 "e": 438.8,
-"t": "Hair dan kawan-kawan merekomendasikan\nminimal 10.000 subsamples, dan angka ini"
+"t": "minimal 10.000 subsamples, dan angka ini"
 },
 {
 "s": 438.82,
@@ -651,23 +1061,33 @@
 },
 {
 "s": 441.08,
+"e": 443.92,
+"t": "Dari hasil Bootstrapping, kita dapat"
+},
+{
+"s": 443.94,
 "e": 446.54,
-"t": "Dari hasil Bootstrapping, kita dapat\nmengevaluasi hubungan antarvariabel melalui"
+"t": "mengevaluasi hubungan antarvariabel melalui"
 },
 {
 "s": 446.56,
-"e": 448.13,
+"e": 448.08,
 "t": "beberapa informasi utama."
 },
 {
 "s": 448.26,
-"e": 450.39,
+"e": 450.34,
 "t": "Pertama, path coefficient."
 },
 {
 "s": 450.48,
+"e": 452.82,
+"t": "Nilai ini menunjukkan arah dan besarnya"
+},
+{
+"s": 452.84,
 "e": 455.22,
-"t": "Nilai ini menunjukkan arah dan besarnya\nhubungan antara konstruk prediktor dengan"
+"t": "hubungan antara konstruk prediktor dengan"
 },
 {
 "s": 455.24,
@@ -676,48 +1096,78 @@
 },
 {
 "s": 456.42,
-"e": 458.82,
+"e": 458.78,
 "t": "Kedua, t-statistic."
 },
 {
 "s": 458.84,
+"e": 460.98,
+"t": "Nilai ini digunakan untuk mengevaluasi"
+},
+{
+"s": 461.0,
 "e": 462.96,
-"t": "Nilai ini digunakan untuk mengevaluasi\nsignifikansi hubungan berdasarkan"
+"t": "signifikansi hubungan berdasarkan"
 },
 {
 "s": 462.98,
-"e": 464.87,
+"e": 464.82,
 "t": "pendekatan pengujian yang digunakan."
 },
 {
 "s": 465.28,
-"e": 466.87,
+"e": 466.82,
 "t": "Ketiga, p-value."
 },
 {
 "s": 467.14,
+"e": 468.92,
+"t": "Nilai ini digunakan untuk menentukan"
+},
+{
+"s": 468.94,
 "e": 471.16,
-"t": "Nilai ini digunakan untuk menentukan\napakah hasil pengujian memenuhi tingkat"
+"t": "apakah hasil pengujian memenuhi tingkat"
 },
 {
 "s": 471.18,
-"e": 472.95,
+"e": 472.9,
 "t": "signifikansi yang telah ditetapkan."
 },
 {
 "s": 473.22,
-"e": 478.65,
-"t": "Kita juga perlu memperhatikan confidence interval\nuntuk melihat rentang estimasi koefisien."
+"e": 474.82,
+"t": "Kita juga perlu memperhatikan"
+},
+{
+"s": 474.84,
+"e": 475.84,
+"t": "confidence interval"
+},
+{
+"s": 475.86,
+"e": 478.6,
+"t": "untuk melihat rentang estimasi koefisien."
 },
 {
 "s": 478.84,
+"e": 480.72,
+"t": "Kalau rentangnya tidak melewati nol,"
+},
+{
+"s": 480.74,
 "e": 481.84,
-"t": "Kalau rentangnya tidak melewati\nnol, hubungannya signifikan."
+"t": "hubungannya signifikan."
 },
 {
 "s": 481.86,
+"e": 484.52,
+"t": "Satu hal yang tidak boleh terlewat adalah"
+},
+{
+"s": 484.54,
 "e": 486.82,
-"t": "Satu hal yang tidak boleh terlewat adalah\nmenentukan apakah hipotesis menggunakan"
+"t": "menentukan apakah hipotesis menggunakan"
 },
 {
 "s": 486.84,
@@ -726,58 +1176,103 @@
 },
 {
 "s": 489.24,
+"e": 491.46,
+"t": "Karena batas pengambilan keputusan harus"
+},
+{
+"s": 491.48,
 "e": 493.46,
-"t": "Karena batas pengambilan keputusan harus\ndisesuaikan dengan arah hipotesis dan"
+"t": "disesuaikan dengan arah hipotesis dan"
 },
 {
 "s": 493.48,
-"e": 495.21,
+"e": 495.16,
 "t": "rancangan pengujian yang digunakan."
 },
 {
 "s": 495.44,
-"e": 500.97,
-"t": "Pada taraf signifikansi 5%, batas\nt-statistic untuk two-tailed adalah 1,96,"
+"e": 497.48,
+"t": "Pada taraf signifikansi 5%,"
+},
+{
+"s": 497.5,
+"e": 498.96,
+"t": "batas t-statistic untuk"
+},
+{
+"s": 498.98,
+"e": 500.92,
+"t": "two-tailed adalah 1,96,"
 },
 {
 "s": 501.14,
-"e": 503.53,
+"e": 503.48,
 "t": "sedangkan untuk one-tailed 1,65."
 },
 {
 "s": 503.72,
-"e": 508.21,
-"t": "Jadi, jangan asal menggunakan satu batas\nsignifikansi untuk semua penelitian."
+"e": 506.0,
+"t": "Jadi, jangan asal menggunakan satu batas"
+},
+{
+"s": 506.02,
+"e": 508.16,
+"t": "signifikansi untuk semua penelitian."
 },
 {
 "s": 509.12,
-"e": 513.84,
-"t": "Berikutnya, bagaimana jika penelitian\nmenggunakan variabel mediasi atau moderasi?"
+"e": 511.14,
+"t": "Berikutnya, bagaimana jika penelitian"
+},
+{
+"s": 511.16,
+"e": 513.8,
+"t": "menggunakan variabel mediasi atau moderasi?"
 },
 {
 "s": 513.86,
+"e": 516.32,
+"t": "Untuk mediasi, kita perlu mengevaluasi"
+},
+{
+"s": 516.34,
 "e": 518.92,
-"t": "Untuk mediasi, kita perlu mengevaluasi\npengaruh tidak langsung atau indirect effect."
+"t": "pengaruh tidak langsung atau indirect effect."
 },
 {
 "s": 518.94,
-"e": 522.87,
-"t": "Yang di SmartPLS dilihat pada\nSpecific Indirect Effects."
+"e": 520.92,
+"t": "Yang di SmartPLS dilihat pada"
+},
+{
+"s": 520.94,
+"e": 522.82,
+"t": "Specific Indirect Effects."
 },
 {
 "s": 523.0,
+"e": 524.96,
+"t": "Tujuannya adalah mengetahui apakah"
+},
+{
+"s": 524.98,
 "e": 526.98,
-"t": "Tujuannya adalah mengetahui apakah\npengaruh suatu variabel terhadap variabel"
+"t": "pengaruh suatu variabel terhadap variabel"
 },
 {
 "s": 527.0,
-"e": 529.93,
-"t": "lainnya terjadi melalui\nvariabel perantara."
+"e": 529.88,
+"t": "lainnya terjadi melalui variabel perantara."
 },
 {
 "s": 530.3,
+"e": 532.0,
+"t": "Jenis mediasinya kemudian ditentukan"
+},
+{
+"s": 532.02,
 "e": 534.0,
-"t": "Jenis mediasinya kemudian ditentukan\ndengan pendekatan Zhao dan kawan-kawan,"
+"t": "dengan pendekatan Zhao dan kawan-kawan,"
 },
 {
 "s": 534.02,
@@ -786,28 +1281,53 @@
 },
 {
 "s": 535.36,
+"e": 537.9,
+"t": "Sementara itu, moderasi digunakan untuk"
+},
+{
+"s": 537.92,
 "e": 539.8,
-"t": "Sementara itu, moderasi digunakan untuk\nmelihat apakah hubungan antara dua"
+"t": "melihat apakah hubungan antara dua"
 },
 {
 "s": 539.82,
-"e": 542.89,
-"t": "variabel berubah karena\nadanya variabel moderator."
+"e": 541.4,
+"t": "variabel berubah karena"
+},
+{
+"s": 541.42,
+"e": 542.84,
+"t": "adanya variabel moderator."
 },
 {
 "s": 543.22,
-"e": 546.53,
-"t": "Pengujiannya dilakukan melalui\ninteraction term dalam model."
+"e": 544.84,
+"t": "Pengujiannya dilakukan melalui"
+},
+{
+"s": 544.86,
+"e": 546.48,
+"t": "interaction term dalam model."
 },
 {
 "s": 547.1,
-"e": 551.23,
-"t": "Hair dan kawan-kawan merekomendasikan\ntwo-stage approach untuk sebagian besar kasus."
+"e": 548.74,
+"t": "Hair dan kawan-kawan merekomendasikan"
+},
+{
+"s": 548.76,
+"e": 551.18,
+"t": "two-stage approach untuk sebagian besar kasus."
 },
 {
 "s": 551.76,
+"e": 554.2,
+"t": "Hasilnya kemudian dievaluasi berdasarkan"
+},
+{
+"s": 554.22,
 "e": 556.98,
-"t": "Hasilnya kemudian dievaluasi berdasarkan\nkoefisien jalur, signifikansi, dan arah"
+"t": "koefisien jalur, signifikansi, dan arah"
 },
 {
 "s": 557.0,
@@ -816,23 +1336,43 @@
 },
 {
 "s": 557.84,
-"e": 563.4,
-"t": "Perlu diingat, pengujian mediasi dan moderasi\ntidak wajib dilakukan pada semua penelitian."
+"e": 561.1,
+"t": "Perlu diingat, pengujian mediasi dan moderasi"
+},
+{
+"s": 561.12,
+"e": 563.36,
+"t": "tidak wajib dilakukan pada semua penelitian."
 },
 {
 "s": 563.42,
-"e": 568.05,
-"t": "Keduanya hanya diperlukan jika memang sesuai\ndengan model dan hipotesis penelitian."
+"e": 565.98,
+"t": "Keduanya hanya diperlukan jika memang sesuai"
+},
+{
+"s": 566.0,
+"e": 568.0,
+"t": "dengan model dan hipotesis penelitian."
 },
 {
 "s": 568.46,
-"e": 572.73,
-"t": "Nah, dari seluruh tahapan tadi, ada\nbeberapa kesalahan yang perlu dihindari."
+"e": 569.86,
+"t": "Nah, dari seluruh tahapan tadi,"
+},
+{
+"s": 569.88,
+"e": 572.68,
+"t": "ada beberapa kesalahan yang perlu dihindari."
 },
 {
 "s": 573.08,
+"e": 575.46,
+"t": "Pertama, langsung melakukan Bootstrapping"
+},
+{
+"s": 575.48,
 "e": 577.8,
-"t": "Pertama, langsung melakukan Bootstrapping\ntanpa mengevaluasi kualitas Outer Model"
+"t": "tanpa mengevaluasi kualitas Outer Model"
 },
 {
 "s": 577.82,
@@ -841,107 +1381,187 @@
 },
 {
 "s": 578.82,
+"e": 581.7,
+"t": "Kedua, menghapus indikator hanya karena"
+},
+{
+"s": 581.72,
 "e": 584.36,
-"t": "Kedua, menghapus indikator hanya karena\nnilai outer loading berada di bawah 0,70"
+"t": "nilai outer loading berada di bawah 0,70"
 },
 {
 "s": 584.38,
-"e": 586.67,
+"e": 586.62,
 "t": "tanpa mempertimbangkan aspek lainnya."
 },
 {
 "s": 586.94,
+"e": 589.36,
+"t": "Ketiga, menganggap nilai R-Square yang"
+},
+{
+"s": 589.38,
 "e": 591.38,
-"t": "Ketiga, menganggap nilai R-Square yang\ntinggi otomatis membuat seluruh model"
+"t": "tinggi otomatis membuat seluruh model"
 },
 {
 "s": 591.4,
-"e": 592.63,
+"e": 592.58,
 "t": "penelitian menjadi baik."
 },
 {
 "s": 593.06,
+"e": 595.5,
+"t": "Keempat, menyimpulkan hipotesis diterima"
+},
+{
+"s": 595.52,
 "e": 597.32,
-"t": "Keempat, menyimpulkan hipotesis diterima\natau ditolak hanya berdasarkan satu"
+"t": "atau ditolak hanya berdasarkan satu"
 },
 {
 "s": 597.34,
-"e": 601.21,
-"t": "angka tanpa memahami arah koefisien\ndan hasil signifikansinya."
+"e": 599.46,
+"t": "angka tanpa memahami arah koefisien"
+},
+{
+"s": 599.48,
+"e": 601.16,
+"t": "dan hasil signifikansinya."
 },
 {
 "s": 601.62,
+"e": 604.04,
+"t": "Dan kelima, melakukan pengujian mediasi"
+},
+{
+"s": 604.06,
 "e": 606.02,
-"t": "Dan kelima, melakukan pengujian mediasi\natau moderasi tanpa memastikan bahwa"
+"t": "atau moderasi tanpa memastikan bahwa"
 },
 {
 "s": 606.04,
-"e": 608.99,
-"t": "model penelitian memang\nmembutuhkan pengujian tersebut."
+"e": 607.36,
+"t": "model penelitian memang"
+},
+{
+"s": 607.38,
+"e": 608.94,
+"t": "membutuhkan pengujian tersebut."
 },
 {
 "s": 609.32,
-"e": 614.68,
-"t": "Pada akhirnya, memahami SEM-PLS bukan hanya\ntentang menguasai fitur-fitur di SmartPLS."
+"e": 612.24,
+"t": "Pada akhirnya, memahami SEM-PLS bukan hanya"
+},
+{
+"s": 612.26,
+"e": 614.64,
+"t": "tentang menguasai fitur-fitur di SmartPLS."
 },
 {
 "s": 614.7,
-"e": 618.01,
-"t": "Yang jauh lebih penting adalah\nmemahami alur analisisnya,"
+"e": 616.1,
+"t": "Yang jauh lebih penting adalah"
+},
+{
+"s": 616.12,
+"e": 617.96,
+"t": "memahami alur analisisnya,"
 },
 {
 "s": 618.26,
+"e": 619.98,
+"t": "mengetahui tujuan setiap pengujian,"
+},
+{
+"s": 620.22,
 "e": 622.86,
-"t": "mengetahui tujuan setiap pengujian,\nmemahami kriteria evaluasinya, dan mampu"
+"t": "memahami kriteria evaluasinya, dan mampu"
 },
 {
 "s": 622.88,
-"e": 625.63,
-"t": "mengambil keputusan berdasarkan\nhasil yang diperoleh."
+"e": 624.2,
+"t": "mengambil keputusan berdasarkan"
+},
+{
+"s": 624.22,
+"e": 625.58,
+"t": "hasil yang diperoleh."
 },
 {
 "s": 625.94,
+"e": 628.1,
+"t": "Karena analisis yang benar bukan dimulai"
+},
+{
+"s": 628.12,
 "e": 629.7,
-"t": "Karena analisis yang benar bukan dimulai\ndari seberapa cepat kita menjalankan"
+"t": "dari seberapa cepat kita menjalankan"
 },
 {
 "s": 629.72,
-"e": 634.27,
-"t": "software, tetapi dari seberapa tepat\nkita memahami proses analisisnya."
+"e": 631.98,
+"t": "software, tetapi dari seberapa tepat"
+},
+{
+"s": 632.0,
+"e": 634.22,
+"t": "kita memahami proses analisisnya."
 },
 {
 "s": 634.5,
+"e": 636.3,
+"t": "Itulah panduan SEM-PLS dari"
+},
+{
+"s": 636.32,
 "e": 637.96,
-"t": "Itulah panduan SEM-PLS dari\nnol sampai pengujian hipotesis."
+"t": "nol sampai pengujian hipotesis."
 },
 {
 "s": 637.98,
+"e": 640.0,
+"t": "Kalau kalian ingin semua patokan tadi"
+},
+{
+"s": 640.02,
 "e": 641.94,
-"t": "Kalau kalian ingin semua patokan tadi\ndalam satu paket, lengkap dengan template"
+"t": "dalam satu paket, lengkap dengan template"
 },
 {
 "s": 641.96,
-"e": 643.75,
+"e": 643.7,
 "t": "kalimat dan sumber kutipannya,"
 },
 {
 "s": 644.0,
-"e": 646.31,
+"e": 646.26,
 "t": "SEM-PLS Playbook ada di link deskripsi."
 },
 {
 "s": 646.58,
+"e": 648.08,
+"t": "Semoga setelah menonton video ini,"
+},
+{
+"s": 648.1,
 "e": 650.4,
-"t": "Semoga setelah menonton video ini, kalian\ntidak lagi sekadar mengikuti langkah"
+"t": "kalian tidak lagi sekadar mengikuti langkah"
 },
 {
 "s": 650.42,
+"e": 652.78,
+"t": "-langkah di SmartPLS, tetapi benar-benar"
+},
+{
+"s": 652.8,
 "e": 654.36,
-"t": "-langkah di SmartPLS, tetapi benar-benar\nmemahami apa yang sedang dilakukan"
+"t": "memahami apa yang sedang dilakukan"
 },
 {
 "s": 654.38,
-"e": 656.09,
+"e": 656.04,
 "t": "dalam setiap tahap analisis."
 },
 {

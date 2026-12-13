@@ -34,7 +34,7 @@ export const S01: React.FC = () => {
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 60 }}>
           <div style={{ transform: `scale(${0.85 + 0.15 * winP})`, opacity: Math.min(1, winP * 1.4), position: "relative" }}>
             <AppWindow title="SmartPLS 4 · Model.splsm" width={1300} height={700}>
-              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 230, background: "#0B1428", borderRight: "1.5px solid #22355A", padding: 22, fontSize: 21, color: P.gray, display: "flex", flexDirection: "column", gap: 14 }}>
+              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 230, background: "#F6F8FB", borderRight: "1.5px solid #DCE2EC", padding: 22, fontSize: 21, color: P.gray, display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ fontWeight: 800, color: P.light }}>Workspace</div>
                 <div>▸ Skripsi_SEM</div>
                 <div style={{ paddingLeft: 18 }}>data_kuesioner.csv</div>
@@ -44,20 +44,20 @@ export const S01: React.FC = () => {
                 <Icon name="play" size={24} color={P.white} /> Calculate
               </div>
               <svg width={1070} height={640} style={{ position: "absolute", left: 230, top: 0 }}>
-                <Arrow x1={400} y1={340} x2={640} y2={340} color="#6B83B0" />
+                <Arrow x1={400} y1={340} x2={640} y2={340} color="#7B8496" />
                 <Latent x={310} y={340} label="X" r={64} />
                 <Latent x={740} y={340} label="Y" r={64} />
                 {[250, 340, 430].map((y, i) => (
                   <g key={i}>
-                    <Arrow x1={230} y1={340} x2={150} y2={y} color="#4A6390" width={3} />
+                    <Arrow x1={230} y1={340} x2={150} y2={y} color="#3A3A3A" width={3} />
                     <Ind x={100} y={y} label={`X${i + 1}`} />
-                    <Arrow x1={820} y1={340} x2={900} y2={y} color="#4A6390" width={3} />
+                    <Arrow x1={820} y1={340} x2={900} y2={y} color="#3A3A3A" width={3} />
                     <Ind x={950} y={y} label={`Y${i + 1}`} />
                   </g>
                 ))}
               </svg>
               {run > 0 && (
-                <div style={{ position: "absolute", left: 230, right: 0, bottom: 0, height: 10, background: "#16243F" }}>
+                <div style={{ position: "absolute", left: 230, right: 0, bottom: 0, height: 10, background: "#E8ECF3" }}>
                   <div style={{ width: `${run * 100}%`, height: "100%", background: P.cyan }} />
                 </div>
               )}
@@ -92,7 +92,7 @@ export const S02: React.FC = () => {
         <Appear key={n} at={at} x={-40} y={0}>
           <div style={{ display: "flex", alignItems: "center", gap: 34 }}>
             <IconTile name={ic} size={104} color={P.blueDeep} />
-            <span style={{ fontFamily: mono, fontSize: 34, fontWeight: 800, color: "#7A8AA8" }}>{n}</span>
+            <span style={{ fontFamily: mono, fontSize: 34, fontWeight: 800, color: "#6B7280" }}>{n}</span>
             <H size={70}>{txt}</H>
           </div>
         </Appear>
@@ -164,7 +164,7 @@ export const S04: React.FC = () => {
       </Abs>
       {cov > 0 && (
         <Abs x={1340} y={170} w={420} style={{ transform: `translateX(${(1 - cov) * 500}px) rotate(${3 - 2 * cov}deg)`, opacity: Math.min(1, cov * 1.5) }}>
-          <Img src={staticFile("private/primer/cover.jpg")} style={{ width: 420, borderRadius: 10, boxShadow: "0 40px 90px #000000C0", display: "block" }} />
+          <Img src={staticFile("private/primer/cover.jpg")} style={{ width: 420, borderRadius: 10, boxShadow: "0 40px 90px #0F172A38", display: "block" }} />
           <div style={{ marginTop: 22, fontSize: 26, fontWeight: 800, color: P.white }}>Hair et al. (2022)</div>
           <div style={{ fontSize: 21, fontWeight: 600, color: P.gray, marginTop: 4 }}>A Primer on PLS-SEM, 3rd ed.</div>
         </Abs>
@@ -243,17 +243,17 @@ export const S08: React.FC = () => {
       <Panel x={120} y={250} w={880} h={560} at={dock + 0.3}>
         <DemoTag />
         <div style={{ padding: "60px 30px 0", fontFamily: mono, fontSize: 25 }}>
-          <div style={{ display: "flex", color: P.gray, fontWeight: 700, borderBottom: "2px solid #2A3E63" }}>
+          <div style={{ display: "flex", color: P.gray, fontWeight: 700, borderBottom: "2px solid #D5DCE8" }}>
             {head.map((h) => <div key={h} style={{ width: 117, padding: "10px 12px" }}>{h}</div>)}
           </div>
           {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} style={{ display: "flex", borderBottom: "1px solid #1E2F4F", color: P.light }}>
+            <div key={i} style={{ display: "flex", borderBottom: "1px solid #E5E9F0", color: P.light }}>
               {head.map((_, j) => {
                 const isErr = i === 3 && j === 4;
                 const v = j === 0 ? `R${String(i + 1).padStart(2, "0")}` : isErr && t < fixAt ? "55" : String(likert(i, j));
                 const hot = isErr && t >= errOn;
                 return (
-                  <div key={j} style={{ width: 117, padding: "9px 12px", color: j === 0 ? P.gray : hot ? (t < fixAt ? P.red : P.green) : undefined, background: hot ? (t < fixAt ? "#F8717126" : "#34D39922") : undefined, fontWeight: hot ? 800 : 500 }}>{v}</div>
+                  <div key={j} style={{ width: 117, padding: "9px 12px", color: j === 0 ? P.gray : hot ? (t < fixAt ? P.red : P.green) : undefined, background: hot ? (t < fixAt ? "#E0393E26" : "#12A15022") : undefined, fontWeight: hot ? 800 : 500 }}>{v}</div>
                 );
               })}
             </div>
@@ -307,7 +307,7 @@ export const S09: React.FC = () => {
         <svg width={500} height={380}>
           <Arrow x1={140} y1={260} x2={200} y2={170} p={dr(w("mediasi"))} color={P.cyan} width={5} />
           <Arrow x1={300} y1={170} x2={360} y2={260} p={dr(w("mediasi") + 0.2)} color={P.cyan} width={5} />
-          <Arrow x1={160} y1={300} x2={340} y2={300} p={dr(w("mediasi") + 0.4)} color="#6B83B0" width={4} />
+          <Arrow x1={160} y1={300} x2={340} y2={300} p={dr(w("mediasi") + 0.4)} color="#7B8496" width={4} />
           <Latent x={100} y={300} label="X" r={44} p={pB} />
           <Latent x={250} y={140} label="M" r={44} p={pB} color={P.cyan} />
           <Latent x={400} y={300} label="Y" r={44} p={pB} />
@@ -352,19 +352,19 @@ export const S10: React.FC = () => {
               const cy = k === 0 ? 140 : 380;
               return [cy - 75, cy, cy + 75].map((y, i) => (
                 <g key={`${k}${i}`}>
-                  <Arrow x1={385} y1={cy} x2={162} y2={y} width={3} color="#4A6390" label={L(i + 3 * k) > 0.95 ? lx[k][i] : undefined} labelColor={P.light} p={1} labelAt={0.6} />
+                  <Arrow x1={385} y1={cy} x2={162} y2={y} width={3} color="#3A3A3A" label={L(i + 3 * k) > 0.95 ? lx[k][i] : undefined} labelColor={P.light} p={1} labelAt={0.6} />
                   <Ind x={110} y={y} label={`X${k + 1}.${i + 1}`} w={104} />
                 </g>
               ));
             })}
             {[185, 260, 335].map((y, i) => (
               <g key={`y${i}`}>
-                <Arrow x1={895} y1={260} x2={1068} y2={y} width={3} color="#4A6390" label={L(6 + i) > 0.95 ? lx[2][i] : undefined} labelColor={P.light} labelAt={0.6} />
+                <Arrow x1={895} y1={260} x2={1068} y2={y} width={3} color="#3A3A3A" label={L(6 + i) > 0.95 ? lx[2][i] : undefined} labelColor={P.light} labelAt={0.6} />
                 <Ind x={1120} y={y} label={`Y1.${i + 1}`} w={104} />
               </g>
             ))}
-            <Arrow x1={535} y1={160} x2={745} y2={240} width={5} color={t > est + 0.6 ? P.cyan : "#6B83B0"} label={t > est + 0.9 ? "0,41" : undefined} />
-            <Arrow x1={535} y1={360} x2={745} y2={285} width={5} color={t > est + 0.6 ? P.cyan : "#6B83B0"} label={t > est + 1.0 ? "0,27" : undefined} />
+            <Arrow x1={535} y1={160} x2={745} y2={240} width={5} color={t > est + 0.6 ? P.cyan : "#7B8496"} label={t > est + 0.9 ? "0,41" : undefined} />
+            <Arrow x1={535} y1={360} x2={745} y2={285} width={5} color={t > est + 0.6 ? P.cyan : "#7B8496"} label={t > est + 1.0 ? "0,27" : undefined} />
             <Latent x={460} y={140} label="X1" r={60} />
             <Latent x={460} y={380} label="X2" r={60} />
             <Latent x={820} y={260} label="Y" r={60} sub={t > est + 1.2 ? "R² 0,32" : undefined} />
@@ -400,7 +400,7 @@ export const S11: React.FC = () => {
       {value}
     </div>
   );
-  const box = (v: string) => <span style={{ fontFamily: mono, fontWeight: 700, color: P.white, background: "#0A1324", border: "1.5px solid #2A3E63", borderRadius: 10, padding: "8px 18px" }}>{v}</span>;
+  const box = (v: string) => <span style={{ fontFamily: mono, fontWeight: 700, color: P.white, background: "#FFFFFF", border: "1.5px solid #D5DCE8", borderRadius: 10, padding: "8px 18px" }}>{v}</span>;
   return (
     <>
       <Abs x={120} y={130}>

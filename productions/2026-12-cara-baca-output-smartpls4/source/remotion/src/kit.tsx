@@ -45,7 +45,7 @@ export const StepHead: React.FC<{ k: string; title: string; sub?: string; at: nu
   <div style={{ position: "absolute", left: 120, top, zIndex: 4 }}>
     <Appear at={at} x={-30} y={0}>
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <div style={{ minWidth: 78, height: 78, padding: "0 14px", borderRadius: 18, background: color, color: P.ink, fontFamily: mono, fontWeight: 800, fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center" }}>{k}</div>
+        <div style={{ minWidth: 78, height: 78, padding: "0 14px", borderRadius: 18, background: color, color: color === P.yellow || color === P.amber ? P.ink : P.pure, fontFamily: mono, fontWeight: 800, fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center" }}>{k}</div>
         <div>
           <div style={{ fontSize: 50, fontWeight: 800, letterSpacing: -1, lineHeight: 1.05 }}>{title}</div>
           {sub && (
@@ -65,7 +65,7 @@ export const CheckBadge: React.FC<{ at: number; size?: number; color?: string; i
   if (p <= 0) return <div style={{ width: size, height: size, flexShrink: 0 }} />;
   return (
     <div style={{ width: size, height: size, borderRadius: size / 2, background: color, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${p})`, flexShrink: 0 }}>
-      <Icon name={icon} size={size * 0.62} color={P.ink} stroke={3.4} />
+      <Icon name={icon} size={size * 0.62} color={P.pure} stroke={3.4} />
     </div>
   );
 };
@@ -107,7 +107,7 @@ export const Roadmap: React.FC<{
         {RM.slice(0, 4).map((_, i) => {
           const p = lerp(t, show + 0.15 * (i + 1), show + 0.15 * (i + 1) + 0.4, 0, 1);
           const on = lit[i + 1] !== undefined && t >= lit[i + 1];
-          return <line key={i} x1={BX(i) + 288} y1={RM_Y + 80} x2={BX(i) + 288 + 44 * p} y2={RM_Y + 80} stroke={on ? P.cyan : "#3A5482"} strokeWidth={4} strokeLinecap="round" />;
+          return <line key={i} x1={BX(i) + 288} y1={RM_Y + 80} x2={BX(i) + 288 + 44 * p} y2={RM_Y + 80} stroke={on ? P.cyan : "#B8C2D3"} strokeWidth={4} strokeLinecap="round" />;
         })}
         {bp > 0 && (
           <g opacity={1 - branchDim * 0.65}>
@@ -116,7 +116,7 @@ export const Roadmap: React.FC<{
         )}
         {jump !== undefined && jp > 0 && (
           <g>
-            <path d={`M${BX(0) + 140} ${RM_Y - 10} Q ${BX(2) + 140} ${RM_Y - 200} ${BX(4) + 140} ${RM_Y - 10}`} fill="none" stroke="#3A548288" strokeWidth={4} strokeDasharray="10 12" />
+            <path d={`M${BX(0) + 140} ${RM_Y - 10} Q ${BX(2) + 140} ${RM_Y - 200} ${BX(4) + 140} ${RM_Y - 10}`} fill="none" stroke="#B8C2D388" strokeWidth={4} strokeDasharray="10 12" />
             <path d={`M${BX(0) + 140} ${RM_Y - 10} Q ${BX(2) + 140} ${RM_Y - 200} ${BX(4) + 140} ${RM_Y - 10}`} fill="none" stroke={P.amber} strokeWidth={7} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - jp} strokeLinecap="round" />
           </g>
         )}
@@ -126,7 +126,7 @@ export const Roadmap: React.FC<{
         const on = lit[i] !== undefined ? interpolate(t, [lit[i], lit[i] + 0.3], [0, 1], clamp) : 0;
         const pulse = lit[i] !== undefined && t > lit[i] ? Math.exp(-(t - lit[i]) * 3) : 0;
         const locked = lock !== undefined && i === lockBox && t >= lock;
-        const bc = locked ? P.amber : on > 0.5 ? P.cyan : "#2A3E63";
+        const bc = locked ? P.amber : on > 0.5 ? P.cyan : "#D5DCE8";
         return (
           <div key={i} style={{ position: "absolute", left: BX(i), top: RM_Y, width: 280, height: 160, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 40}px) scale(${1 + pulse * 0.06})` }}>
             <div style={{ width: "100%", height: "100%", borderRadius: 22, background: on > 0.5 ? P.card2 : P.card, border: `3px solid ${bc}`, boxShadow: on > 0 ? `0 0 ${40 * on}px ${P.cyan}55` : "none", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 24px", gap: 12 }}>
@@ -156,7 +156,7 @@ export const Roadmap: React.FC<{
       })}
       {bp > 0.6 && (
         <div style={{ position: "absolute", left: bx - 170, top: RM_Y + 290, width: 340, opacity: Math.min(1, (bp - 0.6) * 2.5) * (1 - branchDim * 0.65), textAlign: "center" }}>
-          <div style={{ display: "inline-block", padding: "16px 26px", borderRadius: 18, border: `3px dashed ${P.cyan}`, background: "#0F2A3A", fontSize: 28, fontWeight: 800 }}>{branchLabel}</div>
+          <div style={{ display: "inline-block", padding: "16px 26px", borderRadius: 18, border: `3px dashed ${P.cyan}`, background: "#EAF2FF", fontSize: 28, fontWeight: 800 }}>{branchLabel}</div>
           {branchSub && (
             <Appear at={branchSubAt ?? branch! + 0.6} y={10}>
               <div style={{ marginTop: 12, fontSize: 23, fontWeight: 700, color: P.cyan }}>{branchSub}</div>
@@ -177,7 +177,7 @@ export const ZoneScale: React.FC<{ min: number; max: number; zones: Zone[]; mark
   const mp = markerAt !== undefined ? springAt(t, markerAt, 0.6, 12) : 0;
   return (
     <div style={{ position: "relative", width, height: 190 }}>
-      <div style={{ position: "absolute", top: 46, left: 0, width, height: 54, borderRadius: 14, overflow: "hidden", background: "#16243F", clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>
+      <div style={{ position: "absolute", top: 46, left: 0, width, height: 54, borderRadius: 14, overflow: "hidden", background: "#E8ECF3", clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>
         {zones.map((z, i) => {
           const zp = lerp(t, z.at, z.at + 0.5, 0, 1);
           return <div key={i} style={{ position: "absolute", left: X(z.a), width: (X(z.b) - X(z.a)) * zp, top: 0, bottom: 0, background: z.c }} />;

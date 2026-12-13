@@ -39,32 +39,53 @@ for i, w in enumerate(W):
     gap = w['s'] - cur['e'] if cur else 0
     if cur and (gap > 0.45 or len(cur['t']) + len(txt) > 80 or w['e'] - cur['s'] > 6.5 or re.search(r"[.?!]$", cur['t'])):
         cues.append(cur); cur = None
-    if cur is None: cur = {'s': w['s'], 'e': w['e'], 't': txt}
-    else: cur['t'] += ' ' + txt; cur['e'] = w['e']
+    if cur is None: cur = {'s': w['s'], 'e': w['e'], 't': txt, 'ws': [w]}
+    else: cur['t'] += ' ' + txt; cur['e'] = w['e']; cur['ws'].append(w)
 cues.append(cur)
 # merge tiny fragments into the previous cue; repair ASR sentence breaks across cues
 m = []
 for c in cues:
     if m and len(c['t']) < 14 and c['s'] - m[-1]['e'] < 0.3 and len(m[-1]['t']) + len(c['t']) <= 92:
-        m[-1]['t'] += ' ' + c['t']; m[-1]['e'] = c['e']; continue
+        m[-1]['t'] += ' ' + c['t']; m[-1]['e'] = c['e']; m[-1]['ws'] += c['ws']; continue
     m.append(c)
 for a, b in zip(m, m[1:]):
     if a['t'].endswith('.') and re.match(r"(Ketika|Yang di SmartPLS|Sedangkan)\b", b['t']):
         a['t'] = a['t'][:-1] + ','; b['t'] = b['t'][0].lower() + b['t'][1:]
 cues = m
-def wrap(t, n=42):
-    if len(t) <= n: return t
+# Single-line subtitles (owner request): split each fixed sentence cue into one-line pieces of <= MAXC chars.
+MAXC = 46
+def pieces(t):
+    if len(t) <= MAXC: return [t]
     ws = t.split(); best = None
     for i in range(1, len(ws)):
         a, b = ' '.join(ws[:i]), ' '.join(ws[i:])
-        sc = max(len(a), len(b))
-        if best is None or sc < best[0]: best = (sc, a + '\n' + b)
-    return best[1]
+        sc = max(len(a), len(b)) - (6 if a.endswith(',') else 0) + (40 if len(a) > MAXC and len(b) > MAXC else 0)
+        if best is None or sc < best[0]: best = (sc, a, b)
+    return pieces(best[1]) + pieces(best[2])
+def char_time(ws, frac):
+    """Time at a fraction of the cue's spoken characters, from word timings."""
+    L = [len(w['w'].strip()) + 1 for w in ws]; tot = sum(L); x = frac * tot; acc = 0
+    for w, l in zip(ws, L):
+        if acc + l >= x: return w['s'] + (w['e'] - w['s']) * min(1, max(0, (x - acc) / l))
+        acc += l
+    return ws[-1]['e']
+split = []
+for c in cues:
+    ps = pieces(fix(c['t'])); tot = sum(len(q) + 1 for q in ps); acc = 0
+    for j, q in enumerate(ps):
+        a = c['s'] if j == 0 else char_time(c['ws'], acc / tot)
+        acc += len(q) + 1
+        b = c['e'] if j == len(ps) - 1 else char_time(c['ws'], acc / tot)
+        # snap piece start to the nearest word start
+        if j: a = min(c['ws'], key=lambda w: abs(w['s'] - a))['s']
+        split.append({'s': a, 'e': b, 't': q})
+for x, y in zip(split, split[1:]):
+    if y['s'] < x['e']: x['e'] = y['s']
 out = []
-for k, c in enumerate(cues):
-    e = max(c['e'], c['s'] + 0.9)
-    if k + 1 < len(cues): e = min(e + 0.25, cues[k + 1]['s'] - 0.02)
-    out.append({'s': round(c['s'], 3), 'e': round(e, 3), 't': wrap(fix(c['t']))})
+for k, c in enumerate(split):
+    e = max(c['e'], c['s'] + 0.7)
+    if k + 1 < len(split): e = min(e + 0.2, split[k + 1]['s'] - 0.02)
+    out.append({'s': round(c['s'], 3), 'e': round(e, 3), 't': c['t']})
 json.dump(out, open(R + 'cues.json', 'w'), ensure_ascii=False, indent=0)
 def ts(x):
     ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)

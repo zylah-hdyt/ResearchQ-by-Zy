@@ -1,6 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
-import { P, Eyebrow, H, Em, Pill, Icon, Card, mono, NYL, NYLAvatar, IconName } from "./theme";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
+import { P, Eyebrow, H, Em, Pill, Icon, Brand, Card, mono, NYL, NYLAvatar, IconName } from "./theme";
+import { Tablet, Sparkles, FeatureRow, LinkButton, FileChip } from "./promo";
 import { useT, useW, useScene, springAt, clamp, Appear, KT, Latent, Arrow, IconTile, DemoTag, BookSnip, Table, useCount, Broll, PageShot, Center } from "./lib";
 import { Abs, Phase, SceneHead, StepHead, CheckBadge, win, lerp, Panel, Roadmap, curvePath } from "./kit";
 
@@ -17,9 +18,9 @@ export const S29: React.FC = () => {
   const { start } = useScene();
   return (
     <>
-      <Broll src="night" side="left" originX={70} />
+      <Broll src="desk" side="left" originX={70} />
       {FLOAT.map(([s, x, y], i) => (
-        <div key={s} style={{ position: "absolute", left: x, top: y + Math.sin(t * 0.6 + i) * 14, fontFamily: mono, fontSize: 34, fontWeight: 800, color: i % 2 ? P.cyan : P.light, opacity: 0.75 * win(t, start + 0.3 + i * 0.25), padding: "8px 18px", borderRadius: 12, background: "#0A132488", border: "1.5px solid #2A3E6388" }}>{s}</div>
+        <div key={s} style={{ position: "absolute", left: x, top: y + Math.sin(t * 0.6 + i) * 14, fontFamily: mono, fontSize: 32, fontWeight: 600, color: P.ink, opacity: 0.95 * win(t, start + 0.3 + i * 0.25), padding: "8px 18px", borderRadius: 12, background: i % 3 === 0 ? P.yellow : "#FFFFFFEE", boxShadow: "0 10px 24px #0F172A22" }}>{s}</div>
       ))}
       <Abs x={120} y={230} w={900}>
         <Appear at={start + 0.1}>
@@ -29,14 +30,14 @@ export const S29: React.FC = () => {
           {([["punya patokan", w("patokan")], ["punya pengecualian", w("pengecualian")], ["punya sumber yang harus dikutip", w("sumber")]] as [string, number][]).map(([s, at]) => (
             <Appear key={s} at={at} x={-30} y={0}>
               <div style={{ fontSize: 56, fontWeight: 800, letterSpacing: -1 }}>
-                <span style={{ color: P.cyan }}>Setiap tahap</span> {s}
+                <span style={{ color: P.blue }}>Setiap tahap</span> {s}
               </div>
             </Appear>
           ))}
         </div>
         <Appear at={w("bap4")} y={14}>
           <div style={{ marginTop: 40, fontSize: 40, fontWeight: 700 }}>
-            Itu yang bikin <span style={{ color: P.amber }}>BAB 4 lama</span>
+            Itu yang bikin <Em>BAB 4 lama</Em>
           </div>
         </Appear>
         <Appear at={w("bukan")} y={10}>
@@ -47,103 +48,158 @@ export const S29: React.FC = () => {
   );
 };
 
-/* S30 · SEM-PLS Playbook contents */
+/* S30 · SEM-PLS Playbook showcase: tablet hero, then the bundle file by file */
+const OutlineCard: React.FC = () => (
+  <div style={{ width: "100%", height: "100%", padding: "34px 34px", fontFamily: "Inter, sans-serif", background: P.pure }}>
+    <div style={{ display: "inline-block", padding: "6px 14px", borderRadius: 8, background: P.blue, color: P.pure, fontSize: 18, fontWeight: 800 }}>OUTLINE</div>
+    <div style={{ fontSize: 34, fontWeight: 800, marginTop: 14, color: P.ink }}>BAB 4 · Hasil & Pembahasan</div>
+    {["4.1", "4.2", "4.3", "4.4", "4.5"].map((n, i) => (
+      <div key={n} style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 22 }}>
+        <span style={{ fontFamily: mono, fontWeight: 600, fontSize: 22, color: P.blue }}>{n}</span>
+        <div style={{ height: 14, borderRadius: 7, background: "#E5E9F0", width: 260 - i * 22 }} />
+      </div>
+    ))}
+  </div>
+);
+const PromptCard: React.FC = () => (
+  <div style={{ width: "100%", height: "100%", padding: 30, fontFamily: "Inter, sans-serif", background: "#F7F7F8", display: "flex", flexDirection: "column", gap: 18 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 24, fontWeight: 800, color: P.ink }}>
+      <Brand name="openai" size={34} color={P.ink} /> Prompt AI
+    </div>
+    <div style={{ alignSelf: "flex-end", maxWidth: "82%", padding: "16px 20px", borderRadius: 18, background: P.pure, border: "1.5px solid #E1E6EE" }}>
+      {[230, 270, 190].map((wd, i) => <div key={i} style={{ height: 12, width: wd, borderRadius: 6, background: "#D9DFE9", marginTop: i ? 10 : 0 }} />)}
+    </div>
+    <div style={{ maxWidth: "86%", padding: "16px 20px", borderRadius: 18, background: P.pure, border: "1.5px solid #E1E6EE" }}>
+      {[280, 250, 290, 200].map((wd, i) => <div key={i} style={{ height: 12, width: wd, borderRadius: 6, background: "#E8ECF2", marginTop: i ? 10 : 0 }} />)}
+    </div>
+    <div style={{ marginTop: "auto", fontSize: 21, fontWeight: 700, color: P.gray }}>bantu menyusun narasi BAB 4</div>
+  </div>
+);
 export const S30: React.FC = () => {
   const w = useW();
   const t = useT();
+  const { start } = useScene();
   const pb = w("playbook");
-  const files: [string, string, number, IconName][] = [
-    ["Template Interpretasi", "urutan evaluasi Hair et al. (2022) · decision tree · template kalimat", w("template"), "file"],
-    ["SEM-PLS Workflow", "alur kerja dari data sampai hipotesis", w("workflow"), "flow"],
-    ["SmartPLS Playbook", "termasuk contoh BAB 4 lengkap", w("contoh"), "book"],
-    ["Outline BAB 4", "kerangka penulisan hasil", w("outline"), "layers"],
-    ["Prompt AI", "bantu menyusun narasi", w("prompt"), "sparkle"],
+  const dock = lerp(t, w("isinya"), w("isinya") + 0.7, 0, 1);
+  const tabIn = springAt(t, w("menyusun") - 0.1, 0.7, 9);
+  const files: [string, string, number, string, boolean?][] = [
+    ["Template Interpretasi", "urutan Hair et al. (2022) · decision tree · template kalimat", w("template"), "description"],
+    ["SEM-PLS Workflow", "alur kerja dari data sampai hipotesis", w("workflow"), "account_tree"],
+    ["Contoh BAB 4", "di dalam SmartPLS Practical Playbook", w("contoh"), "auto_stories"],
+    ["Outline BAB 4", "kerangka penulisan hasil", w("outline"), "checklist"],
+    ["Prompt AI", "bantu menyusun narasi", w("prompt"), "openai", true],
   ];
   const active = files.reduce((a, f, i) => (t >= f[2] ? i : a), -1);
-  const pages: [string, number, number, number?][] = [
-    ["pb01_title", pb, w("template")],
-    ["ti01", w("template"), w("mengikuti")],
-    ["ti04", w("mengikuti"), w("decision")],
-    ["ti11", w("decision"), w("workflow")],
-    ["wf01", w("workflow"), w("contoh")],
-    ["pb28", w("contoh"), Infinity],
+  const pages: [React.ReactNode, number][] = [
+    [<Img src={staticFile("private/docs/ti_cover.png")} style={{ width: "100%", display: "block" }} />, w("template")],
+    [<Img src={staticFile("private/docs/ti03.png")} style={{ width: "100%", display: "block" }} />, w("mengikuti")],
+    [<Img src={staticFile("private/docs/ti11.png")} style={{ width: "100%", display: "block" }} />, w("outer")],
+    [<Img src={staticFile("private/docs/ti32.png")} style={{ width: "100%", display: "block" }} />, w("moderasi")],
+    [<Img src={staticFile("private/docs/pb09.png")} style={{ width: "100%", display: "block" }} />, w("kalimatnya") - 0.3],
+    [<Img src={staticFile("private/docs/wf01.png")} style={{ width: "100%", display: "block" }} />, w("workflow")],
+    [<Img src={staticFile("private/docs/pb28.png")} style={{ width: "100%", display: "block" }} />, w("contoh")],
+    [<OutlineCard />, w("outline")],
+    [<PromptCard />, w("prompt")],
   ];
   const treeAt = w("decision");
+  const TX = 1290 - 120 * (1 - dock), TY = 190;
   return (
     <>
-      <Abs x={120} y={130} w={900}>
-        <Appear at={pb - 0.2}>
-          <Eyebrow>ResearchQ</Eyebrow>
-          <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 10 }}>
-            <H size={70}>SEM-PLS Playbook</H>
+      {/* soft spotlight behind the tablet */}
+      <div style={{ position: "absolute", left: TX - 260, top: -40, width: 1000, height: 1000, borderRadius: 500, background: "radial-gradient(circle, #FFD21F55, transparent 62%)" }} />
+      <div style={{ position: "absolute", left: TX - 40, top: TY + 700, width: 560, height: 60, borderRadius: "50%", background: "radial-gradient(ellipse, #0F172A33, transparent 70%)", opacity: tabIn }} />
+      {/* hero title, docks to the top-left */}
+      <div style={{ position: "absolute", left: 120, top: 210 - 120 * dock, transform: `scale(${1 - 0.55 * dock})`, transformOrigin: "0 0" }}>
+        <Appear at={start + 0.15} y={16}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "12px 24px", borderRadius: 999, background: "#11182712", fontSize: 30, fontWeight: 700 }}>
+            <Icon name="menu_book" size={38} color={P.ink} /> E-Book Guidebook · ResearchQ
           </div>
         </Appear>
-        <Appear at={w("bukan")} y={10}>
-          <div style={{ marginTop: 12 }}>
-            <Pill size={26}>bukan satu file · berbasis Hair et al. (2022)</Pill>
-          </div>
-        </Appear>
-      </Abs>
-      <div style={{ position: "absolute", left: 120, top: 340, display: "flex", flexDirection: "column", gap: 14 }}>
-        {files.map(([name, desc, at, ic], i) => (
-          <Appear key={name} at={at} x={-40} y={0}>
-            <div style={{ width: 880, display: "flex", alignItems: "center", gap: 22, padding: "16px 24px", borderRadius: 18, background: i === active ? P.card2 : P.card, border: `2px solid ${i === active ? P.cyan : "#22355A"}`, boxShadow: i === active ? `0 0 30px ${P.cyan}33` : "none" }}>
-              <IconTile name={ic} size={62} color={i === active ? P.cyan : P.gray} />
-              <div>
-                <div style={{ fontSize: 31, fontWeight: 800 }}>{name}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: P.gray, marginTop: 2 }}>{desc}</div>
-              </div>
-            </div>
+        <div style={{ marginTop: 26, fontSize: 124, fontWeight: 800, letterSpacing: -4, lineHeight: 1.0 }}>
+          <Appear at={w("sem") - 0.1} x={-40} y={0}><div>SEM-PLS</div></Appear>
+          <Appear at={w("pls") - 0.05} x={-40} y={0}><div>Practical</div></Appear>
+          <Appear at={pb - 0.1} x={-40} y={0}>
+            <div style={{ display: "inline-block", marginTop: 8, padding: "0 26px 10px", borderRadius: 26, background: P.yellow, transform: `scaleX(${0.6 + 0.4 * springAt(t, pb, 0.6, 12)})`, transformOrigin: "0 50%" }}>Playbook</div>
           </Appear>
-        ))}
+        </div>
       </div>
-      {pages.map(([src, a, b]) => {
-        if (t < a - 0.1 || t > b + 0.4) return null;
-        const o = win(t, a - 0.1, b + 0.4, 0.3);
-        const wide = src === "pb01_title";
+      <Appear at={w("bukan")} y={12} style={{ position: "absolute", left: 120 + 560, top: 112 }}>
+        <Pill solid color={P.ink} size={26}>bukan satu file</Pill>
+      </Appear>
+      {/* bundle list */}
+      <div style={{ position: "absolute", left: 120, top: 330, display: "flex", flexDirection: "column", gap: 14, opacity: dock }}>
+        {files.map(([name, desc, at, ic, br], i) => <FileChip key={name} name={name} desc={desc} icon={ic} brand={br} at={at} active={i === active} />)}
+      </div>
+      {/* pages pop out of the tablet, one after another */}
+      {pages.map(([node, a], i) => {
+        const nx = pages[i + 1]?.[1] ?? Infinity;
+        if (t < a - 0.05 || t > nx + 0.6) return null;
+        const p = springAt(t, a, 0.68, 11);
+        const o = Number.isFinite(nx) ? interpolate(t, [nx, nx + 0.5], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) }) : 0;
+        const x = 905 + (1 - p) * 420 - o * 60, y = 165 + (1 - p) * 140 + o * 30;
         return (
-          <div key={src} style={{ position: "absolute", inset: 0, opacity: o }}>
-            <PageShot src={src} at={a} width={wide ? 640 : 500} x={wide ? 1130 : 1200} y={wide ? 190 : 140} tilt={src.length % 2 ? 1.5 : -1.5} />
+          <div key={i} style={{ position: "absolute", left: x, top: y, width: 420, height: 590, borderRadius: 14, overflow: "hidden", background: P.pure, boxShadow: "0 30px 70px #0F172A38, 0 0 0 1.5px #D5DCE8", transform: `rotate(${(1 - p) * 14 - 2.5 - o * 6}deg) scale(${0.55 + 0.45 * p})`, opacity: Math.min(1, p * 2) * (1 - o), zIndex: 5 + i }}>
+            {node}
           </div>
         );
       })}
-      {t >= treeAt - 0.1 && t < w("workflow") + 0.4 && (
-        <div style={{ position: "absolute", inset: 0, opacity: win(t, treeAt + 0.4, w("workflow") + 0.4, 0.3) }}>
-          <PageShot src="ti11_tree" at={treeAt + 0.4} width={760} x={1080} y={560} tilt={-1} />
+      {t >= treeAt - 0.1 && t < w("kalimatnya") + 0.2 && (
+        <div style={{ position: "absolute", inset: 0, opacity: win(t, treeAt, w("kalimatnya") + 0.2, 0.3), zIndex: 30 }}>
+          <PageShot src="ti11_tree" at={treeAt} width={760} x={880} y={600} tilt={-1.5} />
         </div>
       )}
+      <Tablet x={TX + (1 - tabIn) * 700} y={TY} w={470} rotY={-14 - 50 * (1 - tabIn)} scale={0.8 + 0.2 * tabIn} opacity={Math.min(1, tabIn * 1.5)} sweep={(t - (pb + 0.2)) / 0.9} />
+      <Sparkles x={TX + 235} y={TY + 300} at={pb + 0.05} n={16} spread={380} />
     </>
   );
 };
 
-/* S31 · Link + tease */
+/* S31 · Link with click, then tease of the next part */
 export const S31: React.FC = () => {
   const w = useW();
   const t = useT();
-  const lp = springAt(t, w("linknya"), 0.7, 12);
+  const { start } = useScene();
+  const away = lerp(t, w("tapi") + 0.1, w("tapi") + 0.7, 0, 1);
+  const tabP = springAt(t, start - 0.2, 0.7, 10);
   return (
     <>
-      <Center gap={24} style={{ paddingBottom: 330 }}>
-        <Appear at={w("bagian")}>
-          <Eyebrow>Berikutnya</Eyebrow>
-        </Appear>
-        <Appear at={w("berikutnya")} y={30}>
-          <H size={100}>Pengujian hipotesis</H>
-        </Appear>
-        <Appear at={w("revisi")} y={14}>
-          <Pill color={P.amber} size={32}>bagian yang paling sering bikin revisi</Pill>
-        </Appear>
-      </Center>
-      <div style={{ position: "absolute", left: 120, top: 700, transform: `translateX(${(1 - lp) * -900}px)`, opacity: Math.min(1, lp * 1.5) }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 24, padding: "20px 34px 20px 20px", borderRadius: 22, background: "#0F1C34F2", border: `2px solid ${P.cyan}`, boxShadow: "0 24px 60px #000000A0" }}>
-          <IconTile name="book" size={84} color={P.cyan} />
-          <div>
-            <div style={{ fontSize: 30, fontWeight: 800 }}>SEM-PLS Playbook</div>
-            <div style={{ fontFamily: mono, fontSize: 36, fontWeight: 800, color: P.cyan, marginTop: 2 }}>lynk.id/resq</div>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${-away * 160}px)`, opacity: 1 - away }}>
+        <Tablet x={170} y={170} w={430} rotY={16 - 30 * (1 - tabP)} rotX={3} scale={0.85 + 0.15 * tabP} sweep={(t - start - 0.2) / 0.8} />
+        <Abs x={760} y={190} w={1100}>
+          <Appear at={start - 0.1} y={16}>
+            <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 4, textTransform: "uppercase" }}>ResearchQ</div>
+            <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05, marginTop: 8 }}>SEM-PLS Playbook</div>
+          </Appear>
+        </Abs>
+        <FeatureRow at={start + 0.1} x={760} y={370} gap={34} size={0.82} stagger={0.08} />
+        <LinkButton x={760} y={640} at={w("linknya") + 0.05} click={w("deskripsi")} />
+        <Appear at={w("deskripsi")} y={10} style={{ position: "absolute", left: 790, top: 770 }}>
+          <div style={{ fontSize: 30, fontWeight: 800, display: "flex", alignItems: "center", gap: 8 }}>
+            link di deskripsi <span style={{ display: "inline-block", transform: `translateY(${Math.sin(t * 8) * 5}px)` }}>↓</span>
           </div>
-          <div style={{ marginLeft: 20, fontSize: 24, fontWeight: 700, color: P.gray }}>link di deskripsi ↓</div>
-        </div>
+        </Appear>
+        <Sparkles x={1080} y={690} at={w("deskripsi") + 0.05} n={12} color={P.pure} spread={260} />
       </div>
+      {away > 0 && (
+        <>
+          <Center gap={24} style={{ paddingBottom: 300, opacity: away }}>
+            <Appear at={w("bagian")}>
+              <Eyebrow>Berikutnya</Eyebrow>
+            </Appear>
+            <Appear at={w("berikutnya")} y={30}>
+              <H size={104}>Pengujian hipotesis</H>
+            </Appear>
+            <Appear at={w("revisi")} y={14}>
+              <Pill solid color={P.ink} size={32}>bagian yang paling sering bikin revisi</Pill>
+            </Appear>
+          </Center>
+          <div style={{ position: "absolute", left: 120, top: 830, opacity: away }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "12px 24px", borderRadius: 999, background: P.pure, fontSize: 26, fontWeight: 700, boxShadow: "0 10px 24px #0F172A22" }}>
+              <Icon name="auto_stories" size={32} color={P.ink} /> SEM-PLS Playbook · <span style={{ fontFamily: mono, fontWeight: 600 }}>lynk.id/resq</span>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 };
@@ -213,8 +269,8 @@ export const S33: React.FC = () => {
       </Abs>
       <Abs x={140} y={260}>
         <Appear at={start + 0.2} y={20}>
-          <div style={{ width: 300, height: 380, borderRadius: 18, background: P.card, border: "2px solid #2A3E63", padding: 18, display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 6 }}>
-            {Array.from({ length: 80 }).map((_, i) => <div key={i} style={{ height: 30, borderRadius: 4, background: (i * 37) % 7 === 0 ? P.cyan : "#2A3E63" }} />)}
+          <div style={{ width: 300, height: 380, borderRadius: 18, background: P.card, border: "2px solid #D5DCE8", padding: 18, display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 6 }}>
+            {Array.from({ length: 80 }).map((_, i) => <div key={i} style={{ height: 30, borderRadius: 4, background: (i * 37) % 7 === 0 ? P.cyan : "#D5DCE8" }} />)}
           </div>
           <div style={{ marginTop: 14, fontSize: 26, fontWeight: 700, color: P.gray, textAlign: "center" }}>sampel asli</div>
         </Appear>
@@ -225,7 +281,7 @@ export const S33: React.FC = () => {
         const ty = 280 + Math.floor(k / 3) * 120;
         return (
           <div key={k} style={{ position: "absolute", left: 290 + (tx - 290) * p, top: 450 + (ty - 450) * p, width: 120, height: 96, borderRadius: 10, background: P.card2, border: `2px solid ${P.blue}`, opacity: Math.min(1, p * 2), padding: 8, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }}>
-            {Array.from({ length: 12 }).map((_, i) => <div key={i} style={{ height: 18, borderRadius: 3, background: (i * 5 + k * 3) % 4 === 0 ? P.cyan : "#2A3E63" }} />)}
+            {Array.from({ length: 12 }).map((_, i) => <div key={i} style={{ height: 18, borderRadius: 3, background: (i * 5 + k * 3) % 4 === 0 ? P.cyan : "#D5DCE8" }} />)}
           </div>
         );
       })}
@@ -235,7 +291,7 @@ export const S33: React.FC = () => {
         </Appear>
       </Abs>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <line x1={1100} x2={1800} y1={640} y2={640} stroke="#3A5482" strokeWidth={3} opacity={win(t, hs - 0.3)} />
+        <line x1={1100} x2={1800} y1={640} y2={640} stroke="#B8C2D3" strokeWidth={3} opacity={win(t, hs - 0.3)} />
         {HIST.map((v, i) => {
           const g = lerp(t, hs + i * 0.06, hs + i * 0.06 + 0.5, 0, 1);
           return <rect key={i} x={1110 + i * 52} y={640 - v * 7.5 * g} width={44} height={v * 7.5 * g} rx={6} fill={i === 6 ? P.cyan : P.blue} />;
@@ -377,11 +433,11 @@ export const S36: React.FC = () => {
       <StepHead k="CI" title="Confidence interval (95%)" sub="rentang estimasi koefisien" at={start} subAt={w("rentang")} />
       <DemoTag style={{ top: 130, right: 120 }} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <line x1={X(-0.2)} x2={X(0.6)} y1={760} y2={760} stroke="#3A5482" strokeWidth={3} />
+        <line x1={X(-0.2)} x2={X(0.6)} y1={760} y2={760} stroke="#B8C2D3" strokeWidth={3} />
         {[-0.2, 0, 0.2, 0.4, 0.6].map((v) => (
           <text key={v} x={X(v)} y={800} textAnchor="middle" fontFamily={mono} fontSize={26} fill={P.gray}>{v.toFixed(1).replace(".", ",")}</text>
         ))}
-        <line x1={X(0)} x2={X(0)} y1={320} y2={770} stroke={zero > 0 ? P.amber : "#62728F"} strokeWidth={3 + 3 * zero} strokeDasharray="12 8" />
+        <line x1={X(0)} x2={X(0)} y1={320} y2={770} stroke={zero > 0 ? P.amber : "#6B7280"} strokeWidth={3 + 3 * zero} strokeDasharray="12 8" />
         <text x={X(0)} y={305} textAnchor="middle" fontFamily={mono} fontWeight={800} fontSize={26} fill={zero > 0 ? P.amber : P.dim}>0</text>
         <text x={190} y={460} fontFamily={mono} fontWeight={800} fontSize={30} fill={P.white}>X1 → Y</text>
         <text x={190} y={630} fontFamily={mono} fontWeight={800} fontSize={30} fill={P.white}>X3 → Y</text>
@@ -410,7 +466,7 @@ const Tails: React.FC<{ two: boolean; shade: number; crit: string }> = ({ two, s
       {shade > 0 && <path d={curvePath(CW, CH, -3.6, 3.6, c, 3.6, true)} fill={P.red} opacity={0.75 * shade} />}
       {shade > 0 && two && <path d={curvePath(CW, CH, -3.6, 3.6, -3.6, -c, true)} fill={P.red} opacity={0.75 * shade} />}
       <path d={curvePath(CW, CH)} fill="none" stroke={P.cyan} strokeWidth={4} />
-      <line x1={0} x2={CW} y1={CH} y2={CH} stroke="#3A5482" strokeWidth={3} />
+      <line x1={0} x2={CW} y1={CH} y2={CH} stroke="#B8C2D3" strokeWidth={3} />
       {shade > 0 && (
         <g opacity={shade}>
           <line x1={zx(c)} x2={zx(c)} y1={60} y2={CH} stroke={P.white} strokeWidth={3} strokeDasharray="8 6" />
@@ -461,7 +517,7 @@ export const S37: React.FC = () => {
         </div>
       </Panel>
       {t >= tiA && t < tiB + 0.4 && (
-        <AbsoluteFill style={{ opacity: win(t, tiA, tiB + 0.4, 0.35), background: "#060D1ACC", zIndex: 6 }}>
+        <AbsoluteFill style={{ opacity: win(t, tiA, tiB + 0.4, 0.35), background: "#FFFFFFE6", zIndex: 6 }}>
           <PageShot src="ti27_tails" at={tiA} width={980} x={470} y={250} tilt={-0.8} label="Template Interpretasi · tabel two-tailed vs one-tailed" />
         </AbsoluteFill>
       )}
@@ -492,10 +548,10 @@ export const S39: React.FC = () => {
     <>
       <SceneHead n="06" title="Mediasi & Moderasi" sub="Jika ada di model penelitian" at={start + 0.1} dock={dock} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <Arrow x1={610} y1={500} x2={830} y2={350} p={p} color={ind > 0 ? P.cyan : "#6B83B0"} width={4 + 4 * ind} />
-        <Arrow x1={1090} y1={350} x2={1310} y2={500} p={p} color={ind > 0 ? P.cyan : "#6B83B0"} width={4 + 4 * ind} />
+        <Arrow x1={610} y1={500} x2={830} y2={350} p={p} color={ind > 0 ? P.cyan : "#7B8496"} width={4 + 4 * ind} />
+        <Arrow x1={1090} y1={350} x2={1310} y2={500} p={p} color={ind > 0 ? P.cyan : "#7B8496"} width={4 + 4 * ind} />
         <g opacity={1 - ind * 0.6}>
-          <Arrow x1={620} y1={560} x2={1300} y2={560} p={p} color="#6B83B0" width={4} />
+          <Arrow x1={620} y1={560} x2={1300} y2={560} p={p} color="#7B8496" width={4} />
           <text x={960} y={605} textAnchor="middle" fontFamily={mono} fontWeight={700} fontSize={24} fill={P.gray} opacity={p}>direct</text>
         </g>
         <Latent x={520} y={540} label="X" r={76} p={p} />
@@ -570,7 +626,7 @@ export const S40: React.FC = () => {
         <div style={{ position: "absolute", left: 120, top: 380, display: "flex", gap: 30 }}>
           {types.map(([n, d, med], i) => (
             <Appear key={n} at={sw + 0.25 + i * 0.22} y={30}>
-              <div style={{ width: 312, height: 250, borderRadius: 20, padding: "26px 24px", background: P.card, border: `3px solid ${med ? P.cyan + "88" : "#2A3E63"}` }}>
+              <div style={{ width: 312, height: 250, borderRadius: 20, padding: "26px 24px", background: P.card, border: `3px solid ${med ? P.cyan + "88" : "#D5DCE8"}` }}>
                 <div style={{ fontSize: 32, fontWeight: 800, color: med ? P.white : P.light }}>{n}</div>
                 <div style={{ fontSize: 24, fontWeight: 600, color: P.gray, marginTop: 14, lineHeight: 1.35 }}>{d}</div>
               </div>
@@ -583,7 +639,7 @@ export const S40: React.FC = () => {
 };
 
 /* S41 · Moderation: two-stage approach */
-const SLOPES: [string, number, number, string][] = [["Z tinggi", 0.2, 0.86, P.cyan], ["Z rata-rata", 0.3, 0.62, P.blue], ["Z rendah", 0.4, 0.42, "#6B83B0"]];
+const SLOPES: [string, number, number, string][] = [["Z tinggi", 0.2, 0.86, P.cyan], ["Z rata-rata", 0.3, 0.62, P.blue], ["Z rendah", 0.4, 0.42, "#7B8496"]];
 export const S41: React.FC = () => {
   const w = useW();
   const t = useT();
@@ -626,7 +682,7 @@ export const S41: React.FC = () => {
               ["Tahap 2", "interaction term = skor X × skor Z, lalu estimasi ulang"],
             ].map(([a, b], i) => (
               <Appear key={a} at={two + i * 0.6} x={30} y={0}>
-                <div style={{ width: 860, marginTop: 20, padding: "22px 28px", borderRadius: 20, background: P.card, border: "2px solid #2A3E63", display: "flex", gap: 24, alignItems: "center" }}>
+                <div style={{ width: 860, marginTop: 20, padding: "22px 28px", borderRadius: 20, background: P.card, border: "2px solid #D5DCE8", display: "flex", gap: 24, alignItems: "center" }}>
                   <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 800, color: P.cyan, whiteSpace: "nowrap" }}>{a}</span>
                   <span style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.3 }}>{b}</span>
                 </div>
@@ -638,8 +694,8 @@ export const S41: React.FC = () => {
           <div style={{ position: "absolute", top: 0, left: 0, width: 860 }}>
             <div style={{ fontSize: 24, fontWeight: 700, color: P.cyan, letterSpacing: 3, textTransform: "uppercase" }}>Simple slope · ilustrasi</div>
             <svg width={860} height={340} style={{ marginTop: 14 }}>
-              <line x1={60} x2={820} y1={300} y2={300} stroke="#3A5482" strokeWidth={3} />
-              <line x1={60} x2={60} y1={20} y2={300} stroke="#3A5482" strokeWidth={3} />
+              <line x1={60} x2={820} y1={300} y2={300} stroke="#B8C2D3" strokeWidth={3} />
+              <line x1={60} x2={60} y1={20} y2={300} stroke="#B8C2D3" strokeWidth={3} />
               <text x={820} y={334} textAnchor="end" fontFamily={mono} fontSize={22} fill={P.gray}>X</text>
               <text x={30} y={40} fontFamily={mono} fontSize={22} fill={P.gray}>Y</text>
               {SLOPES.map(([n, a, b, c], i) => {
@@ -712,9 +768,9 @@ export const S43: React.FC = () => {
       <div style={{ position: "absolute", left: 120, top: 228, display: "flex", flexDirection: "column", gap: 14 }}>
         {ms.map(([s, tag, at], i) => (
           <Appear key={i} at={at - 0.2} x={-40} y={0}>
-            <div style={{ width: 1680, height: 112, display: "flex", alignItems: "center", gap: 28, padding: "0 30px", borderRadius: 20, background: i === act ? "#2A1424" : P.card, border: `2.5px solid ${i === act ? P.red : "#22355A"}`, opacity: i === act ? 1 : 0.62 }}>
+            <div style={{ width: 1680, height: 112, display: "flex", alignItems: "center", gap: 28, padding: "0 30px", borderRadius: 20, background: i === act ? "#FDECEC" : P.card, border: `2.5px solid ${i === act ? P.red : "#DCE2EC"}`, opacity: i === act ? 1 : 0.62 }}>
               <div style={{ width: 62, height: 62, borderRadius: 31, background: P.red, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <Icon name="x" size={38} color={P.ink} stroke={3.4} />
+                <Icon name="x" size={38} color={P.pure} stroke={3.4} />
               </div>
               <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 800, color: P.dim }}>0{i + 1}</span>
               <span style={{ fontSize: 36, fontWeight: 700, flex: 1 }}>{s}</span>
@@ -786,35 +842,35 @@ export const S45: React.FC = () => {
   const t = useT();
   const { start } = useScene();
   const items: [string, number][] = [["Semua patokan tadi dalam satu paket", w("potokan")], ["Template kalimat interpretasi", w("template")], ["Sumber kutipan Hair et al. (2022)", w("sumber")]];
-  const lk = springAt(t, w("link"), 0.55, 13);
+  const tabP = springAt(t, start + 0.05, 0.7, 9);
   return (
     <>
-      <PageShot src="pb01_title" at={start + 0.1} width={600} x={170} y={200} tilt={-2} />
-      <Abs x={900} y={200} w={900}>
+      <div style={{ position: "absolute", left: 120, top: 120, width: 820, height: 820, borderRadius: 410, background: "radial-gradient(circle, #FFFFFF88, transparent 65%)" }} />
+      <Tablet x={250 - (1 - tabP) * 500} y={160} w={460} rotY={18 + 40 * (1 - tabP)} rotX={3} scale={0.8 + 0.2 * tabP} opacity={Math.min(1, tabP * 1.5)} sweep={(t - start - 0.6) / 0.9} />
+      <Sparkles x={480} y={480} at={start + 0.5} n={16} color={P.pure} spread={380} />
+      <Abs x={880} y={190} w={960}>
         <Appear at={start + 0.3}>
-          <Eyebrow>ResearchQ</Eyebrow>
-          <H size={80} style={{ marginTop: 10 }}>SEM-PLS Playbook</H>
+          <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 4, textTransform: "uppercase" }}>ResearchQ</div>
+          <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05, marginTop: 8 }}>SEM-PLS Playbook</div>
         </Appear>
         <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 34 }}>
           {items.map(([s, at]) => (
             <Appear key={s} at={at} x={30} y={0}>
               <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 36, fontWeight: 700 }}>
-                <CheckBadge at={at + 0.15} size={46} color={P.cyan} />
+                <CheckBadge at={at + 0.15} size={46} color={P.ink} />
                 {s}
               </div>
             </Appear>
           ))}
         </div>
-        {lk > 0 && (
-          <div style={{ marginTop: 46, transform: `scale(${0.7 + 0.3 * lk})`, transformOrigin: "0 50%", opacity: Math.min(1, lk * 1.5), display: "inline-flex", alignItems: "center", gap: 20, padding: "20px 36px", borderRadius: 999, background: P.cyan, color: P.ink }}>
-            <Icon name="link" size={44} color={P.ink} stroke={2.8} />
-            <span style={{ fontFamily: mono, fontSize: 48, fontWeight: 800 }}>lynk.id/resq</span>
-          </div>
-        )}
-        <Appear at={w("deskripsi")} y={10}>
-          <div style={{ marginTop: 18, fontSize: 28, fontWeight: 700, color: P.gray }}>link ada di deskripsi ↓</div>
-        </Appear>
       </Abs>
+      <LinkButton x={880} y={640} at={w("sempls") - 0.1} click={w("link")} />
+      <Appear at={w("deskripsi")} y={10} style={{ position: "absolute", left: 910, top: 770 }}>
+        <div style={{ fontSize: 30, fontWeight: 800 }}>
+          link di deskripsi <span style={{ display: "inline-block", transform: `translateY(${Math.sin(t * 8) * 5}px)` }}>↓</span>
+        </div>
+      </Appear>
+      <Sparkles x={1200} y={690} at={w("link") + 0.05} n={12} color={P.pure} spread={260} />
     </>
   );
 };
@@ -826,7 +882,7 @@ export const S46: React.FC = () => {
   const { start } = useScene();
   const slot = (x: number, label: string, at: number) => (
     <Appear at={at} y={30}>
-      <div style={{ position: "absolute", left: x, top: 330, width: 640, height: 360, borderRadius: 20, border: `3px dashed ${P.line}`, background: "#0F1A2E", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 16 }}>
+      <div style={{ position: "absolute", left: x, top: 330, width: 640, height: 360, borderRadius: 20, border: `3px dashed ${P.line}`, background: "#F6F8FB", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 16 }}>
         <Icon name="play" size={64} color={P.dim} />
         <span style={{ fontSize: 28, fontWeight: 700, color: P.dim }}>{label}</span>
       </div>
@@ -849,7 +905,7 @@ export const S46: React.FC = () => {
       </div>
       <div style={{ position: "absolute", left: 1530, top: 380, transform: `scale(${sp})`, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
         <NYLAvatar size={200} />
-        <div style={{ padding: "14px 34px", borderRadius: 999, background: P.yt, fontSize: 30, fontWeight: 800, letterSpacing: 1 }}>SUBSCRIBE</div>
+        <div style={{ padding: "14px 34px", borderRadius: 999, background: P.yt, color: P.pure, fontSize: 30, fontWeight: 800, letterSpacing: 1 }}>SUBSCRIBE</div>
       </div>
     </>
   );

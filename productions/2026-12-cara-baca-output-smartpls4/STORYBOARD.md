@@ -3,6 +3,35 @@
 NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi **10:58** (mengikuti voiceover asli)
 Status: **diproduksi** (atas instruksi owner: owner hanya menyediakan VO dan bahan, sisanya dikerjakan Claude)
 
+## Revisi v2 (13 Des 2026, permintaan owner)
+
+Owner secara eksplisit mengganti arah visual standar untuk video ini:
+
+1. **Latar terang**: navy gelap diganti palet putih/abu muda, teks hitam (#111827), aksen biru (#1463F3)
+   dan kuning sorotan (#FFD21F), mengikuti gaya gambar promo Playbook.
+2. **Subtitle satu baris**, tanpa bold, tanpa sorotan kata: maksimal 46 karakter, dipotong di koma bila bisa.
+3. **Konstruk dan model bergaya SmartPLS 4**: lingkaran biru #3196FF (nama di bawah, R²/AVE di dalam),
+   indikator persegi kuning #FFF36B, panah gelap tipis, nilai di label putih. Gambar konstruk yang pernah
+   di-upload owner tidak ada di sesi ini, jadi acuannya tampilan resmi SmartPLS 4.
+4. **Latar bervariasi**: 9 jenis permukaan (paper, mist, sun, sky, grid, yellow, mint, split, blush), masing-masing
+   dengan motif bergerak sendiri. Scene bersebelahan tidak memakai jenis yang sama.
+5. **Ikon dari Google**: Google Material Symbols (rounded) dan logo merek dari Simple Icons
+   (YouTube, Google Scholar, Google Sheets, Google Forms, Google Drive, OpenAI, WhatsApp).
+6. **Bukan cuma buku Hair**: 16 "doc peek" (±3,2 detik) menampilkan halaman Template Interpretasi dan
+   Playbook di momen yang dibahas, dengan chip sumber dan label "Ada di file-nya":
+   0:52 TI3 · 1:18 TI5 · 2:17 TI11 · 2:42 TI12 · 3:08 TI13 · 3:32 TI16 · 3:50 TI18 · 4:13 PB9 · 4:37 TI22 ·
+   4:50 TI23 · 5:36 TI25 · 5:51 PB14 · 7:47 TI27 · 8:38 TI30 · 8:51 PB18 · 9:13 TI32.
+7. **Segmen promo Playbook** (scene 30, 31, 45): tablet 3D dengan cover, kilau dan sparkle; daftar file yang
+   menyala sesuai narasi; halaman yang keluar dari tablet; baris fitur ala gambar promo; tombol
+   "lynk.id/resq" dengan klik kursor. Fitur ke-4 memakai "Berbasis Hair et al. (2022)" sebagai ganti
+   "Anti AI Plagiarism", karena Bagian K (Turnitin) memang tidak ditampilkan di video.
+8. **Transisi bervariasi**: zoom, diag, slide, slideUp, blur, iris, wipe (panel bermerek NYL), panels (garis
+   kuning/putih/biru), cube 3D, fade. Tidak ada jenis yang sama dua kali berturut-turut; tiap jenis punya
+   whoosh sendiri (cut/fade tanpa whoosh).
+
+B-roll scene 29 diganti foto meja kerja terang (Unsplash, Jakub Żerdzicki), karena versi malam terlalu gelap
+untuk palet baru.
+
 ## Ringkasan analisis audio
 
 | Item | Hasil |
@@ -50,8 +79,8 @@ Koreksi transkrip untuk subtitle (salah dengar ASR, bukan salah ucap):
 
 ## Gaya
 
-- Palet standar: Dark Navy (latar), Charcoal (kartu), Electric Blue (aksen utama), Cyan (sorotan angka/ambang),
-  putih dan abu terang untuk teks. Hijau/kuning/merah hanya untuk zona ambang (lolos / perhatikan / gagal).
+- Palet v2 (override owner): latar putih/abu muda bervariasi, kartu putih, teks hitam, Electric Blue (aksen utama),
+  kuning (sorotan). Hijau/kuning/merah hanya untuk zona ambang (lolos / perhatikan / gagal).
 - Struktur 6 bagian bernomor (01 Data & Model … 06 Mediasi & Moderasi). Roadmap 5 kotak muncul di
   awal, dipakai lagi sebagai penanda bagian, lalu dicentang di penutup.
 - Angka ambang selalu tampil persis seperti diucapkan, dengan koma desimal (0,708; 0,85; 1,96).
@@ -113,8 +142,8 @@ tepat di kata "Pertama/Kedua/…" sesuai timestamp per kata, jadi layarnya tidak
 
 ## Subtitle
 
-Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. Maksimal 2 baris, paling panjang
-52 karakter per baris. Di-burn-in di MP4 dan juga dikirim sebagai `subtitles_id.srt`.
+Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. Satu baris, paling panjang
+46 karakter, tanpa bold (v2). Di-burn-in di MP4 dan juga dikirim sebagai `subtitles_id.srt`.
 
 ## Audio
 
@@ -127,10 +156,12 @@ Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. M
 
 - Potongan Primer: p127, p144, p150, p152, p154, p156, p185, p216, p217, p221, p257, p274.
   Dirender dari PDF owner, tidak di-commit.
-- Cuplikan Playbook: TI hlm 1, 11, 27; PB hlm 28; WF hlm 1. Dirender dari file owner, tidak di-commit.
-- B-roll: mahasiswa di laptop malam hari (scene 1) dan meja penuh catatan (scene 29).
+- Cuplikan Playbook: TI hlm 1, 3, 5, 11, 12, 13, 16, 18, 22, 23, 25, 27, 29, 30, 32, 35;
+  PB hlm 1, 5, 6, 9, 14, 18, 28, 30; WF hlm 1. Dirender dari file owner, tidak di-commit.
+- B-roll: mahasiswa di laptop malam hari (scene 1) dan meja kerja terang (scene 29, v2).
+- Ikon: Google Material Symbols 0.27.0 (Apache 2.0) dan Simple Icons 13.21.0 (CC0), dibakukan di `src/icons.ts`.
 
-## Hasil render (QC 13 Des 2026)
+## Hasil render v1 (QC 13 Des 2026, sudah diganti v2)
 
 | Cek | Hasil |
 | --- | --- |

@@ -1,4 +1,4 @@
-# Crop short passages from the owner's Primer PDF and mark the key sentence (cyan marker).
+# Crop short passages from the owner's Primer PDF and mark the key sentence (brand-yellow marker).
 # Output goes to remotion/public/private/primer (gitignored: copyrighted material, never committed).
 # Usage: python3 crop_primer.py <primer.pdf>
 import sys, subprocess, re, os, html
@@ -49,7 +49,7 @@ for sid, page, a, b, hls in SPECS:
         j0 = find(ws, ha, i0); j1 = find(ws, hb, j0, True)
         for ln in sorted({w[1] for w in ws[j0:j1 + 1]}):
             lw = [w for w in ws[j0:j1 + 1] if w[1] == ln]
-            dr.rectangle([min(w[2] for w in lw) * S - 4, min(w[3] for w in lw) * S - 2, max(w[4] for w in lw) * S + 4, max(w[5] for w in lw) * S + 4], fill=(34, 211, 238, 92))
+            dr.rectangle([min(w[2] for w in lw) * S - 4, min(w[3] for w in lw) * S - 2, max(w[4] for w in lw) * S + 4, max(w[5] for w in lw) * S + 4], fill=(255, 210, 31, 120))
     im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
     pad = 22
     im.crop((int(x0 * S) - pad, int(y0 * S) - 2, int(x1 * S) + pad, int(y1 * S) + 5)).save(f'{OUT}/{sid}.png')

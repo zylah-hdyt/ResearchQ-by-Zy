@@ -18,7 +18,7 @@ const Outer: React.FC<{ show: number; loads?: number[]; loadAt?: number; weakAt?
         const v = loads?.[i];
         const lp = v !== undefined ? lerp(t, loadAt + i * 0.25, loadAt + i * 0.25 + 0.4, 0, 1) : 0;
         const weak = v !== undefined && v < 0.4;
-        const col = lp > 0 ? (weak ? P.red : v! >= 0.7 ? P.cyan : P.amber) : "#5A73A0";
+        const col = lp > 0 ? (weak ? P.red : v! >= 0.7 ? P.cyan : P.amber) : "#6B7280";
         const dim = weakAt !== undefined && weak ? lerp(t, weakAt, weakAt + 0.5, 0, 1) : 0;
         return (
           <g key={i}>
@@ -147,13 +147,13 @@ export const S15: React.FC = () => {
       </svg>
       <Abs x={760} y={124} w={400}>
         <Appear at={start} y={10}>
-          <div style={{ textAlign: "center", padding: "18px 0", borderRadius: 18, background: "#16274A", border: `2px solid ${P.blue}`, fontSize: 32, fontWeight: 800 }}>Outer loading</div>
+          <div style={{ textAlign: "center", padding: "18px 0", borderRadius: 18, background: "#EAF2FF", border: `2px solid ${P.blue}`, fontSize: 32, fontWeight: 800 }}>Outer loading</div>
         </Appear>
       </Abs>
       {cards.map(([x, cw, c, val, verdict, at, extra], i) => (
         <Abs key={i} x={x} y={270} w={cw}>
           <Appear at={at} y={30}>
-            <div style={{ borderRadius: 22, padding: "24px 30px", background: P.card, border: `3px solid ${c}`, boxShadow: `0 20px 50px #00000070`, minHeight: 170 }}>
+            <div style={{ borderRadius: 22, padding: "24px 30px", background: P.card, border: `3px solid ${c}`, boxShadow: `0 20px 50px #0F172A22`, minHeight: 170 }}>
               <div style={{ fontFamily: mono, fontSize: 46, fontWeight: 800, color: c }}>{val}</div>
               <div style={{ fontSize: 36, fontWeight: 800, marginTop: 6 }}>{verdict}</div>
               {extra}
@@ -190,7 +190,7 @@ export const S16: React.FC = () => {
         const H0 = 400;
         return (
           <React.Fragment key={i}>
-            <div style={{ position: "absolute", left: x, top: 790 - H0, width: 220, height: H0, borderRadius: 18, background: "#13213D", border: "1.5px solid #22355A", opacity: win(t, at - 0.2) }} />
+            <div style={{ position: "absolute", left: x, top: 790 - H0, width: 220, height: H0, borderRadius: 18, background: "#F1F4F9", border: "1.5px solid #DCE2EC", opacity: win(t, at - 0.2) }} />
             <div style={{ position: "absolute", left: x, top: 790 - H0 * g, width: 220, height: H0 * g, borderRadius: 18, background: hl > 0 ? `linear-gradient(180deg, ${P.cyan}, ${P.blueDeep})` : c, boxShadow: hl > 0 ? `0 0 ${50 * hl}px ${P.cyan}88` : "none" }} />
             <div style={{ position: "absolute", left: x - 60, width: 340, top: 800, textAlign: "center", fontSize: 30, fontWeight: 800, opacity: win(t, at) }}>{name}</div>
             <div style={{ position: "absolute", left: x, width: 220, top: 790 - H0 * g - 56, textAlign: "center", fontFamily: mono, fontSize: 36, fontWeight: 800, opacity: win(t, at + 0.5) }}>{f2(g)}</div>
@@ -404,7 +404,7 @@ export const S21: React.FC = () => {
   const ind = (x: number, y: number, k: string, side: number) =>
     [-70, 0, 70].map((d, i) => (
       <g key={k + i} opacity={1 - indDim * 0.7}>
-        <Arrow x1={x + side * 95} y1={y} x2={x + side * 185} y2={y + d} p={p} color="#4A6390" width={3} />
+        <Arrow x1={x + side * 95} y1={y} x2={x + side * 185} y2={y + d} p={p} color="#3A3A3A" width={3} />
         <Ind x={x + side * 235} y={y + d} label={`${k}${i + 1}`} p={p} w={92} h={52} />
       </g>
     ));
@@ -415,8 +415,8 @@ export const S21: React.FC = () => {
         {ind(620, 420, "a", -1)}
         {ind(620, 720, "b", -1)}
         {ind(1260, 570, "c", 1)}
-        <Arrow x1={712} y1={440} x2={1160} y2={545} p={p} color={glow > 0 ? P.cyan : "#6B83B0"} width={4 + 4 * glow} />
-        <Arrow x1={712} y1={700} x2={1160} y2={595} p={p} color={glow > 0 ? P.cyan : "#6B83B0"} width={4 + 4 * glow} />
+        <Arrow x1={712} y1={440} x2={1160} y2={545} p={p} color={glow > 0 ? P.cyan : "#7B8496"} width={4 + 4 * glow} />
+        <Arrow x1={712} y1={700} x2={1160} y2={595} p={p} color={glow > 0 ? P.cyan : "#7B8496"} width={4 + 4 * glow} />
         <Latent x={620} y={420} label="X1" r={74} p={p} />
         <Latent x={620} y={720} label="X2" r={74} p={p} />
         <Latent x={1260} y={570} label="Y" r={80} p={p} color={P.cyan} />
@@ -446,8 +446,8 @@ export const S22: React.FC = () => {
       <StepHead k="1" title="Collinearity statistics (VIF)" sub="adakah kolinearitas antar prediktor?" at={start} subAt={w("melihat")} />
       <Phase from={start} to={sw}>
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-          <Arrow x1={790} y1={430} x2={1110} y2={510} color="#6B83B0" />
-          <Arrow x1={790} y1={650} x2={1110} y2={570} color="#6B83B0" />
+          <Arrow x1={790} y1={430} x2={1110} y2={510} color="#7B8496" />
+          <Arrow x1={790} y1={650} x2={1110} y2={570} color="#7B8496" />
           <path d="M650 480 C560 540, 560 580, 650 620" stroke={P.amber} strokeWidth={4} strokeDasharray="10 8" fill="none" opacity={win(t, w("apakah"))} />
           <Latent x={720} y={420} label="X1" r={66} />
           <Latent x={720} y={660} label="X2" r={66} />
@@ -528,7 +528,7 @@ export const S24: React.FC = () => {
         </Appear>
         <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 26, opacity: win(t, start + 0.1) }}>
           <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 800 }}>0</span>
-          <div style={{ width: 1300, height: 26, borderRadius: 13, background: "#16243F", overflow: "hidden" }}>
+          <div style={{ width: 1300, height: 26, borderRadius: 13, background: "#E8ECF3", overflow: "hidden" }}>
             <div style={{ width: `${g * 100}%`, height: "100%", background: `linear-gradient(90deg, ${P.blueDeep}, ${P.cyan})` }} />
           </div>
           <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 800 }}>1</span>
@@ -540,7 +540,7 @@ export const S24: React.FC = () => {
       <div style={{ position: "absolute", left: 120, top: 360, display: "flex", gap: 40 }}>
         {cards.map(([a, b, c, at]) => (
           <Appear key={a} at={at} y={30}>
-            <div style={{ width: 533, padding: "26px 30px", borderRadius: 22, background: P.card, border: `3px solid ${c}55`, boxShadow: "0 20px 50px #00000070" }}>
+            <div style={{ width: 533, padding: "26px 30px", borderRadius: 22, background: P.card, border: `3px solid ${c}55`, boxShadow: "0 20px 50px #0F172A22" }}>
               <div style={{ fontSize: 28, fontWeight: 700, color: P.gray }}>{a}</div>
               <div style={{ fontSize: 36, fontWeight: 800, marginTop: 8, color: c === P.red ? P.red : P.white }}>{b}</div>
             </div>
@@ -574,7 +574,7 @@ export const S25: React.FC = () => {
         </g>
         <Latent x={310} y={390} label="X1" r={62} />
         <Latent x={760} y={540} label="Y" r={96} color={P.cyan} />
-        <rect x={930} y={330} width={70} height={420} rx={14} fill="#13213D" stroke="#22355A" />
+        <rect x={930} y={330} width={70} height={420} rx={14} fill="#F1F4F9" stroke="#DCE2EC" />
         <rect x={930} y={330 + 420 * (1 - r2)} width={70} height={420 * r2} rx={14} fill={P.cyan} />
         <text x={965} y={320 + 420 * (1 - r2)} textAnchor="middle" fontFamily={mono} fontWeight={800} fontSize={30} fill={P.white}>{f2(r2)}</text>
         <text x={965} y={795} textAnchor="middle" fontFamily={mono} fontWeight={800} fontSize={28} fill={P.gray}>R²</text>
@@ -599,7 +599,7 @@ export const S25: React.FC = () => {
             const on = i === 1 && t > fin;
             return (
               <Appear key={v} at={at} y={16}>
-                <div style={{ width: 210, padding: "20px 0", textAlign: "center", borderRadius: 18, background: on ? P.cyan : P.card, color: on ? P.ink : P.white, border: `2px solid ${on ? P.cyan : "#2A3E63"}` }}>
+                <div style={{ width: 210, padding: "20px 0", textAlign: "center", borderRadius: 18, background: on ? P.cyan : P.card, color: on ? P.pure : P.white, border: `2px solid ${on ? P.cyan : "#D5DCE8"}` }}>
                   <div style={{ fontFamily: mono, fontSize: 38, fontWeight: 800 }}>{v}</div>
                   <div style={{ fontSize: 26, fontWeight: 700, marginTop: 4 }}>{l}</div>
                 </div>
@@ -697,7 +697,7 @@ export const S27: React.FC = () => {
       </Abs>
       <Abs x={120} y={200} w={620}>
         <Appear at={sAt} y={30}>
-          <div style={{ position: "relative", padding: "30px 40px", borderRadius: 24, background: P.card, border: "2px solid #2A3E63", opacity: 1 - strike * 0.35 }}>
+          <div style={{ position: "relative", padding: "30px 40px", borderRadius: 24, background: P.card, border: "2px solid #D5DCE8", opacity: 1 - strike * 0.35 }}>
             <div style={{ fontSize: 26, fontWeight: 700, color: P.gray }}>ukuran model fit</div>
             <div style={{ fontFamily: mono, fontSize: 72, fontWeight: 800, marginTop: 4 }}>SRMR &lt; 0,08</div>
             <div style={{ position: "absolute", left: 24, top: "54%", height: 8, width: `${strike * 92}%`, background: P.red, borderRadius: 4, transform: "rotate(-4deg)" }} />
@@ -706,7 +706,7 @@ export const S27: React.FC = () => {
       </Abs>
       {stamp > 0 && (
         <Abs x={780} y={230} style={{ transform: `scale(${2 - stamp}) rotate(-6deg)`, opacity: Math.min(1, stamp * 1.4) }}>
-          <div style={{ padding: "18px 30px", borderRadius: 14, border: `5px solid ${P.red}`, color: P.red, fontSize: 40, fontWeight: 900, letterSpacing: 1, textTransform: "uppercase", background: "#2A0F1A" }}>Tidak disarankan untuk PLS-SEM</div>
+          <div style={{ padding: "18px 30px", borderRadius: 14, border: `5px solid ${P.red}`, color: P.red, fontSize: 40, fontWeight: 900, letterSpacing: 1, textTransform: "uppercase", background: "#FDECEC" }}>Tidak disarankan untuk PLS-SEM</div>
         </Abs>
       )}
       <Abs x={1440} y={350}>

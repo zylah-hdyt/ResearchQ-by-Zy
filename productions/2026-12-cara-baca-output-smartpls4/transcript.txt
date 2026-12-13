@@ -1,190 +1,314 @@
-[00:00,00] Memulai analisis SEM-PLS bukan sekadar membuka SmartPLS.
-[00:04,18] Memasukkan data, lalu menekan tombol Calculate.
+[00:00,00] Memulai analisis SEM-PLS bukan
+[00:02,20] sekadar membuka SmartPLS.
+[00:04,18] Memasukkan data,
+[00:05,22] lalu menekan tombol Calculate.
 [00:07,00] Ada tahapan yang harus dipahami.
-[00:08,94] Ada pengujian yang harus dilakukan secara berurutan.
-[00:11,92] Dan yang paling penting, setiap hasil pengujian punya tujuan yang berbeda.
-[00:16,02] Karena salah satu kesalahan yang sering terjadi adalah melakukan pengujian tanpa
+[00:08,94] Ada pengujian yang harus
+[00:10,24] dilakukan secara berurutan.
+[00:11,92] Dan yang paling penting, setiap hasil
+[00:14,02] pengujian punya tujuan yang berbeda.
+[00:16,02] Karena salah satu kesalahan yang sering
+[00:18,16] terjadi adalah melakukan pengujian tanpa
 [00:20,54] benar-benar memahami apa yang sedang diuji.
-[00:22,64] Nah, di video ini, kita akan membahas alur analisis SEM-PLS dari awal sampai
-[00:28,28] pengujian hipotesis, mengacu pada buku Hair dan kawan-kawan tahun 2022.
-[00:32,94] Jadi, bukan cuma tahu cara menjalankannya, tetapi juga memahami apa yang harus
+[00:22,64] Nah, di video ini, kita akan membahas
+[00:25,46] alur analisis SEM-PLS dari awal sampai
+[00:28,28] pengujian hipotesis, mengacu pada
+[00:30,14] buku Hair dan kawan-kawan tahun 2022.
+[00:32,94] Jadi, bukan cuma tahu cara menjalankannya,
+[00:35,30] tetapi juga memahami apa yang harus
 [00:37,20] dilakukan dan bagaimana membaca hasilnya.
-[00:39,70] Sebelum masuk ke pengujian, kita perlu memahami dulu alur analisis SEM-PLS
+[00:39,70] Sebelum masuk ke pengujian, kita perlu
+[00:41,52] memahami dulu alur analisis SEM-PLS
 [00:43,64] secara keseluruhan.
-[00:44,46] Secara umum, prosesnya dimulai dari persiapan data dan model penelitian,
+[00:44,46] Secara umum, prosesnya dimulai dari
+[00:46,84] persiapan data dan model penelitian,
 [00:48,98] dilanjutkan dengan menjalankan PLS Algorithm,
 [00:52,10] mengevaluasi Outer Model,
-[00:53,90] mengevaluasi Inner Model, kemudian melakukan Bootstrapping untuk pengujian hipotesis.
-[00:58,80] Jika penelitian melibatkan mediasi atau moderasi, pengujiannya juga dilakukan
+[00:53,90] mengevaluasi Inner Model, kemudian melakukan
+[00:56,32] Bootstrapping untuk pengujian hipotesis.
+[00:58,80] Jika penelitian melibatkan mediasi atau
+[01:00,92] moderasi, pengujiannya juga dilakukan
 [01:02,86] pada tahap yang sesuai.
-[01:04,46] Jadi, setiap tahapan punya fungsi masing-masing.
-[01:07,22] Kita tidak bisa langsung melompat ke pengujian hipotesis tanpa memastikan model
+[01:04,46] Jadi, setiap tahapan punya
+[01:06,04] fungsi masing-masing.
+[01:07,22] Kita tidak bisa langsung melompat ke
+[01:08,98] pengujian hipotesis tanpa memastikan model
 [01:11,26] pengukurannya sudah memenuhi kriteria.
 [01:13,10] Pertama, persiapkan data dan model penelitian.
-[01:16,30] Pastikan data sudah bersih, tidak ada kesalahan input, dan seluruh indikator
+[01:16,30] Pastikan data sudah bersih, tidak ada
+[01:18,30] kesalahan input, dan seluruh indikator
 [01:20,50] sudah sesuai dengan instrumen penelitian.
-[01:22,72] Setelah itu, tentukan model penelitian yang akan dianalisis.
-[01:26,28] Apakah hanya terdapat hubungan langsung antara variabel independen dan dependen?
+[01:22,72] Setelah itu, tentukan model
+[01:24,48] penelitian yang akan dianalisis.
+[01:26,28] Apakah hanya terdapat hubungan langsung
+[01:28,30] antara variabel independen dan dependen?
 [01:30,38] Apakah ada variabel mediasi?
 [01:32,50] Atau justru terdapat variabel moderasi?
-[01:35,16] Bentuk model ini penting karena akan menentukan jenis pengujian yang perlu dilakukan.
-[01:39,18] Selanjutnya, kita masuk ke SmartPLS dan menjalankan PLS Algorithm.
-[01:44,00] Tahap ini menghasilkan estimasi awal model yang akan digunakan untuk mengevaluasi
-[01:48,38] kualitas pengukuran dan hubungan antarvariabel.
-[01:51,18] Pengaturannya cukup gunakan path weighting scheme dan jumlah iterasi maksimum
+[01:35,16] Bentuk model ini penting
+[01:36,46] karena akan menentukan
+[01:37,50] jenis pengujian yang perlu dilakukan.
+[01:39,18] Selanjutnya, kita masuk ke SmartPLS
+[01:42,02] dan menjalankan PLS Algorithm.
+[01:44,00] Tahap ini menghasilkan estimasi awal model
+[01:46,26] yang akan digunakan untuk mengevaluasi
+[01:48,38] kualitas pengukuran dan
+[01:49,64] hubungan antarvariabel.
+[01:51,18] Pengaturannya cukup gunakan path weighting
+[01:53,30] scheme dan jumlah iterasi maksimum
 [01:55,18] biarkan sesuai bawaan SmartPLS 4.
-[01:58,58] Pengujian pertama yang perlu diperhatikan adalah Outer Model.
-[02:02,12] Outer Model digunakan untuk mengevaluasi apakah indikator yang kita gunakan sudah
-[02:06,04] mampu mengukur konstruk atau variabel laten secara memadai.
-[02:09,18] Untuk konstruk reflektif, ada beberapa aspek yang perlu diperhatikan.
+[01:58,58] Pengujian pertama yang perlu
+[01:59,98] diperhatikan adalah Outer Model.
+[02:02,12] Outer Model digunakan untuk mengevaluasi
+[02:04,24] apakah indikator yang kita gunakan sudah
+[02:06,04] mampu mengukur konstruk atau
+[02:07,44] variabel laten secara memadai.
+[02:09,18] Untuk konstruk reflektif,
+[02:10,96] ada beberapa aspek yang perlu diperhatikan.
 [02:12,88] Pertama,
-[02:14,14] Indicator Reliability melalui nilai outer loading.
-[02:16,86] Outer loading menunjukkan seberapa kuat hubungan antara indikator dengan konstruk
+[02:14,14] Indicator Reliability
+[02:14,90] melalui nilai outer loading.
+[02:16,86] Outer loading menunjukkan seberapa kuat
+[02:18,78] hubungan antara indikator dengan konstruk
 [02:20,64] yang diukurnya.
-[02:21,76] Patokan yang direkomendasikan adalah 0,708 karena 0,708 dikuadratkan hasilnya 0,50.
-[02:28,52] Dalam praktik, 0,70 dianggap sudah cukup dekat.
-[02:31,64] Namun, jangan langsung menghapus indikator hanya karena nilainya berada di bawah 0,70.
-[02:36,02] Indikator dengan loading antara 0,40 sampai 0,70 baru dipertimbangkan untuk
-[02:41,08] dihapus kalau penghapusannya menaikkan reliability atau AVE melewati batasnya.
-[02:45,64] Kita juga tetap perlu mempertimbangkan validitas isi dan landasan teoritisnya.
+[02:21,76] Patokan yang direkomendasikan adalah 0,708
+[02:24,36] karena 0,708 dikuadratkan hasilnya 0,50.
+[02:28,52] Dalam praktik,
+[02:29,40] 0,70 dianggap sudah cukup dekat.
+[02:31,64] Namun, jangan langsung menghapus indikator
+[02:33,78] hanya karena nilainya berada di bawah 0,70.
+[02:36,02] Indikator dengan loading antara 0,40
+[02:38,74] sampai 0,70 baru dipertimbangkan untuk
+[02:41,08] dihapus kalau penghapusannya menaikkan
+[02:43,02] reliability atau AVE melewati batasnya.
+[02:45,64] Kita juga tetap perlu mempertimbangkan
+[02:47,32] validitas isi dan landasan teoritisnya.
 [02:49,74] Yang di bawah 0,40 itu yang sebaiknya dihapus.
 [02:53,46] Kedua, internal consistency reliability.
-[02:56,04] Pengujian ini digunakan untuk melihat konsistensi indikator dalam mengukur
+[02:56,04] Pengujian ini digunakan untuk melihat
+[02:57,86] konsistensi indikator dalam mengukur
 [02:59,60] konstruk yang sama.
-[03:00,42] Beberapa ukuran yang umum digunakan adalah Cronbach's Alpha, rho_A, dan Composite Reliability.
-[03:05,98] Cronbach's Alpha cenderung terlalu rendah, Composite Reliability cenderung terlalu
+[03:00,42] Beberapa ukuran yang umum digunakan adalah
+[03:02,76] Cronbach's Alpha, rho_A,
+[03:04,46] dan Composite Reliability.
+[03:05,98] Cronbach's Alpha cenderung terlalu rendah,
+[03:08,50] Composite Reliability cenderung terlalu
 [03:10,18] tinggi, dan rho_A berada di antara keduanya.
 [03:13,46] Nilai 0,70 sampai 0,90 tergolong memuaskan.
-[03:16,72] Untuk penelitian eksploratori, 0,60 sampai 0,70 masih dapat diterima.
-[03:21,12] Tapi di atas 0,95 justru tidak diharapkan karena itemnya kemungkinan terlalu
+[03:16,72] Untuk penelitian eksploratori,
+[03:18,48] 0,60 sampai 0,70 masih dapat diterima.
+[03:21,12] Tapi di atas 0,95 justru tidak diharapkan
+[03:24,20] karena itemnya kemungkinan terlalu
 [03:25,88] mirip satu sama lain.
 [03:27,34] Ketiga, Convergent Validity.
-[03:29,00] Pengujian ini biasanya dilihat melalui nilai Average Variance Extracted atau AVE.
-[03:34,24] Nilai AVE sebesar 0,50 atau lebih menunjukkan bahwa konstruk mampu menjelaskan
+[03:29,00] Pengujian ini biasanya dilihat melalui
+[03:31,36] nilai Average Variance Extracted atau AVE.
+[03:34,24] Nilai AVE sebesar 0,50 atau lebih
+[03:36,20] menunjukkan bahwa konstruk mampu menjelaskan
 [03:38,22] setidaknya 50% varians indikator-indikatornya.
 [03:41,64] Keempat, Discriminant Validity.
-[03:43,60] Pengujian ini bertujuan memastikan bahwa suatu konstruk benar-benar berbeda dari
+[03:43,60] Pengujian ini bertujuan memastikan bahwa
+[03:46,26] suatu konstruk benar-benar berbeda dari
 [03:48,34] konstruk lainnya.
-[03:49,16] Pendekatan yang direkomendasikan adalah Heterotrait-Monotrait Ratio atau HTMT.
-[03:53,98] Batasnya 0,90 untuk konstruk yang konsepnya mirip dan 0,85 untuk konstruk
+[03:49,16] Pendekatan yang direkomendasikan adalah
+[03:51,34] Heterotrait-Monotrait Ratio atau HTMT.
+[03:53,98] Batasnya 0,90 untuk konstruk yang
+[03:57,20] konsepnya mirip dan 0,85 untuk konstruk
 [04:00,34] yang konsepnya jelas berbeda.
-[04:02,34] Setelah seluruh kriteria Outer Model dievaluasi, barulah kita melanjutkan ke tahap berikutnya.
-[04:07,12] Namun, perlu diingat bahwa kriteria evaluasi tersebut tidak bisa diterapkan
+[04:02,34] Setelah seluruh kriteria
+[04:03,56] Outer Model dievaluasi,
+[04:05,14] barulah kita melanjutkan ke tahap berikutnya.
+[04:07,12] Namun, perlu diingat bahwa kriteria
+[04:09,76] evaluasi tersebut tidak bisa diterapkan
 [04:11,68] begitu saja pada semua jenis konstruk.
-[04:13,96] Konstruk formatif memiliki pendekatan evaluasi yang berbeda dari konstruk reflektif.
+[04:13,96] Konstruk formatif memiliki pendekatan
+[04:16,08] evaluasi yang berbeda dari konstruk reflektif.
 [04:18,36] Selanjutnya, kita masuk ke Inner Model.
-[04:22,04] Jika Outer Model berfokus pada kualitas pengukuran, Inner Model berfokus pada
-[04:26,24] hubungan antarvariabel dalam model struktural penelitian.
+[04:22,04] Jika Outer Model berfokus pada kualitas
+[04:24,00] pengukuran, Inner Model berfokus pada
+[04:26,24] hubungan antarvariabel dalam
+[04:27,94] model struktural penelitian.
 [04:29,72] Ada beberapa hal yang perlu dievaluasi.
 [04:32,32] Pertama,
 [04:33,56] Collinearity Statistics atau VIF.
-[04:35,86] Pengujian ini digunakan untuk melihat apakah terdapat masalah kolinearitas
+[04:35,86] Pengujian ini digunakan untuk melihat
+[04:37,64] apakah terdapat masalah kolinearitas
 [04:39,52] antarvariabel prediktor.
-[04:41,28] Nilai VIF sebaiknya di bawah 5 dan idealnya di bawah 3.
-[04:45,36] Kedua, Coefficient of Determination atau R-Square.
-[04:48,36] Nilai R-Square menunjukkan seberapa besar varians konstruk endogen dapat dijelaskan
+[04:41,28] Nilai VIF sebaiknya di bawah
+[04:43,00] 5 dan idealnya di bawah 3.
+[04:45,36] Kedua, Coefficient of
+[04:46,62] Determination atau R-Square.
+[04:48,36] Nilai R-Square menunjukkan seberapa besar
+[04:50,60] varians konstruk endogen dapat dijelaskan
 [04:52,80] oleh konstruk-konstruk yang memprediksinya.
-[04:54,92] Semakin besar nilainya, semakin besar proporsi varians yang dapat dijelaskan oleh model.
-[04:59,52] Namun, interpretasinya tetap harus mempertimbangkan konteks penelitian.
-[05:03,70] R-Square yang terlalu tinggi malah bisa menjadi tanda model overfit.
+[04:54,92] Semakin besar nilainya, semakin besar proporsi
+[04:57,50] varians yang dapat dijelaskan oleh model.
+[04:59,52] Namun, interpretasinya tetap harus
+[05:01,72] mempertimbangkan konteks penelitian.
+[05:03,70] R-Square yang terlalu tinggi malah
+[05:05,40] bisa menjadi tanda model overfit.
 [05:07,44] Ketiga, Effect Size atau F-Square.
-[05:10,08] Berbeda dengan R-Square, F-Square digunakan untuk melihat kontribusi suatu konstruk prediktor
+[05:10,08] Berbeda dengan R-Square, F-Square digunakan
+[05:12,74] untuk melihat kontribusi
+[05:13,96] suatu konstruk prediktor
 [05:14,80] terhadap nilai R-Square konstruk endogen,
-[05:16,64] ketika konstruk tersebut dimasukkan atau dikeluarkan dari model.
-[05:20,50] Patokannya, 0,02 kecil, 0,15 sedang, dan 0,35 besar.
+[05:16,64] ketika konstruk tersebut dimasukkan
+[05:18,76] atau dikeluarkan dari model.
+[05:20,50] Patokannya, 0,02 kecil,
+[05:23,04] 0,15 sedang, dan 0,35 besar.
 [05:26,62] Keempat, Predictive Power.
-[05:28,14] Pada tahap ini, kita mengevaluasi kemampuan prediksi model menggunakan PLSpredict.
+[05:28,14] Pada tahap ini, kita mengevaluasi kemampuan
+[05:30,92] prediksi model menggunakan PLSpredict.
 [05:33,34] Nilai Q-Square predict harus di atas nol.
-[05:35,54] Lalu, bandingkan nilai RMSE atau MAE model dengan benchmark regresi linear.
+[05:35,54] Lalu, bandingkan nilai RMSE atau MAE
+[05:38,54] model dengan benchmark regresi linear.
 [05:40,98] Lalu bagaimana dengan SRMR?
-[05:43,36] Hair dan kawan-kawan justru tidak menyarankan ukuran model fit seperti SRMR
+[05:43,36] Hair dan kawan-kawan justru tidak
+[05:44,66] menyarankan ukuran model fit seperti SRMR
 [05:46,90] untuk PLS-SEM.
 [05:47,78] Karena batas 0,08 itu berasal dari CB-SEM.
-[05:51,44] Kalau dosen tetap memintanya, laporkan sebagai informasi tambahan saja, bukan
+[05:51,44] Kalau dosen tetap memintanya, laporkan
+[05:53,78] sebagai informasi tambahan saja, bukan
 [05:55,60] dasar keputusan.
-[05:56,82] Ingat, setiap ukuran memiliki fungsi yang berbeda.
-[05:59,92] Jangan sampai semua nilai tersebut hanya dicatat tanpa memahami maknanya.
+[05:56,82] Ingat, setiap ukuran
+[05:58,40] memiliki fungsi yang berbeda.
+[05:59,92] Jangan sampai semua nilai tersebut
+[06:01,34] hanya dicatat tanpa memahami maknanya.
 [06:03,80] Sampai di sini, mungkin kalian mulai sadar.
-[06:06,22] Setiap tahap punya patokan, punya pengecualian, dan punya sumber yang harus dikutip.
-[06:11,10] Itu yang biasanya membuat BAB 4 lama, bukan karena SmartPLS-nya yang susah.
+[06:06,22] Setiap tahap punya patokan,
+[06:08,42] punya pengecualian,
+[06:09,64] dan punya sumber yang harus dikutip.
+[06:11,10] Itu yang biasanya membuat BAB 4 lama,
+[06:13,68] bukan karena SmartPLS-nya yang susah.
 [06:15,88] Karena itu saya menyusun SEM-PLS Playbook.
 [06:18,30] Isinya bukan satu file.
-[06:19,86] Ada Template Interpretasi yang mengikuti urutan evaluasi Hair dan kawan-kawan
-[06:24,36] tahun 2022, dari outer loading sampai moderasi, lengkap dengan decision tree dan
+[06:19,86] Ada Template Interpretasi yang mengikuti
+[06:22,48] urutan evaluasi Hair dan kawan-kawan
+[06:24,36] tahun 2022, dari outer
+[06:26,40] loading sampai moderasi,
+[06:27,88] lengkap dengan decision tree dan
 [06:29,30] template kalimatnya.
 [06:30,70] Ada SEM-PLS Workflow untuk alur kerjanya,
-[06:33,50] contoh BAB 4, outline BAB 4, dan prompt AI untuk membantu menyusun narasi.
+[06:33,50] contoh BAB 4, outline BAB 4,
+[06:36,06] dan prompt AI untuk membantu menyusun narasi.
 [06:38,72] Linknya ada di deskripsi.
 [06:40,00] Tapi lanjut dulu.
-[06:41,10] Karena bagian berikutnya adalah yang paling sering membuat revisi.
+[06:41,10] Karena bagian berikutnya adalah
+[06:42,52] yang paling sering membuat revisi.
 [06:44,58] Pengujian hipotesis.
-[06:46,54] Setelah evaluasi Outer Model dan Inner Model selesai, kita masuk ke tahap
+[06:46,54] Setelah evaluasi Outer Model dan Inner
+[06:48,76] Model selesai, kita masuk ke tahap
 [06:50,54] pengujian hipotesis menggunakan Bootstrapping.
-[06:52,82] Di buku Hair, pengujian signifikansi jalur ini sebenarnya langkah kedua dalam
+[06:52,82] Di buku Hair, pengujian signifikansi
+[06:54,80] jalur ini sebenarnya langkah kedua dalam
 [06:57,22] evaluasi Inner Model, tepat setelah VIF.
-[07:00,12] Di sini kita bahas terpisah supaya lebih jelas.
-[07:02,88] Bootstrapping merupakan prosedur resampling yang digunakan untuk memperoleh hasil
+[07:00,12] Di sini kita bahas terpisah
+[07:01,46] supaya lebih jelas.
+[07:02,88] Bootstrapping merupakan prosedur resampling
+[07:05,24] yang digunakan untuk memperoleh hasil
 [07:07,28] inferensial, seperti standard error,
 [07:09,96] t-statistic, p-value, dan confidence interval.
-[07:13,24] Hair dan kawan-kawan merekomendasikan minimal 10.000 subsamples, dan angka ini
+[07:13,24] Hair dan kawan-kawan merekomendasikan
+[07:15,70] minimal 10.000 subsamples, dan angka ini
 [07:18,82] juga yang menjadi bawaan SmartPLS 4.
-[07:21,08] Dari hasil Bootstrapping, kita dapat mengevaluasi hubungan antarvariabel melalui
+[07:21,08] Dari hasil Bootstrapping, kita dapat
+[07:23,94] mengevaluasi hubungan antarvariabel melalui
 [07:26,56] beberapa informasi utama.
 [07:28,26] Pertama, path coefficient.
-[07:30,48] Nilai ini menunjukkan arah dan besarnya hubungan antara konstruk prediktor dengan
+[07:30,48] Nilai ini menunjukkan arah dan besarnya
+[07:32,84] hubungan antara konstruk prediktor dengan
 [07:35,24] konstruk yang diprediksi.
 [07:36,42] Kedua, t-statistic.
-[07:38,84] Nilai ini digunakan untuk mengevaluasi signifikansi hubungan berdasarkan
+[07:38,84] Nilai ini digunakan untuk mengevaluasi
+[07:41,00] signifikansi hubungan berdasarkan
 [07:42,98] pendekatan pengujian yang digunakan.
 [07:45,28] Ketiga, p-value.
-[07:47,14] Nilai ini digunakan untuk menentukan apakah hasil pengujian memenuhi tingkat
+[07:47,14] Nilai ini digunakan untuk menentukan
+[07:48,94] apakah hasil pengujian memenuhi tingkat
 [07:51,18] signifikansi yang telah ditetapkan.
-[07:53,22] Kita juga perlu memperhatikan confidence interval untuk melihat rentang estimasi koefisien.
-[07:58,84] Kalau rentangnya tidak melewati nol, hubungannya signifikan.
-[08:01,86] Satu hal yang tidak boleh terlewat adalah menentukan apakah hipotesis menggunakan
+[07:53,22] Kita juga perlu memperhatikan
+[07:54,84] confidence interval
+[07:55,86] untuk melihat rentang estimasi koefisien.
+[07:58,84] Kalau rentangnya tidak melewati nol,
+[08:00,74] hubungannya signifikan.
+[08:01,86] Satu hal yang tidak boleh terlewat adalah
+[08:04,54] menentukan apakah hipotesis menggunakan
 [08:06,84] pengujian one-tailed atau two-tailed.
-[08:09,24] Karena batas pengambilan keputusan harus disesuaikan dengan arah hipotesis dan
+[08:09,24] Karena batas pengambilan keputusan harus
+[08:11,48] disesuaikan dengan arah hipotesis dan
 [08:13,48] rancangan pengujian yang digunakan.
-[08:15,44] Pada taraf signifikansi 5%, batas t-statistic untuk two-tailed adalah 1,96,
+[08:15,44] Pada taraf signifikansi 5%,
+[08:17,50] batas t-statistic untuk
+[08:18,98] two-tailed adalah 1,96,
 [08:21,14] sedangkan untuk one-tailed 1,65.
-[08:23,72] Jadi, jangan asal menggunakan satu batas signifikansi untuk semua penelitian.
-[08:29,12] Berikutnya, bagaimana jika penelitian menggunakan variabel mediasi atau moderasi?
-[08:33,86] Untuk mediasi, kita perlu mengevaluasi pengaruh tidak langsung atau indirect effect.
-[08:38,94] Yang di SmartPLS dilihat pada Specific Indirect Effects.
-[08:43,00] Tujuannya adalah mengetahui apakah pengaruh suatu variabel terhadap variabel
+[08:23,72] Jadi, jangan asal menggunakan satu batas
+[08:26,02] signifikansi untuk semua penelitian.
+[08:29,12] Berikutnya, bagaimana jika penelitian
+[08:31,16] menggunakan variabel mediasi atau moderasi?
+[08:33,86] Untuk mediasi, kita perlu mengevaluasi
+[08:36,34] pengaruh tidak langsung atau indirect effect.
+[08:38,94] Yang di SmartPLS dilihat pada
+[08:40,94] Specific Indirect Effects.
+[08:43,00] Tujuannya adalah mengetahui apakah
+[08:44,98] pengaruh suatu variabel terhadap variabel
 [08:47,00] lainnya terjadi melalui variabel perantara.
-[08:50,30] Jenis mediasinya kemudian ditentukan dengan pendekatan Zhao dan kawan-kawan,
+[08:50,30] Jenis mediasinya kemudian ditentukan
+[08:52,02] dengan pendekatan Zhao dan kawan-kawan,
 [08:54,02] bukan lagi Baron dan Kenny.
-[08:55,36] Sementara itu, moderasi digunakan untuk melihat apakah hubungan antara dua
-[08:59,82] variabel berubah karena adanya variabel moderator.
-[09:03,22] Pengujiannya dilakukan melalui interaction term dalam model.
-[09:07,10] Hair dan kawan-kawan merekomendasikan two-stage approach untuk sebagian besar kasus.
-[09:11,76] Hasilnya kemudian dievaluasi berdasarkan koefisien jalur, signifikansi, dan arah
+[08:55,36] Sementara itu, moderasi digunakan untuk
+[08:57,92] melihat apakah hubungan antara dua
+[08:59,82] variabel berubah karena
+[09:01,42] adanya variabel moderator.
+[09:03,22] Pengujiannya dilakukan melalui
+[09:04,86] interaction term dalam model.
+[09:07,10] Hair dan kawan-kawan merekomendasikan
+[09:08,76] two-stage approach untuk sebagian besar kasus.
+[09:11,76] Hasilnya kemudian dievaluasi berdasarkan
+[09:14,22] koefisien jalur, signifikansi, dan arah
 [09:17,00] hubungan yang terbentuk.
-[09:17,84] Perlu diingat, pengujian mediasi dan moderasi tidak wajib dilakukan pada semua penelitian.
-[09:23,42] Keduanya hanya diperlukan jika memang sesuai dengan model dan hipotesis penelitian.
-[09:28,46] Nah, dari seluruh tahapan tadi, ada beberapa kesalahan yang perlu dihindari.
-[09:33,08] Pertama, langsung melakukan Bootstrapping tanpa mengevaluasi kualitas Outer Model
+[09:17,84] Perlu diingat, pengujian mediasi dan moderasi
+[09:21,12] tidak wajib dilakukan pada semua penelitian.
+[09:23,42] Keduanya hanya diperlukan jika memang sesuai
+[09:26,00] dengan model dan hipotesis penelitian.
+[09:28,46] Nah, dari seluruh tahapan tadi,
+[09:29,88] ada beberapa kesalahan yang perlu dihindari.
+[09:33,08] Pertama, langsung melakukan Bootstrapping
+[09:35,48] tanpa mengevaluasi kualitas Outer Model
 [09:37,82] dan Inner Model.
-[09:38,82] Kedua, menghapus indikator hanya karena nilai outer loading berada di bawah 0,70
+[09:38,82] Kedua, menghapus indikator hanya karena
+[09:41,72] nilai outer loading berada di bawah 0,70
 [09:44,38] tanpa mempertimbangkan aspek lainnya.
-[09:46,94] Ketiga, menganggap nilai R-Square yang tinggi otomatis membuat seluruh model
+[09:46,94] Ketiga, menganggap nilai R-Square yang
+[09:49,38] tinggi otomatis membuat seluruh model
 [09:51,40] penelitian menjadi baik.
-[09:53,06] Keempat, menyimpulkan hipotesis diterima atau ditolak hanya berdasarkan satu
-[09:57,34] angka tanpa memahami arah koefisien dan hasil signifikansinya.
-[10:01,62] Dan kelima, melakukan pengujian mediasi atau moderasi tanpa memastikan bahwa
-[10:06,04] model penelitian memang membutuhkan pengujian tersebut.
-[10:09,32] Pada akhirnya, memahami SEM-PLS bukan hanya tentang menguasai fitur-fitur di SmartPLS.
-[10:14,70] Yang jauh lebih penting adalah memahami alur analisisnya,
-[10:18,26] mengetahui tujuan setiap pengujian, memahami kriteria evaluasinya, dan mampu
-[10:22,88] mengambil keputusan berdasarkan hasil yang diperoleh.
-[10:25,94] Karena analisis yang benar bukan dimulai dari seberapa cepat kita menjalankan
-[10:29,72] software, tetapi dari seberapa tepat kita memahami proses analisisnya.
-[10:34,50] Itulah panduan SEM-PLS dari nol sampai pengujian hipotesis.
-[10:37,98] Kalau kalian ingin semua patokan tadi dalam satu paket, lengkap dengan template
+[09:53,06] Keempat, menyimpulkan hipotesis diterima
+[09:55,52] atau ditolak hanya berdasarkan satu
+[09:57,34] angka tanpa memahami arah koefisien
+[09:59,48] dan hasil signifikansinya.
+[10:01,62] Dan kelima, melakukan pengujian mediasi
+[10:04,06] atau moderasi tanpa memastikan bahwa
+[10:06,04] model penelitian memang
+[10:07,38] membutuhkan pengujian tersebut.
+[10:09,32] Pada akhirnya, memahami SEM-PLS bukan hanya
+[10:12,26] tentang menguasai fitur-fitur di SmartPLS.
+[10:14,70] Yang jauh lebih penting adalah
+[10:16,12] memahami alur analisisnya,
+[10:18,26] mengetahui tujuan setiap pengujian,
+[10:20,22] memahami kriteria evaluasinya, dan mampu
+[10:22,88] mengambil keputusan berdasarkan
+[10:24,22] hasil yang diperoleh.
+[10:25,94] Karena analisis yang benar bukan dimulai
+[10:28,12] dari seberapa cepat kita menjalankan
+[10:29,72] software, tetapi dari seberapa tepat
+[10:32,00] kita memahami proses analisisnya.
+[10:34,50] Itulah panduan SEM-PLS dari
+[10:36,32] nol sampai pengujian hipotesis.
+[10:37,98] Kalau kalian ingin semua patokan tadi
+[10:40,02] dalam satu paket, lengkap dengan template
 [10:41,96] kalimat dan sumber kutipannya,
 [10:44,00] SEM-PLS Playbook ada di link deskripsi.
-[10:46,58] Semoga setelah menonton video ini, kalian tidak lagi sekadar mengikuti langkah
-[10:50,42] -langkah di SmartPLS, tetapi benar-benar memahami apa yang sedang dilakukan
+[10:46,58] Semoga setelah menonton video ini,
+[10:48,10] kalian tidak lagi sekadar mengikuti langkah
+[10:50,42] -langkah di SmartPLS, tetapi benar-benar
+[10:52,80] memahami apa yang sedang dilakukan
 [10:54,38] dalam setiap tahap analisis.
 [10:56,28] Sampai jumpa di video berikutnya.

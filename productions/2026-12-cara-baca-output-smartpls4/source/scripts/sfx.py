@@ -1,6 +1,6 @@
 """SFX track: whoosh per transition (read from Main.tsx), ticks on checks and key reveals, subscribe clicks + bell.
 usage: sfx.py <audio dir with whoosh/tick/click.wav> <Main.tsx> <words.json> <out.wav>"""
-import json, re, sys, wave, numpy as np
+import json, os, re, sys, wave, numpy as np
 
 SR = 48000
 d, main_tsx, words_path, out = sys.argv[1:5]
@@ -37,7 +37,9 @@ thud /= np.abs(thud).max()
 src = open(main_tsx).read()
 DUR = float(re.search(r"DURATION = ([\d.]+)", src).group(1))
 ends = [float(x) for x in re.findall(r"^  \[[\d.]+, ([\d.]+), ", src, re.M)]
-trans = re.findall(r'"(cut|fade|iris|stripes|wipe|push|zoom)"', src.split("export const TRANS")[1].split("];")[0])
+trans = re.findall(r'"(cut|fade|blur|slide|slideUp|zoom|iris|diag|cube|wipe|panels)"', src.split("export const TRANS")[1].split("];")[0])
+docs_src = open(os.path.join(os.path.dirname(main_tsx), "docs.tsx")).read()
+doc_starts = [float(x) for x in re.findall(r'^  \[([\d.]+), "', docs_src, re.M)]
 assert len(ends) == len(trans) == 45, (len(ends), len(trans))
 
 track = np.zeros(int(DUR * SR) + 2 * SR)
@@ -51,7 +53,13 @@ def place(x, ts, db):
 for b, tr in zip(ends, trans):
     if tr in ("cut", "fade"):
         continue
-    place(whoosh, b - (0.1 if tr == "iris" else 0.3), -19 if tr in ("stripes", "wipe") else -23)
+    lead = {"iris": 0.1, "diag": 0.15, "zoom": 0.3, "blur": 0.3}.get(tr, 0.35)
+    db = {"wipe": -19, "panels": -19, "blur": -29, "zoom": -23, "iris": -23, "diag": -24}.get(tr, -22)
+    place(whoosh, b - lead, db)
+# doc peeks: soft whoosh in, tick when the label lands
+for d0 in doc_starts:
+    place(whoosh, d0 - 0.12, -28)
+    place(tick, d0 + 0.45, -27)
 
 ticks = [
     # S1 calculate click, S8 checks, S20 checklist, S27 stamp, S34 counter, S36 verdicts, S44 checks
