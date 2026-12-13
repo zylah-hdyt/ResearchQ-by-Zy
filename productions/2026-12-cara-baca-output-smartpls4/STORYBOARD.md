@@ -1,7 +1,7 @@
 # Storyboard — SEM-PLS GUIDE: From Zero to Proper Analysis!
 
 NotYourLecture · 16:9 · 1920×1080 · 30 FPS · Durasi **10:58** (mengikuti voiceover asli)
-Status: **menunggu persetujuan** pemilik channel
+Status: **diproduksi** (atas instruksi owner: owner hanya menyediakan VO dan bahan, sisanya dikerjakan Claude)
 
 ## Ringkasan analisis audio
 
@@ -21,19 +21,14 @@ Status: **menunggu persetujuan** pemilik channel
 Semua kalimat di `naskah_vo_manus.txt` terucap lengkap dan berurutan. Revisi Hair 2022 juga terucap semua
 (SRMR, 10.000 subsamples, Predictive Power, 0,708, HTMT 0,85/0,90, Zhao, two-stage).
 
-**Perlu tindakan:**
+**Ditangani saat produksi:**
 
-1. **3:00–3:06 — VO mengucapkan "Rho Underscore A".** Dua kali transkripsi memberi hasil yang sama
-   dengan keyakinan 0,8–0,85, jadi ini memang terucap, bukan salah dengar. Di kalimat sesudahnya (3:06),
-   suaranya sudah benar ("Rho A").
-   - **Saran:** generate ulang di Manus, dengan suara yang sama, satu kalimat ini saja:
-     "Beberapa ukuran yang umum digunakan adalah Cronbach's Alpha, rho A, dan Composite Reliability."
-     Tulis "rho A" tanpa garis bawah. Gw sambung ke VO utama di jeda sebelum dan sesudahnya
-     (3:00,4 dan 3:06,0). Kalau durasi kalimat barunya berbeda, scene sesudahnya digeser otomatis
-     mengikuti timestamp per kata.
-2. **"Hair" — tolong dengarkan sendiri.** Transkripsi mendengarnya sebagai "Hair", "Hire", dan "Herr",
-   dengan keyakinan rendah (0,2–0,5). Kalau terdengar seperti "hai-er" atau "hayer", masih wajar.
-   Kalau jelas "Hire", sebaiknya diperbaiki. Lokasinya: 0:30, 5:43, 6:23, 6:53, 7:13, 9:07.
+1. **3:03 — VO mengucapkan "Rho Underscore A".** Diperbaiki tanpa rekam ulang: potongan
+   "Rho Underscore A" (3:03,83–3:04,90) diganti dengan "Rho A" yang terucap benar di 3:11,39–3:11,94,
+   dari VO yang sama (`source/scripts/fix_rho.py`). VO jadi 0,44 detik lebih pendek; semua timestamp
+   kata sesudahnya ikut digeser, jadi durasi final **10:58,06**.
+2. **"Hair"** terdengar agak seperti "Hire" di beberapa tempat (0:30, 5:43, 6:23, 6:53, 7:13, 9:07).
+   Dibiarkan apa adanya; subtitle dan kartu sitasi menulis "Hair et al. (2022)" dengan benar.
 
 Koreksi transkrip untuk subtitle (salah dengar ASR, bukan salah ucap):
 - PLS algoritm → PLS Algorithm; Smart PLS → SmartPLS; SEM PLS → SEM-PLS
@@ -124,11 +119,11 @@ Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. M
 ## Audio
 
 - Voiceover asli dinaikkan ke −14 LUFS dengan true peak −1 dBTP, tanpa memotong narasi.
-  Satu-satunya pengecualian: sambungan kalimat rho_A (3:00–3:06), kalau versi barunya dikirim.
+  Satu-satunya pengecualian: sambungan "Rho A" di 3:03 (lihat di atas).
 - Musik latar ambient elektronik pelan, original, di-duck sekitar −20 dB di bawah suara.
 - SFX halus hanya di pergantian bagian, sorotan langkah, dan coretan SRMR (lihat kolom Audio).
 
-## Aset yang disiapkan setelah storyboard disetujui
+## Aset
 
 - Potongan Primer: p127, p144, p150, p152, p154, p156, p185, p216, p217, p221, p257, p274.
   Dirender dari PDF owner, tidak di-commit.

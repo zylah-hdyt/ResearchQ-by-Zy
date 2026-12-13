@@ -157,7 +157,7 @@
   "tipe": "MG",
   "audio": "—",
   "start": 173.46,
-  "end": 193.9
+  "end": 193.46
  },
  {
   "anchor": "nilai 0 70 sampai 0 90 tergolong memuaskan",
@@ -166,8 +166,8 @@
   "visual": "Skala horizontal berzona: 0,60 kuning · 0,70–0,90 hijau · >0,95 merah \"item redundan\". Potongan Primer p152",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 193.9,
-  "end": 207.78
+  "start": 193.46,
+  "end": 207.34
  },
  {
   "anchor": "ketiga convergent validity",
@@ -176,8 +176,8 @@
   "visual": "Lingkaran konstruk terisi 50%+, label \"AVE ≥ 0,50\". Potongan Primer p154",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 207.78,
-  "end": 222.08
+  "start": 207.34,
+  "end": 221.64
  },
  {
   "anchor": "keempat diskriminan validity",
@@ -186,8 +186,8 @@
   "visual": "Dua lingkaran konstruk awalnya bertumpuk lalu bergeser terpisah; dua garis batas HTMT 0,85 & 0,90. Potongan Primer p156",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 222.08,
-  "end": 242.78
+  "start": 221.64,
+  "end": 242.34
  },
  {
   "anchor": "setelah seluruh kriteria autor model",
@@ -196,8 +196,8 @@
   "visual": "Perbandingan arah panah: Reflektif (konstruk → indikator) vs Formatif (indikator → konstruk), label \"Bab 5 Hair: kriteria berbeda\"",
   "tipe": "MG",
   "audio": "—",
-  "start": 242.78,
-  "end": 258.8
+  "start": 242.34,
+  "end": 258.36
  },
  {
   "anchor": "selanjutnya kita masuk ke inner model",
@@ -206,8 +206,8 @@
   "visual": "Judul bagian \"04 · Inner Model\". Kamera mundur dari konstruk ke model struktural penuh (3 konstruk, panah jalur menyala)",
   "tipe": "MG",
   "audio": "Transisi bagian",
-  "start": 258.8,
-  "end": 272.76
+  "start": 258.36,
+  "end": 272.32
  },
  {
   "anchor": "pertama collinearity statistic atau vif",
@@ -216,8 +216,8 @@
   "visual": "Meter VIF: hijau < 3, kuning 3–5, merah ≥ 5; jarum di 1,8. Potongan Primer p217",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 272.76,
-  "end": 285.8
+  "start": 272.32,
+  "end": 285.36
  },
  {
   "anchor": "kedua coefficient of determination",
@@ -226,8 +226,8 @@
   "visual": "Konstruk endogen terisi seperti bar sampai R² = 0,48 (fiktif)",
   "tipe": "MG",
   "audio": "—",
-  "start": 285.8,
-  "end": 295.36
+  "start": 285.36,
+  "end": 294.92
  },
  {
   "anchor": "semakin besar nilainya semakin besar",
@@ -236,8 +236,8 @@
   "visual": "Tiga kartu konteks: Return saham (0,10 bisa memuaskan) · Kepuasan pelanggan ACSI (> 0,65) · R² 0,95 sikap/persepsi → label \"overfit?\". Potongan Primer p221",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 295.36,
-  "end": 307.88
+  "start": 294.92,
+  "end": 307.44
  },
  {
   "anchor": "ketiga fx size atau",
@@ -246,8 +246,8 @@
   "visual": "Satu panah prediktor dicabut, bar R² turun; skala f² kecil/sedang/besar",
   "tipe": "MG",
   "audio": "—",
-  "start": 307.88,
-  "end": 327.06
+  "start": 307.44,
+  "end": 326.62
  },
  {
   "anchor": "keempat predictive power",
@@ -256,8 +256,8 @@
   "visual": "Ilustrasi tabel PLSpredict (fiktif): kolom Q²predict > 0 dicentang; bar RMSE PLS vs LM, PLS lebih rendah",
   "tipe": "UI + MG",
   "audio": "—",
-  "start": 327.06,
-  "end": 341.42
+  "start": 326.62,
+  "end": 340.98
  },
  {
   "anchor": "lalu bagaimana dengan srmr",
@@ -266,8 +266,8 @@
   "visual": "Kartu \"SRMR < 0,08\" dengan label \"dari CB-SEM\" → dicoret. Potongan Primer p216, kalimat \"we advise against\" disorot (momen terkuat)",
   "tipe": "KT + 📖",
   "audio": "Bunyi \"strike\" halus",
-  "start": 341.42,
-  "end": 357.26
+  "start": 340.98,
+  "end": 356.82
  },
  {
   "anchor": "ingat setiap ukuran memiliki fungsi",
@@ -276,8 +276,8 @@
   "visual": "Grid rekap Inner Model: VIF · R² · f² · PLSpredict, masing-masing dengan satu kata fungsi",
   "tipe": "MG",
   "audio": "—",
-  "start": 357.26,
-  "end": 364.24
+  "start": 356.82,
+  "end": 363.8
  },
  {
   "anchor": "sampai di sini mungkin kalian mulai sadar",
@@ -286,8 +286,8 @@
   "visual": "B-roll meja penuh catatan / mahasiswa begadang; angka-angka patokan dari bagian sebelumnya melayang di atasnya",
   "tipe": "BR + KT",
   "audio": "Musik sedikit naik",
-  "start": 364.24,
-  "end": 376.32
+  "start": 363.8,
+  "end": 375.88
  },
  {
   "anchor": "karena itu saya menyusun sem pls playbook",
@@ -296,8 +296,8 @@
   "visual": "5 kartu file muncul sinkron dengan ucapan. Cuplikan statis: TI hlm 1 (struktur 8 BAB) → TI hlm 11 berdampingan Exhibit 4.5 → PB hlm 28 (contoh BAB 4) → WF hlm 1. JANGAN tampilkan PB hlm 24 & Bagian K",
   "tipe": "📘 + MG",
   "audio": "—",
-  "start": 376.32,
-  "end": 399.16
+  "start": 375.88,
+  "end": 398.72
  },
  {
   "anchor": "linknya ada di deskripsi",
@@ -306,8 +306,8 @@
   "visual": "Lower third \"SEM-PLS Playbook · lynk.id/resq\"; teaser \"Berikutnya: Pengujian Hipotesis\"",
   "tipe": "KT",
   "audio": "—",
-  "start": 399.16,
-  "end": 406.98
+  "start": 398.72,
+  "end": 406.54
  },
  {
   "anchor": "setelah evaluasi outer model dan inner model selesai",
@@ -316,8 +316,8 @@
   "visual": "Judul bagian \"05 · Bootstrapping & Hipotesis\". Catatan kecil: \"Hair 2022: Stage 6 · Step 2\"",
   "tipe": "KT + MG",
   "audio": "Transisi bagian",
-  "start": 406.98,
-  "end": 423.32
+  "start": 406.54,
+  "end": 422.88
  },
  {
   "anchor": "bootstrapping merupakan prosedur resampling",
@@ -326,8 +326,8 @@
   "visual": "Animasi: dataset → banyak subsample kecil → histogram distribusi koefisien terbentuk",
   "tipe": "MG",
   "audio": "—",
-  "start": 423.32,
-  "end": 433.68
+  "start": 422.88,
+  "end": 433.24
  },
  {
   "anchor": "hire dan kawan -kawan merekomendasikan minimal",
@@ -336,8 +336,8 @@
   "visual": "Penghitung 0 → 10.000. Ilustrasi dialog Bootstrapping, Subsamples = 10000. Potongan Primer p185",
   "tipe": "MG + UI + 📖",
   "audio": "—",
-  "start": 433.68,
-  "end": 441.52
+  "start": 433.24,
+  "end": 441.08
  },
  {
   "anchor": "dari hasil bootstrapping kita dapat",
@@ -346,8 +346,8 @@
   "visual": "Ilustrasi tabel Path Coefficients (fiktif); sorotan bergeser kolom demi kolom: β (arah & besar) → t → p",
   "tipe": "UI + MG",
   "audio": "Tick per kolom",
-  "start": 441.52,
-  "end": 473.66
+  "start": 441.08,
+  "end": 473.22
  },
  {
   "anchor": "kita juga perlu memperhatikan confidence interval",
@@ -356,8 +356,8 @@
   "visual": "Dua bar CI pada sumbu dengan garis nol: satu tidak melewati nol (✓), satu melewati (✕)",
   "tipe": "MG",
   "audio": "—",
-  "start": 473.66,
-  "end": 482.3
+  "start": 473.22,
+  "end": 481.86
  },
  {
   "anchor": "satu hal yang tidak boleh terlewat",
@@ -366,8 +366,8 @@
   "visual": "Kurva distribusi: dua ekor (±1,96) → satu ekor (1,65). Sekilas TI hlm 27",
   "tipe": "MG + 📘",
   "audio": "—",
-  "start": 482.3,
-  "end": 504.16
+  "start": 481.86,
+  "end": 503.72
  },
  {
   "anchor": "jadi jangan asal menggunakan",
@@ -376,8 +376,8 @@
   "visual": "Kinetic statement satu baris",
   "tipe": "KT",
   "audio": "—",
-  "start": 504.16,
-  "end": 509.56
+  "start": 503.72,
+  "end": 509.12
  },
  {
   "anchor": "berikutnya bagaimana jika penelitian menggunakan",
@@ -386,8 +386,8 @@
   "visual": "Judul bagian \"06 · Mediasi & Moderasi\". Diagram X → M → Y, jalur tidak langsung menyala; ilustrasi tabel Specific Indirect Effects",
   "tipe": "MG + UI",
   "audio": "Transisi bagian",
-  "start": 509.56,
-  "end": 523.44
+  "start": 509.12,
+  "end": 523.0
  },
  {
   "anchor": "tujuannya adalah mengetahui apakah",
@@ -396,8 +396,8 @@
   "visual": "Pohon tipologi Zhao et al. (2010) digambar ulang: complementary · competitive · indirect-only · direct-only · no-effect; label \"Baron & Kenny\" memudar. Potongan Primer p257",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 523.44,
-  "end": 535.8
+  "start": 523.0,
+  "end": 535.36
  },
  {
   "anchor": "sementara itu moderasi digunakan",
@@ -406,8 +406,8 @@
   "visual": "Diagram X → Y dengan Z; 2 langkah two-stage approach; simple slope plot (fiktif). Potongan Primer p274",
   "tipe": "MG + 📖",
   "audio": "—",
-  "start": 535.8,
-  "end": 558.28
+  "start": 535.36,
+  "end": 557.84
  },
  {
   "anchor": "perlu diingat pengujian mediasi dan moderasi tidak wajib",
@@ -416,8 +416,8 @@
   "visual": "Label \"Opsional · hanya jika sesuai hipotesis\" di atas cabang roadmap",
   "tipe": "KT",
   "audio": "—",
-  "start": 558.28,
-  "end": 568.9
+  "start": 557.84,
+  "end": 568.46
  },
  {
   "anchor": "nah dari seluruh tahapan tadi",
@@ -426,8 +426,8 @@
   "visual": "Lima kartu bernomor dengan ikon ✕ muncul satu per satu sinkron \"Pertama… kelima\"; label halaman Primer kecil di pojok tiap kartu",
   "tipe": "KT + MG",
   "audio": "Tick per kartu",
-  "start": 568.9,
-  "end": 609.76
+  "start": 568.46,
+  "end": 609.32
  },
  {
   "anchor": "pada akhirnya memahami sempls bukan hanya",
@@ -436,8 +436,8 @@
   "visual": "Roadmap 5 kotak kembali, dicentang satu per satu",
   "tipe": "MG",
   "audio": "Musik naik pelan",
-  "start": 609.76,
-  "end": 638.42
+  "start": 609.32,
+  "end": 637.98
  },
  {
   "anchor": "kalau kalian ingin semua potokan tadi",
@@ -446,8 +446,8 @@
   "visual": "Kartu CTA: SEM-PLS Playbook + lynk.id/resq",
   "tipe": "KT + 📘",
   "audio": "—",
-  "start": 638.42,
-  "end": 647.02
+  "start": 637.98,
+  "end": 646.58
  },
  {
   "anchor": "semoga setelah menonton video ini",
@@ -456,7 +456,7 @@
   "visual": "End screen NotYourLecture (2 slot video + subscribe)",
   "tipe": "KT + MG",
   "audio": "Musik fade out",
-  "start": 647.02,
-  "end": 658.5
+  "start": 646.58,
+  "end": 658.06
  }
 ]
