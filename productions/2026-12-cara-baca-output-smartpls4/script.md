@@ -1,4 +1,4 @@
-# Naskah v3 — Cara Interpretasi Output SmartPLS untuk BAB 4 (Hair 2022)
+# Naskah v3 — Semua Hipotesis Diterima, Tapi BAB 4 SmartPLS Tetap Revisi
 
 NotYourLecture · faceless VO + motion graphics (tanpa demo software) · target ±10:00 · 16:9 1080p30
 
@@ -14,9 +14,9 @@ arahan: edukasi dulu, tanpa demo, Playbook di menit ke-5.
 
 | | Pilihan | Skor title.py |
 |---|---|---|
-| **Judul utama** | Cara Interpretasi Output SmartPLS untuk BAB 4 (Hair 2022) | 98 (57 karakter) |
-| Judul A/B | BAB 4 SmartPLS Lo Masih Pakai Aturan Lama? (Hair 2022) | 98 (54 karakter) |
-| **Teks thumbnail** | ATURAN LAMA | pasangan 98 (kata berbeda dari judul) |
+| **Judul utama** | Semua Hipotesis Diterima, Tapi BAB 4 SmartPLS Tetap Revisi | 98 (58 karakter) |
+| Judul A/B | BAB 4 SmartPLS Lo Ditulis Pakai Patokan Tahun Berapa? | 100 (53 karakter) |
+| **Teks thumbnail** | KOK DICORET? | pasangan 100 (kata berbeda dari judul) |
 
 Video "7 Kesalahan PLS-SEM" di channel ini hanya dapat 0,1× median. Karena itu judulnya tidak dibuat
 "X Kesalahan…". Judul memakai pola yang terbukti jalan (nama tool + tindakan), sedangkan isinya tetap
@@ -26,7 +26,7 @@ berupa kesalahan dan teori.
 - Latar dark navy.
 - Kiri: kartu angka lama dicoret merah ("α > 0,60", "Q² blindfolding", "VAF").
 - Kanan: kartu angka baru dengan aksen cyan ("ρA", "HTMT", "PLSpredict").
-- Teks besar "ATURAN LAMA" di atas kartu yang dicoret.
+- Teks besar "KOK DICORET?" di atas tabel hipotesis yang semuanya bertanda "Diterima ✓" tapi dilingkari tinta merah pembimbing.
 - Sampul buku tidak perlu, karena video ini bukan video produk.
 
 **Deskripsi, baris pertama:** satu kalimat inti video. Baris kedua: link SEM-PLS Practical Playbook
@@ -36,15 +36,16 @@ berupa kesalahan dan teori.
 
 ## Hook (0:00)
 
-> Masih banyak BAB 4 SmartPLS yang ditulis pakai patokan lama.
-> Alpha 0,60, Q kuadrat dari blindfolding, mediasi pakai VAF.
-> Padahal acuan yang paling sering dipakai, Hair dan kawan-kawan tahun 2022, sudah memakai patokan yang berbeda.
+> Semua hipotesis lo diterima. Tapi BAB 4 lo tetap balik penuh coretan.
+> Masalahnya bukan di hasil, tapi di patokan yang lo pakai: alpha 0,60, Q kuadrat dari blindfolding, mediasi pakai VAF.
+> Acuan yang paling sering dipakai, Hair dan kawan-kawan tahun 2022, sudah memakai patokan yang berbeda.
 
-[ON SCREEN: tiga kartu angka muncul seperti potongan BAB 4 lama: "α > 0,60", "Q² (blindfolding)", "VAF 43%".
+[ON SCREEN: tabel hipotesis H1–H5 semua "Diterima ✓"; tinta merah pembimbing melingkari tabel outer model di halaman
+sebelumnya. Lalu tiga kartu angka muncul seperti potongan BAB 4 lama: "α > 0,60", "Q² (blindfolding)", "VAF 43%".
 Lalu sampul buku "A Primer on PLS-SEM, 3rd ed. (Hair et al., 2022)" sebagai ilustrasi sitasi; ketiga kartu
 diberi stempel "PATOKAN LAMA".]
 
-## 0:14 — Belokan
+## 0:18 — Belokan
 
 > Di video ini kita bahas cara interpretasi output SmartPLS sesuai Hair 2022,
 > urut dari outer model sampai mediasi dan moderasi.
@@ -54,7 +55,7 @@ diberi stempel "PATOKAN LAMA".]
 [ON SCREEN: roadmap horizontal: Data · Urutan · Reliabilitas · Diskriminan · VIF · R² & f² · Prediksi ·
 Hipotesis · Mediasi · Moderasi. Titik pertama menyala.]
 
-## 0:35 — Sebelum klik apa pun: cek datanya
+## 0:39 — Sebelum klik apa pun: cek datanya
 
 > Sebelum masuk ke kesalahan pertama, satu hal yang sering dilewati: memeriksa data sebelum diolah.
 > Hair menulis, kalau datanya nggak layak, semua analisis setelahnya nggak ada artinya.
@@ -69,7 +70,7 @@ Hipotesis · Mediasi · Moderasi. Titik pertama menyala.]
 [ON SCREEN: kutipan "garbage in, garbage out" kecil. Empat kartu checklist: n ≥ 100 (150–200 untuk model kompleks) ·
 kosong > 15% → keluarkan · jawaban seragam → keluarkan · skewness/kurtosis di luar ±2 → BCa. Kartu terakhir "tulis di BAB 3".]
 
-## 1:18 — Kesalahan 1: Lompat ke hipotesis
+## 1:23 — Kesalahan 1: Lompat ke hipotesis
 
 > Kesalahan pertama, dan yang paling mendasar: langsung lompat ke tabel hipotesis.
 > Di Hair 2022, evaluasinya berurutan, dan tiap tahap itu gerbang.
@@ -88,7 +89,7 @@ kosong > 15% → keluarkan · jawaban seragam → keluarkan · skewness/kurtosis
 lalu pintu "Inner model". Animasi 0,708² = 0,50. Pohon keputusan loading: ≥ 0,708 pertahankan · 0,40–0,707 evaluasi ·
 < 0,40 hapus. Ikon "hapus satu per satu → run ulang".]
 
-## 2:07 — Kesalahan 2: Reliabilitas cuma pakai Cronbach's Alpha
+## 2:12 — Kesalahan 2: Reliabilitas cuma pakai Cronbach's Alpha
 
 > Kesalahan kedua: reliabilitas cuma dilaporkan pakai Cronbach's Alpha, dengan batas 0,60.
 > Hair 2022 melaporkan tiga ukuran.
@@ -104,7 +105,7 @@ lalu pintu "Inner model". Animasi 0,708² = 0,50. Pohon keputusan loading: ≥ 0
 Zona warna: < 0,60 merah · 0,60–0,70 kuning "eksploratori" · 0,70–0,95 hijau · > 0,95 oranye "item redundant".
 Dua kalimat kuesioner yang nyaris identik muncul berdampingan sebagai contoh redundant.]
 
-## 2:41 — Kesalahan 3: Fornell-Larcker sebagai bukti utama
+## 2:45 — Kesalahan 3: Fornell-Larcker sebagai bukti utama
 
 > Kesalahan ketiga: validitas diskriminan dibuktikan pakai Fornell-Larcker saja.
 > Penelitian Henseler dan kawan-kawan tahun 2015 menunjukkan Fornell-Larcker dan cross-loading
@@ -120,7 +121,7 @@ Dua kalimat kuesioner yang nyaris identik muncul berdampingan sebagai contoh red
 [ON SCREEN: dua lingkaran konsep "Kepuasan" dan "Loyalitas" yang saling tumpang tindih sedikit; matriks HTMT dengan
 garis batas 0,85 dan 0,90. Badge "Henseler et al. (2015)". Fornell-Larcker turun ke posisi "pendukung".]
 
-## 3:26 — Kesalahan 4: Lupa VIF di inner model
+## 3:30 — Kesalahan 4: Lupa VIF di inner model
 
 > Kesalahan keempat, dan ini yang paling sering kelewat: langsung uji hipotesis tanpa cek VIF.
 > Banyak yang mengira VIF cuma untuk model formatif.
@@ -133,7 +134,7 @@ garis batas 0,85 dan 0,90. Badge "Henseler et al. (2015)". Fornell-Larcker turun
 [ON SCREEN: tabel dua kolom: "Outer VIF → hanya formatif" · "Inner VIF → semua model ✓". Animasi dua panah prediktor
 yang menyatu; koefisien +0,32 berubah jadi −0,18 ("sign reversal"). Skala VIF: < 3 hijau · 3–5 kuning · ≥ 5 merah.]
 
-## 3:58 — Kesalahan 5: Salah baca R² dan f²
+## 4:02 — Kesalahan 5: Salah baca R² dan f²
 
 > Kesalahan kelima: salah membaca R kuadrat dan f kuadrat.
 > Patokan R kuadrat yang dipakai Hair adalah 0,75 kuat, 0,50 moderat, 0,25 lemah.
@@ -151,7 +152,7 @@ yang menyatu; koefisien +0,32 berubah jadi −0,18 ("sign reversal"). Skala VIF:
 Lalu dua batang: R² 0,20 "perilaku konsumen → wajar" dan R² 0,93 "penelitian sosial → cek overfit". Terakhir kartu
 "f² kecil ≠ H ditolak".]
 
-## 4:45 — Kesalahan 6: Q² dari blindfolding
+## 4:50 — Kesalahan 6: Q² dari blindfolding
 
 > Kesalahan keenam: kemampuan prediksi masih dilaporkan pakai Q kuadrat dari blindfolding.
 > Hair 2022 tidak lagi menyarankannya, karena Q kuadrat itu mencampur data yang dipakai untuk membangun model
@@ -163,7 +164,7 @@ Lalu dua batang: R² 0,20 "perilaku konsumen → wajar" dan R² 0,93 "penelitian
 [ON SCREEN: diagram data dibagi 10 bagian (k-fold): 9 bagian "latih" dan 1 bagian "uji", berputar; label "PLSpredict
 (Shmueli et al., 2019)". Kartu "Blindfolding — tidak ada di SmartPLS 4" dengan sumber kecil "smartpls.com".]
 
-## 5:14 — Jembatan: SEM-PLS Practical Playbook
+## 5:18 — Jembatan: SEM-PLS Practical Playbook
 
 > Sampai sini, mungkin lo mikir: oke, patokannya gue ngerti. Tapi nulis kalimatnya di BAB 4 gimana?
 > Karena masalah terbesar biasanya bukan analisisnya, tapi menuliskannya.
@@ -182,7 +183,7 @@ dari kanan; tiga cuplikan halaman muncul berurutan sebagai kartu statis (bukan d
 kotak "Kesalahan Fatal", halaman Prompt AI. Teks "Link di deskripsi". Lalu sampul mengecil ke pojok dan roadmap
 kembali ke titik 7.]
 
-## 6:01 — Kesalahan 7: Ganti one-tailed dan two-tailed setelah lihat hasil
+## 6:06 — Kesalahan 7: Ganti one-tailed dan two-tailed setelah lihat hasil
 
 > Kesalahan ketujuh ada di uji hipotesis.
 > Two-tailed dipakai kalau hipotesis lo cuma bilang "berpengaruh", batas T-nya 1,96.
@@ -199,7 +200,7 @@ kembali ke titik 7.]
 "ganti setelah lihat hasil = p-hacking" dengan ikon gembok "tentukan di BAB 3". Garis confidence interval: satu tidak
 melewati nol (signifikan), satu melewati nol (tidak). Terakhir kartu "β 0,05 · p 0,01 → signifikan, tapi relevan?".]
 
-## 6:46 — Kesalahan 8: Mediasi pakai Baron-Kenny atau VAF
+## 6:50 — Kesalahan 8: Mediasi pakai Baron-Kenny atau VAF
 
 > Kesalahan kedelapan: mediasi.
 > Banyak yang masih pakai langkah Baron dan Kenny, atau cuma menghitung VAF.
@@ -217,7 +218,7 @@ melewati nol (signifikan), satu melewati nol (tidak). Terakhir kartu "β 0,05 ·
 menyala saat disebut: Indirect-only (full) · Complementary (partial, searah) · Competitive (berlawanan) · Direct-only /
 No-effect (tidak ada mediasi). Kartu kecil "VAF = pelengkap".]
 
-## 7:30 — Kesalahan 9: Moderasi tanpa arah
+## 7:35 — Kesalahan 9: Moderasi tanpa arah
 
 > Kesalahan kesembilan: moderasi.
 > Hair 2022 menyarankan two-stage approach untuk membuat variabel interaksinya, karena lebih stabil
@@ -230,7 +231,7 @@ No-effect (tidak ada mediasi). Kartu kecil "VAF = pelengkap".]
 [ON SCREEN: diagram X → Y dengan W menempel di panah; label "Two-stage approach". Dua mini plot simple slope: garis makin
 curam (memperkuat) vs makin landai (memperlemah), pada W −1 SD, mean, +1 SD.]
 
-## 7:56 — Penutup
+## 8:01 — Penutup
 
 > Kalau diringkas jadi satu kalimat: cek data, cek alat ukur, cek model, baru uji hipotesis, dan semua patokannya pakai sumber yang sama.
 > Jadi ini sembilan hal yang paling sering bikin BAB 4 SmartPLS direvisi:
@@ -278,4 +279,4 @@ lama. Pembeli dari video ini akan langsung melihat perbedaannya. Perbarui dulu:
 | Moderasi two-stage; arah dari tanda koefisien interaksi; simple slope | Template Interpretasi BAB 8 |
 | Isi Playbook dan target pembeli | Playbook; lynk.id/resq/ymljmkqv26zj (dicek 13 Des 2026) |
 
-Perkiraan durasi: 1277 kata VO. Pada 150 kata/menit ≈ 8:31; ditambah jeda animasi dan tabel (±40–60 detik) ≈ 10 menit. Pada tempo video Claude vs Duet (±186 kata/menit) ≈ 6:52.
+Perkiraan durasi: 1288 kata VO. Pada 150 kata/menit ≈ 8:35; ditambah jeda animasi dan tabel (±40–60 detik) ≈ 10 menit. Pada tempo video Claude vs Duet (±186 kata/menit) ≈ 6:55.
