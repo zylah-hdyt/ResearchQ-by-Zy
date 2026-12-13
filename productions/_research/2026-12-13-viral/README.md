@@ -22,3 +22,34 @@ A cluster of "Claude gratis + bikin video animasi" tutorials from Indonesian cha
 - Nalarka: "Ternyata Claude Gratis Bisa Bikin Video Animasi…" (286K, 3 weeks)
 - RidwanTamami: "Cara Bikin Video Animasi Pakai Claude AI Gratis" (212K, 4 weeks)
 - ChandEze: "VIRAL!! Cara Bikin Video Animasi Pakai Claude AI Gratis" (164K, 2 weeks)
+
+## Second pass: NotYourLecture's own niche (skripsi, SEM-PLS/SPSS, AI for research)
+
+Six searches with `gl=ID`, `hl=id`, past year, sorted by views.
+
+| Search | What the top results show |
+|---|---|
+| SmartPLS | **NotYourLecture ranks #1**: "Installing SmartPLS 4 … 2025" (18.6K). Next is hafsyahtami's full tutorial (15K). Install and tutorial videos lead. |
+| SPSS skripsi | Biggest demand in the niche: "Cara Download dan Install SPSS GRATIS dan Legal" (435K), then an install video (49K). One crack video appears; never copy that. |
+| turnitin AI detector skripsi | High demand: 50K–285K per video (Andy Stapleton, ProofreadingByaUKPhD). Most videos sell "bypass" tricks; the honest explainer "Nulis Sendiri Tapi Kena AI Detector?" has 15K. |
+| uji validitas reliabilitas | Low demand: at most 2.4K views. |
+| VOSviewer research gap | Low demand in Indonesia: at most 1K. Drop the VOSviewer idea from the first pass. |
+| skripsi pakai AI | Results are mostly general AI content, not skripsi. |
+
+How NotYourLecture's own videos do against its median of 913 views:
+
+- **Strong:**
+  - Claude Pro upgrade: 19.7×
+  - SmartPLS 4 install: 19.7×
+  - SEM-PLS mediation: 9.3×
+  - Title → Chapter 1 with Claude: 8.3×
+  - SPSS 32: 3.4×
+  - Old SPSS versions: 3.1×
+  - Chapter 2 with Claude: 3.1×
+  - Outer loading: 2.8×
+- **Weak:**
+  - History of SEM: 0.1×
+  - 7 PLS-SEM mistakes: 0.1×
+  - "Belum punya judul": 0.13×
+  - Research gap concept: 0.3×
+  - Scopus tricks: 0.3×

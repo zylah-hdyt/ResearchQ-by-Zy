@@ -1,14 +1,16 @@
 # voice.md — NotYourLecture
 
-Inferred from one voiceover (productions/2026-12-claude-vs-claude-code-vs-duet/transcript.txt, December 2026).
+Inferred from one voiceover and the channel's upload list (2026-12-13) (productions/2026-12-claude-vs-claude-code-vs-duet/transcript.txt, December 2026).
 Sharpen it with two more transcripts when available. Every yt-* skill reads this file
 (copy it to `~/.claude/youtube/voice.md` in a new session).
 
 ## Who I am talking to
 
-One Indonesian viewer, early 20s: a student in the middle of a skripsi or a young office worker who has heard of
-Claude/ChatGPT, maybe uses the free version, and is not sure which paid product is worth it. Not a developer by
-default — developers are one of the three audiences the video sorts, not the assumed viewer.
+One Indonesian student writing a **skripsi / tesis**, usually quantitative: they need to pick a title, write BAB 1–5,
+run the data (SEM-PLS in SmartPLS, SPSS) and read the output, and they use AI (mostly Claude) to get there faster.
+Channel niche, from the channel's own uploads: research methodology + data analysis + AI for research.
+Proven winners on this channel are practical: a named tool plus one concrete action (install SmartPLS, upgrade
+to Claude Pro, run a mediation test, write BAB 1 with Claude). General AI-news topics sit outside this niche.
 
 ## How I actually talk
 
