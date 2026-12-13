@@ -161,6 +161,19 @@ Bahasa Indonesia, mengikuti narasi apa adanya, dengan koreksi istilah di atas. S
 - B-roll: mahasiswa di laptop malam hari (scene 1) dan meja kerja terang (scene 29, v2).
 - Ikon: Google Material Symbols 0.27.0 (Apache 2.0) dan Simple Icons 13.21.0 (CC0), dibakukan di `src/icons.ts`.
 
+## Hasil render v2 (QC 13 Des 2026)
+
+| Cek | Hasil |
+| --- | --- |
+| File | `final/SEM-PLS_GUIDE_NotYourLecture.mp4` (205 MB, tidak di-commit) |
+| Video | H.264 High, 1920×1080, 30 fps, yuv420p BT.709 (tv range), 19.742 frame |
+| Audio | AAC LC 192 kbps, 48 kHz stereo |
+| Durasi | 10:58,07 (video) / 10:58,06 (audio), keduanya mulai di 0 |
+| Loudness | −14,1 LUFS terintegrasi, LRA 2,8 LU |
+| Decode | Bersih, tanpa error |
+| Sambungan chunk | Frame 164,5 / 329,0 / 493,6 detik dicek dari MP4 final, tidak ada loncatan |
+| Frame transisi | zoom, diag, slide, slideUp, wipe, panels, cube, fade dicek di tengah transisi, tanpa frame kosong |
+
 ## Hasil render v1 (QC 13 Des 2026, sudah diganti v2)
 
 | Cek | Hasil |
