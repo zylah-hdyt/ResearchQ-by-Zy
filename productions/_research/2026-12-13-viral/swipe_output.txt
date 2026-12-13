@@ -1,0 +1,65 @@
+
+  262 videos across 10 channels, outliers at 2.0x or better
+
+    19.72x     18,000  vs       913 median   @NotYourLecture        Want Claude Pro? Here’s How to Upgrade!
+            Unclassified
+    19.72x     18,000  vs       913 median   @NotYourLecture        Tutorial on Installing SmartPLS 4 Latest Version 202
+            Unclassified
+    18.00x     18,000  vs     1,000 median   @FitriMarisa           Tutorial Claude AI untuk Riset (Part 1): Memanfaatka
+            Unclassified
+    14.71x     25,000  vs     1,700 median   @StudentPrompt         Find Journal Sources SUPER INSTANTLY for Citations i
+            Unclassified
+    12.35x     21,000  vs     1,700 median   @StudentPrompt         Complete VOSviewer Tutorial: Find Research Gaps + No
+            The Stack
+    12.18x    268,000  vs    22,000 median   @sandhikagalihWPU      How to Integrate the Seedance 2.5 API into an E-Comm
+            The Question
+    12.00x     12,000  vs     1,000 median   @FitriMarisa           Tutorial Claude AI untuk Riset (Part 2): Cara Menggu
+            Unclassified
+    11.33x    187,000  vs    16,500 median   @williamjakfar         Speak English Fluently Without Lessons in 48 Hours
+            The Impossible Claim
+    10.48x    173,000  vs    16,500 median   @williamjakfar         4 Jam Kuasai Claude & Tools AI Lainnya (Gratis)
+            The List
+    10.27x    734,000  vs    71,500 median   @edutektif             Realita Gelap di Balik Kesuksesan Pro Player dan Ind
+            Unclassified
+     9.31x      8,500  vs       913 median   @NotYourLecture        SEM-PLS Mediation Data Processing!
+            Unclassified
+     9.00x    198,000  vs    22,000 median   @sandhikagalihWPU      OpenClaw 2.0 vs Hermes Agent: Which AI Agent Is Most
+            The Question
+     8.93x  4,500,000  vs   504,000 median   @KokBisa               Why Do We Drink Cow's Milk? And Not Other Animals' M
+            The Question
+     8.55x    141,000  vs    16,500 median   @williamjakfar         IS JNE & J&T FINISHED?! How SPX Is Destroying Indone
+            The Question
+     8.42x    139,000  vs    16,500 median   @williamjakfar         Shopee: Why Was It Cheap Before and Expensive Now?
+            The Question
+     8.32x      7,600  vs       913 median   @NotYourLecture        Full Tutorial! From Title to Chapter 1 with Claude A
+            Unclassified
+     7.65x     13,000  vs     1,700 median   @StudentPrompt         VOSviewer Tutorial Using Publish or Perish to Find R
+            Unclassified
+     7.02x    502,000  vs    71,500 median   @edutektif             Putus Sekolah Demi Karir Gaming yang Tak Bertahan La
+            Unclassified
+     6.67x    110,000  vs    16,500 median   @williamjakfar         Ide Bisnis AI Realistis 25JT/BLN
+            Unclassified
+     6.45x    142,000  vs    22,000 median   @sandhikagalihWPU      How to Build a Personal AI Agent with Persistent Mem
+            The Stack
+     6.30x      6,300  vs     1,000 median   @FitriMarisa           Tutorial Claude AI untuk Riset (Part 5): Cara Menggu
+            Unclassified
+     5.97x    427,000  vs    71,500 median   @edutektif             Kenapa Orang Miskin Terobsesi dengan iPhone?
+            The Question
+     5.88x     10,000  vs     1,700 median   @StudentPrompt         How to Move ChatGPT References to Mendeley in Just 1
+            The Question
+     5.76x      9,800  vs     1,700 median   @StudentPrompt         Tutorial on Creating a Theoretical Foundation for a 
+            Unclassified
+     5.39x     89,000  vs    16,500 median   @williamjakfar         4 Ways to Make Money Using Free AI Tools
+            The List
+
+  formulas among the outliers
+    41x  Unclassified
+    15x  The Question
+     7x  The List
+     3x  The Stack
+     1x  The Impossible Claim
+     1x  The Warning
+     1x  The Reveal
+     1x  The Comparison
+     1x  The Clock
+
