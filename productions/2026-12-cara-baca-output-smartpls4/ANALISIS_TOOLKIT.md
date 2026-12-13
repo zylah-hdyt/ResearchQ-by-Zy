@@ -94,3 +94,17 @@ Perbaiki ke `lynk.id/resq`, atau daftarkan `researchq`. Di profil Lynk ada juga 
 - **Playbook:** jembatan di ±5:15 (soft sell, cuplikan halaman statis, bukan demo), dan disebut lagi di penutup.
 - **Syarat sebelum tayang:** Playbook masih memuat patokan lama yang dikoreksi di video. Daftar perubahannya ada di script.md.
 - **Tidak dipakai:** Bagian K, data Outline BAB 4, dan klaim "90+ template" (belum dihitung ulang).
+
+## Keputusan final (13 Des 2026, naskah dari owner)
+
+- Keputusan v3 di atas **digantikan**. Owner menulis naskah sendiri dengan judul final **"SEM-PLS GUIDE: From Zero to Proper Analysis!"**. Gaya bahasanya "kita/kalian", sesuai pilihan owner.
+- Naskah dicek baris per baris terhadap Hair et al. (2022), Primer edisi ke-3. Tabel verifikasinya ada di `script.md`.
+- Dua klaim bertentangan dengan Hair 2022 dan sudah direvisi:
+  - SRMR sebagai "ukuran model fit yang relevan" (Primer: "we advise against").
+  - "5.000 subsamples" (Primer: minimal 10.000).
+- Template Interpretasi ternyata juga punya klaim yang tidak ada di Primer 3e:
+  - R² "0.75/0.50/0.25 = update Hair 2022".
+  - Tabel kekuatan β 0,50/0,30/0,10.
+  - "minimum 5.000".
+  - Daftar lengkapnya ada di `script.md`, bagian "Syarat sebelum tayang".
+- Klaim "berdasarkan Hair 2022" di video hanya ditempelkan ke Template Interpretasi, sampai SmartPLS Playbook dan Workflow direvisi.
