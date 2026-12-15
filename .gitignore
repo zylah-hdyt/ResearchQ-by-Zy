@@ -3,5 +3,5 @@ __pycache__/
 productions/*/final/
 
 # Dependencies and private (copyrighted / paid) render assets
-node_modules/
+node_modules
 productions/*/source/remotion/public/private/

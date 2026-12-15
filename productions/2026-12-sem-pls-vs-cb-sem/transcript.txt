@@ -1,0 +1,155 @@
+[00:00,00] Pernah nggak?
+[00:01,00] Ketika mulai menyusun penelitian, kamu justru bingung menentukan metode analisis
+[00:05,86] yang akan digunakan.
+[00:07,34] Ada yang menyarankan menggunakan SmartPLS,
+[00:10,46] ada yang menyarankan AMOS.
+[00:12,64] Bahkan, mungkin kamu pernah mendengar bahwa kalau jumlah sampel sedikit,
+[00:16,32] sebaiknya menggunakan PLS-SEM, sementara kalau ingin menguji teori, gunakan CB-SEM.
+[00:22,04] Tapi, apakah pemilihan metode analisis memang sesederhana itu?
+[00:27,68] Sebenarnya, ada hal yang jauh lebih mendasar daripada sekadar memilih software
+[00:32,26] atau mengikuti metode yang digunakan oleh peneliti lain.
+[00:36,10] Yaitu memahami tujuan penelitian dan bagaimana metode analisis tersebut bekerja.
+[00:42,22] Sebelum masuk ke pembahasan, perlu diketahui bahwa seluruh penjelasan dalam video
+[00:46,52] ini mengacu pada buku A Primer on Partial Least Squares Structural Equation
+[00:50,84] Modeling, PLS-SEM, edisi ketiga, yang ditulis oleh Joseph F.
+[00:54,84] Hair dan rekan-rekannya pada tahun 2022.
+[00:57,54] Buku ini menjadi referensi utama kita untuk memahami konsep, karakteristik, serta
+[01:02,42] pertimbangan dalam memilih antara PLS-SEM dan CB-SEM.
+[01:05,84] Untuk memahami perbedaannya,
+[01:08,02] kita perlu melihat terlebih dahulu apa itu Structural Equation Modeling.
+[01:12,26] Dalam penelitian sosial, kita sering berhadapan dengan konsep-konsep yang tidak
+[01:16,74] bisa diamati secara langsung.
+[01:18,22] Misalnya, kepuasan pelanggan, kepercayaan, motivasi, loyalitas, atau
+[01:24,46] persepsi seseorang terhadap suatu produk.
+[01:26,72] Kita tidak bisa mengukur tingkat kepercayaan seseorang secara langsung.
+[01:30,46] Karena itu, peneliti menggunakan sejumlah indikator untuk merepresentasikan
+[01:34,76] konstruk tersebut.
+[01:36,20] Misalnya,
+[01:37,50] kepercayaan pelanggan dapat diukur melalui beberapa pernyataan dalam kuesioner
+[01:41,44] yang menggambarkan keyakinan, kejujuran, dan kemampuan suatu perusahaan.
+[01:45,74] Di sinilah Structural Equation Modeling atau SEM memiliki peran.
+[01:50,08] SEM memungkinkan peneliti menganalisis hubungan antara konstruk yang tidak dapat
+[01:54,36] diamati secara langsung dengan indikator-indikator pengukurannya, sekaligus
+[01:58,70] mengevaluasi hubungan antar konstruk dalam satu model penelitian.
+[02:02,40] Secara umum, terdapat dua bagian penting dalam model SEM.
+[02:06,28] Pertama, measurement model, yang menjelaskan bagaimana sebuah konstruk diukur
+[02:11,28] melalui indikator-indikatornya.
+[02:12,86] Kedua, structural model, yang menjelaskan hubungan antar konstruk berdasarkan
+[02:17,98] landasan teori dan hipotesis penelitian.
+[02:20,46] Namun, SEM memiliki dua pendekatan yang perlu kita pahami, yaitu Covariance-Based
+[02:25,80] Structural Equation Modeling atau CB-SEM dan Partial Least Squares Structural
+[02:30,34] Equation Modeling atau PLS-SEM.
+[02:32,78] Keduanya sama-sama digunakan untuk menganalisis model hubungan antar konstruk,
+[02:36,88] tetapi keduanya memiliki pendekatan pengukuran dan tujuan estimasi yang berbeda.
+[02:41,28] Mari kita lihat perbedaan fundamentalnya.
+[02:45,02] CB-SEM merupakan pendekatan SEM berbasis kovarians.
+[02:49,08] Dalam pendekatan ini, model diestimasi dengan tujuan meminimalkan perbedaan
+[02:54,06] antara matriks kovarians yang dihasilkan oleh model teoritis dengan matriks
+[02:58,78] Covariance yang ditemukan dalam data penelitian.
+[03:01,92] Dengan kata lain,
+[03:03,42] CB-SEM memberikan perhatian besar pada seberapa baik model teoritis mampu
+[03:07,98] merepresentasikan pola hubungan dalam data empiris.
+[03:11,36] Karena itu, pendekatan ini sangat relevan ketika peneliti ingin melakukan
+[03:15,72] pengujian dan konfirmasi teori, serta mengevaluasi kesesuaian model secara keseluruhan.
+[03:21,90] Salah satu karakteristik penting CB-SEM adalah penggunaan global goodness-of-fit
+[03:26,72] Measures untuk mengevaluasi kesesuaian model.
+[03:29,44] Sekarang, bagaimana dengan PLS-SEM?
+[03:33,14] PLS-SEM menggunakan pendekatan berbasis komposit.
+[03:37,06] Berbeda dengan CB-SEM yang mengikuti common factor model logic, PLS-SEM
+[03:41,46] membentuk komposit dari indikator-indikator yang digunakan sebagai representasi
+[03:45,80] konstruk penelitian.
+[03:47,46] Proses estimasinya dilakukan secara iteratif menggunakan serangkaian regresi
+[03:51,76] Ordinary Least Squares.
+[03:53,82] Tujuan utamanya adalah memaksimalkan varians yang dapat dijelaskan pada konstruk
+[03:58,38] endogen dalam model.
+[03:59,74] Dengan kata lain, PLS-SEM memberikan perhatian pada seberapa baik model mampu
+[04:04,80] menjelaskan varians konstruk target dan mendukung tujuan prediksi.
+[04:08,80] Karena karakteristik tersebut, PLS-SEM sering disebut sebagai variance-based SEM
+[04:13,46] atau pendekatan SEM yang berorientasi pada penjelasan varians.
+[04:17,92] Jadi,
+[04:18,72] perbedaan keduanya bukan sekadar software yang digunakan.
+[04:21,76] Perbedaannya terletak pada filosofi pengukuran dan tujuan estimasi model.
+[04:25,86] CB-SEM berfokus pada meminimalkan perbedaan matriks kovarians sedangkan PLS-SEM
+[04:31,38] berfokus pada memaksimalkan varians yang dijelaskan pada konstruk endogen.
+[04:36,20] Lalu pertanyaannya sekarang adalah kapan kita sebaiknya menggunakan PLS-SEM dan
+[04:41,58] kapan menggunakan CB-SEM?
+[04:43,40] Menurut Hair dan rekan-rekannya, pemilihan metode perlu mempertimbangkan tiga
+[04:47,88] hal penting yaitu research objective, data karakteristik, dan model setup.
+[04:52,84] Kita bahas satu per satu.
+[04:54,56] Pertama, research objective atau tujuan penelitian.
+[04:58,54] Bayangkan seorang peneliti ingin menguji dan mengkonfirmasi sebuah kerangka teori
+[05:02,74] yang sudah memiliki landasan konseptual kuat.
+[05:05,58] Peneliti tersebut ingin mengetahui sejauh mana model teoritis yang dibangun
+[05:09,78] sesuai dengan data empiris.
+[05:11,44] Dalam kondisi seperti ini, CB-SEM merupakan pendekatan yang sangat relevan.
+[05:16,50] Namun, bayangkan peneliti lain yang ingin mengembangkan pemahaman mengenai faktor
+[05:21,00] -faktor yang memengaruhi kepuasan pelanggan, menjelaskan varians konstruk target,
+[05:25,50] sekaligus mengembangkan kemampuan prediksi model.
+[05:28,10] Dalam kondisi seperti ini, PLS-SEM dapat menjadi pilihan yang lebih sesuai.
+[05:32,64] Bahkan, PLS-SEM juga dapat digunakan untuk mengeksplorasi pengembangan teori
+[05:36,54] melalui perluasan teori yang sudah ada.
+[05:39,36] Artinya, perbedaan tujuan penelitian menjadi salah satu pertimbangan utama dalam
+[05:44,02] menentukan pendekatan SEM.
+[05:45,98] Kedua,
+[05:46,86] model karakteristik atau karakteristik model penelitian.
+[05:50,88] Tidak semua model penelitian memiliki struktur yang sama.
+[05:54,06] Ada model yang hanya melibatkan beberapa konstruk dan hubungan yang relatif sederhana.
+[05:58,90] Namun, ada juga model yang melibatkan banyak konstruk, indikator, hubungan langsung,
+[06:04,44] mediasi, moderasi, hingga higher-order constructs.
+[06:08,78] PLS-SEM memiliki fleksibilitas dalam menangani berbagai konfigurasi model
+[06:12,28] pengukuran, termasuk reflective dan formative measurement models.
+[06:16,62] Pendekatan ini juga memungkinkan peneliti membangun elemen model yang lebih
+[06:20,06] kompleks, seperti interaction terms untuk menganalisis moderasi, dan higher-order constructs.
+[06:26,00] Karena itu, PLS-SEM menjadi pendekatan yang relevan ketika penelitian melibatkan
+[06:30,54] struktur model yang kompleks, selama persyaratan analisis dan ukuran sampelnya terpenuhi.
+[06:36,08] Selain itu, PLS-SEM juga dapat digunakan ketika model penelitian melibatkan
+[06:40,64] konstruk yang diukur secara formatif.
+[06:43,06] Sementara itu, CB-SEM dapat menjadi pilihan ketika model membutuhkan spesifikasi
+[06:47,34] tambahan pada error terms, misalnya kovarians antar-error, atau ketika peneliti
+[06:51,90] membutuhkan global goodness-of-fit criterion.
+[06:54,32] Jadi, karakteristik model yang dibangun juga harus menjadi bagian dari pertimbangan.
+[06:59,22] Ketiga,
+[07:00,42] data karakteristik, atau karakteristik data penelitian.
+[07:03,56] Ini merupakan bagian yang cukup sering disalahpahami oleh mahasiswa.
+[07:07,50] Banyak yang menganggap bahwa PLS-SEM hanya digunakan ketika jumlah sampel
+[07:11,48] sedikit, atau ketika data tidak berdistribusi normal.
+[07:15,08] Memang, PLS-SEM memiliki keunggulan dalam menangani data yang tidak
+[07:18,66] berdistribusi normal, dan dapat digunakan ketika keterbatasan populasi
+[07:22,58] menyebabkan ukuran sampel menjadi relatif kecil.
+[07:25,50] Namun, bukan berarti setiap penelitian dengan sampel kecil otomatis harus
+[07:29,54] menggunakan PLS-SEM.
+[07:31,28] Hair juga menjelaskan bahwa PLS-SEM dapat bekerja dengan baik pada ukuran sampel yang besar.
+[07:36,22] Karena itu, penentuan minimum sample size tetap harus mempertimbangkan kebutuhan
+[07:40,26] analisis dan statistical power.
+[07:42,66] Selain distribusi data dan ukuran sampel, karakteristik data lainnya juga perlu diperhatikan.
+[07:47,12] Misalnya, penggunaan secondary data yang mungkin tidak memiliki landasan
+[07:51,54] measurement theory yang komprehensif, serta kebutuhan untuk memperoleh latent
+[07:55,30] variable scores untuk analisis lanjutan.
+[07:57,74] Hal-hal tersebut dapat menjadi pertimbangan tambahan dalam memilih PLS-SEM.
+[08:01,92] Sekarang, mari kita rangkum.
+[08:03,98] Jika tujuan penelitianmu lebih menekankan theory testing and confirmation,
+[08:07,88] membutuhkan evaluasi global goodness-of-fit, atau memiliki spesifikasi model
+[08:11,82] tertentu seperti kovarians antar-error,
+[08:14,44] CB-SEM patut dipertimbangkan.
+[08:15,70] Sebaliknya, jika penelitianmu berorientasi pada prediction and explanation of
+[08:20,48] target constructs, melibatkan model yang kompleks, menggunakan formatif
+[08:24,46] measurement, atau menghadapi karakteristik data tertentu yang lebih sesuai dengan
+[08:28,48] pendekatan PLS-SEM, maka PLS-SEM dapat menjadi pilihan yang relevan.
+[08:32,78] Namun, ada satu hal yang perlu diingat.
+[08:35,50] PLS-SEM bukan pengganti universal CB-SEM.
+[08:38,78] Begitu juga sebaliknya.
+[08:40,90] Keduanya dikembangkan dengan karakteristik,
+[08:43,62] tujuan, dan filosofi pengukuran yang berbeda.
+[08:46,96] Bahkan, Hair dan rekan-rekannya menegaskan bahwa tidak ada satu pendekatan yang
+[08:51,56] secara umum lebih unggul untuk semua situasi penelitian.
+[08:55,02] Karena itu, jangan memilih SmartPLS hanya karena temanmu menggunakannya.
+[09:00,08] Jangan memilih AMOS hanya karena dianggap lebih akademis.
+[09:03,88] Dan jangan memilih metode hanya karena merasa lebih mudah mendapatkan hasil yang diinginkan.
+[09:09,08] Pahami terlebih dahulu tujuan penelitianmu.
+[09:12,34] Bagaimana konstruk diukur, seperti apa model yang dibangun, dan bagaimana
+[09:17,00] karakteristik data yang dimiliki.
+[09:19,24] Karena dalam penelitian,
+[09:21,18] metode analisis bukan sekadar alat untuk menghasilkan angka.
+[09:24,88] Metode analisis merupakan bagian dari keputusan ilmiah yang menentukan bagaimana
+[09:29,30] pertanyaan penelitian dijawab.
+[09:31,56] Think before choosing your method.

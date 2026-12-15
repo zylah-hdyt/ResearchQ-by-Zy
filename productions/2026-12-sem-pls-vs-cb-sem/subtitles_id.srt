@@ -1,0 +1,1076 @@
+1
+00:00:00,000 --> 00:00:00,900
+Pernah nggak?
+
+2
+00:00:01,000 --> 00:00:03,260
+Ketika mulai menyusun penelitian,
+
+3
+00:00:03,320 --> 00:00:05,840
+kamu justru bingung menentukan metode analisis
+
+4
+00:00:05,860 --> 00:00:06,960
+yang akan digunakan.
+
+5
+00:00:07,340 --> 00:00:10,080
+Ada yang menyarankan menggunakan SmartPLS,
+
+6
+00:00:10,460 --> 00:00:12,320
+ada yang menyarankan AMOS.
+
+7
+00:00:12,640 --> 00:00:14,540
+Bahkan, mungkin kamu pernah mendengar
+
+8
+00:00:14,560 --> 00:00:16,300
+bahwa kalau jumlah sampel sedikit,
+
+9
+00:00:16,320 --> 00:00:19,020
+sebaiknya menggunakan PLS-SEM, sementara
+
+10
+00:00:19,040 --> 00:00:21,780
+kalau ingin menguji teori, gunakan CB-SEM.
+
+11
+00:00:22,040 --> 00:00:24,320
+Tapi, apakah pemilihan metode
+
+12
+00:00:24,340 --> 00:00:26,500
+analisis memang sesederhana itu?
+
+13
+00:00:27,680 --> 00:00:30,140
+Sebenarnya, ada hal yang jauh lebih
+
+14
+00:00:30,160 --> 00:00:32,240
+mendasar daripada sekadar memilih software
+
+15
+00:00:32,260 --> 00:00:33,840
+atau mengikuti metode yang
+
+16
+00:00:33,860 --> 00:00:35,600
+digunakan oleh peneliti lain.
+
+17
+00:00:36,100 --> 00:00:39,040
+Yaitu memahami tujuan penelitian dan
+
+18
+00:00:39,060 --> 00:00:41,740
+bagaimana metode analisis tersebut bekerja.
+
+19
+00:00:42,220 --> 00:00:44,820
+Sebelum masuk ke pembahasan, perlu diketahui
+
+20
+00:00:44,840 --> 00:00:46,500
+bahwa seluruh penjelasan dalam video
+
+21
+00:00:46,520 --> 00:00:49,020
+ini mengacu pada buku A Primer on
+
+22
+00:00:49,040 --> 00:00:50,820
+Partial Least Squares Structural Equation
+
+23
+00:00:50,840 --> 00:00:52,860
+Modeling, PLS-SEM, edisi ketiga,
+
+24
+00:00:52,880 --> 00:00:54,820
+yang ditulis oleh Joseph F.
+
+25
+00:00:54,840 --> 00:00:57,060
+Hair dan rekan-rekannya pada tahun 2022.
+
+26
+00:00:57,540 --> 00:00:59,440
+Buku ini menjadi referensi utama kita
+
+27
+00:00:59,460 --> 00:01:02,400
+untuk memahami konsep, karakteristik, serta
+
+28
+00:01:02,420 --> 00:01:03,660
+pertimbangan dalam memilih
+
+29
+00:01:03,680 --> 00:01:05,820
+antara PLS-SEM dan CB-SEM.
+
+30
+00:01:05,840 --> 00:01:07,740
+Untuk memahami perbedaannya,
+
+31
+00:01:08,020 --> 00:01:09,620
+kita perlu melihat terlebih dahulu
+
+32
+00:01:09,640 --> 00:01:12,020
+apa itu Structural Equation Modeling.
+
+33
+00:01:12,260 --> 00:01:14,620
+Dalam penelitian sosial, kita sering
+
+34
+00:01:14,640 --> 00:01:16,720
+berhadapan dengan konsep-konsep yang tidak
+
+35
+00:01:16,740 --> 00:01:18,200
+bisa diamati secara langsung.
+
+36
+00:01:18,220 --> 00:01:20,740
+Misalnya, kepuasan pelanggan,
+
+37
+00:01:20,940 --> 00:01:24,440
+kepercayaan, motivasi, loyalitas, atau
+
+38
+00:01:24,460 --> 00:01:26,580
+persepsi seseorang terhadap suatu produk.
+
+39
+00:01:26,720 --> 00:01:28,500
+Kita tidak bisa mengukur tingkat
+
+40
+00:01:28,520 --> 00:01:30,420
+kepercayaan seseorang secara langsung.
+
+41
+00:01:30,460 --> 00:01:32,840
+Karena itu, peneliti menggunakan sejumlah
+
+42
+00:01:32,860 --> 00:01:34,740
+indikator untuk merepresentasikan
+
+43
+00:01:34,760 --> 00:01:35,900
+konstruk tersebut.
+
+44
+00:01:36,200 --> 00:01:37,220
+Misalnya,
+
+45
+00:01:37,500 --> 00:01:39,500
+kepercayaan pelanggan dapat diukur melalui
+
+46
+00:01:39,520 --> 00:01:41,420
+beberapa pernyataan dalam kuesioner
+
+47
+00:01:41,440 --> 00:01:43,980
+yang menggambarkan keyakinan, kejujuran,
+
+48
+00:01:44,000 --> 00:01:45,720
+dan kemampuan suatu perusahaan.
+
+49
+00:01:45,740 --> 00:01:47,900
+Di sinilah Structural Equation
+
+50
+00:01:47,920 --> 00:01:49,960
+Modeling atau SEM memiliki peran.
+
+51
+00:01:50,080 --> 00:01:52,340
+SEM memungkinkan peneliti menganalisis
+
+52
+00:01:52,360 --> 00:01:54,340
+hubungan antara konstruk yang tidak dapat
+
+53
+00:01:54,360 --> 00:01:56,020
+diamati secara langsung dengan
+
+54
+00:01:56,040 --> 00:01:58,680
+indikator-indikator pengukurannya, sekaligus
+
+55
+00:01:58,700 --> 00:02:00,460
+mengevaluasi hubungan antar konstruk
+
+56
+00:02:00,480 --> 00:02:02,180
+dalam satu model penelitian.
+
+57
+00:02:02,400 --> 00:02:04,340
+Secara umum, terdapat dua
+
+58
+00:02:04,360 --> 00:02:06,120
+bagian penting dalam model SEM.
+
+59
+00:02:06,280 --> 00:02:08,460
+Pertama, measurement model,
+
+60
+00:02:08,480 --> 00:02:10,000
+yang menjelaskan bagaimana
+
+61
+00:02:10,020 --> 00:02:11,260
+sebuah konstruk diukur
+
+62
+00:02:11,280 --> 00:02:12,840
+melalui indikator-indikatornya.
+
+63
+00:02:12,860 --> 00:02:16,240
+Kedua, structural model, yang menjelaskan
+
+64
+00:02:16,260 --> 00:02:17,960
+hubungan antar konstruk berdasarkan
+
+65
+00:02:17,980 --> 00:02:20,380
+landasan teori dan hipotesis penelitian.
+
+66
+00:02:20,460 --> 00:02:23,100
+Namun, SEM memiliki dua pendekatan yang
+
+67
+00:02:23,120 --> 00:02:25,780
+perlu kita pahami, yaitu Covariance-Based
+
+68
+00:02:25,800 --> 00:02:28,180
+Structural Equation Modeling atau CB-SEM
+
+69
+00:02:28,200 --> 00:02:30,320
+dan Partial Least Squares Structural
+
+70
+00:02:30,340 --> 00:02:32,460
+Equation Modeling atau PLS-SEM.
+
+71
+00:02:32,780 --> 00:02:34,700
+Keduanya sama-sama digunakan untuk
+
+72
+00:02:34,720 --> 00:02:36,840
+menganalisis model hubungan antar konstruk,
+
+73
+00:02:36,880 --> 00:02:38,960
+tetapi keduanya memiliki pendekatan
+
+74
+00:02:38,980 --> 00:02:41,260
+pengukuran dan tujuan estimasi yang berbeda.
+
+75
+00:02:41,280 --> 00:02:44,280
+Mari kita lihat perbedaan fundamentalnya.
+
+76
+00:02:45,020 --> 00:02:46,960
+CB-SEM merupakan pendekatan
+
+77
+00:02:46,980 --> 00:02:48,840
+SEM berbasis kovarians.
+
+78
+00:02:49,080 --> 00:02:51,840
+Dalam pendekatan ini, model diestimasi
+
+79
+00:02:51,860 --> 00:02:54,040
+dengan tujuan meminimalkan perbedaan
+
+80
+00:02:54,060 --> 00:02:56,600
+antara matriks kovarians yang dihasilkan
+
+81
+00:02:56,620 --> 00:02:58,760
+oleh model teoritis dengan matriks
+
+82
+00:02:58,780 --> 00:03:00,160
+Covariance yang ditemukan
+
+83
+00:03:00,180 --> 00:03:01,580
+dalam data penelitian.
+
+84
+00:03:01,920 --> 00:03:03,140
+Dengan kata lain,
+
+85
+00:03:03,420 --> 00:03:05,360
+CB-SEM memberikan perhatian besar pada
+
+86
+00:03:05,380 --> 00:03:07,960
+seberapa baik model teoritis mampu
+
+87
+00:03:07,980 --> 00:03:09,300
+merepresentasikan pola
+
+88
+00:03:09,320 --> 00:03:11,120
+hubungan dalam data empiris.
+
+89
+00:03:11,360 --> 00:03:13,460
+Karena itu, pendekatan ini sangat
+
+90
+00:03:13,480 --> 00:03:15,700
+relevan ketika peneliti ingin melakukan
+
+91
+00:03:15,720 --> 00:03:18,000
+pengujian dan konfirmasi teori,
+
+92
+00:03:18,020 --> 00:03:19,980
+serta mengevaluasi kesesuaian
+
+93
+00:03:20,000 --> 00:03:21,600
+model secara keseluruhan.
+
+94
+00:03:21,900 --> 00:03:24,100
+Salah satu karakteristik penting CB-SEM
+
+95
+00:03:24,120 --> 00:03:26,700
+adalah penggunaan global goodness-of-fit
+
+96
+00:03:26,720 --> 00:03:29,420
+Measures untuk mengevaluasi kesesuaian model.
+
+97
+00:03:29,440 --> 00:03:32,880
+Sekarang, bagaimana dengan PLS-SEM?
+
+98
+00:03:33,140 --> 00:03:34,980
+PLS-SEM menggunakan
+
+99
+00:03:35,000 --> 00:03:36,840
+pendekatan berbasis komposit.
+
+100
+00:03:37,060 --> 00:03:39,020
+Berbeda dengan CB-SEM yang mengikuti
+
+101
+00:03:39,040 --> 00:03:41,440
+common factor model logic, PLS-SEM
+
+102
+00:03:41,460 --> 00:03:43,680
+membentuk komposit dari indikator-indikator
+
+103
+00:03:43,700 --> 00:03:45,780
+yang digunakan sebagai representasi
+
+104
+00:03:45,800 --> 00:03:47,100
+konstruk penelitian.
+
+105
+00:03:47,460 --> 00:03:49,360
+Proses estimasinya dilakukan secara
+
+106
+00:03:49,380 --> 00:03:51,740
+iteratif menggunakan serangkaian regresi
+
+107
+00:03:51,760 --> 00:03:53,360
+Ordinary Least Squares.
+
+108
+00:03:53,820 --> 00:03:56,180
+Tujuan utamanya adalah memaksimalkan
+
+109
+00:03:56,200 --> 00:03:58,360
+varians yang dapat dijelaskan pada konstruk
+
+110
+00:03:58,380 --> 00:03:59,580
+endogen dalam model.
+
+111
+00:03:59,740 --> 00:04:02,060
+Dengan kata lain, PLS-SEM memberikan
+
+112
+00:04:02,080 --> 00:04:04,780
+perhatian pada seberapa baik model mampu
+
+113
+00:04:04,800 --> 00:04:06,440
+menjelaskan varians konstruk target
+
+114
+00:04:06,460 --> 00:04:08,340
+dan mendukung tujuan prediksi.
+
+115
+00:04:08,800 --> 00:04:11,260
+Karena karakteristik tersebut, PLS-SEM
+
+116
+00:04:11,280 --> 00:04:13,440
+sering disebut sebagai variance-based SEM
+
+117
+00:04:13,460 --> 00:04:15,020
+atau pendekatan SEM yang
+
+118
+00:04:15,040 --> 00:04:17,220
+berorientasi pada penjelasan varians.
+
+119
+00:04:17,920 --> 00:04:18,700
+Jadi,
+
+120
+00:04:18,720 --> 00:04:19,800
+perbedaan keduanya bukan
+
+121
+00:04:19,820 --> 00:04:21,540
+sekadar software yang digunakan.
+
+122
+00:04:21,760 --> 00:04:23,740
+Perbedaannya terletak pada filosofi
+
+123
+00:04:23,760 --> 00:04:25,840
+pengukuran dan tujuan estimasi model.
+
+124
+00:04:25,860 --> 00:04:28,820
+CB-SEM berfokus pada meminimalkan perbedaan
+
+125
+00:04:28,840 --> 00:04:31,360
+matriks kovarians sedangkan PLS-SEM
+
+126
+00:04:31,380 --> 00:04:33,600
+berfokus pada memaksimalkan varians
+
+127
+00:04:33,620 --> 00:04:35,820
+yang dijelaskan pada konstruk endogen.
+
+128
+00:04:36,200 --> 00:04:39,120
+Lalu pertanyaannya sekarang adalah kapan
+
+129
+00:04:39,140 --> 00:04:41,560
+kita sebaiknya menggunakan PLS-SEM dan
+
+130
+00:04:41,580 --> 00:04:42,960
+kapan menggunakan CB-SEM?
+
+131
+00:04:43,400 --> 00:04:45,337
+Menurut Hair dan rekan-rekannya,
+
+132
+00:04:45,460 --> 00:04:47,860
+pemilihan metode perlu mempertimbangkan tiga
+
+133
+00:04:47,880 --> 00:04:50,460
+hal penting yaitu research objective,
+
+134
+00:04:50,600 --> 00:04:52,760
+data karakteristik, dan model setup.
+
+135
+00:04:52,840 --> 00:04:54,540
+Kita bahas satu per satu.
+
+136
+00:04:54,560 --> 00:04:57,020
+Pertama, research objective
+
+137
+00:04:57,040 --> 00:04:58,420
+atau tujuan penelitian.
+
+138
+00:04:58,540 --> 00:05:00,920
+Bayangkan seorang peneliti ingin menguji
+
+139
+00:05:00,940 --> 00:05:02,720
+dan mengkonfirmasi sebuah kerangka teori
+
+140
+00:05:02,740 --> 00:05:05,420
+yang sudah memiliki landasan konseptual kuat.
+
+141
+00:05:05,580 --> 00:05:07,320
+Peneliti tersebut ingin mengetahui
+
+142
+00:05:07,340 --> 00:05:09,760
+sejauh mana model teoritis yang dibangun
+
+143
+00:05:09,780 --> 00:05:11,420
+sesuai dengan data empiris.
+
+144
+00:05:11,440 --> 00:05:13,920
+Dalam kondisi seperti ini, CB-SEM
+
+145
+00:05:13,940 --> 00:05:16,300
+merupakan pendekatan yang sangat relevan.
+
+146
+00:05:16,500 --> 00:05:19,060
+Namun, bayangkan peneliti lain yang ingin
+
+147
+00:05:19,080 --> 00:05:20,980
+mengembangkan pemahaman mengenai faktor
+
+148
+00:05:21,000 --> 00:05:23,100
+-faktor yang memengaruhi kepuasan pelanggan,
+
+149
+00:05:23,200 --> 00:05:25,320
+menjelaskan varians konstruk target,
+
+150
+00:05:25,500 --> 00:05:26,520
+sekaligus mengembangkan
+
+151
+00:05:26,540 --> 00:05:27,900
+kemampuan prediksi model.
+
+152
+00:05:28,100 --> 00:05:30,580
+Dalam kondisi seperti ini, PLS-SEM
+
+153
+00:05:30,600 --> 00:05:32,440
+dapat menjadi pilihan yang lebih sesuai.
+
+154
+00:05:32,640 --> 00:05:34,740
+Bahkan, PLS-SEM juga dapat digunakan
+
+155
+00:05:34,760 --> 00:05:36,520
+untuk mengeksplorasi pengembangan teori
+
+156
+00:05:36,540 --> 00:05:39,280
+melalui perluasan teori yang sudah ada.
+
+157
+00:05:39,360 --> 00:05:41,660
+Artinya, perbedaan tujuan penelitian
+
+158
+00:05:41,680 --> 00:05:44,000
+menjadi salah satu pertimbangan utama dalam
+
+159
+00:05:44,020 --> 00:05:45,440
+menentukan pendekatan SEM.
+
+160
+00:05:45,980 --> 00:05:46,840
+Kedua,
+
+161
+00:05:46,860 --> 00:05:48,280
+model karakteristik atau
+
+162
+00:05:48,300 --> 00:05:50,120
+karakteristik model penelitian.
+
+163
+00:05:50,880 --> 00:05:52,300
+Tidak semua model penelitian
+
+164
+00:05:52,320 --> 00:05:53,720
+memiliki struktur yang sama.
+
+165
+00:05:54,060 --> 00:05:56,140
+Ada model yang hanya melibatkan beberapa
+
+166
+00:05:56,160 --> 00:05:58,560
+konstruk dan hubungan yang relatif sederhana.
+
+167
+00:05:58,900 --> 00:06:01,200
+Namun, ada juga model yang melibatkan banyak
+
+168
+00:06:01,220 --> 00:06:04,140
+konstruk, indikator, hubungan langsung,
+
+169
+00:06:04,440 --> 00:06:05,940
+mediasi, moderasi,
+
+170
+00:06:05,960 --> 00:06:07,900
+hingga higher-order constructs.
+
+171
+00:06:08,780 --> 00:06:10,520
+PLS-SEM memiliki fleksibilitas dalam
+
+172
+00:06:10,540 --> 00:06:12,260
+menangani berbagai konfigurasi model
+
+173
+00:06:12,280 --> 00:06:14,340
+pengukuran, termasuk reflective
+
+174
+00:06:14,360 --> 00:06:16,020
+dan formative measurement models.
+
+175
+00:06:16,620 --> 00:06:18,660
+Pendekatan ini juga memungkinkan peneliti
+
+176
+00:06:18,680 --> 00:06:20,040
+membangun elemen model yang lebih
+
+177
+00:06:20,060 --> 00:06:22,440
+kompleks, seperti interaction terms untuk
+
+178
+00:06:22,460 --> 00:06:23,740
+menganalisis moderasi,
+
+179
+00:06:23,760 --> 00:06:25,440
+dan higher-order constructs.
+
+180
+00:06:26,000 --> 00:06:28,380
+Karena itu, PLS-SEM menjadi pendekatan
+
+181
+00:06:28,400 --> 00:06:30,520
+yang relevan ketika penelitian melibatkan
+
+182
+00:06:30,540 --> 00:06:32,040
+struktur model yang kompleks,
+
+183
+00:06:32,060 --> 00:06:33,420
+selama persyaratan
+
+184
+00:06:33,440 --> 00:06:35,500
+analisis dan ukuran sampelnya terpenuhi.
+
+185
+00:06:36,080 --> 00:06:38,640
+Selain itu, PLS-SEM juga dapat digunakan
+
+186
+00:06:38,660 --> 00:06:40,620
+ketika model penelitian melibatkan
+
+187
+00:06:40,640 --> 00:06:42,700
+konstruk yang diukur secara formatif.
+
+188
+00:06:43,060 --> 00:06:45,460
+Sementara itu, CB-SEM dapat menjadi pilihan
+
+189
+00:06:45,480 --> 00:06:47,320
+ketika model membutuhkan spesifikasi
+
+190
+00:06:47,340 --> 00:06:49,300
+tambahan pada error terms, misalnya
+
+191
+00:06:49,320 --> 00:06:51,880
+kovarians antar-error, atau ketika peneliti
+
+192
+00:06:51,900 --> 00:06:54,040
+membutuhkan global goodness-of-fit criterion.
+
+193
+00:06:54,320 --> 00:06:56,600
+Jadi, karakteristik model yang dibangun
+
+194
+00:06:56,620 --> 00:06:58,600
+juga harus menjadi bagian dari pertimbangan.
+
+195
+00:06:59,220 --> 00:07:00,120
+Ketiga,
+
+196
+00:07:00,420 --> 00:07:01,460
+data karakteristik,
+
+197
+00:07:01,480 --> 00:07:03,540
+atau karakteristik data penelitian.
+
+198
+00:07:03,560 --> 00:07:05,720
+Ini merupakan bagian yang cukup
+
+199
+00:07:05,740 --> 00:07:07,360
+sering disalahpahami oleh mahasiswa.
+
+200
+00:07:07,500 --> 00:07:09,520
+Banyak yang menganggap bahwa PLS-SEM
+
+201
+00:07:09,540 --> 00:07:11,460
+hanya digunakan ketika jumlah sampel
+
+202
+00:07:11,480 --> 00:07:13,000
+sedikit, atau ketika data
+
+203
+00:07:13,020 --> 00:07:14,520
+tidak berdistribusi normal.
+
+204
+00:07:15,080 --> 00:07:17,100
+Memang, PLS-SEM memiliki keunggulan
+
+205
+00:07:17,120 --> 00:07:18,640
+dalam menangani data yang tidak
+
+206
+00:07:18,660 --> 00:07:20,500
+berdistribusi normal, dan dapat
+
+207
+00:07:20,520 --> 00:07:22,560
+digunakan ketika keterbatasan populasi
+
+208
+00:07:22,580 --> 00:07:23,920
+menyebabkan ukuran sampel
+
+209
+00:07:23,940 --> 00:07:25,280
+menjadi relatif kecil.
+
+210
+00:07:25,500 --> 00:07:27,860
+Namun, bukan berarti setiap penelitian
+
+211
+00:07:27,880 --> 00:07:29,520
+dengan sampel kecil otomatis harus
+
+212
+00:07:29,540 --> 00:07:30,680
+menggunakan PLS-SEM.
+
+213
+00:07:31,280 --> 00:07:32,200
+Hair juga menjelaskan
+
+214
+00:07:32,220 --> 00:07:33,860
+bahwa PLS-SEM dapat bekerja
+
+215
+00:07:33,880 --> 00:07:35,820
+dengan baik pada ukuran sampel yang besar.
+
+216
+00:07:36,220 --> 00:07:38,440
+Karena itu, penentuan minimum sample size
+
+217
+00:07:38,460 --> 00:07:40,240
+tetap harus mempertimbangkan kebutuhan
+
+218
+00:07:40,260 --> 00:07:42,100
+analisis dan statistical power.
+
+219
+00:07:42,660 --> 00:07:45,140
+Selain distribusi data dan ukuran sampel,
+
+220
+00:07:45,200 --> 00:07:46,220
+karakteristik data lainnya
+
+221
+00:07:46,240 --> 00:07:47,100
+juga perlu diperhatikan.
+
+222
+00:07:47,120 --> 00:07:49,780
+Misalnya, penggunaan secondary data
+
+223
+00:07:49,800 --> 00:07:51,520
+yang mungkin tidak memiliki landasan
+
+224
+00:07:51,540 --> 00:07:53,320
+measurement theory yang komprehensif,
+
+225
+00:07:53,340 --> 00:07:55,280
+serta kebutuhan untuk memperoleh latent
+
+226
+00:07:55,300 --> 00:07:57,360
+variable scores untuk analisis lanjutan.
+
+227
+00:07:57,740 --> 00:07:59,760
+Hal-hal tersebut dapat menjadi pertimbangan
+
+228
+00:07:59,780 --> 00:08:01,660
+tambahan dalam memilih PLS-SEM.
+
+229
+00:08:01,920 --> 00:08:03,580
+Sekarang, mari kita rangkum.
+
+230
+00:08:03,980 --> 00:08:06,120
+Jika tujuan penelitianmu lebih menekankan
+
+231
+00:08:06,140 --> 00:08:07,700
+theory testing and confirmation,
+
+232
+00:08:07,880 --> 00:08:10,360
+membutuhkan evaluasi global goodness-of-fit,
+
+233
+00:08:10,380 --> 00:08:11,800
+atau memiliki spesifikasi model
+
+234
+00:08:11,820 --> 00:08:14,100
+tertentu seperti kovarians antar-error,
+
+235
+00:08:14,440 --> 00:08:15,680
+CB-SEM patut dipertimbangkan.
+
+236
+00:08:15,700 --> 00:08:18,700
+Sebaliknya, jika penelitianmu berorientasi
+
+237
+00:08:18,720 --> 00:08:20,460
+pada prediction and explanation of
+
+238
+00:08:20,480 --> 00:08:22,440
+target constructs, melibatkan model
+
+239
+00:08:22,460 --> 00:08:24,440
+yang kompleks, menggunakan formatif
+
+240
+00:08:24,460 --> 00:08:26,660
+measurement, atau menghadapi karakteristik
+
+241
+00:08:26,680 --> 00:08:28,460
+data tertentu yang lebih sesuai dengan
+
+242
+00:08:28,480 --> 00:08:30,720
+pendekatan PLS-SEM, maka PLS-SEM
+
+243
+00:08:30,740 --> 00:08:32,520
+dapat menjadi pilihan yang relevan.
+
+244
+00:08:32,780 --> 00:08:35,340
+Namun, ada satu hal yang perlu diingat.
+
+245
+00:08:35,500 --> 00:08:38,760
+PLS-SEM bukan pengganti universal CB-SEM.
+
+246
+00:08:38,780 --> 00:08:40,580
+Begitu juga sebaliknya.
+
+247
+00:08:40,900 --> 00:08:43,060
+Keduanya dikembangkan dengan karakteristik,
+
+248
+00:08:43,620 --> 00:08:46,680
+tujuan, dan filosofi pengukuran yang berbeda.
+
+249
+00:08:46,960 --> 00:08:49,600
+Bahkan, Hair dan rekan-rekannya menegaskan
+
+250
+00:08:49,620 --> 00:08:51,540
+bahwa tidak ada satu pendekatan yang
+
+251
+00:08:51,560 --> 00:08:53,420
+secara umum lebih unggul untuk
+
+252
+00:08:53,440 --> 00:08:55,000
+semua situasi penelitian.
+
+253
+00:08:55,020 --> 00:08:58,140
+Karena itu, jangan memilih SmartPLS
+
+254
+00:08:58,160 --> 00:08:59,980
+hanya karena temanmu menggunakannya.
+
+255
+00:09:00,080 --> 00:09:01,880
+Jangan memilih AMOS hanya
+
+256
+00:09:01,900 --> 00:09:03,820
+karena dianggap lebih akademis.
+
+257
+00:09:03,880 --> 00:09:06,500
+Dan jangan memilih metode hanya karena merasa
+
+258
+00:09:06,520 --> 00:09:09,060
+lebih mudah mendapatkan hasil yang diinginkan.
+
+259
+00:09:09,080 --> 00:09:12,320
+Pahami terlebih dahulu tujuan penelitianmu.
+
+260
+00:09:12,340 --> 00:09:14,860
+Bagaimana konstruk diukur, seperti
+
+261
+00:09:14,880 --> 00:09:16,980
+apa model yang dibangun, dan bagaimana
+
+262
+00:09:17,000 --> 00:09:18,900
+karakteristik data yang dimiliki.
+
+263
+00:09:19,240 --> 00:09:20,880
+Karena dalam penelitian,
+
+264
+00:09:21,180 --> 00:09:22,640
+metode analisis bukan sekadar
+
+265
+00:09:22,660 --> 00:09:24,660
+alat untuk menghasilkan angka.
+
+266
+00:09:24,880 --> 00:09:26,940
+Metode analisis merupakan bagian dari
+
+267
+00:09:26,960 --> 00:09:29,280
+keputusan ilmiah yang menentukan bagaimana
+
+268
+00:09:29,300 --> 00:09:31,280
+pertanyaan penelitian dijawab.
+
+269
+00:09:31,560 --> 00:09:33,560
+Think before choosing your method.
+

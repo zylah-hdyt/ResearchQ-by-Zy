@@ -1,0 +1,1347 @@
+[
+{
+"s": 0.0,
+"e": 0.9,
+"t": "Pernah nggak?"
+},
+{
+"s": 1.0,
+"e": 3.26,
+"t": "Ketika mulai menyusun penelitian,"
+},
+{
+"s": 3.32,
+"e": 5.84,
+"t": "kamu justru bingung menentukan metode analisis"
+},
+{
+"s": 5.86,
+"e": 6.96,
+"t": "yang akan digunakan."
+},
+{
+"s": 7.34,
+"e": 10.08,
+"t": "Ada yang menyarankan menggunakan SmartPLS,"
+},
+{
+"s": 10.46,
+"e": 12.32,
+"t": "ada yang menyarankan AMOS."
+},
+{
+"s": 12.64,
+"e": 14.54,
+"t": "Bahkan, mungkin kamu pernah mendengar"
+},
+{
+"s": 14.56,
+"e": 16.3,
+"t": "bahwa kalau jumlah sampel sedikit,"
+},
+{
+"s": 16.32,
+"e": 19.02,
+"t": "sebaiknya menggunakan PLS-SEM, sementara"
+},
+{
+"s": 19.04,
+"e": 21.78,
+"t": "kalau ingin menguji teori, gunakan CB-SEM."
+},
+{
+"s": 22.04,
+"e": 24.32,
+"t": "Tapi, apakah pemilihan metode"
+},
+{
+"s": 24.34,
+"e": 26.5,
+"t": "analisis memang sesederhana itu?"
+},
+{
+"s": 27.68,
+"e": 30.14,
+"t": "Sebenarnya, ada hal yang jauh lebih"
+},
+{
+"s": 30.16,
+"e": 32.24,
+"t": "mendasar daripada sekadar memilih software"
+},
+{
+"s": 32.26,
+"e": 33.84,
+"t": "atau mengikuti metode yang"
+},
+{
+"s": 33.86,
+"e": 35.6,
+"t": "digunakan oleh peneliti lain."
+},
+{
+"s": 36.1,
+"e": 39.04,
+"t": "Yaitu memahami tujuan penelitian dan"
+},
+{
+"s": 39.06,
+"e": 41.74,
+"t": "bagaimana metode analisis tersebut bekerja."
+},
+{
+"s": 42.22,
+"e": 44.82,
+"t": "Sebelum masuk ke pembahasan, perlu diketahui"
+},
+{
+"s": 44.84,
+"e": 46.5,
+"t": "bahwa seluruh penjelasan dalam video"
+},
+{
+"s": 46.52,
+"e": 49.02,
+"t": "ini mengacu pada buku A Primer on"
+},
+{
+"s": 49.04,
+"e": 50.82,
+"t": "Partial Least Squares Structural Equation"
+},
+{
+"s": 50.84,
+"e": 52.86,
+"t": "Modeling, PLS-SEM, edisi ketiga,"
+},
+{
+"s": 52.88,
+"e": 54.82,
+"t": "yang ditulis oleh Joseph F."
+},
+{
+"s": 54.84,
+"e": 57.06,
+"t": "Hair dan rekan-rekannya pada tahun 2022."
+},
+{
+"s": 57.54,
+"e": 59.44,
+"t": "Buku ini menjadi referensi utama kita"
+},
+{
+"s": 59.46,
+"e": 62.4,
+"t": "untuk memahami konsep, karakteristik, serta"
+},
+{
+"s": 62.42,
+"e": 63.66,
+"t": "pertimbangan dalam memilih"
+},
+{
+"s": 63.68,
+"e": 65.82,
+"t": "antara PLS-SEM dan CB-SEM."
+},
+{
+"s": 65.84,
+"e": 67.74,
+"t": "Untuk memahami perbedaannya,"
+},
+{
+"s": 68.02,
+"e": 69.62,
+"t": "kita perlu melihat terlebih dahulu"
+},
+{
+"s": 69.64,
+"e": 72.02,
+"t": "apa itu Structural Equation Modeling."
+},
+{
+"s": 72.26,
+"e": 74.62,
+"t": "Dalam penelitian sosial, kita sering"
+},
+{
+"s": 74.64,
+"e": 76.72,
+"t": "berhadapan dengan konsep-konsep yang tidak"
+},
+{
+"s": 76.74,
+"e": 78.2,
+"t": "bisa diamati secara langsung."
+},
+{
+"s": 78.22,
+"e": 80.74,
+"t": "Misalnya, kepuasan pelanggan,"
+},
+{
+"s": 80.94,
+"e": 84.44,
+"t": "kepercayaan, motivasi, loyalitas, atau"
+},
+{
+"s": 84.46,
+"e": 86.58,
+"t": "persepsi seseorang terhadap suatu produk."
+},
+{
+"s": 86.72,
+"e": 88.5,
+"t": "Kita tidak bisa mengukur tingkat"
+},
+{
+"s": 88.52,
+"e": 90.42,
+"t": "kepercayaan seseorang secara langsung."
+},
+{
+"s": 90.46,
+"e": 92.84,
+"t": "Karena itu, peneliti menggunakan sejumlah"
+},
+{
+"s": 92.86,
+"e": 94.74,
+"t": "indikator untuk merepresentasikan"
+},
+{
+"s": 94.76,
+"e": 95.9,
+"t": "konstruk tersebut."
+},
+{
+"s": 96.2,
+"e": 97.22,
+"t": "Misalnya,"
+},
+{
+"s": 97.5,
+"e": 99.5,
+"t": "kepercayaan pelanggan dapat diukur melalui"
+},
+{
+"s": 99.52,
+"e": 101.42,
+"t": "beberapa pernyataan dalam kuesioner"
+},
+{
+"s": 101.44,
+"e": 103.98,
+"t": "yang menggambarkan keyakinan, kejujuran,"
+},
+{
+"s": 104.0,
+"e": 105.72,
+"t": "dan kemampuan suatu perusahaan."
+},
+{
+"s": 105.74,
+"e": 107.9,
+"t": "Di sinilah Structural Equation"
+},
+{
+"s": 107.92,
+"e": 109.96,
+"t": "Modeling atau SEM memiliki peran."
+},
+{
+"s": 110.08,
+"e": 112.34,
+"t": "SEM memungkinkan peneliti menganalisis"
+},
+{
+"s": 112.36,
+"e": 114.34,
+"t": "hubungan antara konstruk yang tidak dapat"
+},
+{
+"s": 114.36,
+"e": 116.02,
+"t": "diamati secara langsung dengan"
+},
+{
+"s": 116.04,
+"e": 118.68,
+"t": "indikator-indikator pengukurannya, sekaligus"
+},
+{
+"s": 118.7,
+"e": 120.46,
+"t": "mengevaluasi hubungan antar konstruk"
+},
+{
+"s": 120.48,
+"e": 122.18,
+"t": "dalam satu model penelitian."
+},
+{
+"s": 122.4,
+"e": 124.34,
+"t": "Secara umum, terdapat dua"
+},
+{
+"s": 124.36,
+"e": 126.12,
+"t": "bagian penting dalam model SEM."
+},
+{
+"s": 126.28,
+"e": 128.46,
+"t": "Pertama, measurement model,"
+},
+{
+"s": 128.48,
+"e": 130.0,
+"t": "yang menjelaskan bagaimana"
+},
+{
+"s": 130.02,
+"e": 131.26,
+"t": "sebuah konstruk diukur"
+},
+{
+"s": 131.28,
+"e": 132.84,
+"t": "melalui indikator-indikatornya."
+},
+{
+"s": 132.86,
+"e": 136.24,
+"t": "Kedua, structural model, yang menjelaskan"
+},
+{
+"s": 136.26,
+"e": 137.96,
+"t": "hubungan antar konstruk berdasarkan"
+},
+{
+"s": 137.98,
+"e": 140.38,
+"t": "landasan teori dan hipotesis penelitian."
+},
+{
+"s": 140.46,
+"e": 143.1,
+"t": "Namun, SEM memiliki dua pendekatan yang"
+},
+{
+"s": 143.12,
+"e": 145.78,
+"t": "perlu kita pahami, yaitu Covariance-Based"
+},
+{
+"s": 145.8,
+"e": 148.18,
+"t": "Structural Equation Modeling atau CB-SEM"
+},
+{
+"s": 148.2,
+"e": 150.32,
+"t": "dan Partial Least Squares Structural"
+},
+{
+"s": 150.34,
+"e": 152.46,
+"t": "Equation Modeling atau PLS-SEM."
+},
+{
+"s": 152.78,
+"e": 154.7,
+"t": "Keduanya sama-sama digunakan untuk"
+},
+{
+"s": 154.72,
+"e": 156.84,
+"t": "menganalisis model hubungan antar konstruk,"
+},
+{
+"s": 156.88,
+"e": 158.96,
+"t": "tetapi keduanya memiliki pendekatan"
+},
+{
+"s": 158.98,
+"e": 161.26,
+"t": "pengukuran dan tujuan estimasi yang berbeda."
+},
+{
+"s": 161.28,
+"e": 164.28,
+"t": "Mari kita lihat perbedaan fundamentalnya."
+},
+{
+"s": 165.02,
+"e": 166.96,
+"t": "CB-SEM merupakan pendekatan"
+},
+{
+"s": 166.98,
+"e": 168.84,
+"t": "SEM berbasis kovarians."
+},
+{
+"s": 169.08,
+"e": 171.84,
+"t": "Dalam pendekatan ini, model diestimasi"
+},
+{
+"s": 171.86,
+"e": 174.04,
+"t": "dengan tujuan meminimalkan perbedaan"
+},
+{
+"s": 174.06,
+"e": 176.6,
+"t": "antara matriks kovarians yang dihasilkan"
+},
+{
+"s": 176.62,
+"e": 178.76,
+"t": "oleh model teoritis dengan matriks"
+},
+{
+"s": 178.78,
+"e": 180.16,
+"t": "Covariance yang ditemukan"
+},
+{
+"s": 180.18,
+"e": 181.58,
+"t": "dalam data penelitian."
+},
+{
+"s": 181.92,
+"e": 183.14,
+"t": "Dengan kata lain,"
+},
+{
+"s": 183.42,
+"e": 185.36,
+"t": "CB-SEM memberikan perhatian besar pada"
+},
+{
+"s": 185.38,
+"e": 187.96,
+"t": "seberapa baik model teoritis mampu"
+},
+{
+"s": 187.98,
+"e": 189.3,
+"t": "merepresentasikan pola"
+},
+{
+"s": 189.32,
+"e": 191.12,
+"t": "hubungan dalam data empiris."
+},
+{
+"s": 191.36,
+"e": 193.46,
+"t": "Karena itu, pendekatan ini sangat"
+},
+{
+"s": 193.48,
+"e": 195.7,
+"t": "relevan ketika peneliti ingin melakukan"
+},
+{
+"s": 195.72,
+"e": 198.0,
+"t": "pengujian dan konfirmasi teori,"
+},
+{
+"s": 198.02,
+"e": 199.98,
+"t": "serta mengevaluasi kesesuaian"
+},
+{
+"s": 200.0,
+"e": 201.6,
+"t": "model secara keseluruhan."
+},
+{
+"s": 201.9,
+"e": 204.1,
+"t": "Salah satu karakteristik penting CB-SEM"
+},
+{
+"s": 204.12,
+"e": 206.7,
+"t": "adalah penggunaan global goodness-of-fit"
+},
+{
+"s": 206.72,
+"e": 209.42,
+"t": "Measures untuk mengevaluasi kesesuaian model."
+},
+{
+"s": 209.44,
+"e": 212.88,
+"t": "Sekarang, bagaimana dengan PLS-SEM?"
+},
+{
+"s": 213.14,
+"e": 214.98,
+"t": "PLS-SEM menggunakan"
+},
+{
+"s": 215.0,
+"e": 216.84,
+"t": "pendekatan berbasis komposit."
+},
+{
+"s": 217.06,
+"e": 219.02,
+"t": "Berbeda dengan CB-SEM yang mengikuti"
+},
+{
+"s": 219.04,
+"e": 221.44,
+"t": "common factor model logic, PLS-SEM"
+},
+{
+"s": 221.46,
+"e": 223.68,
+"t": "membentuk komposit dari indikator-indikator"
+},
+{
+"s": 223.7,
+"e": 225.78,
+"t": "yang digunakan sebagai representasi"
+},
+{
+"s": 225.8,
+"e": 227.1,
+"t": "konstruk penelitian."
+},
+{
+"s": 227.46,
+"e": 229.36,
+"t": "Proses estimasinya dilakukan secara"
+},
+{
+"s": 229.38,
+"e": 231.74,
+"t": "iteratif menggunakan serangkaian regresi"
+},
+{
+"s": 231.76,
+"e": 233.36,
+"t": "Ordinary Least Squares."
+},
+{
+"s": 233.82,
+"e": 236.18,
+"t": "Tujuan utamanya adalah memaksimalkan"
+},
+{
+"s": 236.2,
+"e": 238.36,
+"t": "varians yang dapat dijelaskan pada konstruk"
+},
+{
+"s": 238.38,
+"e": 239.58,
+"t": "endogen dalam model."
+},
+{
+"s": 239.74,
+"e": 242.06,
+"t": "Dengan kata lain, PLS-SEM memberikan"
+},
+{
+"s": 242.08,
+"e": 244.78,
+"t": "perhatian pada seberapa baik model mampu"
+},
+{
+"s": 244.8,
+"e": 246.44,
+"t": "menjelaskan varians konstruk target"
+},
+{
+"s": 246.46,
+"e": 248.34,
+"t": "dan mendukung tujuan prediksi."
+},
+{
+"s": 248.8,
+"e": 251.26,
+"t": "Karena karakteristik tersebut, PLS-SEM"
+},
+{
+"s": 251.28,
+"e": 253.44,
+"t": "sering disebut sebagai variance-based SEM"
+},
+{
+"s": 253.46,
+"e": 255.02,
+"t": "atau pendekatan SEM yang"
+},
+{
+"s": 255.04,
+"e": 257.22,
+"t": "berorientasi pada penjelasan varians."
+},
+{
+"s": 257.92,
+"e": 258.7,
+"t": "Jadi,"
+},
+{
+"s": 258.72,
+"e": 259.8,
+"t": "perbedaan keduanya bukan"
+},
+{
+"s": 259.82,
+"e": 261.54,
+"t": "sekadar software yang digunakan."
+},
+{
+"s": 261.76,
+"e": 263.74,
+"t": "Perbedaannya terletak pada filosofi"
+},
+{
+"s": 263.76,
+"e": 265.84,
+"t": "pengukuran dan tujuan estimasi model."
+},
+{
+"s": 265.86,
+"e": 268.82,
+"t": "CB-SEM berfokus pada meminimalkan perbedaan"
+},
+{
+"s": 268.84,
+"e": 271.36,
+"t": "matriks kovarians sedangkan PLS-SEM"
+},
+{
+"s": 271.38,
+"e": 273.6,
+"t": "berfokus pada memaksimalkan varians"
+},
+{
+"s": 273.62,
+"e": 275.82,
+"t": "yang dijelaskan pada konstruk endogen."
+},
+{
+"s": 276.2,
+"e": 279.12,
+"t": "Lalu pertanyaannya sekarang adalah kapan"
+},
+{
+"s": 279.14,
+"e": 281.56,
+"t": "kita sebaiknya menggunakan PLS-SEM dan"
+},
+{
+"s": 281.58,
+"e": 282.96,
+"t": "kapan menggunakan CB-SEM?"
+},
+{
+"s": 283.4,
+"e": 285.337,
+"t": "Menurut Hair dan rekan-rekannya,"
+},
+{
+"s": 285.46,
+"e": 287.86,
+"t": "pemilihan metode perlu mempertimbangkan tiga"
+},
+{
+"s": 287.88,
+"e": 290.46,
+"t": "hal penting yaitu research objective,"
+},
+{
+"s": 290.6,
+"e": 292.76,
+"t": "data karakteristik, dan model setup."
+},
+{
+"s": 292.84,
+"e": 294.54,
+"t": "Kita bahas satu per satu."
+},
+{
+"s": 294.56,
+"e": 297.02,
+"t": "Pertama, research objective"
+},
+{
+"s": 297.04,
+"e": 298.42,
+"t": "atau tujuan penelitian."
+},
+{
+"s": 298.54,
+"e": 300.92,
+"t": "Bayangkan seorang peneliti ingin menguji"
+},
+{
+"s": 300.94,
+"e": 302.72,
+"t": "dan mengkonfirmasi sebuah kerangka teori"
+},
+{
+"s": 302.74,
+"e": 305.42,
+"t": "yang sudah memiliki landasan konseptual kuat."
+},
+{
+"s": 305.58,
+"e": 307.32,
+"t": "Peneliti tersebut ingin mengetahui"
+},
+{
+"s": 307.34,
+"e": 309.76,
+"t": "sejauh mana model teoritis yang dibangun"
+},
+{
+"s": 309.78,
+"e": 311.42,
+"t": "sesuai dengan data empiris."
+},
+{
+"s": 311.44,
+"e": 313.92,
+"t": "Dalam kondisi seperti ini, CB-SEM"
+},
+{
+"s": 313.94,
+"e": 316.3,
+"t": "merupakan pendekatan yang sangat relevan."
+},
+{
+"s": 316.5,
+"e": 319.06,
+"t": "Namun, bayangkan peneliti lain yang ingin"
+},
+{
+"s": 319.08,
+"e": 320.98,
+"t": "mengembangkan pemahaman mengenai faktor"
+},
+{
+"s": 321.0,
+"e": 323.1,
+"t": "-faktor yang memengaruhi kepuasan pelanggan,"
+},
+{
+"s": 323.2,
+"e": 325.32,
+"t": "menjelaskan varians konstruk target,"
+},
+{
+"s": 325.5,
+"e": 326.52,
+"t": "sekaligus mengembangkan"
+},
+{
+"s": 326.54,
+"e": 327.9,
+"t": "kemampuan prediksi model."
+},
+{
+"s": 328.1,
+"e": 330.58,
+"t": "Dalam kondisi seperti ini, PLS-SEM"
+},
+{
+"s": 330.6,
+"e": 332.44,
+"t": "dapat menjadi pilihan yang lebih sesuai."
+},
+{
+"s": 332.64,
+"e": 334.74,
+"t": "Bahkan, PLS-SEM juga dapat digunakan"
+},
+{
+"s": 334.76,
+"e": 336.52,
+"t": "untuk mengeksplorasi pengembangan teori"
+},
+{
+"s": 336.54,
+"e": 339.28,
+"t": "melalui perluasan teori yang sudah ada."
+},
+{
+"s": 339.36,
+"e": 341.66,
+"t": "Artinya, perbedaan tujuan penelitian"
+},
+{
+"s": 341.68,
+"e": 344.0,
+"t": "menjadi salah satu pertimbangan utama dalam"
+},
+{
+"s": 344.02,
+"e": 345.44,
+"t": "menentukan pendekatan SEM."
+},
+{
+"s": 345.98,
+"e": 346.84,
+"t": "Kedua,"
+},
+{
+"s": 346.86,
+"e": 348.28,
+"t": "model karakteristik atau"
+},
+{
+"s": 348.3,
+"e": 350.12,
+"t": "karakteristik model penelitian."
+},
+{
+"s": 350.88,
+"e": 352.3,
+"t": "Tidak semua model penelitian"
+},
+{
+"s": 352.32,
+"e": 353.72,
+"t": "memiliki struktur yang sama."
+},
+{
+"s": 354.06,
+"e": 356.14,
+"t": "Ada model yang hanya melibatkan beberapa"
+},
+{
+"s": 356.16,
+"e": 358.56,
+"t": "konstruk dan hubungan yang relatif sederhana."
+},
+{
+"s": 358.9,
+"e": 361.2,
+"t": "Namun, ada juga model yang melibatkan banyak"
+},
+{
+"s": 361.22,
+"e": 364.14,
+"t": "konstruk, indikator, hubungan langsung,"
+},
+{
+"s": 364.44,
+"e": 365.94,
+"t": "mediasi, moderasi,"
+},
+{
+"s": 365.96,
+"e": 367.9,
+"t": "hingga higher-order constructs."
+},
+{
+"s": 368.78,
+"e": 370.52,
+"t": "PLS-SEM memiliki fleksibilitas dalam"
+},
+{
+"s": 370.54,
+"e": 372.26,
+"t": "menangani berbagai konfigurasi model"
+},
+{
+"s": 372.28,
+"e": 374.34,
+"t": "pengukuran, termasuk reflective"
+},
+{
+"s": 374.36,
+"e": 376.02,
+"t": "dan formative measurement models."
+},
+{
+"s": 376.62,
+"e": 378.66,
+"t": "Pendekatan ini juga memungkinkan peneliti"
+},
+{
+"s": 378.68,
+"e": 380.04,
+"t": "membangun elemen model yang lebih"
+},
+{
+"s": 380.06,
+"e": 382.44,
+"t": "kompleks, seperti interaction terms untuk"
+},
+{
+"s": 382.46,
+"e": 383.74,
+"t": "menganalisis moderasi,"
+},
+{
+"s": 383.76,
+"e": 385.44,
+"t": "dan higher-order constructs."
+},
+{
+"s": 386.0,
+"e": 388.38,
+"t": "Karena itu, PLS-SEM menjadi pendekatan"
+},
+{
+"s": 388.4,
+"e": 390.52,
+"t": "yang relevan ketika penelitian melibatkan"
+},
+{
+"s": 390.54,
+"e": 392.04,
+"t": "struktur model yang kompleks,"
+},
+{
+"s": 392.06,
+"e": 393.42,
+"t": "selama persyaratan"
+},
+{
+"s": 393.44,
+"e": 395.5,
+"t": "analisis dan ukuran sampelnya terpenuhi."
+},
+{
+"s": 396.08,
+"e": 398.64,
+"t": "Selain itu, PLS-SEM juga dapat digunakan"
+},
+{
+"s": 398.66,
+"e": 400.62,
+"t": "ketika model penelitian melibatkan"
+},
+{
+"s": 400.64,
+"e": 402.7,
+"t": "konstruk yang diukur secara formatif."
+},
+{
+"s": 403.06,
+"e": 405.46,
+"t": "Sementara itu, CB-SEM dapat menjadi pilihan"
+},
+{
+"s": 405.48,
+"e": 407.32,
+"t": "ketika model membutuhkan spesifikasi"
+},
+{
+"s": 407.34,
+"e": 409.3,
+"t": "tambahan pada error terms, misalnya"
+},
+{
+"s": 409.32,
+"e": 411.88,
+"t": "kovarians antar-error, atau ketika peneliti"
+},
+{
+"s": 411.9,
+"e": 414.04,
+"t": "membutuhkan global goodness-of-fit criterion."
+},
+{
+"s": 414.32,
+"e": 416.6,
+"t": "Jadi, karakteristik model yang dibangun"
+},
+{
+"s": 416.62,
+"e": 418.6,
+"t": "juga harus menjadi bagian dari pertimbangan."
+},
+{
+"s": 419.22,
+"e": 420.12,
+"t": "Ketiga,"
+},
+{
+"s": 420.42,
+"e": 421.46,
+"t": "data karakteristik,"
+},
+{
+"s": 421.48,
+"e": 423.54,
+"t": "atau karakteristik data penelitian."
+},
+{
+"s": 423.56,
+"e": 425.72,
+"t": "Ini merupakan bagian yang cukup"
+},
+{
+"s": 425.74,
+"e": 427.36,
+"t": "sering disalahpahami oleh mahasiswa."
+},
+{
+"s": 427.5,
+"e": 429.52,
+"t": "Banyak yang menganggap bahwa PLS-SEM"
+},
+{
+"s": 429.54,
+"e": 431.46,
+"t": "hanya digunakan ketika jumlah sampel"
+},
+{
+"s": 431.48,
+"e": 433.0,
+"t": "sedikit, atau ketika data"
+},
+{
+"s": 433.02,
+"e": 434.52,
+"t": "tidak berdistribusi normal."
+},
+{
+"s": 435.08,
+"e": 437.1,
+"t": "Memang, PLS-SEM memiliki keunggulan"
+},
+{
+"s": 437.12,
+"e": 438.64,
+"t": "dalam menangani data yang tidak"
+},
+{
+"s": 438.66,
+"e": 440.5,
+"t": "berdistribusi normal, dan dapat"
+},
+{
+"s": 440.52,
+"e": 442.56,
+"t": "digunakan ketika keterbatasan populasi"
+},
+{
+"s": 442.58,
+"e": 443.92,
+"t": "menyebabkan ukuran sampel"
+},
+{
+"s": 443.94,
+"e": 445.28,
+"t": "menjadi relatif kecil."
+},
+{
+"s": 445.5,
+"e": 447.86,
+"t": "Namun, bukan berarti setiap penelitian"
+},
+{
+"s": 447.88,
+"e": 449.52,
+"t": "dengan sampel kecil otomatis harus"
+},
+{
+"s": 449.54,
+"e": 450.68,
+"t": "menggunakan PLS-SEM."
+},
+{
+"s": 451.28,
+"e": 452.2,
+"t": "Hair juga menjelaskan"
+},
+{
+"s": 452.22,
+"e": 453.86,
+"t": "bahwa PLS-SEM dapat bekerja"
+},
+{
+"s": 453.88,
+"e": 455.82,
+"t": "dengan baik pada ukuran sampel yang besar."
+},
+{
+"s": 456.22,
+"e": 458.44,
+"t": "Karena itu, penentuan minimum sample size"
+},
+{
+"s": 458.46,
+"e": 460.24,
+"t": "tetap harus mempertimbangkan kebutuhan"
+},
+{
+"s": 460.26,
+"e": 462.1,
+"t": "analisis dan statistical power."
+},
+{
+"s": 462.66,
+"e": 465.14,
+"t": "Selain distribusi data dan ukuran sampel,"
+},
+{
+"s": 465.2,
+"e": 466.22,
+"t": "karakteristik data lainnya"
+},
+{
+"s": 466.24,
+"e": 467.1,
+"t": "juga perlu diperhatikan."
+},
+{
+"s": 467.12,
+"e": 469.78,
+"t": "Misalnya, penggunaan secondary data"
+},
+{
+"s": 469.8,
+"e": 471.52,
+"t": "yang mungkin tidak memiliki landasan"
+},
+{
+"s": 471.54,
+"e": 473.32,
+"t": "measurement theory yang komprehensif,"
+},
+{
+"s": 473.34,
+"e": 475.28,
+"t": "serta kebutuhan untuk memperoleh latent"
+},
+{
+"s": 475.3,
+"e": 477.36,
+"t": "variable scores untuk analisis lanjutan."
+},
+{
+"s": 477.74,
+"e": 479.76,
+"t": "Hal-hal tersebut dapat menjadi pertimbangan"
+},
+{
+"s": 479.78,
+"e": 481.66,
+"t": "tambahan dalam memilih PLS-SEM."
+},
+{
+"s": 481.92,
+"e": 483.58,
+"t": "Sekarang, mari kita rangkum."
+},
+{
+"s": 483.98,
+"e": 486.12,
+"t": "Jika tujuan penelitianmu lebih menekankan"
+},
+{
+"s": 486.14,
+"e": 487.7,
+"t": "theory testing and confirmation,"
+},
+{
+"s": 487.88,
+"e": 490.36,
+"t": "membutuhkan evaluasi global goodness-of-fit,"
+},
+{
+"s": 490.38,
+"e": 491.8,
+"t": "atau memiliki spesifikasi model"
+},
+{
+"s": 491.82,
+"e": 494.1,
+"t": "tertentu seperti kovarians antar-error,"
+},
+{
+"s": 494.44,
+"e": 495.68,
+"t": "CB-SEM patut dipertimbangkan."
+},
+{
+"s": 495.7,
+"e": 498.7,
+"t": "Sebaliknya, jika penelitianmu berorientasi"
+},
+{
+"s": 498.72,
+"e": 500.46,
+"t": "pada prediction and explanation of"
+},
+{
+"s": 500.48,
+"e": 502.44,
+"t": "target constructs, melibatkan model"
+},
+{
+"s": 502.46,
+"e": 504.44,
+"t": "yang kompleks, menggunakan formatif"
+},
+{
+"s": 504.46,
+"e": 506.66,
+"t": "measurement, atau menghadapi karakteristik"
+},
+{
+"s": 506.68,
+"e": 508.46,
+"t": "data tertentu yang lebih sesuai dengan"
+},
+{
+"s": 508.48,
+"e": 510.72,
+"t": "pendekatan PLS-SEM, maka PLS-SEM"
+},
+{
+"s": 510.74,
+"e": 512.52,
+"t": "dapat menjadi pilihan yang relevan."
+},
+{
+"s": 512.78,
+"e": 515.34,
+"t": "Namun, ada satu hal yang perlu diingat."
+},
+{
+"s": 515.5,
+"e": 518.76,
+"t": "PLS-SEM bukan pengganti universal CB-SEM."
+},
+{
+"s": 518.78,
+"e": 520.58,
+"t": "Begitu juga sebaliknya."
+},
+{
+"s": 520.9,
+"e": 523.06,
+"t": "Keduanya dikembangkan dengan karakteristik,"
+},
+{
+"s": 523.62,
+"e": 526.68,
+"t": "tujuan, dan filosofi pengukuran yang berbeda."
+},
+{
+"s": 526.96,
+"e": 529.6,
+"t": "Bahkan, Hair dan rekan-rekannya menegaskan"
+},
+{
+"s": 529.62,
+"e": 531.54,
+"t": "bahwa tidak ada satu pendekatan yang"
+},
+{
+"s": 531.56,
+"e": 533.42,
+"t": "secara umum lebih unggul untuk"
+},
+{
+"s": 533.44,
+"e": 535.0,
+"t": "semua situasi penelitian."
+},
+{
+"s": 535.02,
+"e": 538.14,
+"t": "Karena itu, jangan memilih SmartPLS"
+},
+{
+"s": 538.16,
+"e": 539.98,
+"t": "hanya karena temanmu menggunakannya."
+},
+{
+"s": 540.08,
+"e": 541.88,
+"t": "Jangan memilih AMOS hanya"
+},
+{
+"s": 541.9,
+"e": 543.82,
+"t": "karena dianggap lebih akademis."
+},
+{
+"s": 543.88,
+"e": 546.5,
+"t": "Dan jangan memilih metode hanya karena merasa"
+},
+{
+"s": 546.52,
+"e": 549.06,
+"t": "lebih mudah mendapatkan hasil yang diinginkan."
+},
+{
+"s": 549.08,
+"e": 552.32,
+"t": "Pahami terlebih dahulu tujuan penelitianmu."
+},
+{
+"s": 552.34,
+"e": 554.86,
+"t": "Bagaimana konstruk diukur, seperti"
+},
+{
+"s": 554.88,
+"e": 556.98,
+"t": "apa model yang dibangun, dan bagaimana"
+},
+{
+"s": 557.0,
+"e": 558.9,
+"t": "karakteristik data yang dimiliki."
+},
+{
+"s": 559.24,
+"e": 560.88,
+"t": "Karena dalam penelitian,"
+},
+{
+"s": 561.18,
+"e": 562.64,
+"t": "metode analisis bukan sekadar"
+},
+{
+"s": 562.66,
+"e": 564.66,
+"t": "alat untuk menghasilkan angka."
+},
+{
+"s": 564.88,
+"e": 566.94,
+"t": "Metode analisis merupakan bagian dari"
+},
+{
+"s": 566.96,
+"e": 569.28,
+"t": "keputusan ilmiah yang menentukan bagaimana"
+},
+{
+"s": 569.3,
+"e": 571.28,
+"t": "pertanyaan penelitian dijawab."
+},
+{
+"s": 571.56,
+"e": 573.56,
+"t": "Think before choosing your method."
+}
+]
