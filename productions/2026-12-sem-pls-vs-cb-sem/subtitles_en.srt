@@ -1,0 +1,936 @@
+1
+00:00:00,080 --> 00:00:00,960
+Ever been there?
+
+2
+00:00:00,980 --> 00:00:02,873
+You start planning your research,
+
+3
+00:00:02,893 --> 00:00:04,207
+and you're unsure which
+
+4
+00:00:04,227 --> 00:00:05,760
+analysis method to use.
+
+5
+00:00:07,090 --> 00:00:08,820
+Some suggest SmartPLS,
+
+6
+00:00:08,840 --> 00:00:10,630
+others suggest AMOS.
+
+7
+00:00:12,390 --> 00:00:14,456
+You may have even heard: if your
+
+8
+00:00:14,476 --> 00:00:16,347
+sample is small, use PLS-SEM;
+
+9
+00:00:16,367 --> 00:00:19,110
+if you want to test theory, use CB-SEM.
+
+10
+00:00:21,790 --> 00:00:23,258
+But is choosing an analysis
+
+11
+00:00:23,278 --> 00:00:24,910
+method really that simple?
+
+12
+00:00:27,430 --> 00:00:29,741
+There's something far more fundamental
+
+13
+00:00:29,761 --> 00:00:31,765
+than choosing software or copying
+
+14
+00:00:31,785 --> 00:00:34,070
+the method other researchers used.
+
+15
+00:00:35,850 --> 00:00:38,168
+Understanding your research objective,
+
+16
+00:00:38,188 --> 00:00:40,480
+and how the analysis method works.
+
+17
+00:00:41,970 --> 00:00:43,994
+Before we begin, everything in
+
+18
+00:00:44,014 --> 00:00:46,311
+this video is based on A Primer on
+
+19
+00:00:46,331 --> 00:00:48,492
+Partial Least Squares Structural
+
+20
+00:00:48,512 --> 00:00:50,741
+Equation Modeling, third edition,
+
+21
+00:00:50,761 --> 00:00:53,210
+by Joseph F. Hair and colleagues,
+
+22
+00:00:54,590 --> 00:00:56,640
+published in 2022.
+
+23
+00:00:57,290 --> 00:01:00,197
+It's our main reference for the concepts,
+
+24
+00:01:00,217 --> 00:01:02,910
+characteristics, and considerations in
+
+25
+00:01:02,930 --> 00:01:05,570
+choosing between PLS-SEM and CB-SEM.
+
+26
+00:01:05,590 --> 00:01:07,276
+To understand the difference,
+
+27
+00:01:07,296 --> 00:01:08,747
+we first need to see what
+
+28
+00:01:08,767 --> 00:01:10,850
+Structural Equation Modeling is.
+
+29
+00:01:12,010 --> 00:01:14,360
+In social research, we often deal with
+
+30
+00:01:14,380 --> 00:01:17,200
+concepts that cannot be observed directly.
+
+31
+00:01:17,970 --> 00:01:20,250
+For example, customer satisfaction,
+
+32
+00:01:20,270 --> 00:01:22,023
+trust, motivation, loyalty,
+
+33
+00:01:22,043 --> 00:01:24,740
+or a person's perception of a product.
+
+34
+00:01:26,470 --> 00:01:27,792
+We can't measure someone's
+
+35
+00:01:27,812 --> 00:01:29,250
+level of trust directly.
+
+36
+00:01:30,210 --> 00:01:32,700
+So researchers use a set of indicators
+
+37
+00:01:32,720 --> 00:01:34,770
+to represent that construct.
+
+38
+00:01:35,950 --> 00:01:37,999
+For example, customer trust can be
+
+39
+00:01:38,019 --> 00:01:40,311
+measured through several questionnaire
+
+40
+00:01:40,331 --> 00:01:42,319
+statements describing a company's
+
+41
+00:01:42,339 --> 00:01:44,790
+credibility, honesty, and competence.
+
+42
+00:01:45,490 --> 00:01:47,813
+This is where Structural Equation
+
+43
+00:01:47,833 --> 00:01:49,810
+Modeling, or SEM, comes in.
+
+44
+00:01:49,830 --> 00:01:52,010
+SEM lets researchers analyze the
+
+45
+00:01:52,030 --> 00:01:54,348
+relationships between unobservable
+
+46
+00:01:54,368 --> 00:01:56,549
+constructs and their indicators,
+
+47
+00:01:56,569 --> 00:01:59,231
+while also evaluating the relationships
+
+48
+00:01:59,251 --> 00:02:02,130
+between constructs in one research model.
+
+49
+00:02:02,150 --> 00:02:03,519
+In general, an SEM
+
+50
+00:02:03,539 --> 00:02:05,590
+model has two key parts.
+
+51
+00:02:06,030 --> 00:02:07,694
+First, the measurement model,
+
+52
+00:02:07,714 --> 00:02:09,611
+which explains how a construct is
+
+53
+00:02:09,631 --> 00:02:11,690
+measured through its indicators.
+
+54
+00:02:12,610 --> 00:02:14,444
+Second, the structural model,
+
+55
+00:02:14,464 --> 00:02:16,489
+which explains the relationships
+
+56
+00:02:16,509 --> 00:02:18,279
+between constructs, based on
+
+57
+00:02:18,299 --> 00:02:20,340
+theory and research hypotheses.
+
+58
+00:02:20,360 --> 00:02:23,472
+SEM has two approaches: covariance-based
+
+59
+00:02:23,492 --> 00:02:26,603
+structural equation modeling, or CB-SEM,
+
+60
+00:02:26,623 --> 00:02:29,421
+and partial least squares structural
+
+61
+00:02:29,441 --> 00:02:31,990
+equation modeling, or PLS-SEM.
+
+62
+00:02:32,530 --> 00:02:34,562
+Both are used to analyze models of
+
+63
+00:02:34,582 --> 00:02:36,554
+relationships between constructs,
+
+64
+00:02:36,574 --> 00:02:38,728
+but they differ in their measurement
+
+65
+00:02:38,748 --> 00:02:41,000
+approach and estimation objective.
+
+66
+00:02:41,030 --> 00:02:43,250
+Let's look at the fundamental difference.
+
+67
+00:02:44,770 --> 00:02:47,060
+CB-SEM is a covariance-based
+
+68
+00:02:47,080 --> 00:02:48,600
+approach to SEM.
+
+69
+00:02:48,830 --> 00:02:50,771
+Here, the model is estimated to
+
+70
+00:02:50,791 --> 00:02:52,986
+minimize the difference between the
+
+71
+00:02:53,006 --> 00:02:55,011
+covariance matrix implied by the
+
+72
+00:02:55,031 --> 00:02:57,289
+theoretical model and the covariance
+
+73
+00:02:57,309 --> 00:02:59,660
+matrix found in the research data.
+
+74
+00:03:01,670 --> 00:03:03,740
+In other words, CB-SEM focuses
+
+75
+00:03:03,760 --> 00:03:05,622
+on how well the theoretical
+
+76
+00:03:05,642 --> 00:03:07,782
+model represents the pattern of
+
+77
+00:03:07,802 --> 00:03:10,510
+relationships in the empirical data.
+
+78
+00:03:11,110 --> 00:03:12,733
+That's why this approach is
+
+79
+00:03:12,753 --> 00:03:14,681
+highly relevant when researchers
+
+80
+00:03:14,701 --> 00:03:16,628
+want to test and confirm theory,
+
+81
+00:03:16,648 --> 00:03:19,100
+and evaluate the model's overall fit.
+
+82
+00:03:21,650 --> 00:03:24,144
+A key characteristic of CB-SEM is
+
+83
+00:03:24,164 --> 00:03:26,658
+its use of global goodness-of-fit
+
+84
+00:03:26,678 --> 00:03:29,170
+measures to evaluate model fit.
+
+85
+00:03:29,190 --> 00:03:31,170
+Now, what about PLS-SEM?
+
+86
+00:03:32,890 --> 00:03:36,580
+PLS-SEM uses a composite-based approach.
+
+87
+00:03:36,810 --> 00:03:39,852
+Unlike CB-SEM, which follows common factor
+
+88
+00:03:39,872 --> 00:03:42,549
+model logic, PLS-SEM forms composites
+
+89
+00:03:42,569 --> 00:03:45,392
+from the indicators, as representations
+
+90
+00:03:45,412 --> 00:03:47,440
+of the research constructs.
+
+91
+00:03:47,460 --> 00:03:49,998
+Estimation is iterative, using a series
+
+92
+00:03:50,018 --> 00:03:52,710
+of ordinary least squares regressions.
+
+93
+00:03:53,570 --> 00:03:55,370
+Its main goal is to maximize
+
+94
+00:03:55,390 --> 00:03:57,255
+the explained variance of the
+
+95
+00:03:57,275 --> 00:03:59,610
+endogenous constructs in the model.
+
+96
+00:03:59,630 --> 00:04:01,751
+In other words, PLS-SEM focuses
+
+97
+00:04:01,771 --> 00:04:03,824
+on how well the model explains
+
+98
+00:04:03,844 --> 00:04:06,172
+the variance of target constructs,
+
+99
+00:04:06,192 --> 00:04:08,050
+and supports prediction.
+
+100
+00:04:08,550 --> 00:04:11,010
+Because of this, PLS-SEM is often
+
+101
+00:04:11,030 --> 00:04:13,865
+called variance-based SEM, an approach
+
+102
+00:04:13,885 --> 00:04:16,790
+oriented toward explaining variance.
+
+103
+00:04:17,670 --> 00:04:18,838
+So the difference isn't
+
+104
+00:04:18,858 --> 00:04:20,400
+just the software you use.
+
+105
+00:04:21,510 --> 00:04:23,777
+It lies in the measurement philosophy
+
+106
+00:04:23,797 --> 00:04:25,650
+and the estimation objective.
+
+107
+00:04:25,670 --> 00:04:28,110
+CB-SEM focuses on minimizing the
+
+108
+00:04:28,130 --> 00:04:30,339
+covariance matrix difference;
+
+109
+00:04:30,359 --> 00:04:33,106
+PLS-SEM, on maximizing the explained
+
+110
+00:04:33,126 --> 00:04:35,930
+variance of endogenous constructs.
+
+111
+00:04:35,950 --> 00:04:38,585
+So the question is: when should we use
+
+112
+00:04:38,605 --> 00:04:41,530
+PLS-SEM, and when should we use CB-SEM?
+
+113
+00:04:43,150 --> 00:04:45,125
+According to Hair and colleagues,
+
+114
+00:04:45,145 --> 00:04:47,060
+the choice should consider three
+
+115
+00:04:47,080 --> 00:04:48,692
+things: research objective,
+
+116
+00:04:48,712 --> 00:04:51,210
+data characteristics, and model setup.
+
+117
+00:04:52,590 --> 00:04:54,070
+Let's go one by one.
+
+118
+00:04:54,310 --> 00:04:56,210
+First, the research objective.
+
+119
+00:04:58,290 --> 00:05:00,735
+Imagine a researcher who wants to test
+
+120
+00:05:00,755 --> 00:05:03,005
+and confirm a theoretical framework
+
+121
+00:05:03,025 --> 00:05:05,420
+with a strong conceptual foundation.
+
+122
+00:05:05,440 --> 00:05:07,128
+They want to know how well the
+
+123
+00:05:07,148 --> 00:05:09,740
+theoretical model fits the empirical data.
+
+124
+00:05:11,190 --> 00:05:12,549
+In this situation,
+
+125
+00:05:12,569 --> 00:05:14,760
+CB-SEM is highly relevant.
+
+126
+00:05:16,250 --> 00:05:18,348
+Now imagine another researcher who
+
+127
+00:05:18,368 --> 00:05:20,592
+wants to understand the factors that
+
+128
+00:05:20,612 --> 00:05:22,897
+affect customer satisfaction, explain
+
+129
+00:05:22,917 --> 00:05:25,140
+the target construct's variance, and
+
+130
+00:05:25,160 --> 00:05:27,790
+develop the model's predictive ability.
+
+131
+00:05:27,850 --> 00:05:29,655
+In this situation, PLS-SEM
+
+132
+00:05:29,675 --> 00:05:31,420
+may be the better fit.
+
+133
+00:05:32,390 --> 00:05:34,380
+PLS-SEM can also be used to
+
+134
+00:05:34,400 --> 00:05:36,389
+explore theory development,
+
+135
+00:05:36,409 --> 00:05:39,090
+by extending established theories.
+
+136
+00:05:39,110 --> 00:05:41,590
+So differences in research objectives
+
+137
+00:05:41,610 --> 00:05:43,888
+are one of the main considerations
+
+138
+00:05:43,908 --> 00:05:45,860
+in choosing an SEM approach.
+
+139
+00:05:45,880 --> 00:05:47,276
+Second, the characteristics
+
+140
+00:05:47,296 --> 00:05:48,650
+of the research model.
+
+141
+00:05:50,630 --> 00:05:52,070
+Not every research model
+
+142
+00:05:52,090 --> 00:05:53,690
+has the same structure.
+
+143
+00:05:53,810 --> 00:05:55,928
+Some involve only a few constructs
+
+144
+00:05:55,948 --> 00:05:58,160
+and fairly simple relationships.
+
+145
+00:05:58,650 --> 00:06:00,795
+Others involve many constructs,
+
+146
+00:06:00,815 --> 00:06:03,099
+indicators, direct relationships,
+
+147
+00:06:03,119 --> 00:06:04,636
+mediation, moderation,
+
+148
+00:06:04,656 --> 00:06:07,160
+and even higher-order constructs.
+
+149
+00:06:08,530 --> 00:06:10,865
+PLS-SEM flexibly handles different
+
+150
+00:06:10,885 --> 00:06:13,150
+measurement model configurations,
+
+151
+00:06:13,170 --> 00:06:16,140
+including reflective and formative ones.
+
+152
+00:06:16,370 --> 00:06:18,709
+It also lets researchers build more
+
+153
+00:06:18,729 --> 00:06:20,798
+complex model elements, such as
+
+154
+00:06:20,818 --> 00:06:23,493
+interaction terms to analyze moderation,
+
+155
+00:06:23,513 --> 00:06:25,600
+and higher-order constructs.
+
+156
+00:06:25,750 --> 00:06:27,932
+So PLS-SEM is relevant when the
+
+157
+00:06:27,952 --> 00:06:30,276
+research involves a complex model
+
+158
+00:06:30,296 --> 00:06:32,692
+structure, as long as the analysis
+
+159
+00:06:32,712 --> 00:06:35,540
+requirements and sample size are met.
+
+160
+00:06:35,830 --> 00:06:37,939
+PLS-SEM can also be used when
+
+161
+00:06:37,959 --> 00:06:39,921
+the research model includes
+
+162
+00:06:39,941 --> 00:06:42,490
+formatively measured constructs.
+
+163
+00:06:42,810 --> 00:06:45,723
+CB-SEM, meanwhile, may suit models that
+
+164
+00:06:45,743 --> 00:06:48,506
+need extra error-term specifications,
+
+165
+00:06:48,526 --> 00:06:50,838
+such as error covariances, or a
+
+166
+00:06:50,858 --> 00:06:53,540
+global goodness-of-fit criterion.
+
+167
+00:06:54,070 --> 00:06:55,980
+So the characteristics of your model
+
+168
+00:06:56,000 --> 00:06:58,130
+should also be part of the decision.
+
+169
+00:06:58,970 --> 00:07:00,388
+Third, the characteristics
+
+170
+00:07:00,408 --> 00:07:01,770
+of the research data.
+
+171
+00:07:03,310 --> 00:07:04,675
+This is a part students
+
+172
+00:07:04,695 --> 00:07:06,100
+often misunderstand.
+
+173
+00:07:07,250 --> 00:07:09,533
+Many assume PLS-SEM is only for
+
+174
+00:07:09,553 --> 00:07:11,836
+small samples, or for data that
+
+175
+00:07:11,856 --> 00:07:14,210
+are not normally distributed.
+
+176
+00:07:14,830 --> 00:07:17,200
+True, PLS-SEM handles non-normal
+
+177
+00:07:17,220 --> 00:07:19,514
+data well, and can be used when
+
+178
+00:07:19,534 --> 00:07:21,755
+a limited population makes the
+
+179
+00:07:21,775 --> 00:07:24,140
+sample size relatively small.
+
+180
+00:07:25,250 --> 00:07:27,029
+But that doesn't mean every
+
+181
+00:07:27,049 --> 00:07:29,028
+study with a small sample must
+
+182
+00:07:29,048 --> 00:07:30,980
+automatically use PLS-SEM.
+
+183
+00:07:31,030 --> 00:07:33,208
+Hair also explains that PLS-SEM
+
+184
+00:07:33,228 --> 00:07:35,910
+works well with large sample sizes.
+
+185
+00:07:35,970 --> 00:07:37,993
+So determining the minimum sample
+
+186
+00:07:38,013 --> 00:07:40,283
+size must still consider the analysis
+
+187
+00:07:40,303 --> 00:07:42,530
+requirements and statistical power.
+
+188
+00:07:42,550 --> 00:07:44,700
+Beyond distribution and sample size,
+
+189
+00:07:44,720 --> 00:07:47,060
+other data characteristics matter too.
+
+190
+00:07:47,080 --> 00:07:49,413
+For example, secondary data that may
+
+191
+00:07:49,433 --> 00:07:51,963
+lack a comprehensive measurement theory
+
+192
+00:07:51,983 --> 00:07:54,186
+foundation, or the need for latent
+
+193
+00:07:54,206 --> 00:07:56,890
+variable scores in follow-up analyses.
+
+194
+00:07:57,490 --> 00:07:58,986
+These can be additional
+
+195
+00:07:59,006 --> 00:08:00,920
+reasons to choose PLS-SEM.
+
+196
+00:08:01,670 --> 00:08:03,010
+Now, let's summarize.
+
+197
+00:08:03,730 --> 00:08:06,163
+If your research emphasizes theory
+
+198
+00:08:06,183 --> 00:08:08,545
+testing and confirmation, needs a
+
+199
+00:08:08,565 --> 00:08:10,998
+global goodness-of-fit evaluation,
+
+200
+00:08:11,018 --> 00:08:13,307
+or has specifications like error
+
+201
+00:08:13,327 --> 00:08:15,480
+covariances, consider CB-SEM.
+
+202
+00:08:15,500 --> 00:08:17,874
+On the other hand, if your research
+
+203
+00:08:17,894 --> 00:08:20,131
+is oriented toward prediction and
+
+204
+00:08:20,151 --> 00:08:22,389
+explanation of target constructs,
+
+205
+00:08:22,409 --> 00:08:24,441
+involves a complex model, uses
+
+206
+00:08:24,461 --> 00:08:26,766
+formative measurement, or has data
+
+207
+00:08:26,786 --> 00:08:29,571
+characteristics better suited to PLS-SEM,
+
+208
+00:08:29,591 --> 00:08:32,390
+then PLS-SEM can be a relevant choice.
+
+209
+00:08:32,530 --> 00:08:34,240
+But there's one thing to remember.
+
+210
+00:08:35,250 --> 00:08:37,418
+PLS-SEM is not a universal
+
+211
+00:08:37,438 --> 00:08:39,350
+substitute for CB-SEM.
+
+212
+00:08:39,370 --> 00:08:40,610
+And vice versa.
+
+213
+00:08:40,650 --> 00:08:42,595
+Each was developed with different
+
+214
+00:08:42,615 --> 00:08:44,263
+characteristics, objectives,
+
+215
+00:08:44,283 --> 00:08:46,210
+and measurement philosophies.
+
+216
+00:08:46,710 --> 00:08:48,679
+Hair and colleagues even stress
+
+217
+00:08:48,699 --> 00:08:50,861
+that neither approach is generally
+
+218
+00:08:50,881 --> 00:08:53,520
+superior for every research situation.
+
+219
+00:08:54,770 --> 00:08:56,495
+So don't choose SmartPLS just
+
+220
+00:08:56,515 --> 00:08:58,400
+because your friend uses it.
+
+221
+00:08:59,830 --> 00:09:01,576
+Don't choose AMOS just because
+
+222
+00:09:01,596 --> 00:09:03,150
+it seems more academic.
+
+223
+00:09:03,630 --> 00:09:05,825
+And don't choose a method just because it
+
+224
+00:09:05,845 --> 00:09:08,260
+feels easier to get the results you want.
+
+225
+00:09:08,830 --> 00:09:11,340
+First, understand your research objective.
+
+226
+00:09:12,090 --> 00:09:13,900
+How your constructs are measured,
+
+227
+00:09:13,920 --> 00:09:15,397
+what your model looks like,
+
+228
+00:09:15,417 --> 00:09:17,170
+and what your data are like.
+
+229
+00:09:18,990 --> 00:09:21,315
+Because in research, an analysis method
+
+230
+00:09:21,335 --> 00:09:23,940
+isn't just a tool for producing numbers.
+
+231
+00:09:24,630 --> 00:09:26,547
+An analysis method is part of a
+
+232
+00:09:26,567 --> 00:09:28,733
+scientific decision that shapes how
+
+233
+00:09:28,753 --> 00:09:31,140
+your research question is answered.
+
+234
+00:09:31,310 --> 00:09:33,140
+Think before choosing your method.
+
