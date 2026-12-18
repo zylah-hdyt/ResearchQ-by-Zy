@@ -14,18 +14,16 @@ window.SPEC = {
       text: "Isinya *lima skill:* Deep Research, Academic Paper, Reviewer, Pipeline, dan SR-Screener." },
     { id: 4, start: 15.5, end: 21.0, type: "card", asset: "assets/cap07_copilot_quote.png", mascot: "n_idea",
       text: "Bukan *autopilot.* AI-nya *copilot,* tiap tahap minta *konfirmasi* kamu. Ada pengecekan referensi juga." },
-    { id: 5, start: 21.0, end: 26.5, type: "search",
-      text: "Cara dapetinnya gampang. Buka *Google,* lalu ketik *Academic Research Skills.* Bisa dari *HP* juga.", query: "Academic Research Skills" },
-    { id: 6, start: 26.5, end: 33.0, type: "phone", clips: [["assets/rec/rec2.mp4", 1.2, 3.4], ["assets/rec/rec2.mp4", 9.0, 13.5]],
+    { id: 5, start: 21.0, end: 27.5, type: "search",
+      text: "Cara dapetinnya gampang. *Open Google:* Cukup Ketik *Academic Research Skills GitHub.* Bisa dari *HP* or *Laptop* kamu!", query: "Academic Research Skills GitHub" },
+    { id: 6, start: 27.5, end: 34.0, type: "phone", clips: [["assets/rec/rec2.mp4", 1.2, 3.4], ["assets/rec/rec2.mp4", 9.0, 13.5]],
       text: "*Salin* link repo-nya, *tempel* ke Claude Code atau Claude chat kamu, terus minta Claude *pasang* skill-nya." },
-    { id: 7, start: 33.0, end: 35.5, type: "phone", clips: [["assets/rec/rec3.mp4", 0.3, 1.5], ["assets/rec/rec3.mp4", 10.0, 11.3]],
-      text: "Tinggal pencet *Save skill.*" },
-    { id: 8, start: 35.5, end: 39.0, type: "card", asset: "assets/cap02_install30.png",
-      text: "Mau *manual?* *Dua baris* perintah ada di README." },
-    { id: 9, start: 39.0, end: 48.5, type: "card", asset: "assets/cap08_setup_free_skills.png",
-      text: "Dan nggak harus Claude *berbayar.* *Akun gratis* juga bisa lewat upload skill di Claude chat, cuma fiturnya lebih ringan. Paling lengkap tetap di Claude Code." },
-    { id: 10, start: 48.5, end: 56.5, type: "cta", mascot: "n_wink",
+    { id: 7, start: 34.0, end: 41.0, type: "phone", clips: [["assets/rec/rec3.mp4", 0.3, 4.0], ["assets/rec/rec3.mp4", 10.0, 13.0]],
+      text: "Setelah terinstall kamu Tinggal pencet *Save skill* dan skill akan *tersimpan langsung* di Claude kamu." },
+    { id: 8, start: 41.0, end: 47.0, type: "card", asset: "assets/cap08_setup_free_skills.png",
+      text: "Faktanya ini nggak harus Claude *berbayar.* *Akun gratis* juga bisa!" },
+    { id: 9, start: 47.0, end: 56.5, type: "cta", mascot: "n_wink",
       text: "*Save* video ini dan *follow* akun ini biar kamu dapat update menarik soal *AI research* lainnya." },
-    { id: 11, start: 56.5, end: 60.0, type: "follow" }
+    { id: 10, start: 56.5, end: 60.0, type: "follow" }
   ]
 };
