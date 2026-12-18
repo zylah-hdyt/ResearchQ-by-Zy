@@ -16,13 +16,6 @@ animation-skills/skills/stick-figure | stick-figure | Makes a code-animated stic
 animation-skills/skills/vox | vox | Makes a Vox style paper-collage explainer shot for a reel. A real desk with a folded paper map, halftone black
 animation-skills/skills/zach-3d-films | zach-3d-films | Makes a 3D cartoon "what if" explainer short (9:16) entirely in code with three.js, in the style of Zack D. Fi
 animation-skills/skills/zach-d-films | zach-d-films | Makes a 3D cartoon "what if" explainer short (9:16) in the style of Zack D. Films-type videos, entirely in cod
-antislop/skills/antislop | antislop | Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing
-antislop/skills/antislop-code | antislop-code | Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touc
-antislop/skills/antislop-copywriting | antislop-copywriting | Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writin
-antislop/skills/antislop-human | antislop-human | Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for
-antislop/skills/antislop-layoutmobile | antislop-layoutmobile | Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, ov
-antislop/skills/antislop-pixel | antislop-pixel | Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screensho
-antislop/skills/antislop-ui | antislop-ui | UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motio
 hyperframes/extras/captions-overlay | captions-overlay | Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule tha
 hyperframes/extras/changelog-video | changelog-video | Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated 
 hyperframes/extras/cut-the-curve | cut-the-curve | The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfa

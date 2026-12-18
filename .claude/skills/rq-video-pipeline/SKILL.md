@@ -15,7 +15,7 @@ that departs from the user's request or sends data out.
    `motion-graphics/skills/brand-intake`. User's own account skills first for ResearchQ voice:
    `researchq-content-strategist`, `rq-script-konten`, `hook-viral-researchq`.
 2. **Script + packaging** (`youtube-agent/skills/`): `yt-script` (hook scored), `yt-package` (title+thumbnail pair),
-   `yt-seo`; Shorts/TikTok: `yt-shorts`, `yt-viral`. Copy quality: `antislop/skills/antislop-copywriting`.
+   `yt-seo`; Shorts/TikTok: `yt-shorts`, `yt-viral`.
 3. **Pick engine, first match wins:**
    a. A ready style fits (explainer, chart, stick-figure, map, breakdown, minimal, low-poly, 3D what-if) ->
       `animation-skills/skills/<style>`. Write a small `spec.json`, run its `build.py`. Do NOT write animation code.
