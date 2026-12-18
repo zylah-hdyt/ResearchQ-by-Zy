@@ -1,13 +1,205 @@
 [
- {"name":"cars","pexels":1192118,"start":2,"dur":10,"why":"Toyota/Avanza analogy: product on the road"},
- {"name":"factory","pexels":6450803,"start":0,"dur":8,"why":"Toyota = the company that builds"},
- {"name":"library","pexels":6281210,"start":1,"dur":12,"why":"trained on huge amounts of text"},
- {"name":"laptopnotes","pexels":3255268,"start":1,"dur":11,"why":"work continues across devices"},
- {"name":"paperwork","pexels":5717000,"start":1,"dur":12,"why":"long research report"},
- {"name":"bookshelf","pexels":6550147,"start":0,"dur":11,"why":"comparing research theories"},
- {"name":"phone","pexels":7986744,"start":0,"dur":11,"why":"internet quota on the phone"},
- {"name":"team","pexels":4630106,"start":2,"dur":12,"why":"Claude as a work partner"},
- {"name":"typing","pexels":854182,"start":1,"dur":12,"why":"hook: work that took hours"},
- {"name":"code","pexels":2278095,"start":4,"dur":10,"why":"Claude Code: programming"},
- {"name":"planning","pexels":3196061,"start":0,"dur":10,"why":"tips: one clear structured instruction"}
+ {
+  "name": "cars",
+  "pexels": 1192118,
+  "start": 2,
+  "dur": 10,
+  "why": "Toyota/Avanza analogy: product on the road"
+ },
+ {
+  "name": "factory",
+  "pexels": 6450803,
+  "start": 0,
+  "dur": 8,
+  "why": "Toyota = the company that builds"
+ },
+ {
+  "name": "library",
+  "pexels": 6281210,
+  "start": 1,
+  "dur": 12,
+  "why": "trained on huge amounts of text"
+ },
+ {
+  "name": "laptopnotes",
+  "pexels": 3255268,
+  "start": 1,
+  "dur": 11,
+  "why": "work continues across devices"
+ },
+ {
+  "name": "paperwork",
+  "pexels": 5717000,
+  "start": 1,
+  "dur": 12,
+  "why": "long research report"
+ },
+ {
+  "name": "bookshelf",
+  "pexels": 6550147,
+  "start": 0,
+  "dur": 11,
+  "why": "comparing research theories"
+ },
+ {
+  "name": "phone",
+  "pexels": 7986744,
+  "start": 0,
+  "dur": 11,
+  "why": "internet quota on the phone"
+ },
+ {
+  "name": "team",
+  "pexels": 4630106,
+  "start": 2,
+  "dur": 12,
+  "why": "Claude as a work partner"
+ },
+ {
+  "name": "typing",
+  "pexels": 854182,
+  "start": 1,
+  "dur": 12,
+  "why": "hook: work that took hours"
+ },
+ {
+  "name": "code",
+  "pexels": 2278095,
+  "start": 4,
+  "dur": 10,
+  "why": "Claude Code: programming"
+ },
+ {
+  "name": "planning",
+  "pexels": 3196061,
+  "start": 0,
+  "dur": 10,
+  "why": "tips: one clear structured instruction"
+ },
+ {
+  "name": "ui_home",
+  "url": "https://assets.claude.com/032a2abc20d7be25555ccbfbdf0a6a98082156ad.webm",
+  "start": 0,
+  "dur": 17,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude web app home (browser access)"
+ },
+ {
+  "name": "ui_mobile",
+  "url": "https://assets.claude.com/f1487581532ea674858592bedfad0fc1ab66743f.webm",
+  "start": 2,
+  "dur": 6.7,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude mobile app"
+ },
+ {
+  "name": "ui_dispatch",
+  "url": "https://assets.claude.com/674d4b7d272e8dfd054d581e2d0ed6be255d6ca4.webm",
+  "start": 0,
+  "dur": 10,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "phone + desktop, same account"
+ },
+ {
+  "name": "ui_desktop",
+  "url": "https://assets.claude.com/1c8ce4a23f431fc959e8b0a8d6b8d1ddcb7dfb33.mp4",
+  "start": 8.2,
+  "dur": 5.5,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "desktop app on a laptop"
+ },
+ {
+  "name": "ui_effort",
+  "url": "https://assets.claude.com/2606848edc7f8eace605045078ae377054a33e5d.webm",
+  "start": 0,
+  "dur": 10,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "prompt box with model + Effort picker"
+ },
+ {
+  "name": "ui_skills",
+  "url": "https://assets.claude.com/b1127cc10119805051daadda29d7ff4c3eaeb3e6.webm",
+  "start": 0,
+  "dur": 12,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Skills: create/manage skills, consistent output"
+ },
+ {
+  "name": "ui_artifact",
+  "url": "https://assets.claude.com/f0dd16266306d6e9526aebb58f38a4f46f2c4942.webm",
+  "start": 0,
+  "dur": 6.7,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Artifact shown beside the chat"
+ },
+ {
+  "name": "ui_connect",
+  "url": "https://assets.claude.com/0d948b3a3dbf8e9669c90f8a669af1be99dd2fa0.webm",
+  "start": 0,
+  "dur": 10,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Connectors: finding tools, searching files"
+ },
+ {
+  "name": "ui_slack",
+  "url": "https://assets.claude.com/ecd1f28c9cda3b9761f9aef5cc1a34907a00f692.webm",
+  "start": 3,
+  "dur": 4.2,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude in Slack"
+ },
+ {
+  "name": "ui_sheets",
+  "url": "https://assets.claude.com/36cbf7ed8431034d95a61bc6757fa975b26f0daf.webm",
+  "start": 0,
+  "dur": 7.8,
+  "page": "https://anthropic.com/news/claude-fable-and-mythos-5-2",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude working with a spreadsheet"
+ },
+ {
+  "name": "ui_chrome",
+  "url": "https://assets.claude.com/6387e8689eb97b78cb80bb040fbb0934429eb672.webm",
+  "start": 0,
+  "dur": 12,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude in Chrome acting on web pages"
+ },
+ {
+  "name": "ui_deck",
+  "url": "https://assets.claude.com/1086d0b0767d73a22df4dddeac283922ec307906.mp4",
+  "start": 0,
+  "dur": 12.5,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude building a presentation"
+ },
+ {
+  "name": "ui_code",
+  "url": "https://assets.claude.com/b60bc3609d64b8cd55bf266be79273d8c318735e.mp4",
+  "start": 0,
+  "dur": 15,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude Code in a terminal"
+ },
+ {
+  "name": "brand_typing",
+  "url": "https://assets.claude.com/7cfa20402580fe66917b2bc187fac70e25a92cd6.mp4",
+  "start": 0,
+  "dur": 13.8,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "people at work with Claude"
+ }
 ]

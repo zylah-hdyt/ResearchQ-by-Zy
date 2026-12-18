@@ -6,20 +6,21 @@ const w=(word,i)=>W(word,typeof i==='number'&&i<200?S0(i):i);      // word in se
 const C={ink:'#1C1C1E',indigo:'#5D5BE4',claude:'#D97757',blue:'#2F80FF',green:'#22C55E',amber:'#F08A3C',red:'#E5484D',grey:'#8E8E93'};
 const LX=470,RX=1330,CY=430;                                          // left hero column / right content column
 // ---- element helpers ----
-const card=(x,y,icon,ic,title,sub,at,o={})=>({type:'card',x,y,w:o.w||440,icon,ic,title,sub,at,enter:o.enter||'fly',fs:o.fs,out:o.out,exit:o.exit,k:o.k,sq:o.sq});
+const card=(x,y,icon,ic,title,sub,at,o={})=>({type:'card',x,y,w:o.w||440,icon,ic,title,sub,at,enter:o.enter||'fly',fs:o.fs||30,out:o.out,exit:o.exit,k:o.k,sq:o.sq});
 const pill=(x,y,text,color,at,o={})=>({type:'pill',x,y,text,color,at,icon:o.icon,fs:o.fs||28,enter:o.enter||'pop',out:o.out,exit:o.exit,k:o.k,z:o.z});
 const logo=(x,y,glyph,gc,label,at,o={})=>({type:'logo',x,y,glyph,gc,label,at,size:o.size||120,enter:o.enter||'pop',out:o.out,ls:o.ls});
 const wordLogo=(x,y,text,color,label,at,o={})=>({type:'html',x,y,at,enter:o.enter||'pop',html:`<div class="card" style="width:${o.size||120}px;height:${o.size||120}px;border-radius:${(o.size||120)*.24}px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${o.fs||22}px;color:${color};letter-spacing:-.01em">${text}</div>${label?`<div style="position:absolute;left:50%;top:${(o.size||120)+22}px;transform:translateX(-50%);font-size:18px;color:#8E8E93;font-weight:600;white-space:nowrap">${label}</div>`:''}`});
+const clogo=(x,y,icon,label,at,o={})=>({type:'logo',x,y,glyph:'color/'+icon,label,at,size:o.size||130,enter:o.enter||'pop',ls:o.ls,out:o.out});
 const app=(x,y,glyph,mat,label,sub,at,o={})=>({type:'app',x,y,size:o.size||170,mat,glyph,gs:o.gs||0.52,label,sub,at,enter:o.enter||'pop',iso:o.iso,k:o.k,out:o.out,ls:o.ls});
 const tile=(x,y,glyph,mat,at,o={})=>({type:'tile',x,y,size:o.size||230,mat,glyph,gs:o.gs||0.5,gc:o.gc,at,enter:o.enter||'drop',upright:true,glow:o.glow,k:o.k,depth:o.depth});
 const text=(x,y,t,at,o={})=>({type:'text',x,y,text:t,at,fs:o.fs||48,wt:o.wt||800,color:o.color,enter:o.enter||'rise',out:o.out});
 const line=(x,y,dx,dy,at,o={})=>({type:'line',x,y,dx,dy,at,bend:o.bend||0,dash:o.dash,color:o.color,sw:o.sw,dot:o.dot,dur:o.dur,enter:'fade',ed:0.01,z:0});
-const NF={cars:300,factory:240,library:360,laptopnotes:330,paperwork:360,bookshelf:329,phone:317,team:360,typing:360,code:300,planning:300};
+const NF=window.NF||{};
 // real B-roll (Pexels, see footage.json / footage/sources.json)
-const foot=(x,y,src,at,o={})=>({type:'footage',x,y,src,at,n:NF[src],w:o.w||900,h:o.h||Math.round((o.w||900)*9/16),label:o.label,start:o.start,enter:o.enter||'rise',ed:o.ed||0.45,out:o.out,exit:o.exit,k:o.k,r:o.r,z:o.z});
+const foot=(x,y,src,at,o={})=>({type:'footage',x,y,src,at,n:NF[src],loop:o.loop,rate:o.rate,w:o.w||900,h:o.h||Math.round((o.w||900)*9/16),label:o.label,start:o.start,enter:o.enter||'rise',ed:o.ed||0.45,out:o.out,exit:o.exit,k:o.k,r:o.r,z:o.z});
 const badge=(x,y,at,ok=true)=>({type:'badge',x,y,at,ok,size:50,enter:'pop',z:3});
 const header=(micro,title,at,o={})=>({type:'header',x:o.x||230,y:o.y||CY,micro,title,sub:o.sub,at,fs:o.fs||88,enter:'fade',ed:0.01});
-const chips=(x,y,items,o={})=>({type:'chips',x,y,w:o.w||560,just:o.just||'center',fs:o.fs||24,at:items[0].at,enter:'fade',ed:0.01,items});
+const chips=(x,y,items,o={})=>({type:'chips',x,y,w:(o.w||560)*1.12,just:o.just||'center',fs:Math.round((o.fs||24)*1.15),at:items[0].at,enter:'fade',ed:0.01,items});
 const chip=(text,at,o={})=>({text,at,...o});
 const browser=(x,y,at,o={})=>({type:'html',x,y,at,enter:o.enter||'rise',html:`<div class="card" style="width:${o.w||620}px;border-radius:20px;overflow:hidden">
   <div style="background:#F1F0F4;padding:14px 18px;display:flex;align-items:center;gap:14px"><span style="display:flex;gap:7px"><i style="width:12px;height:12px;border-radius:6px;background:#FF5F57"></i><i style="width:12px;height:12px;border-radius:6px;background:#FEBC2E"></i><i style="width:12px;height:12px;border-radius:6px;background:#28C840"></i></span>
@@ -27,7 +28,7 @@ const browser=(x,y,at,o={})=>({type:'html',x,y,at,enter:o.enter||'rise',html:`<d
   <div style="padding:30px 34px;display:flex;flex-direction:column;align-items:center;gap:16px">${o.body||''}</div></div>`});
 // feature scene: left iso tile + number + name (I1/I7 hero, T17 title)
 const feat=(n,name,glyph,mat,i0,extra=[],o={})=>sc(i0,[
-  tile(LX,CY-40,glyph,mat,S0(i0)-0.25,{size:220,glow:mat==='indigo'?'#7472F0':null}),
+  tile(LX,CY-40,glyph,mat,S0(i0)-0.25,{size:260,glow:mat==='indigo'?'#7472F0':null}),
   pill(LX,170,`0${n}`,'black',S0(i0)-0.1,{fs:22}),
   text(LX,640,name,w(name.split(' ')[0],i0),{fs:o.fs||50}),
   ...extra],{in:o.in||'whip'});
@@ -67,10 +68,10 @@ sc(11,[ // Claude <- Anthropic
   line(830,CY-30,250,0,w('dikembangkan',11),{dash:true}),
   logo(1240,CY-30,'brands/anthropic','#191919','Anthropic',w('Anthropic',11)-0.1,{size:150})]);
 sc(12,[ // I24 chat + capability chips
-  {type:'chat',x:960,y:300,w:640,q:'Tolong rangkum laporan ini',at:S0(12),enter:'pop'},
-  chips(960,560,[chip('Menjawab pertanyaan',w('menjawab',12)),chip('Menulis',w('menulis',12)),chip('Merangkum dokumen',w('merangkum',12)),chip('Menganalisis data',w('menganalisis',12)),chip('Membuat file',w('membuat',12))],{w:980,fs:26})]);
+  foot(960,300,'ui_home',S0(12),{w:720,start:5}),
+  chips(960,620,[chip('Menjawab pertanyaan',w('menjawab',12)),chip('Menulis',w('menulis',12)),chip('Merangkum dokumen',w('merangkum',12)),chip('Menganalisis data',w('menganalisis',12)),chip('Membuat file',w('membuat',12))],{w:980,fs:26})]);
 sc(13,[ // company vs product (Toyota / Avanza analogy)
-  pill(700,150,'Perusahaan','grey',w('perusahaannya',14),{fs:22}),pill(1220,150,'Produk','grey',w('produk',14),{fs:22}),
+  pill(700,175,'Perusahaan','grey',w('perusahaannya',14),{fs:22}),pill(1220,175,'Produk','grey',w('produk',14),{fs:22}),
   logo(700,290,'brands/anthropic','#191919','Anthropic',w('Anthropic',14),{size:120}),
   line(790,290,340,0,w('Claude',14)-0.2,{dash:true}),
   app(1220,290,'brands/claude','claude',null,null,w('Claude',14),{size:120}),
@@ -105,19 +106,18 @@ sc(26,[header('BAGIAN 02','Cara mengakses|Claude',S0(26)),
   logo(1480,CY,'lucide/monitor','#1C1C1E','Desktop',S0(27)+0.45,{size:120}),
   logo(1240,CY+140,'lucide/smartphone','#1C1C1E','Mobile',S0(27)+0.7,{size:120})],{in:'push'});
 sc(28,[ // browser
-  pill(960,150,'1  Browser','black',S0(28),{fs:26}),
-  browser(960,CY,w('buka',29)-0.2,{url:'claude.ai',body:`<div style="width:70px;height:70px">${''}</div>`}),
-  app(960,CY+40,'brands/claude','claude',null,null,w('claude.ai',29)+0.1,{size:100,gs:0.56}),
-  pill(960,650,'Masuk dengan akun lo','indigo',w('masuk',29),{fs:24,icon:'lucide/user'})],{in:'whip'});
+  pill(960,120,'1  Browser  ·  claude.ai','black',S0(28),{fs:28,icon:'lucide/globe'}),
+  foot(960,410,'ui_home',S0(28)+0.1,{w:900}),
+  pill(960,700,'Masuk dengan akun lo','indigo',w('masuk',29),{fs:26,icon:'lucide/user'})],{in:'whip'});
 sc(30,[ // desktop + mobile
-  pill(560,170,'2  Desktop','black',S0(30),{fs:24}),
-  tile(560,380,'lucide/laptop','white',S0(30),{size:200,gc:'#1C1C1E'}),
-  logo(470,610,'brands/apple','#1C1C1E','Mac',w('Mac',30),{size:100}),
-  wordLogo(650,610,'Windows','#0078D4','Windows',w('Windows',30),{size:100,fs:19}),
-  pill(1360,170,'3  Mobile','black',S0(31),{fs:24}),
-  tile(1360,380,'lucide/smartphone','white',S0(31),{size:200,gc:'#1C1C1E'}),
-  logo(1270,610,'brands/apple','#1C1C1E','iOS',w('iOS',31),{size:100}),
-  logo(1450,610,'brands/android','#3DDC84','Android',w('Android',31),{size:100})],{in:'whip'});
+  pill(560,150,'2  Desktop','black',S0(30),{fs:26}),
+  foot(560,360,'ui_desktop',S0(30),{w:640,loop:true}),
+  logo(470,640,'brands/apple','#1C1C1E','Mac',w('Mac',30),{size:100}),
+  clogo(650,640,'microsoft-windows-icon','Windows',w('Windows',30),{size:100}),
+  pill(1360,150,'3  Mobile','black',S0(31),{fs:26}),
+  foot(1360,360,'ui_mobile',S0(31),{w:640,loop:true}),
+  logo(1270,640,'brands/apple','#1C1C1E','iOS',w('iOS',31),{size:100}),
+  clogo(1450,640,'android-icon','Android',w('Android',31),{size:100})],{in:'whip'});
 sc(32,[ // same account, continue on phone
   pill(960,170,'Akun yang sama','indigo',S0(32),{icon:'lucide/user'}),
   logo(620,CY,'lucide/laptop','#1C1C1E','Laptop',w('laptop',33)-0.3,{size:150}),
@@ -125,23 +125,26 @@ sc(32,[ // same account, continue on phone
   {type:'html',x:960,y:CY-40,at:w('dilanjutkan',33),enter:'pop',html:`<div class="card" style="padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600">${''}<span style="width:12px;height:12px;border-radius:6px;background:#2F80FF"></span>percakapan</div>`,k:[[w('dilanjutkan',33)+0.1,{x:1110},0.9]]},
   logo(1300,CY,'lucide/smartphone','#1C1C1E','HP',w('dilanjutkan',33)+0.6,{size:150}),
   ]);
-sc(34,[ foot(960,410,'phone',S0(34)-0.35,{w:900,ed:0.01,enter:'fade'}), pill(960,700,'Lanjut kerja di mana saja','green',w('depan',34),{fs:26,icon:'lucide/check'})],{in:'iris'});
+sc(34,[ foot(960,410,'ui_dispatch',S0(34)-0.35,{w:900,ed:0.01,enter:'fade'}), pill(960,700,'Lanjut kerja di mana saja','green',w('depan',34),{fs:26,icon:'lucide/check'})],{in:'iris'});
 
 // ===== BLOK 3 — Model =====
 sc(35,[header('BAGIAN 03','Mengenal model|Claude',S0(35)),
-  {type:'stack',x:1380,y:CY-80,size:240,n:3,at:S0(36),enter:'fade',ed:0.01,glyphs:['lucide/zap','lucide/scale','lucide/brain'],gcs:['#8E8E93','#8E8E93','#8E8E93']}],{in:'push'});
+  foot(1330,CY,'ui_effort',S0(35)+0.6,{w:760,label:'Pilihan model di kolom chat'})],{in:'push'});
 sc(37,[ // three characteristics
   pill(960,180,'Karakter berbeda','black',S0(37),{fs:26}),
   card(470,CY,'lucide/zap',C.amber,'Kecepatan',null,w('kecepatan',38),{w:360,enter:'pop'}),
   card(960,CY,'lucide/scale',C.indigo,'Seimbang','sehari-hari',w('seimbang',38),{w:360,enter:'pop'}),
   card(1450,CY,'lucide/brain',C.claude,'Tugas kompleks',null,w('jauh',38),{w:360,enter:'pop'})]);
 sc(39,[ // model family stack (I15) with labels, detail card swaps
-  {type:'stack',x:780,y:CY-170,size:220,n:3,spread:1.9,at:S0(39),enter:'fade',ed:0.01,mats:['white','white','white'],glyphs:['lucide/zap','lucide/scale','lucide/brain'],gcs:[C.amber,C.indigo,C.claude],
-   labels:['Haiku','Sonnet','Opus'],labelAt:[w('Haiku',40),w('Sonnet',43),w('Opus',46)]},
-  card(1420,CY-60,'lucide/zap',C.amber,'Haiku','cepat & efisien: merangkum, klasifikasi, tugas berulang',w('Haiku',40),{w:520,out:w('Sonnet',43),exit:'flyL'}),
-  card(1420,CY-60,'lucide/scale',C.indigo,'Sonnet','seimbang: menulis, analisis, penalaran',w('Sonnet',43),{w:520,out:w('Opus',46),exit:'flyL'}),
-  card(1420,CY-60,'lucide/brain',C.claude,'Opus','kompleks: analisis mendalam, masalah rumit',w('Opus',46),{w:520}),
-  pill(1420,CY+130,'Tergantung paket & akun','amber',S0(49),{fs:24,icon:'lucide/credit-card'})],{in:'whip',drift:0.02});
+  {type:'stack',x:760,y:CY-200,size:220,n:4,spread:1.7,at:S0(39),enter:'fade',ed:0.01,mats:['white','white','white','irid'],glyphs:['lucide/zap','lucide/scale','lucide/brain','lucide/crown'],gcs:[C.amber,C.indigo,C.claude,'#fff'],
+   labels:['Haiku 5.5','Sonnet 5.5','Opus 5.5','Fable 5.2'],labelAt:[w('Haiku',40),w('Sonnet',43),w('Opus',46),S0(49)]},
+  card(1400,CY-60,'lucide/zap',C.amber,'Haiku 5.5','cepat & efisien: merangkum, klasifikasi, tugas berulang',w('Haiku',40),{w:560,out:w('Sonnet',43),exit:'flyL'}),
+  card(1400,CY-60,'lucide/scale',C.indigo,'Sonnet 5.5','seimbang: menulis, analisis, penalaran',w('Sonnet',43),{w:560,out:w('Opus',46),exit:'flyL'}),
+  card(1400,CY-60,'lucide/brain',C.claude,'Opus 5.5','kompleks: analisis mendalam, masalah rumit',w('Opus',46),{w:560,out:S0(49),exit:'flyL'}),
+  {type:'html',x:1400,y:CY-20,at:S0(49),enter:'pop',html:()=>`<div class="card" style="width:660px;padding:26px 30px;box-sizing:border-box">
+    <div style="font-size:20px;font-weight:800;letter-spacing:.12em;color:#8E8E93;margin-bottom:14px">MODEL CLAUDE SAAT INI</div>
+    ${[['lucide/zap','#F08A3C','Haiku 5.5','tercepat',''],['lucide/scale','#5D5BE4','Sonnet 5.5','seimbang',''],['lucide/brain','#D97757','Opus 5.5','kompleks',''],['lucide/crown','#B184F5','Fable 5.2','paling mampu','paket berbayar'],['lucide/shield-check','#6B6B70','Mythos 5.2','akses terbatas','program terverifikasi']].map(([ic,c,n,d,tag])=>`<div style="display:flex;align-items:center;gap:16px;padding:9px 0;border-top:1px solid #EFEEF3"><div style="width:44px;height:44px;border-radius:12px;background:${c};display:flex;align-items:center;justify-content:center">${svgIcon(ic,'#fff',26)}</div><div style="font-size:27px;font-weight:800;color:#1C1C1E;white-space:nowrap">${n}</div><div style="font-size:20px;font-weight:600;color:#8E8E93;white-space:nowrap">${d}</div>${tag?`<div style="margin-left:auto;font-size:17px;font-weight:700;color:${c};background:${c}1f;padding:6px 10px;border-radius:8px;white-space:nowrap">${tag}</div>`:''}</div>`).join('')}</div>`},
+  pill(1400,CY+250,'Tergantung paket & akun','amber',S0(49)+0.6,{fs:26,icon:'lucide/credit-card'})],{in:'whip',drift:0.02});
 sc(50,[ // Effort slider
   text(960,180,'Effort',w('Effort',50),{fs:72}),
   card(960,320,'lucide/brain',C.indigo,'Upaya penalaran','seberapa dalam model berpikir',S0(51),{w:520,enter:'pop'}),
@@ -159,7 +162,7 @@ const F=[['lucide/file-up','Chat & File'],['lucide/globe','Web Search'],['lucide
 sc(57,[header('BAGIAN 04','Fitur-fitur|Claude',S0(57)),
   ...F.map((f,i)=>logo(1150+(i%4)*170,CY-90+Math.floor(i/4)*200,f[0],C.indigo,f[1],S0(57)+1.0+i*0.12,{size:110}))],{in:'push'});
 feat(1,'Chat & File Upload','lucide/file-up','indigo',59,[
-  chips(RX,300,[chip('PDF',w('PDF',60)),chip('Spreadsheet',w('spreadsheet',60)),chip('Dokumen teks',w('dokumen',60)),chip('Gambar',w('gambar',60))],{w:620,fs:28}),
+  clogo(RX-345,280,'file-type-pdf2','PDF',w('PDF',60)),clogo(RX-115,280,'file-type-excel','Spreadsheet',w('spreadsheet',60)),clogo(RX+115,280,'file-type-word','Dokumen teks',w('dokumen',60)),clogo(RX+345,280,'file-type-image','Gambar',w('gambar',60)),
   pill(RX-220,480,'Baca','white',w('membaca',61),{icon:'lucide/book-open'}),pill(RX,480,'Rangkum','white',w('merangkum',61),{icon:'lucide/list-checks'}),pill(RX+230,480,'Analisis','white',w('menganalisis',61),{icon:'lucide/chart-column'})],{fs:44});
 sc(62,[ // example: long report -> key points
   foot(560,CY,'paperwork',S0(62),{w:680,label:'Laporan penelitian, puluhan halaman'}),
@@ -181,12 +184,12 @@ sc(71,[ // inside a project
   line(700,CY-20,370,-130,w('dokumen',71)-0.2,{dash:true}),line(700,CY-20,370,20,w('instruksi',71)-0.2,{dash:true}),
   pill(960,650,'Nggak perlu jelasin ulang','green',S0(72),{fs:26,icon:'lucide/check'})]);
 feat(4,'Artifacts','lucide/panels-top-left','indigo',73,[
-  {type:'html',x:RX,y:360,at:w('ruang',74),enter:'rise',html:`<div style="display:flex;gap:18px"><div class="card" style="width:220px;height:300px;padding:20px;box-sizing:border-box">${[1,.7,.85,.5].map(x=>`<div class="skel" style="height:12px;margin:14px 0;width:${x*100}%;background:#E2E1E7"></div>`).join('')}</div><div class="card" style="width:380px;height:300px;padding:22px;box-sizing:border-box;border:2px solid #5D5BE4"><div style="font-size:18px;font-weight:700;color:#5D5BE4;letter-spacing:.08em">ARTIFACT</div><div class="skel" style="height:110px;margin-top:16px;background:#ECEBF5"></div><div class="skel" style="height:12px;margin-top:16px;width:70%;background:#E2E1E7"></div></div></div>`},
-  chips(RX,590,[chip('Dokumen',w('dokumen',75)),chip('Tabel',w('tabel',75)),chip('Halaman web',w('halaman',75)),chip('Aplikasi',w('aplikasi',75))],{w:680,fs:24}),
-  chips(RX,670,[chip('Dilihat',w('dilihat',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Diperiksa',w('diperiksa',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Dikembangkan',w('dikembangkan',76),{bg:'#E9E8FB',c:'#5D5BE4'})],{w:680,fs:24})]);
+  foot(RX,330,'ui_artifact',w('ruang',74)-0.2,{w:700,loop:true}),
+  chips(RX,610,[chip('Dokumen',w('dokumen',75)),chip('Tabel',w('tabel',75)),chip('Halaman web',w('halaman',75)),chip('Aplikasi',w('aplikasi',75))],{w:680,fs:24}),
+  chips(RX,690,[chip('Dilihat',w('dilihat',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Diperiksa',w('diperiksa',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Dikembangkan',w('dikembangkan',76),{bg:'#E9E8FB',c:'#5D5BE4'})],{w:680,fs:24})]);
 feat(5,'Skills','lucide/wand-sparkles','indigo',77,[
-  pill(RX,220,'Tugas yang berulang','amber',w('berulang',78),{icon:'lucide/repeat',fs:26}),
-  card(RX,420,'lucide/book-open',C.indigo,'Paket instruksi','prosedur & standar yang sudah ditentukan',w('paket',79),{w:560,enter:'pop'})]);
+  pill(RX,185,'Tugas yang berulang','amber',w('berulang',78),{icon:'lucide/repeat',fs:28}),
+  foot(RX,460,'ui_skills',w('paket',79)-0.3,{w:700,label:'Paket instruksi & prosedur'})]);
 sc(80,[ // format -> skill -> consistent
   card(500,CY,'lucide/file-text',C.blue,'Format laporan','khusus milik lo',S0(80),{w:400,enter:'pop'}),
   line(710,CY,170,0,w('Skill',81)-0.3,{dash:true}),
@@ -195,11 +198,10 @@ sc(80,[ // format -> skill -> consistent
   card(1420,CY,'lucide/circle-check-big',C.green,'Hasil konsisten',null,S0(82)+0.2,{w:400,enter:'pop'}),
   pill(960,650,'Nggak perlu jelasin berulang kali','grey',w('berulang',81),{fs:24})]);
 feat(6,'Connectors','lucide/plug','indigo',83,[
-  logo(RX-200,300,'brands/googledrive','#1FA463','Google Drive',w('Google',84),{size:120}),
-  wordLogo(RX+200,300,'Slack','#4A154B','Slack',w('Slack',84),{size:120,fs:28}),
-  line(LX+150,CY-40,RX-200-LX-210,300-CY+40,w('Google',84)-0.2,{dash:true,bend:-40}),
-  {type:'html',x:RX,y:560,at:S0(85),enter:'rise',html:`<div class="card" style="width:600px;padding:18px 24px;display:flex;align-items:center;gap:14px;border-radius:40px;font-size:23px;font-weight:500;color:#3A3A3C"><span style="width:22px;height:22px;border:3px solid #8E8E93;border-radius:50%"></span>cari dokumen di Google Drive</div>`},
-  pill(RX,680,'Tanpa buka folder satu per satu','green',w('tanpa',85),{fs:22,icon:'lucide/check'})]);
+  clogo(RX-200,260,'google-drive','Google Drive',w('Google',84),{size:130}),
+  clogo(RX+200,260,'slack-icon','Slack',w('Slack',84),{size:130}),
+  line(LX+150,CY-40,RX-200-LX-210,260-CY+40,w('Google',84)-0.2,{dash:true,bend:-40}),
+  foot(RX,560,'ui_connect',S0(85)-0.2,{w:560,label:'Cari file tanpa buka folder satu per satu'})]);
 feat(7,'Memory & Preferences','lucide/brain','indigo',86,[
   card(RX,240,'lucide/history',C.indigo,'Ingat konteks','dari interaksi sebelumnya',S0(87),{w:520}),
   chips(RX,430,[chip('Bahasa santai',w('santai',88)),chip('Penjelasan terstruktur',w('terstruktur',88)),chip('Gaya penulisan',w('gaya',88))],{w:640,fs:26}),
@@ -222,11 +224,10 @@ sc(93,[ foot(700,CY,'bookshelf',S0(93),{w:760,label:'Bandingkan teori dari banya
   pill(1440,CY+80,'Lebih sistematis','indigo',w('sistematis',94),{fs:28,icon:'lucide/list-checks'})],{in:'slide'});
 sc(95,[ // other capabilities
   pill(960,170,'Kemampuan lain','black',S0(95),{fs:26}),
-  logo(470,360,'brands/claudecode','#D97757',null,S0(96),{size:130}),text(470,520,'Claude Code',S0(96)+0.1,{fs:34}),text(470,570,'pemrograman',S0(96)+0.2,{fs:22,wt:600,color:C.grey}),
-  logo(960,360,'brands/googlechrome','#4285F4',null,S0(97),{size:130}),text(960,520,'Claude in Chrome',S0(97)+0.1,{fs:34}),text(960,570,'berinteraksi dengan web',S0(97)+0.2,{fs:22,wt:600,color:C.grey}),
-  logo(1390,360,'brands/googlesheets','#34A853',null,w('spreadsheet',98),{size:110}),logo(1530,360,'brands/googleslides','#F4B400',null,w('presentasi',98),{size:110}),
-  text(1460,520,'File kerja',w('spreadsheet',98)+0.1,{fs:34}),text(1460,570,'spreadsheet & presentasi',w('spreadsheet',98)+0.2,{fs:22,wt:600,color:C.grey}),
-  pill(960,680,'Tergantung paket, platform & akun','amber',S0(99),{fs:24,icon:'lucide/triangle-alert'})],{in:'whip'});
+  foot(440,370,'ui_code',S0(96),{w:480,start:2}),text(440,560,'Claude Code',S0(96)+0.1,{fs:38}),text(440,610,'pemrograman',S0(96)+0.2,{fs:26,wt:600,color:C.grey}),
+  foot(960,370,'ui_chrome',S0(97),{w:480}),text(960,560,'Claude in Chrome',S0(97)+0.1,{fs:38}),text(960,610,'berinteraksi dengan web',S0(97)+0.2,{fs:26,wt:600,color:C.grey}),
+  foot(1480,370,'ui_sheets',w('spreadsheet',98),{w:480}),text(1480,560,'File kerja',w('spreadsheet',98)+0.1,{fs:38}),text(1480,610,'spreadsheet & presentasi',w('spreadsheet',98)+0.2,{fs:26,wt:600,color:C.grey}),
+  pill(960,700,'Tergantung paket, platform & akun','amber',S0(99),{fs:26,icon:'lucide/triangle-alert'})],{in:'whip'});
 
 // ===== BLOK 5 — Gratis vs berbayar =====
 sc(100,[header('BAGIAN 05','Gratis atau|berbayar?',S0(100)),
@@ -365,7 +366,10 @@ L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({
 
 const B=['AI','dokumen','riset','presentasi','berjam-jam','Claude','model','manfaatkan','limit','limitnya','habis','dasar','cerdas','Anthropic','Toyota','Avanza','verifikasi','salah','benar','browser','desktop','mobile','Mac','Windows','iOS','Android','HP','Haiku','Sonnet','Opus','Effort','kecepatan','seimbang','kompleks','penalaran','Chat','File','Upload','Web','Search','Projects','Project','Artifacts','Artifact','Skills','Skill','Connectors','Memory','Preferences','Research','Code','Chrome','gratis','berbayar','Pro','Max','berlangganan','upgrade','kuota','sesi','mingguan','Settings','Usage','topik','instruksi','efisien','efektif','partner','pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kedelapan','terakhir','fitur','fitur-fitur','konteks','sumber','PDF','spreadsheet','Google','Drive','Slack'];
 const bold=[];B.forEach(x=>{bold.push(x,x+'.',x+'?',x+':');});
-window.SPEC={watermark:{logo:'brands/youtube',logoColor:'#FF0000',logoSize:22,text:'NotYourLecture'},
+window.SPEC={watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
  bold,accent:['Claude.','Claude?','Claude,'],scenes:L,total:V.dur,
- sections:[[0,'#5D5BE4'],[9,'#D97757'],[26,'#2F80FF'],[35,'#5D5BE4'],[57,'#D97757'],[100,'#22C55E'],[119,'#F08A3C'],[163,'#5D5BE4']].map(([i,color])=>({t0:i?S0(i)-0.35:0,color}))};
+ // per-section worlds: light and dark alternate so the video never sits on one white backdrop
+ sections:[[0,'#7472F0',['#1B1A45','#08081A'],1],[9,'#D97757',['#FFF4EE','#F3D8CB']],[26,'#2F80FF',['#EEF5FF','#CFE0FA']],[35,'#9B8CFF',['#221B4D','#0B0820'],1],
+  [57,'#5D5BE4',['#F1F0FF','#D9D7F6']],[100,'#22C55E',['#EEFBF3','#CDEFD9']],[119,'#F08A3C',['#2A1A10','#0E0805'],1],[163,'#7472F0',['#1B1A45','#08081A'],1]]
+  .map(([i,color,bg,dark])=>({t0:i?S0(i)-0.35:0,color,bg,dark:!!dark}))};
 })();

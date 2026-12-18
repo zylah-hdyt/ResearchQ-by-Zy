@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Fetch Pexels B-roll for a YT video and pre-extract frames for the 'footage' element.
 usage: python3 video/engine/yt/footage.py video/<slug>
-reads  video/<slug>/footage.json  [{"name","pexels","start","dur","why"}]
+reads  video/<slug>/footage.json  [{"name","pexels"|"url","start","dur","why",("page","licence","vf")}]
+       "url" = any direct mp4/webm (e.g. official Claude product demos on assets.claude.com); "vf" = extra ffmpeg filter (crop...)
 writes video/<slug>/footage/<name>/f_0001.jpg.. (30 fps, 1280 wide; gitignored) and footage/sources.json
 Pexels licence: free to use, no attribution required (credit kept anyway). Files come from videos.pexels.com."""
 import json, os, subprocess, sys, urllib.request
+FF = os.path.expanduser('~/.local/ffmpeg/ffmpeg') if os.path.exists(os.path.expanduser('~/.local/ffmpeg/ffmpeg')) else 'ffmpeg'
 d = sys.argv[1]; spec = json.load(open(os.path.join(d, 'footage.json')))
 out = os.path.join(d, 'footage'); cache = os.path.join(out, '_src'); os.makedirs(cache, exist_ok=True)
 def url_for(i):
@@ -18,14 +20,21 @@ def url_for(i):
     raise SystemExit(f'no file for pexels {i}')
 src = {}
 for f in spec:
-    i = str(f['pexels']); mp4 = os.path.join(cache, i + '.mp4')
-    if not os.path.exists(mp4):
-        u = url_for(i); urllib.request.urlretrieve(u, mp4); f['file_url'] = u
+    if 'url' in f:
+        i = os.path.basename(f['url']); mp4 = os.path.join(cache, i)
+        if not os.path.exists(mp4): urllib.request.urlretrieve(f['url'], mp4)
+    else:
+        i = str(f['pexels']); mp4 = os.path.join(cache, i + '.mp4')
+        if not os.path.exists(mp4):
+            u = url_for(i); urllib.request.urlretrieve(u, mp4); f['file_url'] = u
     fd = os.path.join(out, f['name']); os.makedirs(fd, exist_ok=True)
     for x in os.listdir(fd): os.remove(os.path.join(fd, x))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(f.get('start', 0)), '-t', str(f.get('dur', 12)), '-i', mp4,
-                    '-vf', 'scale=1280:-2,fps=30', '-q:v', '3', os.path.join(fd, 'f_%04d.jpg')], check=True)
-    n = len(os.listdir(fd)); src[f['name']] = dict(pexels_id=i, page=f'https://www.pexels.com/video/{i}/', frames=n,
+    subprocess.run([FF, '-v', 'error', '-y', '-ss', str(f.get('start', 0)), '-t', str(f.get('dur', 12)), '-i', mp4,
+                    '-vf', (f['vf'] + ',' if f.get('vf') else '') + 'scale=1280:-2,fps=30', '-q:v', '3', os.path.join(fd, 'f_%04d.jpg')], check=True)
+    n = len(os.listdir(fd))
+    if 'url' in f: src[f['name']] = dict(url=f['url'], page=f.get('page', ''), frames=n, start=f.get('start', 0), licence=f.get('licence', ''), why=f.get('why', ''))
+    else: src[f['name']] = dict(pexels_id=i, page=f'https://www.pexels.com/video/{i}/', frames=n,
         start=f.get('start', 0), licence='Pexels License (free, no attribution required)', why=f.get('why', ''))
     print(f['name'], i, n, 'frames')
 json.dump(src, open(os.path.join(out, 'sources.json'), 'w'), indent=1)
+open(os.path.join(d, 'footage_frames.js'), 'w').write('window.NF=' + json.dumps({k: v['frames'] for k, v in src.items()}) + ';\n')
