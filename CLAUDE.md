@@ -12,6 +12,9 @@ Session memory: the `claude-mem` plugin is enabled for this project (`.claude/se
 `.claude/hooks/claude-mem-setup.sh` (local-only, cloud sync and telemetry off). Past-session context is injected
 automatically; search it with the claude-mem MCP tools or `npx claude-mem search <query>` before re-deriving things.
 
+Token saving: the `caveman` plugin (skill/voice only, NOT the caveman CLI proxy) is enabled in `.claude/settings.json`.
+Replies stay short; code, commands, paths and errors stay exact. User can say `stop caveman` / `/caveman` to toggle.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
