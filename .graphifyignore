@@ -1,0 +1,5 @@
+# Third-party / non-app content. Keeps the MyFi code graph focused.
+.claude/video-skills/
+.claude/skills/
+out/
+video/
