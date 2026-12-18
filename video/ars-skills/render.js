@@ -1,6 +1,6 @@
 // node render.js [workers]  -> ../../out/ars-skills/frames/f_00000.jpg ...
 const { chromium } = require('playwright'); const fs=require('fs'), path=require('path');
-const W=parseInt(process.argv[2]||'4'), FPS=30, N=60*FPS, OUT=path.resolve('../../out/ars-skills/frames');
+const W=parseInt(process.argv[2]||'4'), FPS=30, N=Math.round(parseFloat(process.argv[3]||'58.7')*FPS), OUT=path.resolve('../../out/ars-skills/frames');
 fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
   const b=await chromium.launch();
