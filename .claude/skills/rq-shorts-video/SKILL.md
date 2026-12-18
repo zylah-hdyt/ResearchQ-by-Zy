@@ -18,9 +18,15 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 4. A new visual beat every 2.5-4 s. Hook claim inside 2 s. CTA last 8-10 s.
 5. Gates: G1 script, G2 first-frame preview, G3 final render. Never render before G2.
 6. No reference-creator branding (name, logo, mascot, watermark text). Watermark slot = ResearchQ handle.
+   The ResearchQ mascot (`video/assets/mascot/`, own character) is allowed under rule 8.
 
 7. Audio default = narration only, no music, no SFX (that is what the references contain, `video/references/audio-spec.md`).
    SFX layer only on request, from `video/sfx/` with the cue table in audio-spec, 18-24 dB under the voice.
+8. Mascot (Shorts only, default, tunable at G2): appears only in the hook beat and the CTA/follow beat as a presenter, never in
+   value beats, so every value beat stays a real capture. Place it in the caption-free lower area, scaled to <= 40 % of frame
+   width, entering with the same ease-out as cards, hard cut out with the scene. Pick the pose from the table in
+   `video/assets/README.md` (hook = `m_warn` or `m_think`, CTA = `n_wink`). Lip-sync optional: overlay `mouths/mo_<pose>.png`
+   at the box in `mouth.json`. If the user wants no mascot for a video, skip it. Brand logos for the closing slide: `video/assets/logos/`.
 
 ## Steps
 **1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA keyword. Save `brief.md`.
