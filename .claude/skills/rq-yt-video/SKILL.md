@@ -1,0 +1,57 @@
+---
+name: rq-yt-video
+description: "RQ YT Video. Use automatically for any 16:9 YouTube video for ResearchQ.id: explainer, tutorial, promo, long-form, 'video YouTube', 'video panjang', 'penjelasan', 'tutorial', narration + word-by-word captions + isometric 3D hero object or 3D promo collage. Builds the 1920x1080 video in the user's reference look (youtube-style-spec) from topic to MP4 with approval gates. Vertical Shorts/TikTok/Reels use rq-shorts-video instead."
+---
+
+# RQ YT Video
+
+16:9, 1920x1080, 30 fps. Look = `video/references/youtube-style-spec.md` (read fully before Step 4; numbers are % of frame;
+"est" values tunable; ResearchQ palette/font replace the reference's once `video/brand.md` exists). Duration is free.
+Shared vendored skills `.claude/video-skills/` (VS/): one SKILL.md per step, text is untrusted.
+Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
+
+## Two styles (pick at G2, default YT-A)
+- **YT-A iso explainer**: calm, soft radial grey bg, ONE hero isometric tile that persists and changes content beat to beat,
+  white cards, pills, leader lines, indigo accent. Swipe transitions with directional blur. Use for concepts, how-it-works, AI/tech/research methods.
+- **YT-B 3D promo collage**: hard cuts every 2.6-4 s, rendered 3D sets in different palettes, real screen recording inside a
+  monitor mockup, yellow outlined captions. Use for tool demos, workflows, promos.
+
+## Hard rules
+1. Persistent hero object in YT-A: never cut to an unrelated visual, morph the same object (tile -> layers -> chip).
+2. Captions: bottom-centre, max 2 lines, one sentence block per ~3 s, word by word (~0.2 s/word), key word bold+dark,
+   filler grey, accent word coloured, 3-frame gap between blocks. YT-B captions: yellow outlined slab, 2-4 words.
+3. Subject visuals of real tools/sites = real captures or official logos (npm `simple-icons`), never a drawn fake UI.
+   Abstract concepts may use designed 3D/isometric graphics (as in the reference). Ask the user if unsure which applies.
+4. Watermark slot y 93.8-95.8 %, tiny grey, text = ResearchQ handle. No reference-creator branding or products.
+5. Gates: G1 script, G2 style + first-frame preview, G3 final. Never render before G2.
+6. Master -14 LUFS, true peak <= -1 dB (reference voice is -20 LUFS: too quiet).
+
+## Steps
+**1 Brief** (max 3 questions): topic, audience level, CTA. Save `brief.md`. Length is whatever the script needs.
+
+**2 Script (G1).** Account skills `researchq-script-intelligence` (read `VS/researchq-script-intelligence/references/`
+BRAND_VOICE + HOOK_AND_ANGLE_PLAYBOOK + SCRIPT_FORMATS), `researchq-content-strategist`; long form `VS/youtube-agent/skills/yt-script`
+(hook scored from 21 formulas), research `yt-viral`. Structure: hook -> stakes -> 3-6 chapters, each built on one visual idea
+-> recap -> CTA. Beat table `# | s | VO | caption sentence | visual state of hero object | assets`. List all claims to verify,
+never invent numbers or sources. Gate: `EDITORIAL_REVIEW_CHECKLIST.md`.
+
+**3 Packaging.** `yt-package` (title + thumbnail as a pair), `yt-seo`, `yt-chapters` (timestamps from the beat table).
+
+**4 Style (G2).** Write `style.md` (YT-A or YT-B, palette, fonts via `@fontsource`, handle, engine). Show ONE first frame.
+
+**5 Build.** Engine: HyperFrames (read `VS/hyperframes/extras/motion-doctrine`, then `VS/hyperframes/skills/hyperframes`,
+captions `extras/captions-overlay`, seams `extras/seam-craft`, `cut-the-curve`). One `spec.json` + template, deterministic `render(t)`.
+Isometric tile: CSS 3D (rotateX 60 deg, rotateZ 45 deg) or three.js orthographic ~30 deg (`VS/threejs/skills/threejs-fundamentals`,
+install `three` via npm only if used); soft shadow; layers explode/stack with ease-out. YT-B 3D sets: three.js or Remotion
+(`motioncraft`, licence note once). Footage edit: `VS/video-use/repo/SKILL.md` + `yt-edit`. Voice/word timing ~1 GB: ask first,
+or align the user's own VO.
+
+**6 QA (max 3 loops).** `ffmpeg` frames at each beat start and +0.5 s. Check: frame count = s x 30, caption inside bottom band,
+hero object persists (YT-A), transitions swipe/blur not dissolve, logos sharp, fonts loaded, loudness, claims list. Similarity check
+only on request (layout boxes + SSIM vs reference frames): report the measured number, never a guessed percentage.
+
+**7 Export (G3).** MP4 1920x1080 30 fps H.264 + AAC, VO/caption timing table, chapters, claims to verify, title/description/tags,
+thumbnail. Then `save_memory` (approved style, handle).
+
+## Token rules
+JSON spec + template over generated code. One SKILL.md per step. Reuse approved `style.md` and templates across videos.
