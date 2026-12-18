@@ -1,5 +1,7 @@
 # YouTube reference style spec ("ref-yt")
 
+Full per-element detail (30 icons/elements, 28 YT-A transitions, 15 YT-B moves, frame timings): `youtube-motion-catalog.md`.
+
 Measured from 3 uploaded references (`Reference Youtube.zip`, not stored in repo). Duration ignored on purpose (user request).
 Measured = pixels/frames. Est = visual estimate. Unknown = not measured. Reference creator branding is NOT copied
 (name, logo, watermark text, mascot, the specific products shown): use ResearchQ slots and ResearchQ topics.
