@@ -13,3 +13,5 @@ video/ars-skills/assets/rec/
 video/ars-skills/assets/frames/
 video/ars-skills/assets/vo/
 video/yt1/assets/vo/
+video/*/footage/*/
+!video/*/footage/sources.json

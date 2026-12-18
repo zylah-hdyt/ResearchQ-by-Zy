@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Fetch Pexels B-roll for a YT video and pre-extract frames for the 'footage' element.
+usage: python3 video/engine/yt/footage.py video/<slug>
+reads  video/<slug>/footage.json  [{"name","pexels","start","dur","why"}]
+writes video/<slug>/footage/<name>/f_0001.jpg.. (30 fps, 1280 wide; gitignored) and footage/sources.json
+Pexels licence: free to use, no attribution required (credit kept anyway). Files come from videos.pexels.com."""
+import json, os, subprocess, sys, urllib.request
+d = sys.argv[1]; spec = json.load(open(os.path.join(d, 'footage.json')))
+out = os.path.join(d, 'footage'); cache = os.path.join(out, '_src'); os.makedirs(cache, exist_ok=True)
+def url_for(i):
+    for res, tag in (('1920_1080', 'hd'), ('2560_1440', 'uhd'), ('3840_2160', 'uhd'), ('1280_720', 'hd')):
+        for fps in ('30', '25', '24', '60', '50', '29.97', '23.98'):
+            u = f'https://videos.pexels.com/video-files/{i}/{i}-{tag}_{res}_{fps}fps.mp4'
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(u, headers={'Range': 'bytes=0-10'}), timeout=20)
+                if r.status in (200, 206): return u
+            except Exception: pass
+    raise SystemExit(f'no file for pexels {i}')
+src = {}
+for f in spec:
+    i = str(f['pexels']); mp4 = os.path.join(cache, i + '.mp4')
+    if not os.path.exists(mp4):
+        u = url_for(i); urllib.request.urlretrieve(u, mp4); f['file_url'] = u
+    fd = os.path.join(out, f['name']); os.makedirs(fd, exist_ok=True)
+    for x in os.listdir(fd): os.remove(os.path.join(fd, x))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(f.get('start', 0)), '-t', str(f.get('dur', 12)), '-i', mp4,
+                    '-vf', 'scale=1280:-2,fps=30', '-q:v', '3', os.path.join(fd, 'f_%04d.jpg')], check=True)
+    n = len(os.listdir(fd)); src[f['name']] = dict(pexels_id=i, page=f'https://www.pexels.com/video/{i}/', frames=n,
+        start=f.get('start', 0), licence='Pexels License (free, no attribution required)', why=f.get('why', ''))
+    print(f['name'], i, n, 'frames')
+json.dump(src, open(os.path.join(out, 'sources.json'), 'w'), indent=1)

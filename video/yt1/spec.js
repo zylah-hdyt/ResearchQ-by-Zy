@@ -14,6 +14,9 @@ const app=(x,y,glyph,mat,label,sub,at,o={})=>({type:'app',x,y,size:o.size||170,m
 const tile=(x,y,glyph,mat,at,o={})=>({type:'tile',x,y,size:o.size||230,mat,glyph,gs:o.gs||0.5,gc:o.gc,at,enter:o.enter||'drop',upright:true,glow:o.glow,k:o.k,depth:o.depth});
 const text=(x,y,t,at,o={})=>({type:'text',x,y,text:t,at,fs:o.fs||48,wt:o.wt||800,color:o.color,enter:o.enter||'rise',out:o.out});
 const line=(x,y,dx,dy,at,o={})=>({type:'line',x,y,dx,dy,at,bend:o.bend||0,dash:o.dash,color:o.color,sw:o.sw,dot:o.dot,dur:o.dur,enter:'fade',ed:0.01,z:0});
+const NF={cars:300,factory:240,library:360,laptopnotes:330,paperwork:360,bookshelf:329,phone:317,team:360,typing:360,code:300,planning:300};
+// real B-roll (Pexels, see footage.json / footage/sources.json)
+const foot=(x,y,src,at,o={})=>({type:'footage',x,y,src,at,n:NF[src],w:o.w||900,h:o.h||Math.round((o.w||900)*9/16),label:o.label,start:o.start,enter:o.enter||'rise',ed:o.ed||0.45,out:o.out,exit:o.exit,k:o.k,r:o.r,z:o.z});
 const badge=(x,y,at,ok=true)=>({type:'badge',x,y,at,ok,size:50,enter:'pop',z:3});
 const header=(micro,title,at,o={})=>({type:'header',x:o.x||230,y:o.y||CY,micro,title,sub:o.sub,at,fs:o.fs||88,enter:'fade',ed:0.01});
 const chips=(x,y,items,o={})=>({type:'chips',x,y,w:o.w||560,just:o.just||'center',fs:o.fs||24,at:items[0].at,enter:'fade',ed:0.01,items});
@@ -33,8 +36,9 @@ const L=[];function sc(i0,els,o={}){const s={i0,els,in:o.in||'blur',drift:o.drif
 
 // ===== BLOK 0 — Pembuka =====
 sc(0,[ // I24 chat -> shrinks grey (T5); task cards pop per word (T1)
-  {type:'chat',x:960,y:400,w:620,q:'Apa itu fotosintesis?',at:0.15,enter:'pop',k:[[w('bukan',0),{x:560,y:330,s:0.62,o:0.45}]]},
-  pill(560,470,'sekadar tanya jawab','grey',w('sekadar',0),{fs:24}),
+  {type:'chat',x:960,y:400,w:620,q:'Apa itu fotosintesis?',at:0.15,enter:'pop',k:[[w('bukan',0),{x:560,y:330,s:0.62,o:0.45}]],out:S0(1)+0.1,exit:'flyL'},
+  pill(560,470,'sekadar tanya jawab','grey',w('sekadar',0),{fs:24,out:S0(1)+0.1,exit:'flyL'}),
+  foot(560,430,'typing',S0(1)+0.15,{w:720,label:'Pekerjaan nyata, bukan cuma tanya jawab'}),
   card(1240,250,'lucide/file-text',C.blue,'Analisis dokumen','PDF, spreadsheet, laporan',w('menganalisis',1),{w:430}),
   card(1240,390,'lucide/search',C.indigo,'Riset','cari, bandingkan, rangkum',w('riset',1),{w:430}),
   card(1240,530,'lucide/presentation',C.amber,'Presentasi','slide siap pakai',w('presentasi',1),{w:430}),
@@ -72,14 +76,17 @@ sc(13,[ // company vs product (Toyota / Avanza analogy)
   app(1220,290,'brands/claude','claude',null,null,w('Claude',14),{size:120}),
   logo(700,560,'brands/toyota','#EB0A1E','Toyota',w('Toyota',15),{size:120}),
   line(790,560,340,0,w('Avanza',15)-0.2,{dash:true}),
-  logo(1220,560,'lucide/car','#1C1C1E','Avanza',w('Avanza',15),{size:120})],{in:'whip'});
-sc(17,[ // how it works: data -> patterns -> response (I21 flow)
-  card(480,CY,'lucide/database',C.blue,'Data teks','jumlah sangat besar',w('data',18),{w:380,enter:'pop'}),
+  foot(1260,560,'cars',w('Avanza',15),{w:340,label:'Avanza',r:18}),
+  ],{in:'whip'});
+sc(17,[ // question, then real footage: huge amounts of text
+  pill(960,125,'Bagaimana Claude menjawab?','black',S0(17),{fs:26,icon:'lucide/circle-help'}),
+  foot(960,470,'library',w('dilatih',18)-0.2,{w:880,label:'Data teks dalam jumlah besar'})],{in:'zoom'});
+sc(19,[ // flow: data -> patterns -> response (I21)
+  card(480,CY,'lucide/database',C.blue,'Data teks','jumlah sangat besar',S0(19),{w:380,enter:'pop'}),
   line(680,CY,170,0,w('pola',19)-0.3,{dash:true}),
   card(960,CY,'lucide/brain',C.indigo,'Pola bahasa','dipelajari saat pelatihan',w('pola',19),{w:380,enter:'pop'}),
   line(1160,CY,170,0,w('respons',19)-0.3,{dash:true}),
   card(1440,CY,'lucide/message-circle',C.claude,'Respons','sesuai konteks',w('respons',19),{w:380,enter:'pop'}),
-  pill(960,190,'Bagaimana Claude menjawab?','black',S0(17),{fs:26,icon:'lucide/circle-help'}),
   pill(960,640,'Bahasa sehari-hari','indigo',w('bahasa',20),{fs:26})],{in:'whip'});
 sc(21,[ // warning
   pill(960,200,'Jangan dilupakan','amber',S0(21),{icon:'lucide/triangle-alert'}),
@@ -116,8 +123,9 @@ sc(32,[ // same account, continue on phone
   logo(620,CY,'lucide/laptop','#1C1C1E','Laptop',w('laptop',33)-0.3,{size:150}),
   line(720,CY,480,0,w('dilanjutkan',33)-0.2,{dash:true,dur:0.8}),
   {type:'html',x:960,y:CY-40,at:w('dilanjutkan',33),enter:'pop',html:`<div class="card" style="padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600">${''}<span style="width:12px;height:12px;border-radius:6px;background:#2F80FF"></span>percakapan</div>`,k:[[w('dilanjutkan',33)+0.1,{x:1110},0.9]]},
-  logo(1300,CY,'lucide/smartphone','#1C1C1E','HP',w('HP',33),{size:150}),
-  pill(960,640,'Lanjut kerja di mana saja','green',w('nggak',34),{fs:26,icon:'lucide/check'})]);
+  logo(1300,CY,'lucide/smartphone','#1C1C1E','HP',w('dilanjutkan',33)+0.6,{size:150}),
+  ]);
+sc(34,[ foot(960,410,'phone',S0(34),{w:900}), pill(960,700,'Lanjut kerja di mana saja','green',w('depan',34),{fs:26,icon:'lucide/check'})],{in:'iris'});
 
 // ===== BLOK 3 — Model =====
 sc(35,[header('BAGIAN 03','Mengenal model|Claude',S0(35)),
@@ -154,9 +162,8 @@ feat(1,'Chat & File Upload','lucide/file-up','indigo',59,[
   chips(RX,300,[chip('PDF',w('PDF',60)),chip('Spreadsheet',w('spreadsheet',60)),chip('Dokumen teks',w('dokumen',60)),chip('Gambar',w('gambar',60))],{w:620,fs:28}),
   pill(RX-220,480,'Baca','white',w('membaca',61),{icon:'lucide/book-open'}),pill(RX,480,'Rangkum','white',w('merangkum',61),{icon:'lucide/list-checks'}),pill(RX+230,480,'Analisis','white',w('menganalisis',61),{icon:'lucide/chart-column'})],{fs:44});
 sc(62,[ // example: long report -> key points
-  card(560,CY,'lucide/file-text',C.blue,'Laporan penelitian','puluhan halaman',S0(62),{w:440,enter:'pop'}),
-  {type:'counter',x:560,y:CY+150,from:1,to:48,unit:'halaman',fs:54,at:w('puluhan',62),dur:1.2,enter:'fade',ed:0.01},
-  line(790,CY,300,0,w('mengidentifikasi',63)-0.3,{dash:true}),
+  foot(560,CY,'paperwork',S0(62),{w:680,label:'Laporan penelitian, puluhan halaman'}),
+  line(910,CY,180,0,w('mengidentifikasi',63)-0.3,{dash:true}),
   card(1350,CY,'lucide/list-checks',C.claude,'Poin penting','+ ringkasan',w('poin',63),{w:400,enter:'pop'})]);
 feat(2,'Web Search','lucide/globe','indigo',64,[
   card(RX,270,'lucide/globe',C.blue,'Info terbaru','dari internet',w('internet',65),{w:460}),
@@ -209,7 +216,10 @@ sc(92,[ // research loop -> report
   card(1080,CY,'lucide/search',C.blue,'Cari lagi',null,w('temuan',92),{w:270,enter:'pop'}),
   line(1220,CY,110,0,w('menyusun',92)-0.2,{dash:true}),
   card(1520,CY,'lucide/file-text',C.indigo,'Laporan','+ sumber',w('menyusun',92),{w:300,enter:'pop'}),
-  chips(960,620,[chip('Bandingkan teori',w('membandingkan',93)),chip('Banyak sumber',w('berbagai',93)),chip('Lebih sistematis',w('sistematis',94),{bg:'#E9E8FB',c:'#5D5BE4'})],{w:900,fs:26})],{in:'blur'});
+  ],{in:'blur'});
+sc(93,[ foot(700,CY,'bookshelf',S0(93),{w:760,label:'Bandingkan teori dari banyak sumber'}),
+  chips(1440,CY-60,[chip('Bandingkan teori',w('membandingkan',93)),chip('Banyak sumber',w('berbagai',93))],{w:440,fs:26}),
+  pill(1440,CY+80,'Lebih sistematis','indigo',w('sistematis',94),{fs:28,icon:'lucide/list-checks'})],{in:'slide'});
 sc(95,[ // other capabilities
   pill(960,170,'Kemampuan lain','black',S0(95),{fs:26}),
   logo(470,360,'brands/claudecode','#D97757',null,S0(96),{size:130}),text(470,520,'Claude Code',S0(96)+0.1,{fs:34}),text(470,570,'pemrograman',S0(96)+0.2,{fs:22,wt:600,color:C.grey}),
@@ -326,7 +336,8 @@ sc(163,[header('PENUTUP','3 hal yang|perlu diingat',S0(163)), app(1400,CY,'brand
 sc(164,[
   pill(LX,170,'1','black',S0(164),{fs:26}), text(LX,CY,'Bukan sekadar|chatbot'.replace('|',' '),S0(164),{fs:42}),
   pill(LX,CY+100,'Partner kerja','indigo',w('partner',165),{fs:28}),
-  chips(RX,CY,[chip('Menganalisis',w('menganalisis',165)),chip('Menulis',w('menulis',165)),chip('Riset',w('riset',165)),chip('Berbagai pekerjaan',w('berbagai',165))],{w:600,fs:28})],{in:'whip'});
+  foot(RX,CY-60,'team',w('partner',165)-0.2,{w:720}),
+  chips(RX,CY+290,[chip('Menganalisis',w('menganalisis',165)),chip('Menulis',w('menulis',165)),chip('Riset',w('riset',165)),chip('Berbagai pekerjaan',w('berbagai',165))],{w:720,fs:26})],{in:'whip'});
 sc(166,[
   pill(960,160,'2  Pahami fungsi tiap fitur','black',S0(166),{fs:26}),
   card(470,CY,'lucide/folder',C.indigo,'Projects','kelola konteks',w('Projects',167),{w:380,enter:'pop'}),
@@ -348,10 +359,13 @@ sc(171,[ // end card
 
 // resolve times: each scene starts 0.35 s before its first sentence and ends where the next begins
 L.forEach((s,i)=>{s.t0=i===0?0:S0(s.i0)-0.35;});
-L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?(nx.in==='whip'?'whip':nx.in==='push'?'push':nx.in==='blur'?'blur':'cut'):'blur';s.els.forEach(e=>{if(e.at==null)e.at=s.t0+0.15;});});
+// transition variety (catalog T#): section openers wipe, others rotate through whip/slide/zoom and blur/iris/zoom
+{let a=0,b=0;L.forEach((s,i)=>{if(i===0)return;if(s.in==='push')s.in='wipe';else if(s.in==='whip')s.in=['whip','slide','zoom','whip','slide'][a++%5];else if(s.in==='blur')s.in=['blur','iris','zoom'][b++%3];});}
+L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',push:'push',blur:'blur',zoom:'zoom',slide:'slide'}[nx.in]||'cut'):'blur';s.els.forEach(e=>{if(e.at==null)e.at=s.t0+0.15;});});
 
 const B=['AI','dokumen','riset','presentasi','berjam-jam','Claude','model','manfaatkan','limit','limitnya','habis','dasar','cerdas','Anthropic','Toyota','Avanza','verifikasi','salah','benar','browser','desktop','mobile','Mac','Windows','iOS','Android','HP','Haiku','Sonnet','Opus','Effort','kecepatan','seimbang','kompleks','penalaran','Chat','File','Upload','Web','Search','Projects','Project','Artifacts','Artifact','Skills','Skill','Connectors','Memory','Preferences','Research','Code','Chrome','gratis','berbayar','Pro','Max','berlangganan','upgrade','kuota','sesi','mingguan','Settings','Usage','topik','instruksi','efisien','efektif','partner','pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kedelapan','terakhir','fitur','fitur-fitur','konteks','sumber','PDF','spreadsheet','Google','Drive','Slack'];
 const bold=[];B.forEach(x=>{bold.push(x,x+'.',x+'?',x+':');});
 window.SPEC={watermark:{logo:'brands/youtube',logoColor:'#FF0000',logoSize:22,text:'NotYourLecture'},
- bold,accent:['Claude.','Claude?','Claude,'],scenes:L,total:V.dur};
+ bold,accent:['Claude.','Claude?','Claude,'],scenes:L,total:V.dur,
+ sections:[[0,'#5D5BE4'],[9,'#D97757'],[26,'#2F80FF'],[35,'#5D5BE4'],[57,'#D97757'],[100,'#22C55E'],[119,'#F08A3C'],[163,'#5D5BE4']].map(([i,color])=>({t0:i?S0(i)-0.35:0,color}))};
 })();

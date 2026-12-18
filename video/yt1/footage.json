@@ -1,0 +1,13 @@
+[
+ {"name":"cars","pexels":1192118,"start":2,"dur":10,"why":"Toyota/Avanza analogy: product on the road"},
+ {"name":"factory","pexels":6450803,"start":0,"dur":8,"why":"Toyota = the company that builds"},
+ {"name":"library","pexels":6281210,"start":1,"dur":12,"why":"trained on huge amounts of text"},
+ {"name":"laptopnotes","pexels":3255268,"start":1,"dur":11,"why":"work continues across devices"},
+ {"name":"paperwork","pexels":5717000,"start":1,"dur":12,"why":"long research report"},
+ {"name":"bookshelf","pexels":6550147,"start":0,"dur":11,"why":"comparing research theories"},
+ {"name":"phone","pexels":7986744,"start":0,"dur":11,"why":"internet quota on the phone"},
+ {"name":"team","pexels":4630106,"start":2,"dur":12,"why":"Claude as a work partner"},
+ {"name":"typing","pexels":854182,"start":1,"dur":12,"why":"hook: work that took hours"},
+ {"name":"code","pexels":2278095,"start":4,"dur":10,"why":"Claude Code: programming"},
+ {"name":"planning","pexels":3196061,"start":0,"dur":10,"why":"tips: one clear structured instruction"}
+]

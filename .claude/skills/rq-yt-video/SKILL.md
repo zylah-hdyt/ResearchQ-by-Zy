@@ -57,3 +57,10 @@ thumbnail. Then `save_memory` (approved style, handle).
 
 ## Token rules
 JSON spec + template over generated code. One SKILL.md per step. Reuse approved `style.md` and templates across videos.
+
+**Engine v2 (yt1 feedback "monoton, background sepi, belum ada footage & transisi"):** `video/engine/yt/` now has
+- living background on every frame: drifting iso lattice, 9 floating blurred depth tiles (parallax), per-section glow (`SPEC.sections`); `bgLife:0` turns it off;
+- slow camera move per scene (`cam`: in/out/left/right/up/down, auto-rotates) + idle bob on tiles/apps/logos;
+- transitions `whip | blur | push | zoom | slide | iris | wipe` (section openers = wipe, others rotate);
+- real B-roll: `footage` element + `engine/yt/footage.py` (Pexels via `videos.pexels.com`, index from the HF dataset `jovianzm/Pexels-400k`, no key); list clips in `video/<slug>/footage.json`, frames + `_src` gitignored, `footage/sources.json` keeps provenance. Aim for one real clip every ~1-2 min, on concrete nouns (laptop, library, phone, team).
+- Read `.claude/video-skills/claude-video-kit/skills/{film-taste,motion-craft,footage-sourcing}` and `explainer-video-skills/skills/explainer-video` for taste; the user's reference look (indigo accent, iso tiles) overrides their palette bans.
