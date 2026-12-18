@@ -1,80 +1,73 @@
-# Shorts reference style spec ("ref-shorts")
+# Shorts style spec, look v2 (default since 18 Des 2026)
 
-Measured from 7 uploaded reference Shorts (`Reference Shorts Video.zip`, not stored in repo).
-Template family A = v3,v4,v5,v6,v7 (light, same creator template). B = v2 (dark promo). C = v1 (carousel).
-Measured = from pixels/frames. Est = visual estimate. Unknown = not measured.
-Brand identity of the reference creator (name, logo, mascot, watermark text) is NOT copied: use ResearchQ slots.
-Palette/font below are the reference's. Swap in ResearchQ tokens when the colour/visual references arrive; keep every
-layout/timing/motion value.
+Source: 4 reference Shorts the user uploaded on 18 Des 2026 (same creator template; not stored in the repo), studied as
+2 s contact sheets and 15 fps filmstrips around every transition. The user approved the result as build `video/ars-skills/`
+(v4). Engine: `video/engine/shorts/` (README there lists every element and its motion values).
+Measured = from reference pixels/frames. Matched = value tuned in the engine until frames looked like the reference.
+The reference creator's brand (name, logo, mascot, watermark text, 3D brand props) is never copied.
 
-## Canvas
-- 1080x1920, 30 fps, H.264 ~1.0-1.3 Mbps, AAC 128k. Length 45-105 s (median ~74 s).
-- Background solid `#F2F2F2` (measured 242; 244-247 in some videos). No gradient, no vignette.
-- Persistent watermark slot: centered, y 1615-1675 (centre 85.8%), x 305-775, bold ~64 px, light grey est `#C8C8C8`, whole video.
-- Content zone y 120-1500. Nothing below the watermark.
+## What makes the look (the checklist the user holds us to)
+1. Centered, phrase-sized captions that build word by word in sync with the VO; key words big + bold, filler small.
+2. Constant motion: something enters, moves or settles in every second; the scene itself pushes in slowly.
+3. Each idea gets its own composition (headline, icon list, chip + connector, tilted real card, phone recording, search bar).
+   A new composition every 1.5-4 s. Never a static screenshot under a paragraph.
+4. Real imagery for the subject (screenshots, crops of the real page, screen recordings, official logos).
+   Screen recordings only for the steps that need them (install, click path), not as the main visual.
+5. ResearchQ slots: watermark `@researchq.id` and mascot from the user's own konektor reference (see Layout).
 
-## Real imagery rule (user requirement)
-Product visuals are REAL captures, never drawn/animated illustrations of the product:
-- screenshots and screen recordings of the actual tool/site (played inside the card, e.g. a loading UI then the result)
-- official brand logos (white circle chips), real photos, real generated video clips (v4), real GitHub star badge / README
-- Synthesised only: text, chips, dashed ring, grid, bullets, 3D CTA props (book), mascot (3D render).
-Sandbox sources: github.com pages via Playwright, npm `simple-icons` (brand SVG), Pexels/Unsplash (images/videos).
-Other sites are blocked: ask user for screenshots/recordings, or `request_credential`/allow host.
+## Canvas and layout
+- 1080x1920, 30 fps. Background `#F2F2F2` solid (measured 242). Optional faint grid (lines `#E2E2E2`, pitch 90 px,
+  radial mask) behind hooks, headline and list scenes.
+- Content block centered horizontally, upper 75 % of the frame (y 150-1450). Nothing important below y 1500.
+- Watermark (ResearchQ, measured from the user's konektor reference): `@researchq.id` Inter 600 28 px `#98989E`,
+  left x 92, y 1580. Mascot: bottom-right, right edge x 1066, top y 1380, width 520-590 px.
 
 ## Type
-- Neo-grotesk, Inter / SF Pro look (v7). CTA scene of v3 uses Roboto-like. Fonts in kit: Inter, Inter Tight.
-- Ink `#262626` (key words), lead words same colour weight 400. Tracking tight (est -2%).
-- Lead line ~76 px / 400. Key line ~100 px / 700 (v5 up to ~125 px). Tail line ~76 px / 400.
-- Line pitch ~95-100 px. Block x 183-897 (margins 183 = 17%), first lines left-aligned, LAST line right-aligned to x 897.
-- Other scenes: centred. CTA: "Comment" 76 px over bold quoted keyword ~130 px, centred at y ~330-550.
-- Caption block sits ABOVE the visual (y 170-450), never over it.
+- Inter (400/500/600/700/800). Ink `#262626`. Tight tracking: bold -0.035 to -0.045 em, regular -0.02 em.
+- Caption: filler 58 px / 500, key word 84-96 px / 800, lines centered, max width 900 px.
+- Headline: 200-240 px / 800 (one or two words: "Riset", "61 ribu+", "5 Skill", "Gampang", "Akun Gratis").
+- Black label under a headline: `#262626` box, white 64-72 px / 700 ("dan ini GRATIS!", "juga bisa!").
+- Product / section names 72-124 px / 800 with the tracking reveal.
 
-## Word reveal
-- One word at a time. Each word enters grey (est `#B5B5B5`) and darkens to ink while rising ~8-12 px (est) with slight blur.
-- Cadence measured v7 hook: new word every 5 frames (0.167 s) at frames 3, 8, 13, 18. Slower scenes 6-8 frames (0.2-0.27 s).
-- Key word of a line is bold and dark, filler words regular. Words are never removed mid-scene; the block grows.
+## Motion (matched to the filmstrips)
+- Caption reflow: only spoken words are laid out. Each new word lands grey (168) 22 px low, rises and darkens in
+  0.24-0.45 s; the line re-centres and earlier words glide to their new place in 0.26 s; a new line pushes the block up
+  (block centred on its y). New chunk = hard replace. Chunk = 2-7 words (split VO phrases with `|`).
+- Tracking reveal (measured on "Upscayl", "AppFlowy"): letter-spacing starts very wide (up to 0.55 em, capped so the line
+  fits 1010 px) and collapses in 0.6 s while grey 190 → ink.
+- Headline: rises 30 px, scale 0.95 → 1, grey → ink in 0.5 s, lands on the spoken word.
+- Real card: enters small from above (scale 0.72, -160 px) and drops into place (0.5 s), or slides in from a side
+  900 px with motion blur 14 px (0.42 s). 3D tilt rx/ry 10-22° that settles to 45 %. Then slow push +5 %.
+- Chips: back-out pop 0.38 s; hook satellites fly in from off-screen corners with -120° spin (0.55 s).
+  Connector lines/dotted segments grow in 0.4 s.
+- Icon list: one item per spoken word; icon pops, text rises 24 px grey → ink; negations grey with a red strike drawn
+  across in 0.35 s.
+- Search bar: pill pops, query types in sync with the words being said.
+- Scene push: whole scene scales 1 → 1.03 over its length.
+- Transitions: hard cut by default; about half the cuts use the reference blur-out (last 0.24 s: blur to 36 px,
+  zoom +7 %) into an empty grey frame where the next words appear.
+- Mascot: rises 70 px in 0.16 s, gentle 3 px bob, mouth opens with the VO (4 levels from the VO envelope).
 
-## Scene changes
-- HARD CUT. No cross-dissolve. Old scene disappears in one frame, new scene animates in.
-- Optional empty-background gap between scenes: measured 1-13 frames (v3 avg 5, v4 3, v5 7, v6 3.7, v7 2). Use 2-5 frames.
-- Beats: a new visual/scene every ~2.5-4 s. Entry animations last 0.2-0.9 s (motion events measured per video).
-- Hook scene (v7): graphic starts zoomed ~1.4x and eases to 1.0 in ~0.4 s, first word at ~0.1 s, 4 words by 0.6 s,
-  dark pill ("GitHub") ramps in over 0.5 s from t=1.1 s, scene ends at 1.63 s with a hard cut.
-- Stack scroll: the vertical stack (label, chip, card, caption) scrolls up as lines are added.
+## Scene catalogue (pick per beat)
+| Scene | Build |
+|---|---|
+| Hook | small caption line + headline + black label, GitHub chip with 4 flying satellite chips, mascot |
+| Name | small line ("Namanya") + tracking product name + icon chip + connector line + large GitHub circle at the bottom |
+| Big number | small line + 220 px number + caption + real crop (e.g. Star button) sliding in + star chip |
+| Flow / list | real crop card at top + section title + icon list built per word |
+| Skill list | header + list with white icon chips and grey sub-lines |
+| Myth vs fact | caption + list with ✕ crossed item then ✓ bold item, mascot |
+| Quote card | tilted real card + 2-line caption below |
+| How-to | search bar typing, device list, phone recording(s) with caption chunks above |
+| CTA | caption, Save + Follow chips, caption, `@researchq.id` tracking + TikTok/YouTube/Instagram chips, mascot n_wink |
 
-## Card (screenshot / recording)
-- Width 858 px (x 120-978), desktop recording aspect ~2.07:1 (height ~410). Rounded est 16-20 px, thin white edge.
-- Shadow est: offset down-right (+25,+35), blur ~50, black 20-28%. Heavy and soft.
-- Entry (measured v7 7.27 s): card top starts +236 px below its rest y (523 -> 287), width constant, no scale.
-  Ease-out exponential, remaining distance x0.77 every 2 frames (tau ~0.26 s), settles in ~0.9-1.1 s.
-  Samples (top y by 2-frame step): 523,462,421,394,371,353,338,324,314,305,298,294,290,288,287.
-- Inside: real screen recording keeps playing while it settles.
+## Audio
+- References: one dry narration track; no clear SFX found (levels at transitions equal speech fricatives). Do not copy
+  their true peak (up to +0.4 dBFS).
+- ResearchQ build: the user's VO at -14 LUFS, true peak <= -1 dB. SFX layer from `video/sfx/library` (Pixabay licence),
+  cues generated from the spec: whoosh-short (blur cuts, card/phone entry), pop (chips, labels), click-soft (list items),
+  typing (search), ping (big numbers, handle), impact-bass-1 only on the hook headline. 12-23 dB under the voice.
 
-## Chips, grid, bullets
-- Logo chip: white circle diameter ~212 px, same shadow direction. 5 chips on a dashed circle (radius ~330, centre y ~920).
-- Grid behind chips: dashed lines pitch ~96 px with dot at intersections, light grey est `#CFCFCF`, region x 165-915, y 545-1300.
-- CTA background: plus-grid 9 cols x 8 rows, pitch ~99 px, very light est `#E0E0E0`, x 144-936, y 563-1357.
-- Bullets: black four-point star ~66 px, text ~52 px. Negation lists use a round X icon: "No usage limits / No paywalls".
-- List label: "Number 0N" ~52 px, then bold product name, then chip, then thin connector line.
-
-## Story skeleton (all 5 of family A)
-1. Hook 0-2 s: one bold claim ("5 free tools on GitHub", "someone just open sourced ...").
-2. Value points: ✦ bullets or "No ..." negations, or "Number 01..05" items, one real capture each.
-3. CTA last 8-10 s: "Comment 'KEYWORD'" + 3D prop + "I'll send you ...".
-4. Closing card: "make sure you Follow X / the system only sends it to FOLLOWERS" + logo.
-ResearchQ slot: CTA closing with TikTok, YouTube, Instagram logos (brand rule).
-
-## Audio (measured)
-- Integrated -14.0 LUFS (v4/v5 -16). LRA 1.2-4.4 LU (heavily compressed voice). Silence >=0.4 s: 0-1 per video.
-- True peak reaches 0 to +0.4 dBFS in v3-v6: do NOT copy, keep <= -1 dBTP.
-- Music and SFX: none detected, narration only. See `audio-spec.md`. Narration text unknown (no speech-to-text here).
-
-## Variant B (v2, dark promo) / C (v1 carousel)
-- B: bg `#000`/`#080808` alternating with light; amber/gold accent; serif UI headings; stage light cone; count-up numbers
-  (6x, 3.1M, 1,341, 100x), gauge, funnel; ~3.4 s per scene; 13 hard-ish cuts in 45 s.
-- C: label pill top-left, counter "03/30", coloured progress dots, one repo card centred, sections "01/05"; ~0.23 s card transitions.
-
-## Unknown / not measured
-Exact font names, exact blur radii, shadow params, easing of word fades, music, narration text.
-"90% similar" is not proven by this spec. Validate: render the same beat list, extract frames at the same timestamps,
-compare layout boxes and SSIM against the reference frames, then adjust.
+## Legacy look v1 (before 18 Des 2026)
+Left-aligned paragraph captions above one static card, last line right-aligned, card rises 236 px: replaced by v2.
+Use only if the user asks for the old look.

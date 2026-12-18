@@ -26,4 +26,4 @@
 
 Beat "manual 2 baris README" dihapus sesuai naskah final.
 Catatan: 61 ribu = 61.1k saat capture; CC BY-NC 4.0 wajib atribusi.
-Status: VO diterima (Academic_Research.wav, 55.63 s). Timing frasa di `spec.js` (`phr`) dari deteksi jeda; kata dalam frasa dibagi per bobot suku kata (bukan ASR). Render: `node prep.js && node render.js 4 58.7`.
+Status: VO diterima (Academic_Research.wav, 55.63 s). Timing frasa di `spec.js` (`phr`) dari deteksi jeda; kata dalam frasa dibagi per bobot suku kata (bukan ASR). Render: `bash video/engine/shorts/build.sh video/ars-skills`. Frasa VO di `vo_phr.js`.

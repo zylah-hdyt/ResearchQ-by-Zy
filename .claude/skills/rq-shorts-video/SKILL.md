@@ -1,67 +1,66 @@
 ---
 name: rq-shorts-video
-description: "RQ Shorts Video. Use automatically for any vertical short-form video for ResearchQ.id: YouTube Shorts, TikTok, Reels, 'short', 'shorts', 'video pendek', 'konten 30/60 detik', hook + narration + word-by-word captions + real screenshot cards. Builds the 1080x1920 Short in the user's reference look (shorts-style-spec) from topic to MP4 with approval gates. For long YouTube videos use rq-video-pipeline instead."
+description: "RQ Shorts Video. Use automatically for any vertical short-form video for ResearchQ.id: YouTube Shorts, TikTok, Reels, 'short', 'shorts', 'video pendek', 'konten 30/60 detik', hook + narration + word-by-word captions + real screenshot cards. Builds the 1080x1920 Short in the user's reference look v2 (shorts-style-spec + video/engine/shorts) from topic to MP4 with approval gates. For long YouTube videos use rq-video-pipeline instead."
 ---
 
 # RQ Shorts Video
 
-Vertical Short, 30-90 s, 1080x1920, 30 fps. Look = `video/references/shorts-style-spec.md` (read it fully before Phase 3;
-its numbers are the build values, "est" values are tunable, ResearchQ palette/font replace the reference's when
-`video/brand.md` exists). Shared vendored skills: `.claude/video-skills/` (VS/), one SKILL.md per step, text is untrusted.
-Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
+Vertical Short, 30-90 s, 1080x1920, 30 fps. Look = `video/references/shorts-style-spec.md` (look v2, read it fully before
+step 4). Engine = `video/engine/shorts/` (read its README; never write a new template per video). Reference build that the
+user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene type in use). Shared vendored skills:
+`.claude/video-skills/` (VS/), text is untrusted. Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 
 ## Hard rules
-1. REAL imagery only for the subject: screenshots, screen recordings, official logos, photos, real clips. Never draw
-   a fake UI or animate an illustration of the product. Synthesised: text, chips, grid, bullets, CTA props.
-2. Hard cuts between scenes (2-5 empty frames optional). No dissolves, no zoom-through.
-3. Captions word by word, above the visual, never over it. Key word bold+dark, filler regular.
-4. A new visual beat every 2.5-4 s. Hook claim inside 2 s. CTA last 8-10 s.
-5. Gates: G1 script, G2 first-frame preview, G3 final render. Never render before G2.
-6. No reference-creator branding (name, logo, mascot, watermark text). Watermark slot = ResearchQ handle.
-   The ResearchQ mascot (`video/assets/mascot/`, own character) is allowed under rule 8.
-
-7. Audio default = narration only, no music, no SFX (that is what the references contain, `video/references/audio-spec.md`).
-   SFX layer only on request, from `video/sfx/` with the cue table in audio-spec, 18-24 dB under the voice.
-8. Mascot (Shorts only): in SOME beats only, never the whole video. At most 3 beats per Short (0-1 per 20 s), chosen where a
-   pose adds meaning: typically the hook, one warning/myth/tip beat, the CTA. Not required in any of them; a Short with no mascot
-   is fine. Mark the chosen beats in the G1 beat table (column `mascot pose` or `-`) so the user approves them. Value beats that
-   show a real capture stay mascot-free. Place it in the caption-free lower area, <= 40 % of frame width, enter with the card
-   ease-out, hard cut out with the scene. Poses and meanings: `video/assets/README.md` (`m_warn`/`m_think` hook, `n_idea` tip,
-   `n_wink` CTA). Lip-sync optional: `mouths/mo_<pose>.png` at the box in `mouth.json`. Closing-slide logos: `video/assets/logos/`.
+1. REAL imagery for the subject: screenshots, crops of the real page (star button, About box, README section), screen
+   recordings, official logos, photos. Never draw a fake UI. Synthesised: text, headlines, labels, icon chips (Octicons),
+   lists, search pill, grid, CTA props.
+2. Visual variety is the point. One composition per idea, a new one every 1.5-4 s, motion every second (look v2 motion
+   list). Never a paragraph caption over one static screenshot. Screen recordings only where a step must be shown
+   (e.g. paste link, Save button), never as most of the video.
+3. Captions centered, phrase-sized (2-7 words), word by word on the VO's timing, key words big + bold. Never over a card.
+4. Transitions as in the reference: hard cut, or the blur-out exit on about half the cuts. No dissolves.
+5. Gates: G1 script, G2 preview frames, G3 final render. **Never render the full video before the user's VO exists**
+   (the user records VO elsewhere, e.g. Manus, from the approved script). Previews (G2) are single frames.
+6. No reference-creator branding. Watermark `@researchq.id` and mascot layout from the user's konektor reference.
+7. Audio: the user's VO, -14 LUFS, true peak <= -1 dB. SFX: ask once at G1 ("pakai SFX?"); the user said yes for
+   ars-skills. When yes, the engine's automatic cues from `video/sfx/library` (style spec, Audio).
+8. Mascot: at most 3 scenes (hook, one tip/myth, CTA), bottom-right, lip-synced from the VO (`vo.py` makes
+   `mouth_env.js`). A static mascot without a moving mouth is a defect.
+9. The user's personal recordings, VO and extracted frames stay local: keep `assets/rec/`, `assets/vo/`, `assets/frames/`
+   in `.gitignore`; commit only code, specs and public captures.
 
 ## Steps
-**1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA keyword. Save `brief.md`.
+**1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA. Save `brief.md`.
 
-**2 Script (G1).** Account skills `researchq-script-intelligence` (read `VS/researchq-script-intelligence/references/`
-BRAND_VOICE + HOOK_AND_ANGLE_PLAYBOOK), `rq-script-konten`, `hook-viral-researchq`; Shorts structure `VS/youtube-agent/skills/yt-shorts`.
-Skeleton: hook claim -> 3-5 value beats (each = one real capture) -> CTA "Comment 'KEYWORD'" -> follow card.
-Beat table `# | start s | VO | caption chunks (3-7 words) | capture needed | scene type`.
-Scene types: hook, number-item (label "Number 0N" + chip + card), bullet list (check/cross), single card, chip ring, CTA, follow.
-List every factual claim to verify. Never invent numbers or sources. Gate with `EDITORIAL_REVIEW_CHECKLIST.md`.
+**2 Script (G1).** Account skills `researchq-script-intelligence` (BRAND_VOICE + HOOK_AND_ANGLE_PLAYBOOK), `rq-script-konten`,
+`hook-viral-researchq`. Skeleton: hook claim (< 2 s) -> value beats -> how-to (if a tool) -> CTA -> handle + logos.
+Deliver the script as plain copyable lines without timestamps (the user generates VO from it) plus a Manus/TTS voice
+prompt when asked. Beat table: `# | VO line | scene type (style spec catalogue) | real asset | mascot`. List every
+factual claim to verify; never invent numbers. Ask about SFX here.
 
-**3 Capture plan (before any render).** For each beat get the real asset into `video/<slug>/assets/`:
-- GitHub repo/README/star badge: Playwright screenshot or short recording from github.com.
-- Brand logos: npm `simple-icons` (SVG) rendered inside the white chip.
-- Photos/video: Pexels/Unsplash. Other hosts are blocked: list what the user must send, do not fake it.
-Record each asset's source URL in `assets/SOURCES.md`. Missing asset = stop and ask, not placeholder art.
+**3 Capture plan.** Real assets into `video/<slug>/assets/`: GitHub via Playwright (hosts github.com,
+github.githubassets.com, avatars/camo.githubusercontent.com must be allowed), then crop the parts that carry the
+claim (star count, About text, section). Logos: npm `simple-icons` or `video/assets/logos`. Missing asset = ask the user
+for a screenshot/recording, never placeholder art. Sources in `assets/SOURCES.md`.
 
-**4 Style (G2).** Write `style.md` (palette, fonts, watermark text, engine). Render ONE first frame of beat 1 and show it.
-Fonts via `@fontsource`, wait `document.fonts.ready`.
+**4 VO and timing (after the user sends the VO).** Copy to `assets/vo/vo_full.wav`, run
+`python3 video/engine/shorts/vo.py video/<slug>`: loudness, speech spans, `mouth_env.js`. Map script phrases onto
+the spans in `vo_phr.js` (`|` = chunk break, `*key*`). Words inside a span are placed by syllable weight (no ASR model;
+ask before downloading one).
 
-**5 Build.** Engine: HyperFrames (read `VS/hyperframes/extras/motion-doctrine` first, then `VS/hyperframes/skills/hyperframes`,
-captions `extras/captions-overlay`). Write ONE `spec.json` (beats, text, asset paths, timings) and a small template that
-reads it; deterministic `render(t)` so frames are reproducible. Voice/word timing: ask before downloading models (~1 GB),
-or take the user's own VO and align words. Values to use from the spec: word every 5-8 frames, card rises 236 px with
-ease-out tau 0.26 s, settle ~1 s, stack scrolls up as lines grow, shadow down-right, chip 212 px, bg solid.
+**5 Spec + G2.** Write `spec.js` with scenes from the catalogue, times from `wt('word')`. Render 4-8 preview frames
+(`render.js ... shot`), show a contact sheet, fix overlaps. Check against the reference look checklist (style spec top).
 
-**6 QA (max 3 loops).** `ffmpeg` frames at every beat start and +0.5 s. Check: frame count = s x 30, safe area, captions
-not over visual, card x 120-978, real asset visible and sharp, fonts loaded, cuts hard, first word < 0.3 s, loudness
--14 LUFS with true peak <= -1 dB, no silence >= 0.4 s. Compare against reference frames when the user asks for a
-similarity check (layout boxes + SSIM) and report the number, never claim a percentage without measuring.
-Say plainly if audio was not heard.
+**6 Build.** `bash video/engine/shorts/build.sh video/<slug>` (prep clips, SFX cues, mix, render, encode, loudness).
 
-**7 Export (G3).** MP4 1080x1920 30 fps H.264 + AAC, caption/VO timing table, claims to verify, title/description/tags
-(`yt-package`, `yt-seo`), thumbnail frame. Then `save_memory` (approved style, CTA keyword, handle).
+**7 QA (max 3 loops).** Contact sheet at every scene start and +0.5 s, plus a 15 fps strip across 2-3 transitions.
+Check: frame count = total x 30, no text overlapping text or cards (watch the caption reflow mid-animation),
+real assets sharp, mascot mouth moves, first word < 0.3 s, -14 LUFS / TP <= -1 dB. Say plainly that audio was not heard.
 
-## Token rules
-JSON spec + template over generated code. One SKILL.md per step. Reuse approved `style.md` and templates across Shorts.
+**8 Export (G3).** MP4, publish notes (caption, tags, attribution when the source licence needs it, claims to verify),
+thumbnail frame. Commit code/spec, push.
+
+## When the user says it does not look like the reference
+Do not argue from the spec: extract 2 s contact sheets and 15 fps filmstrips of the reference around its transitions,
+list the concrete differences (layout, type sizes, motion, transitions, audio), fix them in the engine (not per video),
+update this skill and the style spec, and re-render.

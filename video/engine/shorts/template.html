@@ -1,9 +1,12 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Inter;font-weight:400;src:url(assets/fonts/inter-latin-400-normal.woff2)}
+<!doctype html><html><head><meta charset="utf-8">
+<script>/* engine lives in video/engine/shorts; ?slug=<folder under video/> makes every relative path resolve in that Short's folder */
+document.write(`<base href="../../${new URLSearchParams(location.search).get('slug')}/">`);</script>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../assets/fonts/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:500;src:url(../assets/fonts/inter-latin-500-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(../assets/fonts/inter-latin-600-normal.woff2)}
 @font-face{font-family:Inter;font-weight:700;src:url(../assets/fonts/inter-latin-700-normal.woff2)}
-@font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(../assets/fonts/inter-latin-800-normal.woff2)}
 html,body{margin:0;background:#F2F2F2}
 #c{position:relative;width:1080px;height:1920px;background:#F2F2F2;overflow:hidden;font-family:Inter,sans-serif;color:#262626}
 .abs{position:absolute}
@@ -17,15 +20,15 @@ html,body{margin:0;background:#F2F2F2}
 .chip{position:absolute;border-radius:50%;background:#fff;box-shadow:0 28px 50px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
 .label{position:absolute;background:#262626;color:#fff;font-weight:700;white-space:nowrap;line-height:1;padding:.16em .3em .2em;letter-spacing:-0.02em}
 </style></head><body><div id="c"><div id="scene"></div><div id="wm" class="abs"></div></div>
-<script src="vo_phr.js"></script><script src="spec2.js"></script><script src="assets/frames/counts.js"></script><script src="assets/mouth_env.js"></script>
+<script src="vo_phr.js"></script><script src="../engine/shorts/chunks.js"></script><script src="spec.js"></script><script src="assets/frames/counts.js"></script><script src="assets/mouth_env.js"></script><script src="../assets/mascot/mascot.js"></script>
 <script>
-const S=window.SPEC2,$=id=>document.getElementById(id); $('wm').textContent=S.watermark;
+const S=window.SPEC,$=id=>document.getElementById(id); $('wm').textContent=S.watermark;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const cx=document.createElement('canvas').getContext('2d');
 const ww=(t,size,wt)=>{cx.font=`${wt} ${size}px Inter`;return cx.measureText(t).width;};
 const INK=38, GREY=168;
 function el(tag,cls,css,html){const d=document.createElement(tag);if(cls)d.className=cls;if(css)d.style.cssText+=css;if(html!=null)d.innerHTML=html;$('scene').appendChild(d);return d;}
-const icon=n=>`assets/icons/${n}-24.svg`;
+const icon=n=>`../assets/icons/${n}-24.svg`;
 
 // caption (reference motion): only the words spoken so far are laid out; every line is centered on its revealed words and the
 // block is centered on e.y, so earlier words glide left/up as each new word lands (lerp between consecutive layouts).
@@ -79,9 +82,8 @@ function search(e,t){const k=t-e.at;if(k<0)return;const p=back(k/0.4);const n=Ma
   el('div','abs',`left:${540-e.w/2}px;top:${e.y}px;width:${e.w}px;height:140px;border-radius:70px;background:#fff;box-shadow:0 36px 70px rgba(0,0,0,.18);display:flex;align-items:center;font-size:52px;font-weight:500;letter-spacing:-0.02em;transform:scale(${0.85+0.15*p});opacity:${cl(k/0.12)}`,
     `<img src="${icon('search')}" style="width:56px;margin:0 30px 0 46px;opacity:.55"><span>${e.query.slice(0,n)}</span><span style="display:inline-block;width:4px;height:62px;margin-left:5px;background:#262626;opacity:${blink?1:0}"></span>`);}
 // mascot (ResearchQ layout from the user's konektor reference) + lip-sync mouth from the VO envelope
-const MASCOT={n_present:{w:1197,h:1177,dw:590},n_shrug:{w:1233,h:1179,dw:590},n_idea:{w:951,h:1180,dw:520},n_wink:{w:858,h:1182,dw:520}};
-const MOUTH={"n_present":{"x":512,"y":535,"w":166,"h":103},"n_idea":{"x":442,"y":538,"w":166,"h":103},"n_shrug":{"x":547,"y":534,"w":162,"h":95},"n_wink":{"x":401,"y":545,"w":164,"h":93}},MSC=[0.12,0.4,0.7,1];
-function mascot(e,t){const k=t-e.at;if(k<0)return;const M=MASCOT[e.pose],dh=Math.round(M.dw*M.h/M.w),s=M.dw/M.w,mo=MOUTH[e.pose];
+const MD=window.MASCOT_DATA,MSC=[0.12,0.4,0.7,1];
+function mascot(e,t){const k=t-e.at;if(k<0)return;const M=MD[e.pose],dh=Math.round(M.dw*M.h/M.w),s=M.dw/M.w,mo=M.mouth;
   const rise=Math.exp(-k/0.16)*70,bob=Math.sin(t*2.4)*3,lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0;
   const g=document.createElement('div');g.className='abs';g.style.cssText=`left:${1066-M.dw}px;top:${1380+rise+bob}px;width:${M.dw}px;height:${dh}px;opacity:${cl(k/0.15)};z-index:4`;
   g.innerHTML=`<img src="../assets/mascot/poses/b_${e.pose}.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="../assets/mascot/mouths/mo_${e.pose}.png" style="position:absolute;left:${mo.x*s}px;top:${mo.y*s}px;width:${mo.w*s}px;height:${mo.h*s}px;transform-origin:50% 8%;transform:scaleY(${MSC[lvl]})">`;

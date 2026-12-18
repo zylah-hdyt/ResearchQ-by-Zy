@@ -19,7 +19,7 @@ Replies stay short; code, commands, paths and errors stay exact. User can say `s
 - Codebase questions / "where is X" / architecture -> graphify first (see below), never blind grep.
 - UI polish, animation, motion, gestures, mobile feel -> `emil-design-eng`, `animate`, `animation-performance`, `gestures`, `mobile-native`; review UI -> `review-animations`, `break-ui`; visual design/system -> `ui-ux-pro-max`.
 - Anything about past work, "did we do this before", decisions -> claude-mem `mem-search` before re-deriving.
-- Vertical Shorts / TikTok / Reels (<= 90 s) -> invoke `rq-shorts-video` FIRST (RQ Shorts Video; look spec in `video/references/shorts-style-spec.md`).
+- Vertical Shorts / TikTok / Reels (<= 90 s) -> invoke `rq-shorts-video` FIRST (RQ Shorts Video; look v2 in `video/references/shorts-style-spec.md`, engine `video/engine/shorts/`).
 - 16:9 YouTube video -> invoke `rq-yt-video` FIRST (RQ YT Video; look spec in `video/references/youtube-style-spec.md`).
 - Any other video/content topic or idea (script, hook, animation, 3D, render) -> invoke `rq-video-pipeline` FIRST. It runs the ordered pipeline and reads vendored third-party skills from `.claude/video-skills/` (not auto-listed; look up with `grep -i <word> .claude/video-skills/INDEX.md`, read one SKILL.md per stage). Static ResearchQ copy/carousel work -> `researchq-*`, `rq-*`, `carousel-instagram-content-creator` account skills.
 - Thesis/skripsi help (BAB 1-4, SmartPLS, SPSS, abstrak, sidang) -> the matching account skills (`problem-master`, `theory-master`, `method-master`, `bab4-writer`, `smartpls-doctor`, ...).
