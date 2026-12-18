@@ -16,3 +16,12 @@ kartu screenshot asli dimiringkan 3D yang mendatar + push pelan; chip ikon putih
 bertambah per kata (silang merah untuk "bukan"); grid tipis di latar; maskot ResearchQ kanan bawah dengan mulut lip-sync.
 Branding kreator referensi tidak dipakai. Engine: `template2.html` + `spec2.js` + `vo_phr.js`, `node prep2.js && node render2.js 4 58.7`.
 Ikon: Primer Octicons (MIT, `assets/icons/LICENSE_octicons`). Font tambahan: Inter 400/800 (OFL).
+
+## v4 (18 Des 2026): motion + SFX disamakan dengan referensi
+Dari filmstrip 15 fps 4 video referensi: caption hanya menata kata yang sudah diucapkan, tiap baris di-center ulang dan kata lama
+bergeser (lerp 0.26 s); nama produk muncul dengan letter-spacing lebar yang merapat sambil abu ke hitam; transisi blur-out + zoom
+(0.24 s) di sebagian pergantian scene, sisanya hard cut; kartu masuk dari kecil di atas lalu turun membesar, atau meluncur dari samping
+dengan motion blur; chip hook terbang masuk dari pojok sambil berputar; ikon list pop.
+SFX: analisis audio referensi tidak menemukan SFX yang jelas (level di transisi setara desis suara). Atas permintaan user dipakai
+library Pixabay (`video/sfx/library`): whoosh-short (transisi/kartu), pop (chip/label), click-soft (item list), typing (pencarian),
+impact-bass-1 (headline hook), ping (61 ribu+, handle). Cue otomatis: `node sfx.js`, mix: `python3 mix_sfx.py`, 18-23 dB di bawah VO.

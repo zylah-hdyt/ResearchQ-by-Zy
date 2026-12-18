@@ -4,40 +4,40 @@
 (function(){
 const g = 'grid';
 const S = [
- { start: 0, end: 4.22, bg: g, els: [
+ { start: 0, end: 4.22, bg: g, out: 'blur', els: [
    { type: 'cap', chunks: [0], y: 170 },
    { type: 'title', text: 'Riset', at: wt('riset'), y: 420, size: 240, weight: 800 },
    { type: 'label', text: 'dan ini GRATIS!', at: wt('dan', 2), y: 720, size: 68 },
    { type: 'seg', x1: 540, y1: 1090, x2: 190, y2: 960, at: 0.25 }, { type: 'seg', x1: 540, y1: 1090, x2: 890, y2: 960, at: 0.32 },
    { type: 'seg', x1: 540, y1: 1090, x2: 170, y2: 1250, at: 0.39 }, { type: 'seg', x1: 540, y1: 1090, x2: 910, y2: 1250, at: 0.46 },
-   { type: 'chip', icon: 'search', x: 190, y: 960, d: 132, at: 0.3 }, { type: 'chip', icon: 'pencil', x: 890, y: 960, d: 132, at: 0.37 },
-   { type: 'chip', icon: 'eye', x: 170, y: 1250, d: 132, at: 0.44 }, { type: 'chip', icon: 'workflow', x: 910, y: 1250, d: 132, at: 0.51 },
+   { type: 'chip', icon: 'search', x: 190, y: 960, d: 132, at: 0.3, fly: [-520, -620] }, { type: 'chip', icon: 'pencil', x: 890, y: 960, d: 132, at: 0.37, fly: [520, -620] },
+   { type: 'chip', icon: 'eye', x: 170, y: 1250, d: 132, at: 0.44, fly: [-520, 620] }, { type: 'chip', icon: 'workflow', x: 910, y: 1250, d: 132, at: 0.51, fly: [520, 620] },
    { type: 'chip', icon: 'mark-github', x: 540, y: 1090, d: 260, at: 0.05, k: 0.62 },
    { type: 'mascot', pose: 'n_present', at: 0.3 } ] },
 
  { start: 4.22, end: 6.4, els: [
    { type: 'title', text: 'Namanya', at: 4.22, y: 300, size: 80, weight: 500 },
-   { type: 'title', text: 'Academic\nResearch Skills', at: wt('Academic'), y: 410, size: 124, weight: 800, lh: 1.0 },
+   { type: 'title', text: 'Academic\nResearch Skills', at: wt('Academic'), y: 410, size: 124, weight: 800, lh: 1.0, anim: 'track' },
    { type: 'chip', icon: 'book', x: 540, y: 900, d: 200, at: 4.45 },
    { type: 'line', x: 540, y1: 1000, y2: 1490, at: 4.6 },
    { type: 'chip', icon: 'mark-github', x: 540, y: 1720, d: 470, at: 4.7, k: 0.6 } ] },
 
- { start: 6.4, end: 9.15, bg: g, els: [
+ { start: 6.4, end: 9.15, bg: g, out: 'blur', els: [
    { type: 'cap', chunks: [5], y: 330 },
    { type: 'title', text: '61 ribu+', at: wt('61'), y: 430, size: 230, weight: 800 },
    { type: 'cap', chunks: [7], y: 710 },
-   { type: 'img', src: 'assets/crop_stars.png', x: 540, y: 940, w: 1000, rx: 18, ry: -12, at: 7.3 },
+   { type: 'img', src: 'assets/crop_stars.png', x: 540, y: 940, w: 1000, rx: 18, ry: -12, at: 7.3, from: 'left' },
    { type: 'chip', icon: 'star-fill', x: 540, y: 1250, d: 180, at: wt('GitHub') } ] },
 
  { start: 9.15, end: 14.44, els: [
    { type: 'img', src: 'assets/crop_about.png', x: 540, y: 200, w: 760, rx: 12, ry: 12, at: 9.15 },
-   { type: 'title', text: 'Alurnya', at: 9.15, y: 620, size: 72, weight: 500 },
+   { type: 'title', text: 'Alurnya', at: 9.3, y: 620, size: 72, weight: 600, anim: 'track' },
    { type: 'list', x: 330, y: 760, gap: 118, size: 70, items: [
      { at: wt('riset', 9), icon: 'search', text: 'Riset' }, { at: wt('nulis'), icon: 'pencil', text: 'Nulis' },
      { at: wt('review'), icon: 'eye', text: 'Review' }, { at: wt('revisi'), icon: 'sync', text: 'Revisi' },
      { at: wt('finalisasi'), icon: 'check-circle', text: 'Finalisasi', bold: 1 } ] } ] },
 
- { start: 14.44, end: 15.62, bg: g, els: [
+ { start: 14.44, end: 15.62, bg: g, out: 'blur', els: [
    { type: 'cap', chunks: [12], y: 250 },
    { type: 'title', text: '5 Skill', at: wt('lima'), y: 340, size: 230, weight: 800 },
    { type: 'img', src: 'assets/cap04_features.png', x: 540, y: 700, w: 840, rx: 16, ry: -12, at: 14.5 } ] },
@@ -59,11 +59,11 @@ const S = [
    { type: 'mascot', pose: 'n_idea', at: 21.5 } ] },
 
  { start: 23.75, end: 27.42, els: [
-   { type: 'img', src: 'assets/cap07_copilot_quote.png', x: 540, y: 220, w: 860, rx: 14, ry: 10, at: 23.8 },
+   { type: 'img', src: 'assets/cap07_copilot_quote.png', x: 540, y: 220, w: 860, rx: 14, ry: 10, at: 23.8, from: 'right' },
    { type: 'cap', chunks: [18, 19], y: 760, size: 62, big: 92 },
    { type: 'mascot', pose: 'n_idea', at: 21.5 } ] },
 
- { start: 27.42, end: 28.7, bg: g, els: [
+ { start: 27.42, end: 28.7, bg: g, out: 'blur', els: [
    { type: 'title', text: 'Cara dapetinnya', at: 27.42, y: 620, size: 84, weight: 500 },
    { type: 'title', text: 'Gampang', at: wt('gampang'), y: 730, size: 210, weight: 800 } ] },
 
@@ -72,7 +72,7 @@ const S = [
    { type: 'search', y: 720, w: 960, query: 'Academic Research Skills GitHub', t0: wt('Academic', 30), t1: 32.15, at: 28.8 },
    { type: 'img', src: 'assets/crop_name.png', x: 540, y: 940, w: 800, rx: 10, ry: 0, at: 32.2 } ] },
 
- { start: 32.6, end: 34.55, bg: g, els: [
+ { start: 32.6, end: 34.55, bg: g, out: 'blur', els: [
    { type: 'cap', chunks: [24], y: 330 },
    { type: 'list', x: 320, y: 640, gap: 190, size: 104, items: [
      { at: wt('HP'), icon: 'device-mobile', text: 'HP', bold: 1 }, { at: wt('Laptop'), icon: 'device-desktop', text: 'Laptop', bold: 1 } ] } ] },
@@ -85,12 +85,12 @@ const S = [
    { type: 'cap', chunks: [30, 31, 32, 33, 34, 35], y: 180 },
    { type: 'phone', id: 13, x: 540, y: 470, w: 500, ry: 9, at: 40.29 } ] },
 
- { start: 45.79, end: 48.6, els: [
+ { start: 45.79, end: 48.6, out: 'blur', els: [
    { type: 'cap', chunks: [36], y: 220 },
    { type: 'list', x: 200, y: 400, gap: 150, size: 84, items: [ { at: wt('berbayar'), icon: 'x-circle', text: 'Claude berbayar', cross: 1 } ] },
-   { type: 'img', src: 'assets/cap08_setup_free_skills.png', x: 540, y: 640, w: 880, rx: 14, ry: -10, at: 45.9 } ] },
+   { type: 'img', src: 'assets/cap08_setup_free_skills.png', x: 540, y: 640, w: 880, rx: 14, ry: -10, at: 45.9, from: 'left' } ] },
 
- { start: 48.6, end: 50.46, bg: g, els: [
+ { start: 48.6, end: 50.46, bg: g, out: 'blur', els: [
    { type: 'title', text: 'Akun\nGratis', at: wt('Akun', 48), y: 520, size: 200, weight: 800, lh: 0.95 },
    { type: 'label', text: 'juga bisa!', at: wt('juga', 49), y: 960, size: 72 } ] },
 
@@ -101,7 +101,7 @@ const S = [
    { type: 'chip', icon: 'plus', x: 710, y: 560, d: 190, at: wt('follow', 51) },
    { type: 'title', text: 'Follow', at: wt('follow', 51), y: 680, size: 52, weight: 700, x: 710 },
    { type: 'cap', chunks: [41, 42], y: 830, size: 58, big: 96 },
-   { type: 'title', text: '@researchq.id', at: 55.7, y: 1060, size: 84, weight: 800 },
+   { type: 'title', text: '@researchq.id', at: 55.7, y: 1060, size: 84, weight: 800, anim: 'track' },
    { type: 'chip', img: '../assets/logos/tiktok.png', x: 380, y: 1250, d: 140, at: 55.85, k: 0.58 },
    { type: 'chip', img: '../assets/logos/youtube.png', x: 540, y: 1250, d: 140, at: 55.97, k: 0.58 },
    { type: 'chip', img: '../assets/logos/instagram.png', x: 700, y: 1250, d: 140, at: 56.09, k: 0.58 },
