@@ -4,3 +4,6 @@ test-output/
 graphify-out/cache/
 graphify-out/graph.html
 graphify-out/GRAPH_TREE.html
+
+# video pipeline renders
+out/
