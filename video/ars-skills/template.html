@@ -64,6 +64,39 @@ function render(t){
     if(b.mascot){const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${b.mascot}.png`;
       m.className='abs'; m.style.cssText+=`left:610px;top:1130px;width:400px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.25))}`; sc.appendChild(m);}
   }
+  if(b.type==='hook2'){
+    let idx=0, y=170;
+    b.lines.forEach(L=>{
+      const items=L.words.map(([w,k])=>({w,k,wt:k?700:500,wd:0}));
+      items.forEach(i=>i.wd=ww(i.w,L.size,i.wt));
+      const gap=L.size*0.28, total=items.reduce((a,i)=>a+i.wd,0)+gap*(items.length-1);
+      let x=L.align==='right'?897-total:183;
+      items.forEach(i=>{
+        const f0=3+idx*5, k=(fr-f0)/30;
+        if(k>=0){
+          const p=Math.min(1,easeOut(k,0.12));
+          const d=document.createElement('div'); d.className='word'; d.textContent=i.w;
+          const c=Math.round(181-(181-38)*p);
+          d.style.cssText+=`left:${x}px;top:${y+(1-p)*10}px;font-size:${L.size}px;font-weight:${i.wt};line-height:${L.size*1.25}px;color:rgb(${c},${c},${c});opacity:${0.35+0.65*p};filter:blur(${(1-p)*2}px)`;
+          sc.appendChild(d);
+        }
+        x+=i.wd+gap; idx++;
+      });
+      y+=L.size>=100?122:84;
+    });
+    const cw=448, ch=Math.round(cw*b.aspect[1]/b.aspect[0]), cy=600, cx=90;
+    const z=1+0.4*Math.exp(-lt/0.13);
+    const card=document.createElement('div'); card.className='abs card';
+    card.style.cssText+=`left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px;transform-origin:50% 50%;transform:scale(${z})`;
+    // crop top status bar (recording dot, clock)
+    const sc3=cw/b.aspect[0];
+    card.innerHTML=`<img src="${b.asset}" style="position:absolute;left:0;top:${-b.cropTop*sc3}px;width:${cw}px">`; sc.appendChild(card);
+    const pp=Math.max(0,Math.min(1,(lt-1.1)/0.5));
+    if(pp>0){const pl=document.createElement('div'); pl.className='abs pill'; pl.textContent=b.pill;
+      pl.style.cssText+=`left:${cx+cw-250}px;top:${cy+ch-40}px;opacity:${pp};transform:translateY(${(1-pp)*14}px)`; sc.appendChild(pl);}
+    if(b.mascot){const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${b.mascot}.png`;
+      m.className='abs'; m.style.cssText+=`left:620px;top:1130px;width:400px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.25))}`; sc.appendChild(m);}
+  }
 }
 window.render=render;
 </script></body></html>

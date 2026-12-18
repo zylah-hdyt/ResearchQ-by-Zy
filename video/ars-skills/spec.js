@@ -1,20 +1,22 @@
 window.SPEC = {
   fps: 30, w: 1080, h: 1920, watermark: "@researchq.id",
   beats: [
-    { id: 1, start: 0.0, end: 4.0, type: "hook", asset: "assets/cap01b_hook_1012.png", aspect: [2024,978], ring: [1746,236,214,56], pill: "GitHub", mascot: "m_think",
+    { id: 1, start: 0.0, end: 4.0, type: "hook2", asset: "assets/rec/rec1_t1.png", aspect: [1290,2666], cropTop: 165, pill: "GitHub", mascot: "m_think",
       lines: [
-        { words: [["Skill",0],["AI",0],["riset",0]], align: "left", size: 76 },
-        { words: [["GRATIS",1]], align: "left", size: 100 },
-        { words: [["61",1],["ribu",1],["bintang",0]], align: "right", size: 76 }
+        { words: [["Ada",0],["1",1],["skill",1],["yang",0]], size: 64 },
+        { words: [["berguna",0],["banget",1]], size: 64 },
+        { words: [["untuk",0],["riset",1],["dan",0],["ini",0]], size: 64 },
+        { words: [["GRATIS!",1]], size: 104, align: "right" }
       ] },
-    { id: 2, start: 4.0, end: 9.0, type: "bullets", asset: "assets/cap01b_hook_1012.png" },
-    { id: 3, start: 9.0, end: 14.0, type: "card", asset: "assets/cap04_features.png" },
-    { id: 4, start: 14.0, end: 20.0, type: "checks", asset: "assets/cap07_copilot_quote.png", mascot: "n_idea" },
-    { id: 5, start: 20.0, end: 27.0, type: "card", asset: "USER: google_phone.png (PENDING)" },
-    { id: 6, start: 27.0, end: 35.0, type: "paste-link", asset: "USER: claude_paste.mp4 (PENDING, optional)", url: "github.com/Imbad0202/academic-research-skills" },
-    { id: 7, start: 35.0, end: 39.0, type: "card", asset: "assets/cap02_install30.png" },
-    { id: 8, start: 39.0, end: 49.0, type: "card", asset: "assets/cap08_setup_free_skills.png" },
-    { id: 9, start: 49.0, end: 57.0, type: "cta", mascot: "n_wink" },
-    { id: 10, start: 57.0, end: 60.0, type: "follow" }
+    { id: 2, start: 4.0, end: 11.0, type: "phone", asset: "assets/rec/rec1.mp4", clip: [3.0, 9.0] },
+    { id: 3, start: 11.0, end: 15.5, type: "card", asset: "assets/cap04_features.png" },
+    { id: 4, start: 15.5, end: 21.0, type: "checks", asset: "assets/cap07_copilot_quote.png", mascot: "n_idea" },
+    { id: 5, start: 21.0, end: 26.5, type: "search-anim", text: "Academic Research Skills GitHub", note: "animasi ketik saja (permintaan user), bukan klaim hasil Google" },
+    { id: 6, start: 26.5, end: 33.0, type: "phone-cut", clips: [["assets/rec/rec2.mp4", 1.2, 3.4], ["assets/rec/rec2.mp4", 9.0, 13.5]] },
+    { id: 7, start: 33.0, end: 35.5, type: "phone", asset: "assets/rec/rec3.mp4", clip: [0.0, 12.0], note: "Save skill -> Saved (dipercepat)" },
+    { id: 8, start: 35.5, end: 39.0, type: "card", asset: "assets/cap02_install30.png" },
+    { id: 9, start: 39.0, end: 48.5, type: "card", asset: "assets/cap08_setup_free_skills.png" },
+    { id: 10, start: 48.5, end: 56.5, type: "cta", mascot: "n_wink" },
+    { id: 11, start: 56.5, end: 60.0, type: "follow" }
   ]
 };

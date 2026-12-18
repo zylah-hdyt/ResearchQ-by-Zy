@@ -7,3 +7,6 @@ graphify-out/GRAPH_TREE.html
 
 # video pipeline renders
 out/
+
+# user phone screen recordings (personal), keep local
+video/ars-skills/assets/rec/

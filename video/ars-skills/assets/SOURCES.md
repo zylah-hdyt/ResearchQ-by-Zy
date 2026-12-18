@@ -11,3 +11,5 @@ Attribution: Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0).
 - cap01b_hook_1012.png : same repo page, viewport 1012 px (tighter hook crop)
 - cap08_setup_free_skills.png : https://github.com/Imbad0202/academic-research-skills/blob/main/docs/SETUP.md (Method 4a prerequisites, cropped)
 - PENDING from user: google_phone.png (Google search on phone), claude_paste.mp4 (optional)
+- assets/rec/rec1-3.mp4 : layar rekam HP milik user (Safari GitHub, app Claude), 18 Des 2026. Lokal saja, tidak di-push (konten pribadi).
+- assets/rec/rec1_t1.png : frame rec1 pada 1.0 s (hook)
