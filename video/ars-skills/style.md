@@ -9,3 +9,10 @@
 - Hard cuts only, 2-5 empty frames optional. Audio: narration only, -14 LUFS, TP <= -1 dB.
 - Engine: deterministic HTML template (template.html + spec.js, render(t)) captured with Playwright, frames -> ffmpeg. Chosen over the HyperFrames CLI because it posts a usage event before first use.
 - Preview: `node shot.js <seconds> <out.png>`.
+
+## v3 (18 Des 2026): dibangun ulang mengikuti 4 Shorts referensi user
+Caption tengah per frasa (kata kunci besar 800, filler kecil 500, muncul abu ke hitam per kata sesuai VO); headline raksasa + label hitam;
+kartu screenshot asli dimiringkan 3D yang mendatar + push pelan; chip ikon putih + garis penghubung ke logo GitHub; list ikon yang
+bertambah per kata (silang merah untuk "bukan"); grid tipis di latar; maskot ResearchQ kanan bawah dengan mulut lip-sync.
+Branding kreator referensi tidak dipakai. Engine: `template2.html` + `spec2.js` + `vo_phr.js`, `node prep2.js && node render2.js 4 58.7`.
+Ikon: Primer Octicons (MIT, `assets/icons/LICENSE_octicons`). Font tambahan: Inter 400/800 (OFL).

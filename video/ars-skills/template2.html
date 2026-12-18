@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:400;src:url(assets/fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../assets/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#F2F2F2}
+#c{position:relative;width:1080px;height:1920px;background:#F2F2F2;overflow:hidden;font-family:Inter,sans-serif;color:#262626}
+.abs{position:absolute}
+#scene{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 760px}
+#grid{position:absolute;inset:0;background-image:linear-gradient(#e2e2e2 1.5px,transparent 1.5px),linear-gradient(90deg,#e2e2e2 1.5px,transparent 1.5px);background-size:90px 90px;background-position:0 15px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 48% at 50% 42%,#000 20%,transparent 75%);opacity:.9}
+#wm{left:92px;top:1580px;height:40px;line-height:40px;font-weight:600;font-size:28px;color:#98989E;white-space:nowrap;z-index:5}
+.w{position:absolute;white-space:nowrap;line-height:1}
+.card{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.08);border:2px solid #fff}
+.card img{display:block;width:100%}
+.chip{position:absolute;border-radius:50%;background:#fff;box-shadow:0 28px 50px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
+.label{position:absolute;background:#262626;color:#fff;font-weight:700;white-space:nowrap;line-height:1;padding:.16em .3em .2em;letter-spacing:-0.02em}
+</style></head><body><div id="c"><div id="scene"></div><div id="wm" class="abs"></div></div>
+<script src="vo_phr.js"></script><script src="spec2.js"></script><script src="assets/frames/counts.js"></script><script src="assets/mouth_env.js"></script>
+<script>
+const S=window.SPEC2,$=id=>document.getElementById(id); $('wm').textContent=S.watermark;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const cx=document.createElement('canvas').getContext('2d');
+const ww=(t,size,wt)=>{cx.font=`${wt} ${size}px Inter`;return cx.measureText(t).width;};
+const INK=38, GREY=168;
+function el(tag,cls,css,html){const d=document.createElement(tag);if(cls)d.className=cls;if(css)d.style.cssText+=css;if(html!=null)d.innerHTML=html;$('scene').appendChild(d);return d;}
+const icon=n=>`assets/icons/${n}-24.svg`;
+
+// caption: shows the chunk being spoken (from the element's chunk list); centered, key words big+bold, words rise in grey->ink
+function cap(e,t){const ids=e.chunks;let cur=null;ids.forEach(i=>{if(CHUNKS[i].s<=t+0.02)cur=CHUNKS[i];});if(!cur)return;
+  const sm=e.size||58,bg=e.big||84,maxW=e.maxW||900,gap=sm*0.27,lines=[];let L=[],w=0;
+  cur.words.forEach(x=>{const size=x.b?bg:sm,wt=x.b?800:500,wd=ww(x.w,size,wt);if(L.length&&w+gap+wd>maxW){lines.push({L,w});L=[];w=0;}w+=(L.length?gap:0)+wd;L.push({...x,size,wt,wd});});
+  if(L.length)lines.push({L,w});let base=e.y;
+  lines.forEach(({L,w})=>{const lh=Math.max(...L.map(x=>x.size));base+=lh*0.95;let x0=540-w/2;
+    L.forEach(x=>{const k=t-(x.t-0.03);if(k>=0){const p=eo(k/0.22),q=eo(k/0.4),c=Math.round(GREY-(GREY-INK)*q);
+      el('div','w',`left:${x0}px;top:${base-0.864*x.size+(1-p)*18}px;font-size:${x.size}px;font-weight:${x.wt};letter-spacing:${x.b?-0.035:-0.02}em;color:rgb(${c},${c},${c});opacity:${p}`,x.w);}
+      x0+=x.wd+gap;});base+=lh*0.2;});}
+function title(e,t){const k=t-e.at;if(k<0)return;const p=e.noanim?1:eo(k/0.3),lh=e.lh||1.05;
+  e.text.split('\n').forEach((s,i)=>{const d=el('div','w',`left:0;width:1080px;text-align:center;top:${e.y+i*e.size*lh+(1-p)*26}px;font-size:${e.size}px;font-weight:${e.weight||800};letter-spacing:${(e.weight||800)>=700?-0.045:-0.025}em;opacity:${p};transform:scale(${0.94+0.06*p})`,s);
+    if(e.x!=null){d.style.left=(e.x-540)+'px';}});}
+function label(e,t){const k=t-e.at;if(k<0)return;const p=back(k/0.32);const wd=ww(e.text,e.size,700)*0.98+e.size*0.6;
+  el('div','label',`left:${540-wd/2}px;top:${e.y}px;font-size:${e.size}px;transform:scale(${0.6+0.4*p});opacity:${cl(k/0.12)}`,e.text);}
+function chip(e,t){const k=t-e.at;if(k<0)return;const p=back(k/0.38),d=e.d,ik=e.k||0.5;
+  el('div','chip',`left:${e.x-d/2}px;top:${e.y-d/2}px;width:${d}px;height:${d}px;transform:scale(${p});opacity:${cl(k/0.1)}`,
+   `<img src="${e.img||icon(e.icon)}" style="width:${d*ik}px;height:${d*ik}px;object-fit:contain">`);}
+function line(e,t){const k=t-e.at;if(k<0)return;const p=eo(k/0.4);el('div','abs',`left:${e.x-3}px;top:${e.y1}px;width:6px;height:${(e.y2-e.y1)*p}px;background:#8d8d92;border-radius:3px`);}
+function seg(e,t){const k=t-e.at;if(k<0)return;const p=eo(k/0.4),x2=e.x1+(e.x2-e.x1)*p,y2=e.y1+(e.y2-e.y1)*p;
+  el('div','abs','left:0;top:0;width:1080px;height:1920px',`<svg width="1080" height="1920"><line x1="${e.x1}" y1="${e.y1}" x2="${x2}" y2="${y2}" stroke="#b9b9be" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>`);}
+// real screenshot card: 3D tilt that settles + slow push
+function img(e,t,sc){const k=t-e.at;if(k<0)return;const p=eo(k/0.45),push=0.05*cl((t-e.at)/(sc.end-e.at));
+  const d=el('div','card',`left:${e.x-e.w/2}px;top:${e.y+(1-p)*90}px;width:${e.w}px;opacity:${cl(k/0.15)};transform:perspective(1800px) rotateX(${e.rx*(1-0.55*p)}deg) rotateY(${e.ry*(1-0.55*p)}deg) scale(${0.9+0.1*p+push})`,`<img src="${e.src}">`);}
+function phone(e,t,sc){const k=t-e.at;if(k<0)return;const p=eo(k/0.45),push=0.04*cl(k/(sc.end-e.at));const n=window.FRAMES[e.id]||1,i=cl(Math.floor(k*S.fps)+1,1,n);
+  const h=Math.round(e.w*(2796-S.cropTop)/1290);
+  el('div','abs',`left:${e.x-e.w/2-12}px;top:${e.y+(1-p)*120}px;width:${e.w}px;height:${h}px;padding:12px;border-radius:58px;background:#141414;box-shadow:0 50px 90px rgba(0,0,0,.28);opacity:${cl(k/0.15)};transform:perspective(1800px) rotateY(${e.ry*(1-0.4*p)}deg) scale(${0.92+0.08*p+push})`,
+    `<img src="assets/frames/b${e.id}_${String(i).padStart(4,'0')}.jpg" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:46px">`);}
+function list(e,t){e.items.forEach((it,j)=>{const k=t-it.at;if(k<0)return;const p=eo(k/0.3),q=eo(k/0.45),y=e.y+j*e.gap,s=e.size;
+  const c=it.cross?Math.round(GREY-(GREY-120)*q):Math.round(GREY-(GREY-INK)*q),isz=e.chip?s*1.9:s*0.95;
+  const ic=e.chip?`<div class="chip" style="position:relative;width:${isz}px;height:${isz}px;flex:none"><img src="${icon(it.icon)}" style="width:${isz*0.48}px"></div>`
+                 :`<img src="${icon(it.icon)}" style="width:${isz}px;height:${isz}px;flex:none;opacity:${it.cross?0.55:1}">`;
+  const tw=ww(it.text,s,it.bold?800:700);
+  const strike=it.cross?`<div style="position:absolute;left:${isz+s*0.45}px;top:${s*0.58}px;height:${Math.max(5,s*0.07)}px;width:${tw*eo((k-0.25)/0.35)}px;background:#e0443e;border-radius:4px"></div>`:'';
+  const sub=it.sub?`<div style="font-size:${s*0.62}px;font-weight:500;color:#8d8d92;letter-spacing:-0.01em;margin-top:${s*0.18}px">${it.sub}</div>`:'';
+  el('div','abs',`left:${e.x+(1-p)*-40}px;top:${y}px;display:flex;align-items:center;gap:${s*0.45}px;opacity:${p}`,
+    `${ic}<div style="position:relative"><div style="font-size:${s}px;line-height:1.1;font-weight:${it.bold?800:700};letter-spacing:-0.035em;color:rgb(${c},${c},${c})">${it.text}</div>${sub}${strike}</div>`);});}
+function search(e,t){const k=t-e.at;if(k<0)return;const p=back(k/0.4);const n=Math.floor(e.query.length*cl((t-e.t0)/(e.t1-e.t0)));
+  const blink=(Math.floor(t*2.2)%2===0)||(t>e.t0&&t<e.t1);
+  el('div','abs',`left:${540-e.w/2}px;top:${e.y}px;width:${e.w}px;height:140px;border-radius:70px;background:#fff;box-shadow:0 36px 70px rgba(0,0,0,.18);display:flex;align-items:center;font-size:52px;font-weight:500;letter-spacing:-0.02em;transform:scale(${0.85+0.15*p});opacity:${cl(k/0.12)}`,
+    `<img src="${icon('search')}" style="width:56px;margin:0 30px 0 46px;opacity:.55"><span>${e.query.slice(0,n)}</span><span style="display:inline-block;width:4px;height:62px;margin-left:5px;background:#262626;opacity:${blink?1:0}"></span>`);}
+// mascot (ResearchQ layout from the user's konektor reference) + lip-sync mouth from the VO envelope
+const MASCOT={n_present:{w:1197,h:1177,dw:590},n_shrug:{w:1233,h:1179,dw:590},n_idea:{w:951,h:1180,dw:520},n_wink:{w:858,h:1182,dw:520}};
+const MOUTH={"n_present":{"x":512,"y":535,"w":166,"h":103},"n_idea":{"x":442,"y":538,"w":166,"h":103},"n_shrug":{"x":547,"y":534,"w":162,"h":95},"n_wink":{"x":401,"y":545,"w":164,"h":93}},MSC=[0.12,0.4,0.7,1];
+function mascot(e,t){const k=t-e.at;if(k<0)return;const M=MASCOT[e.pose],dh=Math.round(M.dw*M.h/M.w),s=M.dw/M.w,mo=MOUTH[e.pose];
+  const rise=Math.exp(-k/0.16)*70,bob=Math.sin(t*2.4)*3,lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0;
+  const g=document.createElement('div');g.className='abs';g.style.cssText=`left:${1066-M.dw}px;top:${1380+rise+bob}px;width:${M.dw}px;height:${dh}px;opacity:${cl(k/0.15)};z-index:4`;
+  g.innerHTML=`<img src="../assets/mascot/poses/b_${e.pose}.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="../assets/mascot/mouths/mo_${e.pose}.png" style="position:absolute;left:${mo.x*s}px;top:${mo.y*s}px;width:${mo.w*s}px;height:${mo.h*s}px;transform-origin:50% 8%;transform:scaleY(${MSC[lvl]})">`;
+  $('c').appendChild(g);g.dataset.m=1;}
+const R={cap,title,label,chip,line,seg,img,phone,list,search,mascot};
+function renderScene(t){const sc=S.scenes.find(s=>t>=s.start&&t<s.end)||S.scenes[S.scenes.length-1];
+  document.querySelectorAll('[data-m]').forEach(n=>n.remove());const root=$('scene');root.innerHTML='';
+  if(sc.bg==='grid')el('div',null,null).id='grid';
+  root.style.transform=`scale(${1+0.03*cl((t-sc.start)/(sc.end-sc.start))})`;
+  sc.els.forEach(e=>R[e.type](e,t,sc));}
+window.render=async t=>{renderScene(t);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));};
+</script></body></html>
