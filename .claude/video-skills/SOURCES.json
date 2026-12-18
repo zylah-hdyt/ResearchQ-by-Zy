@@ -8,5 +8,9 @@
  "openmotion": "ca42dc0",
  "skills": "5aa7ec5",
  "hyperframes": "92b3c1c",
- "researchq-script-intelligence": "user upload (zip), content same as account skill + references/examples"
+ "researchq-script-intelligence": "user upload (zip), content same as account skill + references/examples",
+ "claude-video-kit": "edotheDev/claude-video-kit db1f96a (MIT)",
+ "explainer-video-skills": "iart-ai/explainer-video-skills 9daaea4 (MIT)",
+ "explainroo": "vincentsch/explainroo 5dbd3af (MIT, reference only: npx tool, no Indonesian voice)",
+ "picked-from": "zhuyansen/awesome-claude-video-skills (CC0 list)"
 }
