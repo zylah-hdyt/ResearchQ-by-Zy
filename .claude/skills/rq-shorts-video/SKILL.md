@@ -19,6 +19,9 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 5. Gates: G1 script, G2 first-frame preview, G3 final render. Never render before G2.
 6. No reference-creator branding (name, logo, mascot, watermark text). Watermark slot = ResearchQ handle.
 
+7. Audio default = narration only, no music, no SFX (that is what the references contain, `video/references/audio-spec.md`).
+   SFX layer only on request, from `video/sfx/` with the cue table in audio-spec, 18-24 dB under the voice.
+
 ## Steps
 **1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA keyword. Save `brief.md`.
 

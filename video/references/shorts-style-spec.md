@@ -67,7 +67,7 @@ ResearchQ slot: CTA closing with TikTok, YouTube, Instagram logos (brand rule).
 ## Audio (measured)
 - Integrated -14.0 LUFS (v4/v5 -16). LRA 1.2-4.4 LU (heavily compressed voice). Silence >=0.4 s: 0-1 per video.
 - True peak reaches 0 to +0.4 dBFS in v3-v6: do NOT copy, keep <= -1 dBTP.
-- Voice and music content: UNKNOWN (no speech-to-text here).
+- Music and SFX: none detected, narration only. See `audio-spec.md`. Narration text unknown (no speech-to-text here).
 
 ## Variant B (v2, dark promo) / C (v1 carousel)
 - B: bg `#000`/`#080808` alternating with light; amber/gold accent; serif UI headings; stage light cone; count-up numbers

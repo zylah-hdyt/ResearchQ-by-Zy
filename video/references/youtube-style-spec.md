@@ -51,5 +51,5 @@ YT-A is designed 3D/isometric graphics plus official logos (no screenshots). YT-
 The user's "real images, not animated frames" requirement was stated for Shorts: confirm with the user whether it also applies here.
 
 ## Unknown / not measured
-Exact fonts (caption looks Inter/SF-like, YT-B slab unknown), shadow/blur params, easing curves, music, narration text, 3D engine.
+Exact fonts (caption looks Inter/SF-like, YT-B slab unknown), shadow/blur params, easing curves, narration text, 3D engine. Music/SFX: none detected (see `audio-spec.md`).
 Validate similarity by rendering the same beats and comparing frames at equal timestamps (layout boxes + SSIM); do not claim a percentage unmeasured.

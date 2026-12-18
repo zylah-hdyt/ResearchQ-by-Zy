@@ -25,6 +25,8 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 4. Watermark slot y 93.8-95.8 %, tiny grey, text = ResearchQ handle. No reference-creator branding or products.
 5. Gates: G1 script, G2 style + first-frame preview, G3 final. Never render before G2.
 6. Master -14 LUFS, true peak <= -1 dB (reference voice is -20 LUFS: too quiet).
+7. Audio default = narration only, no music, no SFX (as in the references, `video/references/audio-spec.md`).
+   SFX layer only on request, from `video/sfx/` with the cue table in audio-spec, 18-24 dB under the voice.
 
 ## Steps
 **1 Brief** (max 3 questions): topic, audience level, CTA. Save `brief.md`. Length is whatever the script needs.

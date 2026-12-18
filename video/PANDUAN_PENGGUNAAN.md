@@ -83,17 +83,26 @@ Claude tidak merender sebelum G2 disetujui dan tidak mengunggah apa pun ke platf
 - **Shorts**: bg `#F2F2F2` polos, caption kata per kata di atas visual, hard cut, kartu screenshot nyata, hook dalam 2 detik, CTA 8–10 detik terakhir.
 - **YT-A**: bg radial abu lembut, satu objek isometrik yang berubah isi, caption 2 baris di bawah, transisi swipe dengan blur.
 - **YT-B**: hard cut tiap 2,6–4 detik, set 3D berbeda palet, caption kuning berbingkai.
-- **Audio**: -14 LUFS, true peak maksimal -1 dB.
+- **Audio**: hanya narasi (referensi tidak memakai musik maupun SFX, hasil pengukuran di `video/references/audio-spec.md`), -14 LUFS, true peak maksimal -1 dB.
 - **Branding**: tanpa nama, logo, atau watermark pembuat referensi. Slot watermark diisi handle ResearchQ.
 - Angka dan sumber tidak pernah dikarang. Setiap klaim masuk daftar verifikasi.
 
 Detail angka ada di `video/references/shorts-style-spec.md` dan `video/references/youtube-style-spec.md`.
 
+## 5b. Efek suara (SFX)
+
+Video referensi hanya berisi narasi: tidak ada musik latar dan tidak ada SFX yang terdeteksi. Maka bawaan Claude adalah narasi saja.
+Jika kamu mau SFX, minta secara eksplisit. Ada dua sumber: paket SFX orisinal buatan sendiri di `video/sfx/` (9 file WAV) dan pustaka berlisensi Pixabay berisi 19 suara
+(whoosh, glitch, pop, click, impact, riser, ketikan, dll.) di `video/sfx/library/`, bebas dipakai komersial tetapi tidak boleh dijual atau dibagikan sendiri-sendiri.
+Tabel kapan memakai suara yang mana ada di `video/references/audio-spec.md`.
+
+> Buat Short ini dengan SFX: whoosh di tiap pergantian adegan, pop saat logo muncul, ding di CTA.
+
 ## 6. Batasan yang jujur
 
 - Skill belum diuji dengan satu video penuh dari topik sampai MP4. Perkirakan perlu beberapa putaran penyesuaian di video pertama.
 - Kemiripan "90%" dengan referensi belum terbukti. Hanya bisa diklaim setelah diukur (posisi elemen dan SSIM).
-- Isi narasi dan musik referensi tidak dianalisis (tidak ada alat speech-to-text). Font persis dan parameter shadow/blur masih perkiraan.
+- Isi narasi referensi tidak dianalisis (tidak ada speech-to-text). Audio dianalisis dari sinyal, bukan didengar: SFX yang sangat pelan di bawah suara tidak bisa dipastikan tidak ada. Font persis dan parameter shadow/blur masih perkiraan.
 - Remotion punya lisensi khusus yang bisa butuh lisensi perusahaan. Claude akan menyebutnya sekali bila dipakai.
 - Memori claude-mem tersimpan di komputer/kontainer tempat sesi berjalan. Di cloud, memori hilang saat kontainer dihapus.
 
