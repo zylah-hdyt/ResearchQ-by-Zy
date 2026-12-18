@@ -1,0 +1,10 @@
+# Sources (Playwright screenshots, 2026-12-18, light mode, dsf 2)
+- cap01_repo_header.png : https://github.com/Imbad0202/academic-research-skills (header, stars, forks, About)
+- cap02_install30.png   : same page, README "Install in 30 seconds"
+- cap03_quick_install.png : same page, README "Quick install" (Prerequisites + plugin install)
+- cap04_features.png   : same page, README "Features at a glance"
+- cap05_usage_modes.png : same page, README Usage > Deep Research modes
+- cap06_showcase.png   : same page, README "Showcase: real pipeline output" (not used in VO, March 2026 record)
+- cap07_copilot_quote.png : same page, README "AI is your copilot, not the pilot"
+- logos: video/assets/logos (TikTok, YouTube, Instagram)
+Attribution: Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0).
