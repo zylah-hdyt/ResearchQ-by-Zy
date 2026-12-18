@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:500;src:url(../assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../assets/fonts/inter-latin-700-normal.woff2)}
+html,body{margin:0;background:#F2F2F2}
+#c{position:relative;width:1080px;height:1920px;background:#F2F2F2;overflow:hidden;font-family:Inter,sans-serif;color:#262626;letter-spacing:-0.02em}
+.abs{position:absolute}
+.word{position:absolute;white-space:nowrap}
+#wm{left:0;width:1080px;top:1613px;height:64px;line-height:64px;text-align:center;font-weight:700;font-size:64px;color:#C8C8C8;letter-spacing:0}
+.card{border-radius:18px;box-shadow:25px 35px 50px rgba(0,0,0,.24);border:2px solid #fff;overflow:hidden;background:#fff}
+.card img{display:block;width:100%}
+.pill{background:#262626;color:#fff;font-weight:600;font-size:44px;padding:14px 38px;border-radius:60px;box-shadow:12px 18px 30px rgba(0,0,0,.22)}
+</style></head><body><div id="c"><div id="wm" class="abs"></div><div id="scene"></div></div>
+<script src="spec.js"></script>
+<script>
+const S=window.SPEC, $=id=>document.getElementById(id);
+$('wm').textContent=S.watermark;
+const easeOut=(k,tau)=>1-Math.exp(-k/tau);
+// measure word widths once with canvas
+const cx=document.createElement('canvas').getContext('2d');
+function ww(txt,size,wt){cx.font=`${wt} ${size}px Inter`;return cx.measureText(txt).width*0.98+ (0)}
+function render(t){
+  const sc=$('scene'); sc.innerHTML='';
+  const b=S.beats.find(b=>t>=b.start&&t<b.end)||S.beats[0];
+  const lt=t-b.start, fr=Math.floor(lt*S.fps);
+  if(b.type==='hook'){
+    // caption block above visual, y 170.., x 183-897, line pitch ~ 100-110
+    let idx=0, y=170;
+    b.lines.forEach(L=>{
+      const items=L.words.map(([w,k])=>({w,k,wt:k?700:500,wd:0}));
+      items.forEach(i=>i.wd=ww(i.w,L.size,i.wt));
+      const gap=L.size*0.28, total=items.reduce((a,i)=>a+i.wd,0)+gap*(items.length-1);
+      let x=L.align==='right'?897-total:183;
+      items.forEach(i=>{
+        const f0=3+idx*5, k=(fr-f0)/30; // seconds since reveal
+        if(k>=0){
+          const p=Math.min(1,easeOut(k,0.12));
+          const d=document.createElement('div'); d.className='word'; d.textContent=i.w;
+          d.style.cssText+=`left:${x}px;top:${y+(1-p)*10}px;font-size:${L.size}px;font-weight:${i.wt};line-height:${L.size*1.25}px;color:${i.k?'#262626':'#262626'};opacity:${0.35+0.65*p};filter:blur(${(1-p)*2}px)`;
+          if(!i.k) d.style.color=`rgb(${Math.round(181-(181-38)*p)},${Math.round(181-(181-38)*p)},${Math.round(181-(181-38)*p)})`;
+          sc.appendChild(d);
+        }
+        x+=i.wd+gap; idx++;
+      });
+      y+=L.size>=100?118:98;
+    });
+    // card: zoom 1.4 -> 1.0 over 0.4s
+    const z=1+0.4*Math.exp(-lt/0.13);
+    const cw=858, ch=Math.round(858*1200/2560*1.0*(2560/2560));
+    const cardH=Math.round(cw*b.aspect[1]/b.aspect[0]);
+    const cy=600;
+    const card=document.createElement('div'); card.className='abs card';
+    card.style.cssText+=`left:120px;top:${cy}px;width:${cw}px;height:${cardH}px;transform-origin:50% 50%;transform:scale(${z})`;
+    card.innerHTML=`<img src="${b.asset}">`; sc.appendChild(card);
+    // ring on star button (synthesised annotation), appears 0.9s, 0.25s ease-out
+    if(b.ring){const rp=Math.max(0,Math.min(1,easeOut(lt-0.9,0.1))); if(lt>=0.9){const sc2=cw/b.aspect[0];
+      const r=document.createElement('div'); r.className='abs';
+      r.style.cssText+=`left:${120+b.ring[0]*sc2-8}px;top:${cy+b.ring[1]*sc2-8}px;width:${b.ring[2]*sc2+16}px;height:${b.ring[3]*sc2+16}px;border:4px solid #262626;border-radius:14px;opacity:${rp};transform:scale(${1.25-0.25*rp})`; sc.appendChild(r);}}
+    // pill ramps in from 1.1s over 0.5s
+    const pp=Math.max(0,Math.min(1,(lt-1.1)/0.5));
+    if(pp>0){const pl=document.createElement('div'); pl.className='abs pill'; pl.textContent=b.pill;
+      pl.style.cssText+=`left:420px;top:${cy-52}px;opacity:${pp};transform:translateY(${(1-pp)*14}px)`; sc.appendChild(pl);}
+    // mascot lower caption-free area, <=40% width
+    if(b.mascot){const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${b.mascot}.png`;
+      m.className='abs'; m.style.cssText+=`left:610px;top:1130px;width:400px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.25))}`; sc.appendChild(m);}
+  }
+}
+window.render=render;
+</script></body></html>

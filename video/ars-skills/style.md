@@ -1,0 +1,11 @@
+# style.md (ars-skills, G2)
+- Canvas 1080x1920, 30 fps, bg solid #F2F2F2 (shorts-style-spec). No video/brand.md yet: reference palette until ResearchQ tokens exist.
+- Ink #262626; fonts Inter 500 (lead, spec says 400, only 500 in kit) / 700 (key words), tracking -2%.
+- Watermark "@researchq.id" bold 64 px #C8C8C8, y 1613-1677, whole video (handle to confirm).
+- Caption block above visual: x 183-897, lead 76 px, key 100 px (bold), last line right-aligned; word reveal every 5 frames, grey -> ink, +10 px rise, slight blur.
+- Card x 120-978 (858 px), real GitHub captures, radius 18, shadow +25/+35 blur 50 @24%, white 2 px edge.
+- Hook: card zooms 1.4 -> 1.0 in ~0.4 s, ring on Star button (synthesised annotation) at 0.9 s, dark "GitHub" pill at 1.1 s.
+- Mascot (3 beats: 1 m_think, 4 n_idea, 7 n_wink): lower caption-free area, 400 px wide (37%), fades in.
+- Hard cuts only, 2-5 empty frames optional. Audio: narration only, -14 LUFS, TP <= -1 dB.
+- Engine: deterministic HTML template (template.html + spec.js, render(t)) captured with Playwright, frames -> ffmpeg. Chosen over the HyperFrames CLI because it posts a usage event before first use.
+- Preview: `node shot.js <seconds> <out.png>`.
