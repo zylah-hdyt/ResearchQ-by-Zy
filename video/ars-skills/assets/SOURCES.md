@@ -8,3 +8,6 @@
 - cap07_copilot_quote.png : same page, README "AI is your copilot, not the pilot"
 - logos: video/assets/logos (TikTok, YouTube, Instagram)
 Attribution: Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0).
+- cap01b_hook_1012.png : same repo page, viewport 1012 px (tighter hook crop)
+- cap08_setup_free_skills.png : https://github.com/Imbad0202/academic-research-skills/blob/main/docs/SETUP.md (Method 4a prerequisites, cropped)
+- PENDING from user: google_phone.png (Google search on phone), claude_paste.mp4 (optional)
