@@ -125,7 +125,7 @@ sc(32,[ // same account, continue on phone
   {type:'html',x:960,y:CY-40,at:w('dilanjutkan',33),enter:'pop',html:`<div class="card" style="padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600">${''}<span style="width:12px;height:12px;border-radius:6px;background:#2F80FF"></span>percakapan</div>`,k:[[w('dilanjutkan',33)+0.1,{x:1110},0.9]]},
   logo(1300,CY,'lucide/smartphone','#1C1C1E','HP',w('dilanjutkan',33)+0.6,{size:150}),
   ]);
-sc(34,[ foot(960,410,'phone',S0(34),{w:900}), pill(960,700,'Lanjut kerja di mana saja','green',w('depan',34),{fs:26,icon:'lucide/check'})],{in:'iris'});
+sc(34,[ foot(960,410,'phone',S0(34)-0.35,{w:900,ed:0.01,enter:'fade'}), pill(960,700,'Lanjut kerja di mana saja','green',w('depan',34),{fs:26,icon:'lucide/check'})],{in:'iris'});
 
 // ===== BLOK 3 — Model =====
 sc(35,[header('BAGIAN 03','Mengenal model|Claude',S0(35)),
