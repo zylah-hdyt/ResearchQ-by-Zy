@@ -24,6 +24,8 @@ html,body{margin:0}
 #c.dark #wm{color:#fff;background:rgba(10,10,30,.35)}
 .cwen{position:absolute;left:210px;width:1500px;text-align:center;font-size:31px;line-height:40px;font-weight:500;color:#4B4A57;letter-spacing:.003em}
 #c.dark .cwen{color:#CFCDE6}
+#c.full .cw,#c.full .cwen{text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5)}
+#c.full #wm{color:#fff;background:rgba(0,0,0,.38)}
 svg{overflow:visible}
 </style></head><body><div id="c"><div id="scene"></div><div id="wp" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div id="cap"></div><div id="wm"></div></div>
 <script src="vo_words.js"></script>
@@ -114,6 +116,11 @@ const R={
  // footage: frames pre-extracted by engine/yt/footage.sh into <slug>/footage/<name>/f_0001.jpg (fps p.fps||30)
  footage:(p,t)=>{const fps=p.fps||30,i=Math.min(p.n||99999,Math.max(1,Math.floor(((t-p.at)*(p.rate||1)+(p.start||0))*fps)+1)),i2=p.loop&&p.n?((Math.floor(((t-p.at)*(p.rate||1)+(p.start||0))*fps))%p.n)+1:i,w=p.w||900,h=p.h||506;
    return `<div class="in" style="width:${w}px;height:${h}px;border-radius:${p.r??24}px;overflow:hidden;box-shadow:0 26px 60px rgba(30,30,50,.22);background:#ddd"><img src="footage/${p.src}/f_${String(i2).padStart(4,'0')}.jpg" style="width:100%;height:100%;object-fit:cover;display:block"/>${p.label?`<div style="position:absolute;left:22px;bottom:20px;background:rgba(20,20,24,.72);color:#fff;font-size:24px;font-weight:700;padding:9px 16px;border-radius:12px">${p.label}</div>`:''}</div>`;},
+ full:(p,t)=>{const k=cl((t-p.at)/Math.max(1,(p.until||p.at+8)-p.at)),z=lerp(p.z0??1.0,p.z1??1.08,k);let inner='';
+   if(p.src){const fps=30,raw=Math.floor(((t-p.at)*(p.rate||1)+(p.start||0))*fps),i=p.n?(p.loop?raw%p.n:Math.min(p.n-1,raw))+1:raw+1;
+     inner=`<img src="footage/${p.src}/f_${String(Math.max(1,i)).padStart(4,'0')}.jpg" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(${z})"/>`;}
+   else inner=`<div style="width:100%;height:100%;background:${p.bg};transform:scale(${z})"></div>`;
+   return `<div class="in" style="width:2300px;height:1300px;overflow:hidden">${inner}<div style="position:absolute;inset:0;background:${p.tint||'rgba(8,8,24,.18)'}"></div><div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,${p.scrim??.55}))"></div></div>`;},
  html:p=>`<div class="in">${typeof p.html==='function'?p.html(p):p.html}</div>`,
 };
 // ---------- enter / exit presets (catalogue T1,T2,T4,T8...) ----------
@@ -159,7 +166,7 @@ function enSplit(){if(!window.EN)return;const by={};BLOCKS.forEach(b=>{const si=
       b.en=ew.slice(k,e).join(' ');k=e;});}}
 window.enCues=()=>{if(!BLOCKS)initBlocks();return BLOCKS.map(b=>({t0:b.t0,t1:b.end,id:b.ix.map(i=>V.words[i].w).join(' '),en:b.en||''}));};
 // ---------- scenes & transitions ----------
-const IDLE={tile:1,app:1,logo:1},ZD={footage:0,header:10,text:22,card:28,chips:30,html:26,app:40,tile:44,logo:36,pill:48,stack:34,line:12,badge:50,counter:30,chat:24,ring:0};
+const IDLE={tile:1,app:1,logo:1},ZD={full:-80,footage:0,header:10,text:22,card:28,chips:30,html:26,app:40,tile:44,logo:36,pill:48,stack:34,line:12,badge:50,counter:30,chat:24,ring:0};
 function renderScene(sc,t){const root=document.createElement('div');root.style.cssText='position:absolute;inset:0;transform-style:preserve-3d';
   (sc.els||[]).forEach((p0,ix)=>{const p=keyed({...p0,at:p0.at??sc.t0,out:p0.out},t);const m=motion(p,t);if(!m)return;const d=document.createElement('div');d.className='e';
     const bob=IDLE[p.type]&&p.idle!==false?Math.sin(t*1.25+ix*1.7)*5:0;   // "something always moves a little" (ui-motion)
@@ -223,11 +230,13 @@ function bg(t,cam){if(!BG)bgInit();const k=(S.bgLife??1),th=theme(t),col=th.colo
 function wipes(t){let h='';for(const s of S.scenes){if(s.in!=='wipe')continue;const f=(t-(s.t0-0.32))/0.64;if(f<=0||f>=1)continue;const x=lerp(-2600,2200,eio(f));
   h+=`<div style="position:absolute;top:-200px;left:${x}px;width:2300px;height:1480px;transform:skewX(-14deg);background:#5D5BE4"></div><div style="position:absolute;top:-200px;left:${x-140}px;width:140px;height:1480px;transform:skewX(-14deg);background:#D97757"></div>`;}
   $('wp').innerHTML=h;}
-window.render=t=>{const sc=$('scene');sc.innerHTML='';GID=0;let mainCam={dx:0,dy:0,ry:0,rx:0};const th0=theme(t);DARK=th0.dark;$('c').classList.toggle('dark',DARK);
+window.render=t=>{const sc=$('scene');sc.innerHTML='';GID=0;let mainCam={dx:0,dy:0,ry:0,rx:0};const th0=theme(t);
+  const cur=S.scenes.find(s=>t>=s.t0-0.001&&t<s.t1),FULL=!!(cur&&cur.els.some(e=>e.type==='full'&&t>=e.at&&(e.out==null||t<e.out)));
+  DARK=th0.dark||FULL;$('c').classList.toggle('dark',DARK);$('c').classList.toggle('full',FULL);
   S.scenes.forEach((s,i)=>{const nx=S.scenes[i+1];const under=nx&&nx.in==='iris'&&t>=s.t1&&t<s.t1+0.55;   // keep prev scene under an iris reveal
     if(!under&&(t<s.t0-0.001||t>=s.t1))return;const tt=under?s.t1-0.001:t;const r=renderScene(s,tt),c=camera(s,tt,i);if(!under)mainCam=c;
     r.style.transform=`translate(${c.dx}px,${c.dy}px) rotateX(${c.rx||0}deg) rotateY(${c.ry||0}deg) scale(${c.s})`;r.style.transformOrigin=s.origin||'960px 470px';r.style.opacity=c.o;
-    let f=c.b>0.3?`blur(${c.b}px)`:'';if(f)r.style.filter=f;if(c.clip&&!under)r.style.clipPath=c.clip;if(!under&&s.in==='iris')r.style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th0.bg[0]} 0%,${th0.bg[1]} 100%)`;
+    let f=c.b>0.3?`blur(${c.b}px)`:'';if(f)r.style.filter=f;if(c.clip&&!under)r.style.clipPath=c.clip;if(!under&&s.in==='iris'&&c.clip)r.style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th0.bg[0]} 0%,${th0.bg[1]} 100%)`;
     if(under)sc.insertBefore(r,sc.firstChild);else sc.appendChild(r);});
   bg(t,mainCam);wipes(t);captions(t);};
 window.SPEC_TOTAL=S.total||V.dur;
