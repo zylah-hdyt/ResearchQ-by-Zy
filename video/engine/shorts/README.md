@@ -21,7 +21,7 @@ bash video/engine/shorts/build.sh video/<slug> [--no-sfx]       # prep clips, SF
 Output `out/<slug>/<slug>.mp4` (H.264 + AAC, limiter at -1.5 dBFS). `sfx_events.json` is regenerated from the spec each build.
 
 ## Scene and element types
-A scene: `{ start, end, bg: 'grid'?, out: 'blur'?, els: [...] }`. Hard cut by default; `out:'blur'` = blur + zoom exit in the
+A scene: `{ start, end, bg: 'grid'|'dots'?, glow: '#hex'|['#hex','#hex']?, out: 'blur'?, els: [...] }`. Hard cut by default; `out:'blur'` = blur + zoom exit in the
 last 0.24 s. The whole scene pushes in 3 % over its length. Element times (`at`) are absolute seconds.
 
 | type | fields | motion |
@@ -35,6 +35,8 @@ last 0.24 s. The whole scene pushes in 3 % over its length. Element times (`at`)
 | `phone` | `id` (key in `clips`), `x`,`y`,`w`,`ry` | phone bezel, the recording plays inside |
 | `list` | `x`,`y`,`gap`,`size`,`chip`, `items:[{at,icon,text,sub,bold,cross}]` | icon pops, text rises grey→ink; `cross` = grey + red strike |
 | `search` | `y`,`w`,`query`,`t0`,`t1` typing window | pill pops, text types between t0 and t1 |
+| `count` | `to`, `suffix`, `decimals`, `text` (final), `at`, `dur`, `x`, `y`, `size` | counts up with ease-out, grey→ink, pulse on landing; ping SFX |
+| `star` | `x`,`y`,`size`,`at`,`burstAt`,`color`,`n`,`r` | gold star spins in, pulses at burstAt, ring of mini stars; whoosh + sparkle |
 | `mascot` | `pose`, `at` | ResearchQ mascot bottom-right, bob, mouth from `mouth_env.js` |
 
 Any element may set `sfx:'name'` (+ `sfxGain`, `sfxAt`) or `sfx:false` to override its automatic cue.

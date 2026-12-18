@@ -17,13 +17,16 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
 2. Visual variety is the point. One composition per idea, a new one every 1.5-4 s, motion every second (look v2 motion
    list). Never a paragraph caption over one static screenshot. Screen recordings only where a step must be shown
    (e.g. paste link, Save button), never as most of the video.
+2b. Key numbers count up to the real value (stars with the gold star animation); backgrounds vary (grid, dots, soft glow)
+   but stay calm. Both are user requirements, see the style spec.
 3. Captions centered, phrase-sized (2-7 words), word by word on the VO's timing, key words big + bold. Never over a card.
 4. Transitions as in the reference: hard cut, or the blur-out exit on about half the cuts. No dissolves.
 5. Gates: G1 script, G2 preview frames, G3 final render. **Never render the full video before the user's VO exists**
    (the user records VO elsewhere, e.g. Manus, from the approved script). Previews (G2) are single frames.
 6. No reference-creator branding. Watermark `@researchq.id` and mascot layout from the user's konektor reference.
 7. Audio: the user's VO, -14 LUFS, true peak <= -1 dB. SFX: ask once at G1 ("pakai SFX?"); the user said yes for
-   ars-skills. When yes, the engine's automatic cues from `video/sfx/library` (style spec, Audio).
+   ars-skills. When yes, the engine's automatic cues from `video/sfx/library` (style spec, Audio), loud enough to be heard
+   (6-15 dB under the voice; the user found 12-23 dB too quiet).
 8. Mascot: at most 3 scenes (hook, one tip/myth, CTA), bottom-right, lip-synced from the VO (`vo.py` makes
    `mouth_env.js`). A static mascot without a moving mouth is a defect.
 9. The user's personal recordings, VO and extracted frames stay local: keep `assets/rec/`, `assets/vo/`, `assets/frames/`

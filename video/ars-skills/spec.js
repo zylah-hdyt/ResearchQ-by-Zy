@@ -4,9 +4,9 @@
 (function(){
 const g = 'grid';
 const S = [
- { start: 0, end: 4.22, bg: g, out: 'blur', els: [
+ { start: 0, end: 4.22, bg: g, glow: '#F28C28', out: 'blur', els: [
    { type: 'cap', chunks: [0], y: 170 },
-   { type: 'title', text: 'Riset', at: wt('riset'), y: 420, size: 240, weight: 800, sfx: 'impact-bass-1', sfxGain: -19 },
+   { type: 'title', text: 'Riset', at: wt('riset'), y: 420, size: 240, weight: 800, sfx: 'impact-bass-1', sfxGain: -12 },
    { type: 'label', text: 'dan ini GRATIS!', at: wt('dan', 2), y: 720, size: 68 },
    { type: 'seg', x1: 540, y1: 1090, x2: 190, y2: 960, at: 0.25 }, { type: 'seg', x1: 540, y1: 1090, x2: 890, y2: 960, at: 0.32 },
    { type: 'seg', x1: 540, y1: 1090, x2: 170, y2: 1250, at: 0.39 }, { type: 'seg', x1: 540, y1: 1090, x2: 910, y2: 1250, at: 0.46 },
@@ -15,19 +15,20 @@ const S = [
    { type: 'chip', icon: 'mark-github', x: 540, y: 1090, d: 260, at: 0.05, k: 0.62 },
    { type: 'mascot', pose: 'n_present', at: 0.3 } ] },
 
- { start: 4.22, end: 6.4, els: [
+ { start: 4.22, end: 6.4, glow: '#3B82F6', els: [
    { type: 'title', text: 'Namanya', at: 4.22, y: 300, size: 80, weight: 500 },
    { type: 'title', text: 'Academic\nResearch Skills', at: wt('Academic'), y: 410, size: 124, weight: 800, lh: 1.0, anim: 'track' },
    { type: 'chip', icon: 'book', x: 540, y: 900, d: 200, at: 4.45 },
    { type: 'line', x: 540, y1: 1000, y2: 1490, at: 4.6 },
    { type: 'chip', icon: 'mark-github', x: 540, y: 1720, d: 470, at: 4.7, k: 0.6 } ] },
 
- { start: 6.4, end: 9.15, bg: g, out: 'blur', els: [
+ { start: 6.4, end: 9.15, bg: 'dots', glow: '#F5B400', out: 'blur', els: [
    { type: 'cap', chunks: [5], y: 330 },
-   { type: 'title', text: '61 ribu+', at: wt('61'), y: 430, size: 230, weight: 800 },
+   { type: 'star', x: 150, y: 545, size: 160, at: 6.75, burstAt: 7.8 },
+   { type: 'count', to: 61.1, suffix: 'K', decimals: 0, text: '61.1K', at: 6.8, dur: 1.0, x: 615, y: 430, size: 230 },
    { type: 'cap', chunks: [7], y: 710 },
    { type: 'img', src: 'assets/crop_stars.png', x: 540, y: 940, w: 1000, rx: 18, ry: -12, at: 7.3, from: 'left' },
-   { type: 'chip', icon: 'star-fill', x: 540, y: 1250, d: 180, at: wt('GitHub') } ] },
+   { type: 'chip', icon: 'mark-github', x: 540, y: 1250, d: 180, at: wt('GitHub'), k: 0.56 } ] },
 
  { start: 9.15, end: 14.44, els: [
    { type: 'img', src: 'assets/crop_about.png', x: 540, y: 200, w: 760, rx: 12, ry: 12, at: 9.15 },
@@ -42,7 +43,7 @@ const S = [
    { type: 'title', text: '5 Skill', at: wt('lima'), y: 340, size: 230, weight: 800 },
    { type: 'img', src: 'assets/cap04_features.png', x: 540, y: 700, w: 840, rx: 16, ry: -12, at: 14.5 } ] },
 
- { start: 15.62, end: 21.34, els: [
+ { start: 15.62, end: 21.34, bg: 'dots', els: [
    { type: 'title', text: '5 Skill', at: 15.62, y: 170, size: 110, weight: 800, noanim: 1 },
    { type: 'list', x: 170, y: 380, gap: 196, size: 64, chip: 1, items: [
      { at: wt('Deep'), icon: 'search', text: 'Deep Research', sub: '13 agen riset mendalam' },
@@ -58,7 +59,7 @@ const S = [
      { at: wt('copilot'), icon: 'check-circle', text: 'Copilot', bold: 1 } ] },
    { type: 'mascot', pose: 'n_idea', at: 21.5 } ] },
 
- { start: 23.75, end: 27.42, els: [
+ { start: 23.75, end: 27.42, glow: '#8B5CF6', els: [
    { type: 'img', src: 'assets/cap07_copilot_quote.png', x: 540, y: 220, w: 860, rx: 14, ry: 10, at: 23.8, from: 'right' },
    { type: 'cap', chunks: [18, 19], y: 760, size: 62, big: 92 },
    { type: 'mascot', pose: 'n_idea', at: 21.5 } ] },
@@ -72,12 +73,12 @@ const S = [
    { type: 'search', y: 720, w: 960, query: 'Academic Research Skills GitHub', t0: wt('Academic', 30), t1: 32.15, at: 28.8 },
    { type: 'img', src: 'assets/crop_name.png', x: 540, y: 940, w: 800, rx: 10, ry: 0, at: 32.2 } ] },
 
- { start: 32.6, end: 34.55, bg: g, out: 'blur', els: [
+ { start: 32.6, end: 34.55, bg: 'dots', out: 'blur', els: [
    { type: 'cap', chunks: [24], y: 330 },
    { type: 'list', x: 320, y: 640, gap: 190, size: 104, items: [
      { at: wt('HP'), icon: 'device-mobile', text: 'HP', bold: 1 }, { at: wt('Laptop'), icon: 'device-desktop', text: 'Laptop', bold: 1 } ] } ] },
 
- { start: 34.55, end: 40.29, els: [
+ { start: 34.55, end: 40.29, glow: '#F28C28', els: [
    { type: 'cap', chunks: [25, 26, 27, 28, 29], y: 180 },
    { type: 'phone', id: 12, x: 540, y: 470, w: 500, ry: -9, at: 34.55 } ] },
 
@@ -90,11 +91,11 @@ const S = [
    { type: 'list', x: 200, y: 400, gap: 150, size: 84, items: [ { at: wt('berbayar'), icon: 'x-circle', text: 'Claude berbayar', cross: 1 } ] },
    { type: 'img', src: 'assets/cap08_setup_free_skills.png', x: 540, y: 640, w: 880, rx: 14, ry: -10, at: 45.9, from: 'left' } ] },
 
- { start: 48.6, end: 50.46, bg: g, out: 'blur', els: [
+ { start: 48.6, end: 50.46, bg: g, glow: '#22C55E', out: 'blur', els: [
    { type: 'title', text: 'Akun\nGratis', at: wt('Akun', 48), y: 520, size: 200, weight: 800, lh: 0.95 },
    { type: 'label', text: 'juga bisa!', at: wt('juga', 49), y: 960, size: 72 } ] },
 
- { start: 50.46, end: 58.7, els: [
+ { start: 50.46, end: 58.7, bg: 'dots', glow: ['#3B82F6', '#F28C28'], els: [
    { type: 'cap', chunks: [39, 40], y: 200 },
    { type: 'chip', icon: 'bookmark', x: 370, y: 560, d: 190, at: wt('Save', 50) },
    { type: 'title', text: 'Save', at: wt('Save', 50), y: 680, size: 52, weight: 700, x: 370, noanim: 0 },

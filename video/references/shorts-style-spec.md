@@ -18,6 +18,9 @@ The reference creator's brand (name, logo, mascot, watermark text, 3D brand prop
 ## Canvas and layout
 - 1080x1920, 30 fps. Background `#F2F2F2` solid (measured 242). Optional faint grid (lines `#E2E2E2`, pitch 90 px,
   radial mask) behind hooks, headline and list scenes.
+- Background variety (user, 18 Des): not always plain, never loud. Per scene pick plain, `grid`, `dots` (2 px dots,
+  44 px pitch, radial mask) and/or a soft colour `glow` (radial, 20 % alpha, drifts slowly). About 2 of 3 scenes get one;
+  max 2 glows; colours from the scene's subject (gold for stars, green for free, orange/blue brand).
 - Content block centered horizontally, upper 75 % of the frame (y 150-1450). Nothing important below y 1500.
 - Watermark (ResearchQ, measured from the user's konektor reference): `@researchq.id` Inter 600 28 px `#98989E`,
   left x 92, y 1580. Mascot: bottom-right, right edge x 1066, top y 1380, width 520-590 px.
@@ -46,6 +49,8 @@ The reference creator's brand (name, logo, mascot, watermark text, 3D brand prop
 - Scene push: whole scene scales 1 → 1.03 over its length.
 - Transitions: hard cut by default; about half the cuts use the reference blur-out (last 0.24 s: blur to 36 px,
   zoom +7 %) into an empty grey frame where the next words appear.
+- Numbers that matter (stars, users, price) COUNT UP to the real value (`count`, ~1 s, ease-out, lands on the spoken
+  number with a small pulse). Stars get the gold `star` element: spins in, pulses and throws a ring of mini stars on landing.
 - Mascot: rises 70 px in 0.16 s, gentle 3 px bob, mouth opens with the VO (4 levels from the VO envelope).
 
 ## Scene catalogue (pick per beat)
@@ -53,7 +58,7 @@ The reference creator's brand (name, logo, mascot, watermark text, 3D brand prop
 |---|---|
 | Hook | small caption line + headline + black label, GitHub chip with 4 flying satellite chips, mascot |
 | Name | small line ("Namanya") + tracking product name + icon chip + connector line + large GitHub circle at the bottom |
-| Big number | small line + 220 px number + caption + real crop (e.g. Star button) sliding in + star chip |
+| Big number | small line + gold star + 230 px count-up (0 → 61.1K) + caption + real crop (Star button) sliding in |
 | Flow / list | real crop card at top + section title + icon list built per word |
 | Skill list | header + list with white icon chips and grey sub-lines |
 | Myth vs fact | caption + list with ✕ crossed item then ✓ bold item, mascot |
@@ -66,7 +71,8 @@ The reference creator's brand (name, logo, mascot, watermark text, 3D brand prop
   their true peak (up to +0.4 dBFS).
 - ResearchQ build: the user's VO at -14 LUFS, true peak <= -1 dB. SFX layer from `video/sfx/library` (Pixabay licence),
   cues generated from the spec: whoosh-short (blur cuts, card/phone entry), pop (chips, labels), click-soft (list items),
-  typing (search), ping (big numbers, handle), impact-bass-1 only on the hook headline. 12-23 dB under the voice.
+  typing (search), ping (count-up landing, handle), sparkle (star burst), impact-bass-1 on the hook headline.
+  User feedback 18 Des: v4 SFX (12-23 dB under) were too quiet; engine gains now 6-15 dB under the voice, limiter keeps TP <= -1.
 
 ## Legacy look v1 (before 18 Des 2026)
 Left-aligned paragraph captions above one static card, last line right-aligned, card rises 236 px: replaced by v2.
