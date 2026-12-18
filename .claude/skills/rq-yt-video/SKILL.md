@@ -22,7 +22,7 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
    filler grey, accent word coloured, 3-frame gap between blocks. YT-B captions: yellow outlined slab, 2-4 words.
 3. Subject visuals of real tools/sites = real captures or official logos (npm `simple-icons`), never a drawn fake UI.
    Abstract concepts may use designed 3D/isometric graphics (as in the reference). Ask the user if unsure which applies.
-4. Watermark slot y 93.8-95.8 %, tiny grey, text = ResearchQ handle. No reference-creator branding or products.
+4. Watermark slot y 93.8-95.8 %, tiny: YouTube logo (red, `brands/youtube`) + channel name "NotYourLecture" in grey (spec `watermark:{logo:'brands/youtube',logoColor:'#FF0000',text:'NotYourLecture'}`). No ResearchQ handle on YouTube. No reference-creator branding or products.
 5. Gates: G1 script, G2 style + first-frame preview, G3 final. Never render before G2.
 6. Master -14 LUFS, true peak <= -1 dB (reference voice is -20 LUFS: too quiet).
 7. Audio default = narration only, no music, no SFX (as in the references, `video/references/audio-spec.md`).

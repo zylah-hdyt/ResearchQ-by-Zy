@@ -1,6 +1,6 @@
 // yt1 "Claude Complete Beginner's Guide" — look YT-A. IDs in comments = youtube-motion-catalog.md (I# element, T# transition).
 const w=W;
-window.SPEC={watermark:'@researchq.id',
+window.SPEC={watermark:{logo:'brands/youtube',logoColor:'#FF0000',logoSize:22,text:'NotYourLecture'},
 bold:['AI','dokumen','riset','presentasi','berjam-jam.','Claude.','Claude','model?','manfaatkan?','limitnya','habis?','dasar,','cerdas.'],
 accent:['Claude.'],
 scenes:[

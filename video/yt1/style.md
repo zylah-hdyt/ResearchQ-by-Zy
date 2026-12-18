@@ -7,4 +7,4 @@
 - Hero: persistent Claude app tile (official logo, simple-icons CC0). Real tools only as official logos; no fake UI of real products.
 - Transitions: whip pan / blur dissolve / push-in (T-ids from the catalog).
 - Audio: narration only, mastered to -14 LUFS, TP <= -1 dB. No music or SFX unless asked.
-- Watermark: tiny grey handle at y ~94.8 % (handle pending: @researchq.id or NotYourLecture).
+- Watermark: YouTube logo (simple-icons, red #FF0000) + channel name "NotYourLecture" in tiny grey, y ~94.8 %. No ResearchQ branding.

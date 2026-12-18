@@ -12,7 +12,7 @@ Output target 1920x1080 30 fps. Refs y1,y2 are 1280x640 (2:1 crop), y3 is 1280x7
 **Frame**
 - Background soft radial: corners ~`#E4E3E8` (228,227,232), centre ~`#F4F3F6` (244,243,246). Never flat white, never dark.
 - Caption bottom-centre, 2 lines max: line 1 y 78.9-83.6 %, line 2 y 86.3-90 % of height, cap height ~3.9 % of H.
-- Watermark slot: y 93.8-95.8 %, x 45.6-54.4 %, light grey ~`#BFBFBF`, tiny. Slot = ResearchQ handle.
+- Watermark slot: y 93.8-95.8 %, x 45.6-54.4 %, light grey ~`#BFBFBF`, tiny. Slot = YouTube logo + channel name "NotYourLecture" (no ResearchQ handle on YouTube).
 - Content sits in the upper 75 %. Left or right anchored composition, hero object on one side, labels on the other.
 **Hero object (object constancy)**
 - One isometric tile/diamond (~30 deg, 3D render, soft shadow) persists across beats and CHANGES content:
