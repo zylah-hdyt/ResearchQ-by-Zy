@@ -1,25 +1,25 @@
 # Graph Report - ResearchQ-by-Zy  (2026-12-18)
 
 ## Corpus Check
-- 266 files · ~369,425 words
+- 267 files · ~369,624 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 43 file(s) not represented in the graph (top: .csv 35, (none) 4, .example 2)
 
 ## Summary
-- 2807 nodes · 6879 edges · 135 communities (117 shown, 18 thin omitted)
+- 2810 nodes · 6881 edges · 132 communities (113 shown, 19 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 79 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `76dc8645`
+- Built from commit: `b3fab330`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - scan.py
 - common.cjs
-- Dashboard.tsx
-- ExportDialog.tsx
+- Reports.tsx
+- trader-analyst
 - timemachine.py
 - App.tsx
 - ticket.py
@@ -33,7 +33,7 @@
 - re
 - with
 - news.py
-- convert
+- trader-news
 - useI18n
 - facts.py
 - entry.py
@@ -46,7 +46,7 @@
 - Worst-Case Catalog
 - workbook.ts
 - Animation Standards Reference
-- scan_orb
+- Catat lewat WhatsApp (chat channel)
 - DesignSystemGenerator
 - 20261124000000_chat_channel.sql
 - Animation Audit Playbook
@@ -66,7 +66,7 @@
 - UI/UX Pro Max - Design Intelligence
 - package.json
 - Animation Performance
-- future.ts
+- Product Requirements Document — MyFi (My Financial)
 - compilerOptions
 - Finding Animation Opportunities
 - Workflow
@@ -78,7 +78,7 @@
 - data/supabaseBackend.ts
 - Gesture-Driven UI
 - 20261121000000_initial_finance_schema.sql
-- types.ts
+- debts.ts
 - Dashboard.tsx
 - chat_channel.sql
 - provider.ts
@@ -87,7 +87,7 @@
 - Quick Reference
 - public.chat_process
 - trader-scanner
-- gzip
+- Cinematic redesign (black + emerald)
 - legal.ts
 - The list
 - trader-alerts
@@ -96,11 +96,11 @@
 - public.profiles
 - trader-broker
 - trader-risk
-- format_ascii_box
+- MyFi — My Financial
 - get_chart
-- README.md
+- MyFi — Brand basics
 - User Flows
-- createSupabaseAuth
+- claude-mem-setup.sh
 - features.ts
 - scripts
 - Design Engineering
@@ -109,8 +109,6 @@
 - trader-timemachine
 - dependencies
 - Component Building Principles
-- build.ts
-- finance.test.ts
 - public.chat_find_wallets
 - public.chat_parse
 - vite.config.ts
@@ -119,7 +117,6 @@
 - MyFi — Product & UI/UX audit (v2)
 - Database Schema
 - idbKV
-- session_bars
 - The Animation Decision Framework
 - clip-path for Animation
 - Performance Rules
@@ -132,7 +129,7 @@
 - The Sonner Principles (Building Loved Components)
 - Spring Animations
 - Development Roadmap
-- data/backend.ts
+- vitest
 - Core Philosophy
 - Debugging Animations
 - reasoning_contract.py
@@ -167,39 +164,39 @@
   docs/FEATURE_ARCHITECTURE.md → app/src/pages/Dashboard.tsx
 - `Fixed in this round` --references--> `parseNumber()`  [INFERRED]
   docs/AUDIT.md → app/src/lib/money.ts
-- `Export pipeline` --references--> `buildDataset()`  [INFERRED]
-  docs/COMPONENT_ARCHITECTURE.md → app/src/export/dataset.ts
-- `Identity components` --references--> `dayPart()`  [INFERRED]
-  docs/COMPONENT_ARCHITECTURE.md → app/src/lib/greeting.ts
+- `Identity components` --references--> `greetingName()`  [INFERRED]
+  docs/COMPONENT_ARCHITECTURE.md → app/src/auth/AuthProvider.tsx
+- `Export pipeline` --references--> `buildWorkbook()`  [INFERRED]
+  docs/COMPONENT_ARCHITECTURE.md → app/src/export/workbook.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (135 total, 18 thin omitted)
+## Communities (132 total, 19 thin omitted)
 
 ### Community 0 - "scan.py"
-Cohesion: 0.08
-Nodes (40): _absorb(), build_universe(), chart_path(), classify(), clock_label(), cmd_daily(), cmd_orb(), confirm() (+32 more)
+Cohesion: 0.05
+Nodes (52): _absorb(), build_universe(), chart_path(), classify(), clock_label(), cmd_daily(), cmd_orb(), confirm() (+44 more)
 
 ### Community 1 - "common.cjs"
 Cohesion: 0.05
 Nodes (42): BASE, { chromium, devices }, BASE, boot(), { chromium, devices }, digits(), done(), ok() (+34 more)
 
-### Community 2 - "Dashboard.tsx"
-Cohesion: 0.07
-Nodes (48): CashflowChart(), money(), DonutChart(), DonutSlice, FlowAreaChart(), money(), RankedBars(), RankItem (+40 more)
+### Community 2 - "Reports.tsx"
+Cohesion: 0.09
+Nodes (26): CashflowChart(), money(), DonutChart(), DonutSlice, FlowAreaChart(), money(), RankedBars(), RankItem (+18 more)
 
-### Community 3 - "ExportDialog.tsx"
-Cohesion: 0.19
-Nodes (15): RangePicker(), CURRENCIES, buildDataset(), ExportContext, ExportButton(), ExportDialog(), generate(), ExportIconButton() (+7 more)
+### Community 3 - "trader-analyst"
+Cohesion: 0.25
+Nodes (7): Example: the reel's stock, Safety, Steps, The rules, trader-analyst, What it never does, What it reads and writes
 
 ### Community 4 - "timemachine.py"
-Cohesion: 0.06
+Cohesion: 0.05
 Nodes (43): build_pool(), cents_away(), chart_result(), chart_url(), clock12(), clock24(), cmd_chart(), cmd_run() (+35 more)
 
 ### Community 5 - "App.tsx"
-Cohesion: 0.08
-Nodes (34): Accounts, App(), Budgets, Business, Categories, ExportHub, Gate(), ImportPage (+26 more)
+Cohesion: 0.13
+Nodes (21): Accounts, App(), Budgets, Business, Categories, ExportHub, Gate(), ImportPage (+13 more)
 
 ### Community 6 - "ticket.py"
 Cohesion: 0.09
@@ -210,12 +207,12 @@ Cohesion: 0.07
 Nodes (35): allocate(), bracket_order(), eastern_offset(), eastern_to_utc(), _f(), fresh_price(), load_config(), load_prices() (+27 more)
 
 ### Community 8 - "exit.py"
-Cohesion: 0.13
-Nodes (25): ampm(), atr_of(), build_plan(), cents(), cmd_plan(), cmd_show(), compute(), D() (+17 more)
+Cohesion: 0.08
+Nodes (39): ampm(), atr_of(), build_plan(), cents(), cmd_plan(), cmd_show(), compute(), D() (+31 more)
 
 ### Community 9 - "Transactions.tsx"
-Cohesion: 0.09
-Nodes (50): AmountInput(), CATEGORY_COLORS, CATEGORY_NAME_MAX, CategoryForm(), submit(), useConfirm(), FilterSheet(), apply() (+42 more)
+Cohesion: 0.07
+Nodes (50): AmountInput(), CATEGORY_COLORS, CATEGORY_NAME_MAX, CategoryForm(), submit(), Confirm, ConfirmOptions, ConfirmProvider() (+42 more)
 
 ### Community 10 - "json"
 Cohesion: 0.09
@@ -223,11 +220,11 @@ Nodes (38): active(), AlertError, cmd_add(), cmd_check(), cmd_clock(), cmd_list(
 
 ### Community 11 - "UserData"
 Cohesion: 0.08
-Nodes (20): UserData, applyChange(), Change, changeSet(), merge(), sameData(), sameKeyed(), Slice (+12 more)
+Nodes (28): dataBackend, Budget, ExchangeRate, RecurringRule, UserData, Wallet, Ctx, DataValue (+20 more)
 
 ### Community 12 - "Budgets.tsx"
-Cohesion: 0.15
-Nodes (33): BudgetPeriod, budgetHistory(), BudgetRow, budgetRow(), budgetRows(), BudgetTotals, budgetTotals(), monthSpan() (+25 more)
+Cohesion: 0.13
+Nodes (36): Hit, SearchDialog(), TxDetail(), TxRow(), categoryLabel(), pace(), BY_KEY, BY_WALLET (+28 more)
 
 ### Community 13 - "datetime"
 Cohesion: 0.08
@@ -235,23 +232,23 @@ Nodes (29): account(), business_days(), _cent(), check(), day_trades(), eastern_
 
 ### Community 14 - "re"
 Cohesion: 0.10
-Nodes (37): _catalog_date(), _check_app_interface_contract(), _check_catalog_contract(), _check_catalog_summary(), _check_chart_contract(), _check_color_contract(), _check_core_data_contract(), _check_file() (+29 more)
+Nodes (38): _catalog_date(), _check_app_interface_contract(), _check_catalog_contract(), _check_catalog_summary(), _check_chart_contract(), _check_color_contract(), _check_core_data_contract(), _check_file() (+30 more)
 
 ### Community 15 - "with"
 Cohesion: 0.05
 Nodes (46): concurrency, cancel-in-progress, group, env, runs-on, services, steps, timeout-minutes (+38 more)
 
 ### Community 16 - "news.py"
-Cohesion: 0.05
-Nodes (42): Example: the reel's stock, Safety, Steps, The rules, trader-analyst, What it never does, What it reads and writes, cik_map() (+34 more)
+Cohesion: 0.08
+Nodes (28): cik_map(), collect(), collect_moves(), dedupe(), eastern_offset(), Fetcher, fingerprint(), _json_ready() (+20 more)
 
-### Community 17 - "convert"
-Cohesion: 0.19
-Nodes (18): WalletType, out(), effectOn(), walletBalance(), convert(), Bucket, DateSpan, FlowPoint (+10 more)
+### Community 17 - "trader-news"
+Cohesion: 0.25
+Nodes (7): Example: the reel, Safety, Steps, The rules, trader-news, What it never does, What it reads and writes
 
 ### Community 18 - "useI18n"
 Cohesion: 0.11
-Nodes (45): greetingName(), useAuth(), AccountMenu(), Avatar(), Credit(), SearchButton(), EXTRA, NAV (+37 more)
+Nodes (44): greetingName(), useAuth(), AccountMenu(), Avatar(), Credit(), SearchButton(), EXTRA, NAV (+36 more)
 
 ### Community 19 - "facts.py"
 Cohesion: 0.08
@@ -270,8 +267,8 @@ Cohesion: 0.10
 Nodes (23): _amount(), describe(), download(), _fetch_and_read(), _finish(), iso(), load_index(), load_state() (+15 more)
 
 ### Community 23 - "index.tsx"
-Cohesion: 0.14
-Nodes (18): Confirm, ConfirmOptions, Ctx, EmptyState(), TYPES, stack, FREQ, en (+10 more)
+Cohesion: 0.10
+Nodes (31): AuthProvider(), clearAuthParams(), Ctx, readKey(), urlFlags(), EmptyState(), stack, GOOD_UP (+23 more)
 
 ### Community 24 - "Choreographing Motion"
 Cohesion: 0.06
@@ -282,24 +279,24 @@ Cohesion: 0.06
 Nodes (31): Accordion / collapse, Animation Recipes, Button press, Drag to dismiss, Drawer / sheet, Dropdown, popover, menu, select, Hold to confirm, Masking a crossfade that won't settle (+23 more)
 
 ### Community 26 - "design_system.py"
-Cohesion: 0.08
-Nodes (18): build_design_tokens(), _css_font_family(), _detect_page_type(), format_markdown(), format_master_md(), format_page_override_md(), format_tokens_css(), format_tokens_dtcg() (+10 more)
+Cohesion: 0.07
+Nodes (22): ansi_ljust(), build_design_tokens(), _css_font_family(), _detect_page_type(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown() (+14 more)
 
 ### Community 27 - "Worst-Case Catalog"
 Cohesion: 0.06
 Nodes (29): Collections, Emails, URLs, identifiers, Environment, Images and media, Labels, titles, and copy from data, Numbers and money, People and names, States (+21 more)
 
 ### Community 28 - "workbook.ts"
-Cohesion: 0.20
-Nodes (18): borderCell(), buildWorkbook(), flowSheet(), Col, colLetter(), COLORS, currencyFormat(), describeFilters() (+10 more)
+Cohesion: 0.06
+Nodes (45): buildFile(), BuiltFile, toArrayBuffer(), ExportDataset, exportFileName(), generateFile(), inWorker(), WorkerReply (+37 more)
 
 ### Community 29 - "Animation Standards Reference"
 Cohesion: 0.07
 Nodes (25): Aggressive Escalation Triggers, Initial Response, Operating Posture, Part 1 — Findings table (REQUIRED), Part 2 — Verdict (REQUIRED), Remedial Preference Hierarchy, Required Output Format, Reviewing Animations (+17 more)
 
-### Community 30 - "scan_orb"
-Cohesion: 0.09
-Nodes (12): daily_closes(), find_setups(), orb_candidate(), orb_hit(), rsi(), scan_daily(), scan_orb(), session() (+4 more)
+### Community 30 - "Catat lewat WhatsApp (chat channel)"
+Cohesion: 0.25
+Nodes (6): Alur, Belum bisa diuji dari sini (cek setelah setup), Catat lewat WhatsApp (chat channel), Risiko, Setup (urutan), Yang diuji
 
 ### Community 31 - "DesignSystemGenerator"
 Cohesion: 0.11
@@ -314,16 +311,16 @@ Cohesion: 0.08
 Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+14 more)
 
 ### Community 34 - "finance.ts"
-Cohesion: 0.08
-Nodes (45): reset(), ExportOptions, ExportDefaults, categoryBreakdown(), categoryTotals(), collapse(), DateRange, inRange() (+37 more)
+Cohesion: 0.09
+Nodes (45): FilterSheet(), reset(), TYPES, RangePicker(), ExportContext, ExportOptions, ExportDefaults, ExportDialog() (+37 more)
 
 ### Community 35 - "Write Swift"
 Cohesion: 0.09
 Nodes (22): 10. ARC and object lifetime, 11. Testing — Swift Testing by default, 12. Macros, 13. Logging and debugging, 14. Unsafe code and interop, 15. Modern syntax you should be using, 16. Migrating an existing codebase to Swift 6, 1. Model data with value types (+14 more)
 
 ### Community 36 - "auth/supabaseBackend.ts"
-Cohesion: 0.08
-Nodes (19): AuthValue, AuthBackend, AuthError, defaultCurrency(), EMAIL_RE, SignUpResult, authBackend, createLocalAuth() (+11 more)
+Cohesion: 0.09
+Nodes (19): AuthValue, AuthBackend, AuthError, defaultCurrency(), EMAIL_RE, SignUpResult, createLocalAuth(), Row (+11 more)
 
 ### Community 37 - "Apple Design"
 Cohesion: 0.09
@@ -334,20 +331,20 @@ Cohesion: 0.09
 Nodes (21): 10. Status bar color doesn't match, 11. Right in Chrome, wrong on phone, 1. Hover state stuck after tap, 2. Gray/blue flash on tap, 3. Layout has the wrong height, 4. Page zooms into the input, 5. Tap feels laggy, 6. Pull-to-refresh hijacks scroll (+13 more)
 
 ### Community 39 - "preview.py"
-Cohesion: 0.12
-Nodes (16): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), _relative_luminance(), _select_palette_for_mode(), _attr(), _css_color() (+8 more)
+Cohesion: 0.10
+Nodes (18): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), _relative_luminance(), safe_slug(), _select_palette_for_mode(), _attr() (+10 more)
 
 ### Community 40 - "cmd_watch"
 Cohesion: 0.17
 Nodes (16): cmd_check(), cmd_watch(), provider(), cmd_watchlist(), EntryError, _load(), main(), _open_url() (+8 more)
 
 ### Community 41 - "sample.ts"
-Cohesion: 0.13
-Nodes (18): dataBackend, uid(), Ctx, DataProvider(), EMPTY, journalFor(), isEmptyChange(), buildSampleData() (+10 more)
+Cohesion: 0.16
+Nodes (13): uid(), DataProvider(), buildSampleData(), add(), mk(), s(), isSampleId(), LEGACY (+5 more)
 
 ### Community 42 - "importer.ts"
 Cohesion: 0.08
-Nodes (31): buildImport(), cell(), findCategory(), text(), CAT_COLORS, Cell, ColumnMap, Field (+23 more)
+Nodes (37): AddPreset, Ctx, QuickAddValue, State, DEFAULT_CATEGORIES, Category, Transaction, TxType (+29 more)
 
 ### Community 43 - "Prototyping Variants"
 Cohesion: 0.10
@@ -358,8 +355,8 @@ Cohesion: 0.29
 Nodes (10): Frequency, addDays(), addPeriod(), daysIn(), fmt(), generateDue(), MAX_CATCH_UP, pad() (+2 more)
 
 ### Community 45 - "periods.ts"
-Cohesion: 0.13
-Nodes (37): CategoryChange, CategorySlice, clampToToday(), compareCategories(), comparisonSpan(), monthlyComparison(), MonthRow, pctChange() (+29 more)
+Cohesion: 0.06
+Nodes (71): BillingCycle, CalendarEvent, CalendarEventKind, GoalContribution, ReceiptScan, SavingsGoal, Subscription, CurrencyCode (+63 more)
 
 ### Community 46 - "Glossary"
 Cohesion: 0.11
@@ -377,9 +374,9 @@ Nodes (17): devDependencies, playwright@1.63.0, @types/node@^22.9.0, @types/reac
 Cohesion: 0.11
 Nodes (17): Animation Performance, Hard Rules, Initial Response, Operating Posture, Phase 1: Find what animates, Phase 2: Diagnose, Phase 3: Report, React: Don't Animate Through State (+9 more)
 
-### Community 50 - "future.ts"
-Cohesion: 0.14
-Nodes (16): BillingCycle, CalendarEvent, CalendarEventKind, GoalContribution, ReceiptScan, SavingsGoal, Subscription, Feature architecture: prepared modules (+8 more)
+### Community 50 - "Product Requirements Document — MyFi (My Financial)"
+Cohesion: 0.29
+Nodes (7): 1. Purpose, 2. Target users, 3. Languages, 5. Non-functional requirements, 6. Out of scope (this iteration), 7. Success metrics, Product Requirements Document — MyFi (My Financial)
 
 ### Community 51 - "compilerOptions"
 Cohesion: 0.12
@@ -394,12 +391,12 @@ Cohesion: 0.12
 Nodes (16): Conflicts, Hard Rules, Invocation Variants, Learning Taste, Make it a check, Needs your answer, Phase 1: Collect corrections, Phase 2: Filter (+8 more)
 
 ### Community 54 - "4. Functional requirements"
-Cohesion: 0.06
-Nodes (30): Alur, Belum bisa diuji dari sini (cek setelah setup), Catat lewat WhatsApp (chat channel), Risiko, Setup (urutan), Yang diuji, 1. Purpose, 2. Target users (+22 more)
+Cohesion: 0.12
+Nodes (17): 4.10 Record by chat (WhatsApp), 4.11 Business & Loans (NEW), 4.12 Own categories (NEW), 4.13 Saving and sync (NEW), 4.14 Offline use (NEW), 4.15 Import from CSV / Excel (NEW), 4.16 Repeating transactions (NEW), 4.1 Authentication & profile (NEW) (+9 more)
 
 ### Community 55 - "ChatLinkCard.tsx"
-Cohesion: 0.30
-Nodes (12): ChatLinkCard(), start(), stop(), chatDeepLink(), chatEnabled, ChatMessage, chatNumber, createLinkCode() (+4 more)
+Cohesion: 0.19
+Nodes (17): authBackend, ChatLinkCard(), start(), stop(), chatDeepLink(), chatEnabled, ChatMessage, chatNumber (+9 more)
 
 ### Community 56 - "BM25"
 Cohesion: 0.18
@@ -415,7 +412,7 @@ Nodes (30): _contains_phrase(), detect_domain(), _domain_keywords(), _exact_matc
 
 ### Community 59 - "data/supabaseBackend.ts"
 Cohesion: 0.16
-Nodes (21): @supabase/supabase-js@^2.119.2, saveErrorFrom(), budgetFrom(), budgetTo(), categoryFrom(), categoryTo(), chunks(), createSupabaseBackend() (+13 more)
+Nodes (20): @supabase/supabase-js@^2.119.2, budgetFrom(), budgetTo(), categoryFrom(), categoryTo(), chunks(), createSupabaseBackend(), fetchAll() (+12 more)
 
 ### Community 60 - "Gesture-Driven UI"
 Cohesion: 0.13
@@ -425,13 +422,13 @@ Nodes (14): First decision: build it, or use a solution that exists?, Gesture-Dr
 Cohesion: 0.24
 Nodes (14): public.budgets, public.categories, public.exchange_rates, public.notification_reads, public.seed_default_categories(), public.transactions, public.wallets, transactions_category_idx (+6 more)
 
-### Community 62 - "types.ts"
-Cohesion: 0.08
-Nodes (43): QuickAddValue, DEFAULT_CATEGORIES, Budget, Category, CurrencyCode, ExchangeRate, RecurringRule, Transaction (+35 more)
+### Community 62 - "debts.ts"
+Cohesion: 0.29
+Nodes (8): composeNotes(), DEBT_KEYS, debtLedger(), dueOf(), noteWithoutDue(), partyKey(), cats, w
 
 ### Community 63 - "Dashboard.tsx"
-Cohesion: 0.15
-Nodes (21): Money(), Ctx, EyeToggle(), maskAmount(), PrivacyValue, usePrivacy(), AddPreset, Ctx (+13 more)
+Cohesion: 0.08
+Nodes (60): Money(), Ctx, EyeToggle(), maskAmount(), PrivacyValue, usePrivacy(), useQuickAdd(), RangeTabs() (+52 more)
 
 ### Community 64 - "chat_channel.sql"
 Cohesion: 0.16
@@ -457,13 +454,13 @@ Nodes (12): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Int
 Cohesion: 0.17
 Nodes (11): Data and limits, Example: the reel, Rules, Safety, Steps, The daily scan (before the open), The opening-range breakout scan (during the session), The universe (+3 more)
 
-### Community 71 - "gzip"
-Cohesion: 0.14
-Nodes (11): eastern_offset(), eastern_to_utc(), load_chart(), _nth_sunday(), _open_url(), parse_now(), read_text(), _sleep() (+3 more)
+### Community 71 - "Cinematic redesign (black + emerald)"
+Cohesion: 0.40
+Nodes (4): Cinematic redesign (black + emerald), Kept on purpose, Limits, What changed
 
 ### Community 72 - "legal.ts"
-Cohesion: 0.33
-Nodes (7): CONTACT_EMAIL, contactLine(), EN(), ID(), LegalDoc, legalDocs(), LegalSection
+Cohesion: 0.31
+Nodes (8): CONTACT_EMAIL, contactLine(), EN(), ID(), LegalDoc, legalDocs(), LegalSection, TERMS_VERSION
 
 ### Community 73 - "The list"
 Cohesion: 0.18
@@ -493,25 +490,21 @@ Nodes (9): Example: the reel, Safety, Setup A: Alpaca (official MCP server, Clau
 Cohesion: 0.20
 Nodes (9): Entries and exits, Example: the reel, Rules, Safety, Steps, The checks, trader-risk, What it never does (+1 more)
 
-### Community 80 - "format_ascii_box"
-Cohesion: 0.22
-Nodes (6): ansi_ljust(), format_ascii_box(), add_wrapped(), wrap_text(), hex_to_ansi(), section_header()
+### Community 80 - "MyFi — My Financial"
+Cohesion: 0.40
+Nodes (5): Backend: Supabase (free), Deploy to Netlify (free), Documentation, MyFi — My Financial, Run
 
 ### Community 81 - "get_chart"
 Cohesion: 0.22
 Nodes (7): chart_path(), chart_range(), get_chart(), offline_file(), parse_chart(), read_text(), yahoo_symbol()
 
-### Community 82 - "README.md"
-Cohesion: 0.15
-Nodes (9): Colour, MyFi — Brand basics, Status, Usage, Backend: Supabase (free), Deploy to Netlify (free), Documentation, MyFi — My Financial (+1 more)
+### Community 82 - "MyFi — Brand basics"
+Cohesion: 0.40
+Nodes (4): Colour, MyFi — Brand basics, Status, Usage
 
 ### Community 83 - "User Flows"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (9): Edge cases, UF-1 First run & identity setup, UF-2 Returning user greeting, UF-3 Edit profile & preferences, UF-4 Record transactions, UF-5 Export to Excel (desktop), UF-6 Export on mobile, UF-7 Budget alert (+1 more)
-
-### Community 84 - "createSupabaseAuth"
-Cohesion: 0.23
-Nodes (4): createSupabaseAuth(), loadProfile(), profileFrom(), clearOfflineData()
 
 ### Community 85 - "features.ts"
 Cohesion: 0.40
@@ -545,14 +538,6 @@ Nodes (9): dependencies, exceljs@^4.4.0, @fontsource-variable/geist@^5.3.0, luci
 Cohesion: 0.25
 Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
 
-### Community 94 - "build.ts"
-Cohesion: 0.31
-Nodes (8): buildFile(), BuiltFile, toArrayBuffer(), exportFileName(), generateFile(), inWorker(), WorkerReply, XLSX_MIME
-
-### Community 95 - "finance.test.ts"
-Cohesion: 0.47
-Nodes (4): DayPart, dayPart(), toMinor(), nov
-
 ### Community 98 - "vite.config.ts"
 Cohesion: 0.22
 Nodes (3): @vitejs/plugin-react@^4.3.4, serviceWorker(), @vitejs/plugin-react
@@ -566,16 +551,12 @@ Cohesion: 0.29
 Nodes (6): Ask Emil, Common situations, References underneath, Standalone, The main flow: idea → ship, Upkeep: a codebase that already exists
 
 ### Community 102 - "MyFi — Product & UI/UX audit (v2)"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (6): 1. What already works (kept, not rebuilt), 2. Financial logic — verified, 3. Findings (rendered, not guessed), 4. Plan (phases, each tested on a phone viewport before the next), 5. Results (22 Nov 2026), MyFi — Product & UI/UX audit (v2)
 
 ### Community 103 - "Database Schema"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (7): Authorization (verified), Database Schema, How writes work, Key calculations, Migrations, Operational notes (free plan), Tables
-
-### Community 105 - "session_bars"
-Cohesion: 0.40
-Nodes (3): session(), session_bars(), utc_of()
 
 ### Community 106 - "The Animation Decision Framework"
 Cohesion: 0.33
@@ -598,8 +579,8 @@ Cohesion: 0.33
 Nodes (3): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary()
 
 ### Community 113 - "MyFi — Audit (22 Nov 2026)"
-Cohesion: 0.13
-Nodes (11): Data-viz and UI polish pass (dashboard, reports, charts), Fixed in this round, Known limitations, Later (P2), Launch blockers (P0) — status, MyFi — Audit (22 Nov 2026), Still missing — product (P1), Cinematic redesign (black + emerald) (+3 more)
+Cohesion: 0.29
+Nodes (7): Data-viz and UI polish pass (dashboard, reports, charts), Fixed in this round, Known limitations, Later (P2), Launch blockers (P0) — status, MyFi — Audit (22 Nov 2026), Still missing — product (P1)
 
 ### Community 114 - "Information Architecture"
 Cohesion: 0.33
@@ -621,9 +602,9 @@ Nodes (5): Interruptibility advantage, Spring Animations, Spring-based mouse int
 Cohesion: 0.40
 Nodes (5): Acceptance checklist for this update, Audit, Development Roadmap, Launch readiness, Password reset — setup on the owner's side
 
-### Community 121 - "data/backend.ts"
-Cohesion: 0.12
-Nodes (12): DataBackend, isTransientError(), SaveError, localBackend, defaultKV, KV, memoryKV(), withOfflineCache() (+4 more)
+### Community 121 - "vitest"
+Cohesion: 0.07
+Nodes (18): createSupabaseAuth(), loadProfile(), profileFrom(), DataBackend, isTransientError(), SaveError, saveErrorFrom(), localBackend (+10 more)
 
 ### Community 123 - "Core Philosophy"
 Cohesion: 0.50
@@ -634,11 +615,11 @@ Cohesion: 0.50
 Nodes (4): Debugging Animations, Frame-by-frame inspection, Slow motion testing, Test on real devices
 
 ### Community 125 - "reasoning_contract.py"
-Cohesion: 0.38
-Nodes (4): _object_without_duplicates(), parse_decision_rules(), _validate_action(), _check_reasoning_contract()
+Cohesion: 0.47
+Nodes (3): _object_without_duplicates(), parse_decision_rules(), _validate_action()
 
 ### Community 126 - "Component Architecture"
-Cohesion: 0.40
+Cohesion: 0.33
 Nodes (5): Component Architecture, Export pipeline, Identity components, State, Testing
 
 ### Community 127 - "entry_doc"
@@ -646,24 +627,24 @@ Cohesion: 0.40
 Nodes (4): on_trigger(), entry_doc(), iso(), write_json()
 
 ## Knowledge Gaps
-- **1 isolated node(s):** `PATH`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1256 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 isolated node(s):** `PATH`, `PATH`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1258 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MyFi — Product & UI/UX audit (v2)` connect `MyFi — Product & UI/UX audit (v2)` to `MyFi — Audit (22 Nov 2026)`?**
-  _High betweenness centrality (0.302) - this node is a cross-community bridge._
-- **What connects `PATH` to the rest of the system?**
-  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `confirm()` connect `scan.py` to `MyFi — Product & UI/UX audit (v2)`?**
+  _High betweenness centrality (0.277) - this node is a cross-community bridge._
+- **What connects `PATH`, `PATH` to the rest of the system?**
+  _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `scan.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0768361581920904 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05220883534136546 - nodes in this community are weakly interconnected._
 - **Why does `3. Findings (rendered, not guessed)` connect `MyFi — Product & UI/UX audit (v2)` to `scan.py`?**
-  _High betweenness centrality (0.301) - this node is a cross-community bridge._
+  _High betweenness centrality (0.277) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.051131354687040845 - nodes in this community are weakly interconnected._
-- **Why does `confirm()` connect `scan.py` to `MyFi — Product & UI/UX audit (v2)`?**
-  _High betweenness centrality (0.301) - this node is a cross-community bridge._
-- **Should `Dashboard.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06542443064182195 - nodes in this community are weakly interconnected._
+- **Should `Reports.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.08858858858858859 - nodes in this community are weakly interconnected._
+- **Should `timemachine.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05359937402190924 - nodes in this community are weakly interconnected._

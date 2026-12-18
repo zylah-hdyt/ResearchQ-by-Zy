@@ -1,8 +1,8 @@
 {
   ".claude/settings.json": {
-    "mtime": 1797566810.252103,
-    "seen": 1797566811.5938666,
-    "ast_hash": "ddd8972545f586b79459adc766b7bdd1",
+    "mtime": 1797568816.7357318,
+    "seen": 1797569636.3404496,
+    "ast_hash": "4fe72adc29bdd7717f75521fb14e5de5",
     "semantic_hash": ""
   },
   ".claude/skills/trader-alerts/alerts.example.json": {
@@ -1446,9 +1446,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797566822.2548144,
-    "seen": 1797568737.547684,
-    "ast_hash": "fe302dd76aa75b6559a20765a07817e9",
+    "mtime": 1797568816.7697244,
+    "seen": 1797569636.3406777,
+    "ast_hash": "b8e522d2db1de36497306462f9fbba5b",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1653,6 +1653,12 @@
     "mtime": 1797566810.235085,
     "seen": 1797566811.5938606,
     "ast_hash": "94a50d3178ec55a824473f971cf6d1db",
+    "semantic_hash": ""
+  },
+  ".claude/hooks/claude-mem-setup.sh": {
+    "mtime": 1797568816.718451,
+    "seen": 1797569636.34044,
+    "ast_hash": "ee1b3ca21651f291e20fd53fca128d1d",
     "semantic_hash": ""
   },
   "app/package-lock.json": {
