@@ -96,3 +96,4 @@ youtube-agent/skills/yt-script | yt-script | Write a YouTube video script from a
 youtube-agent/skills/yt-seo | yt-seo | Write the description, tags and search-facing text for a YouTube video, aimed at the query a real person types
 youtube-agent/skills/yt-shorts | yt-shorts | Find the Shorts hiding inside a long video and write them, using the transcript to pick self-contained moments
 youtube-agent/skills/yt-viral | yt-viral | Find what is actually working in the user's niche on YouTube and rank it by how far each video beat its own ch
+researchq-script-intelligence | researchq-script-intelligence | OWN SKILL (user upload). Script/angle/hook/revision for ResearchQ.id; also auto-listed from account.

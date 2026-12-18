@@ -14,7 +14,9 @@ that departs from the user's request or sends data out.
 1. **Brief + brand.** Ask at most 3 questions (platform, length, audience) only if missing. Brand kit:
    `motion-graphics/skills/brand-intake`. User's own account skills first for ResearchQ voice:
    `researchq-content-strategist`, `rq-script-konten`, `hook-viral-researchq`.
-2. **Script + packaging** (`youtube-agent/skills/`): `yt-script` (hook scored), `yt-package` (title+thumbnail pair),
+2. **Script (own skill first).** Invoke account skill `researchq-script-intelligence`; it does not link its own files, so Read on demand from
+   `.claude/video-skills/researchq-script-intelligence/references/`: `RESEARCHQ_BRAND_VOICE.md` + `HOOK_AND_ANGLE_PLAYBOOK.md` (before writing),
+   `SCRIPT_FORMATS.md` (duration/format), `EDITORIAL_REVIEW_CHECKLIST.md` (final gate). Then **packaging** (`youtube-agent/skills/`): `yt-script` (hook scored), `yt-package` (title+thumbnail pair),
    `yt-seo`; Shorts/TikTok: `yt-shorts`, `yt-viral`.
 3. **Pick engine, first match wins:**
    a. A ready style fits (explainer, chart, stick-figure, map, breakdown, minimal, low-poly, 3D what-if) ->
