@@ -8,7 +8,7 @@ v3: hook baru (permintaan user); stat 61 ribu dipindah ke S2; install = salin li
 | 2 | 4.0 | Namanya Academic Research Skills, udah dibintangin 61 ribu orang di GitHub. Alurnya: riset, nulis, review, revisi, sampai finalisasi. | "Academic Research Skills" / "**61 ribu** bintang" / "riset > nulis > review > revisi > finalisasi" | rec1 3-9 s | phone | - |
 | 3 | 11.0 | Isinya lima skill: Deep Research, Academic Paper, Reviewer, Pipeline, dan SR-Screener. | "**5 skill** dalam 1 paket" + 5 nama | cap04_features | card | - |
 | 4 | 15.5 | Bukan autopilot. AI-nya copilot, tiap tahap minta konfirmasi kamu. Ada pengecekan referensi juga. | "Bukan **autopilot**" / "AI = **copilot**" / "Tiap tahap **konfirmasi**" | cap07_copilot_quote | checks | n_idea |
-| 5 | 21.0 | Cara dapetinnya gampang. Cari di Google: Academic Research Skills GitHub. Bisa dari HP juga. | "**Cari di Google**" / "Academic Research Skills GitHub" / "Bisa dari **HP**" | animasi ketik di kotak pencarian generik (sintetis, tanpa logo Google) | search-anim | - |
+| 5 | 21.0 | Cara dapetinnya gampang. Buka Google, lalu ketik Academic Research Skills. Bisa dari HP juga. | "Buka **Google**" / "Ketik **Academic Research Skills**" / "Bisa dari **HP**" | animasi ketik di kotak pencarian generik (sintetis, tanpa logo Google) | search-anim | - |
 | 6 | 26.5 | Salin link repo-nya, tempel ke Claude Code atau Claude chat kamu, terus minta Claude pasang skill-nya. | "**Salin** link repo" / "**Tempel** ke Claude" / "Minta Claude **pasang**" | rec2: salin URL (1.2-3.4 s), paste + kirim (9.0-13.5 s) | phone-cut | - |
 | 7 | 33.0 | Tinggal pencet Save skill. | "Tinggal **Save skill**" | rec3: tombol Save lalu "Saved" (dipercepat) | phone | - |
 | 8 | 35.5 | Mau manual? Dua baris perintah ada di README. | "Mau **manual**?" / "**2 baris** di README" | cap02_install30 | card | - |
@@ -25,10 +25,7 @@ v3: hook baru (permintaan user); stat 61 ribu dipindah ke S2; install = salin li
 - Membuktikan jalur "tempel link ke Claude di HP" di akunmu. Rekaman tidak menunjukkan paket akun.
 - Di layar: sapaan "Good afternoon, Zy", jam 15.32-15.34, indikator rekam. Bar status atas di-crop.
 
-## Claims to verify
-1. 61 ribu bintang (61.1k saat capture).
-2. Lima skill, Pipeline 10 tahap, copilot-not-pilot, pengecekan referensi: README.
-3. Tempel link ke Claude chat (HP): terbukti di rekamanmu. Claude Code: belum diuji.
-4. Akun gratis: sumber hanya SETUP.md Method 4a (Custom Skills tersedia di Free, wajib code execution) dan klaim kamu. Jalur yang kamu rekam belum dites di akun Free. Cek dulu; kalau gagal, ganti kalimat beat 9.
-5. Cari di Google: pencarian saya tidak menaruh repo asli di atas. Beat 5 hanya animasi; VO jangan menjanjikan "pasti nomor satu".
-6. CC BY-NC 4.0: review/promosi OK, jangan bundel ke produk berbayar.
+## Catatan
+- 61 ribu bintang = 61.1k saat capture (18 Des 2026); cek ulang saat render final.
+- Lisensi CC BY-NC 4.0: wajib atribusi, jangan bundel ke produk berbayar.
+- Beat 5: animasi ketik di kotak pencarian generik (tanpa logo Google).

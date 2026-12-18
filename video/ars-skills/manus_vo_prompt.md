@@ -13,7 +13,7 @@ NASKAH (bacakan persis, per segmen)
 [S2] Namanya Academic Research Skills, udah dibintangin 61 ribu orang di GitHub. Alurnya: riset, nulis, review, revisi, sampai finalisasi.
 [S3] Isinya lima skill: Deep Research, Academic Paper, Reviewer, Pipeline, dan SR-Screener.
 [S4] Bukan autopilot. AI-nya copilot, tiap tahap minta konfirmasi kamu. Ada pengecekan referensi juga.
-[S5] Cara dapetinnya gampang. Cari di Google: Academic Research Skills GitHub. Bisa dari HP juga.
+[S5] Cara dapetinnya gampang. Buka Google, lalu ketik Academic Research Skills. Bisa dari HP juga.
 [S6] Salin link repo-nya, tempel ke Claude Code atau Claude chat kamu, terus minta Claude pasang skill-nya.
 [S7] Tinggal pencet Save skill.
 [S8] Mau manual? Dua baris perintah ada di README.
