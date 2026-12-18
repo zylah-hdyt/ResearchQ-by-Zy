@@ -13,7 +13,7 @@ html,body{margin:0;background:#F2F2F2}
 .chip{width:212px;height:212px;border-radius:50%;background:#fff;box-shadow:25px 35px 50px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
 .search{width:858px;height:120px;border-radius:60px;background:#fff;box-shadow:25px 35px 50px rgba(0,0,0,.2);border:2px solid #fff;display:flex;align-items:center;font-size:48px;font-weight:500;color:#262626;letter-spacing:0}
 </style></head><body><div id="c"><div id="wm" class="abs"></div><div id="scene"></div></div>
-<script src="spec.js"></script><script src="assets/frames/counts.js"></script>
+<script src="spec.js"></script><script src="assets/frames/counts.js"></script><script src="assets/mouth_env.js"></script>
 <script>
 const S=window.SPEC, $=id=>document.getElementById(id);
 $('wm').textContent=S.watermark;
@@ -22,10 +22,15 @@ const cx=document.createElement('canvas').getContext('2d');
 const ww=(txt,size,wt)=>{cx.font=`${wt} ${size}px Inter`;return cx.measureText(txt).width};
 // Mascot layout measured from the user's reference (1080x1920): bottom-right, flush with frame bottom, head top ~y1380, right edge x1066.
 const MASCOT={n_present:{w:1197,h:1177,dw:590},n_shrug:{w:1233,h:1179,dw:590},n_idea:{w:951,h:1180,dw:520},n_wink:{w:858,h:1182,dw:520}};
-function placeMascot(sc,pose,lt){const M=MASCOT[pose]; if(!M) return; const dh=Math.round(M.dw*M.h/M.w);
-  const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${pose}.png`; m.className='abs';
-  const rise=Math.exp(-Math.max(0,lt-0.9)/0.18)*60;
-  m.style.cssText+=`left:${1066-M.dw}px;top:${1380+rise}px;width:${M.dw}px;height:${dh}px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.15))}`; sc.appendChild(m);}
+const MOUTH={"n_present": {"x": 512, "y": 535, "w": 166, "h": 103}, "n_idea": {"x": 442, "y": 538, "w": 166, "h": 103}, "n_shrug": {"x": 547, "y": 534, "w": 162, "h": 95}, "n_wink": {"x": 401, "y": 545, "w": 164, "h": 93}}, MSC=[0.12,0.4,0.7,1];
+function placeMascot(sc,pose,lt,t,enter=0.9){const M=MASCOT[pose]; if(!M) return; const dh=Math.round(M.dw*M.h/M.w), k=M.dw/M.w, mo=MOUTH[pose];
+  const rise=Math.exp(-Math.max(0,lt-enter)/0.18)*60, bob=Math.sin(t*2.4)*3;
+  const g=document.createElement('div'); g.className='abs';
+  g.style.cssText+=`left:${1066-M.dw}px;top:${1380+rise+bob}px;width:${M.dw}px;height:${dh}px;opacity:${Math.min(1,Math.max(0,(lt-enter)/0.15))}`;
+  const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${pose}.png`; m.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%'; g.appendChild(m);
+  const lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0, mm=document.createElement('img'); mm.src=`../assets/mascot/mouths/mo_${pose}.png`;
+  mm.style.cssText=`position:absolute;left:${mo.x*k}px;top:${mo.y*k}px;width:${mo.w*k}px;height:${mo.h*k}px;transform-origin:50% 8%;transform:scaleY(${MSC[lvl]})`; g.appendChild(mm);
+  sc.appendChild(g);}
 function parse(str){const out=[];str.split('*').forEach((seg,i)=>seg.split(/\s+/).filter(Boolean).forEach(w=>out.push([w,i%2?1:0])));return out;}
 const syl=w=>Math.max(1,(w.toLowerCase().replace(/[^a-z]/g,'').match(/[aiueo]+/g)||[]).length)+(/[,.:!?]$/.test(w)?0.4:0);
 function timed(b){const words=[],wt=[];(b.phr||[]).forEach(([s0,e0,txt])=>{const ws=parse(txt),tot=ws.reduce((a,[w])=>a+syl(w),0);let c=s0;
@@ -56,12 +61,12 @@ function renderScene(t){
   const lt=t-b.start, dur=b.end-b.start, fr=Math.floor(lt*S.fps);
   if(b.type==='hook2'){
     hookCaption(sc,b,fr,lt);
-    const cw=448,ch=Math.round(cw*(2796-S.cropTop)/1290),cy=600,cx0=90,z=1+0.4*Math.exp(-lt/0.13);
+    const cw=858,ch=Math.round(cw*b.ratio),cy=640,cx0=120,z=1+0.12*Math.exp(-lt/0.13);
     const card=document.createElement('div');card.className='abs card';card.style.cssText+=`left:${cx0}px;top:${cy}px;width:${cw}px;height:${ch}px;transform:scale(${z})`;
-    card.innerHTML=`<img src="${frameSrc(b,lt)}">`;sc.appendChild(card);
-    const pp=Math.max(0,Math.min(1,(lt-1.1)/0.5));
-    if(pp>0){const pl=document.createElement('div');pl.className='abs pill';pl.textContent=b.pill;pl.style.cssText+=`left:${cx0+cw-250}px;top:${cy+ch-40}px;opacity:${pp};transform:translateY(${(1-pp)*14}px)`;sc.appendChild(pl);}
-    if(b.mascot) placeMascot(sc,b.mascot,lt); return;}
+    card.innerHTML=`<img src="${b.asset}" style="width:100%;height:100%">`;sc.appendChild(card);
+    const pp=Math.max(0,Math.min(1,(lt-0.5)/0.4));
+    if(pp>0){const pl=document.createElement('div');pl.className='abs pill';pl.textContent=b.pill;pl.style.cssText+=`left:${cx0+60}px;top:${cy+ch+24}px;opacity:${pp};transform:translateY(${(1-pp)*14}px)`;sc.appendChild(pl);}
+    if(b.mascot) placeMascot(sc,b.mascot,lt,t,0.3); return;}
   if(b.type==='follow'){
     const mk=(txt,size,wt,top,col)=>{const d=document.createElement('div');d.className='abs';d.textContent=txt;d.style.cssText+=`left:0;width:1080px;text-align:center;top:${top}px;font-size:${size}px;font-weight:${wt};line-height:${size*1.25}px;color:${col}`;return d;};
     const p=Math.min(1,easeOut(lt,0.12)); const a=mk('Follow',120,700,330,'#262626'),c2=mk(S.watermark,64,500,490,'#262626'); [a,c2].forEach(e=>{e.style.opacity=p;sc.appendChild(e);});
@@ -85,7 +90,7 @@ function renderScene(t){
     const pills=[['Save video ini','<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" style="margin-right:14px;vertical-align:-4px"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',0.3],['Follow akun ini','<svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="3" stroke-linecap="round" style="margin-right:14px;vertical-align:-4px"><path d="M12 4v16M4 12h16"/></svg>',1.4]];
     pills.forEach(([txt,ic,t0],i)=>{const k=lt-t0;if(k<0)return;const q=Math.min(1,easeOut(k,0.14));const p=document.createElement('div');p.className='abs pill';p.innerHTML=ic+txt;
       p.style.cssText+=`left:${183}px;top:${top+i*120+(1-q)*40}px;opacity:${q}`;sc.appendChild(p);});}
-  if(b.mascot) placeMascot(sc,b.mascot,lt);
+  if(b.mascot) placeMascot(sc,b.mascot,lt,t);
 }
 window.render=async t=>{renderScene(t);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));};
 </script></body></html>

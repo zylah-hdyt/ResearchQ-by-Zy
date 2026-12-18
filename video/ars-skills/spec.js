@@ -3,7 +3,7 @@
 window.SPEC = {
   fps: 30, w: 1080, h: 1920, watermark: "@researchq.id", cropTop: 165, total: 58.7,
   beats: [
-    { id: 1, start: 0.0, end: 4.22, type: "hook2", clips: [["assets/rec/rec1.mp4", 1.0, 5.3]], pill: "GitHub", mascot: "n_present",
+    { id: 1, start: 0.0, end: 4.22, type: "hook2", asset: "assets/cap01b_hook_1012.png", ratio: 978/2024, pill: "GitHub", mascot: "n_present",
       phr: [[0.0, 3.85, "Ada 1 skill yang berguna banget untuk riset dan ini GRATIS!"]],
       lines: [
         { words: [["Ada",0],["1",1],["skill",1],["yang",0]], size: 64 },
