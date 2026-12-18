@@ -6,7 +6,7 @@ html,body{margin:0;background:#F2F2F2}
 #c{position:relative;width:1080px;height:1920px;background:#F2F2F2;overflow:hidden;font-family:Inter,sans-serif;color:#262626;letter-spacing:-0.02em}
 .abs{position:absolute}
 .word{position:absolute;white-space:nowrap}
-#wm{left:0;width:1080px;top:1613px;height:64px;line-height:64px;text-align:center;font-weight:700;font-size:64px;color:#C8C8C8;letter-spacing:0}
+#wm{left:92px;top:1580px;height:40px;line-height:40px;text-align:left;font-weight:600;font-size:28px;color:#98989E;letter-spacing:0;white-space:nowrap}
 .card{border-radius:18px;box-shadow:25px 35px 50px rgba(0,0,0,.24);border:2px solid #fff;overflow:hidden;background:#fff}
 .card img{display:block;width:100%}
 .pill{background:#262626;color:#fff;font-weight:600;font-size:44px;padding:14px 38px;border-radius:60px;box-shadow:12px 18px 30px rgba(0,0,0,.22)}
@@ -19,6 +19,13 @@ const easeOut=(k,tau)=>1-Math.exp(-k/tau);
 // measure word widths once with canvas
 const cx=document.createElement('canvas').getContext('2d');
 function ww(txt,size,wt){cx.font=`${wt} ${size}px Inter`;return cx.measureText(txt).width*0.98+ (0)}
+
+// Mascot layout measured from the reference (1080x1920): bottom-right, flush to frame bottom, head top ~y1380, right margin ~14 px.
+const MASCOT={n_present:{w:1197,h:1177,dw:590},n_shrug:{w:1233,h:1179,dw:590},n_idea:{w:951,h:1180,dw:520},n_wink:{w:858,h:1182,dw:520}};
+function placeMascot(sc,pose,lt){const M=MASCOT[pose]; if(!M) return; const dh=Math.round(M.dw*M.h/M.w);
+  const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${pose}.png`; m.className='abs';
+  const rise=Math.exp(-Math.max(0,lt-0.9)/0.18)*60; // ease-out entry from below
+  m.style.cssText+=`left:${1066-M.dw}px;top:${1380+rise}px;width:${M.dw}px;height:${dh}px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.15))}`; sc.appendChild(m);}
 function render(t){
   const sc=$('scene'); sc.innerHTML='';
   const b=S.beats.find(b=>t>=b.start&&t<b.end)||S.beats[0];
@@ -94,8 +101,7 @@ function render(t){
     const pp=Math.max(0,Math.min(1,(lt-1.1)/0.5));
     if(pp>0){const pl=document.createElement('div'); pl.className='abs pill'; pl.textContent=b.pill;
       pl.style.cssText+=`left:${cx+cw-250}px;top:${cy+ch-40}px;opacity:${pp};transform:translateY(${(1-pp)*14}px)`; sc.appendChild(pl);}
-    if(b.mascot){const m=document.createElement('img'); m.src=`../assets/mascot/poses/b_${b.mascot}.png`;
-      m.className='abs'; m.style.cssText+=`left:620px;top:1130px;width:400px;opacity:${Math.min(1,Math.max(0,(lt-0.9)/0.25))}`; sc.appendChild(m);}
+    if(b.mascot) placeMascot(sc,b.mascot,lt);
   }
 }
 window.render=render;

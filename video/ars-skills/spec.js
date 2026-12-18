@@ -1,7 +1,7 @@
 window.SPEC = {
   fps: 30, w: 1080, h: 1920, watermark: "@researchq.id",
   beats: [
-    { id: 1, start: 0.0, end: 4.0, type: "hook2", asset: "assets/rec/rec1_t1.png", aspect: [1290,2666], cropTop: 165, pill: "GitHub", mascot: "m_think",
+    { id: 1, start: 0.0, end: 4.0, type: "hook2", asset: "assets/rec/rec1_t1.png", aspect: [1290,2666], cropTop: 165, pill: "GitHub", mascot: "n_present",
       lines: [
         { words: [["Ada",0],["1",1],["skill",1],["yang",0]], size: 64 },
         { words: [["berguna",0],["banget",1]], size: 64 },
