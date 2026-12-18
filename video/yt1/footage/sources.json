@@ -1,0 +1,90 @@
+{
+ "cars": {
+  "pexels_id": "1192118",
+  "page": "https://www.pexels.com/video/1192118/",
+  "frames": 300,
+  "start": 2,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Toyota/Avanza analogy: product on the road"
+ },
+ "factory": {
+  "pexels_id": "6450803",
+  "page": "https://www.pexels.com/video/6450803/",
+  "frames": 240,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Toyota = the company that builds"
+ },
+ "library": {
+  "pexels_id": "6281210",
+  "page": "https://www.pexels.com/video/6281210/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "trained on huge amounts of text"
+ },
+ "laptopnotes": {
+  "pexels_id": "3255268",
+  "page": "https://www.pexels.com/video/3255268/",
+  "frames": 330,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "work continues across devices"
+ },
+ "paperwork": {
+  "pexels_id": "5717000",
+  "page": "https://www.pexels.com/video/5717000/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "long research report"
+ },
+ "bookshelf": {
+  "pexels_id": "6550147",
+  "page": "https://www.pexels.com/video/6550147/",
+  "frames": 329,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "comparing research theories"
+ },
+ "phone": {
+  "pexels_id": "7986744",
+  "page": "https://www.pexels.com/video/7986744/",
+  "frames": 317,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "internet quota on the phone"
+ },
+ "team": {
+  "pexels_id": "4630106",
+  "page": "https://www.pexels.com/video/4630106/",
+  "frames": 360,
+  "start": 2,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Claude as a work partner"
+ },
+ "typing": {
+  "pexels_id": "854182",
+  "page": "https://www.pexels.com/video/854182/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "hook: work that took hours"
+ },
+ "code": {
+  "pexels_id": "2278095",
+  "page": "https://www.pexels.com/video/2278095/",
+  "frames": 300,
+  "start": 4,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Claude Code: programming"
+ },
+ "planning": {
+  "pexels_id": "3196061",
+  "page": "https://www.pexels.com/video/3196061/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "tips: one clear structured instruction"
+ }
+}
