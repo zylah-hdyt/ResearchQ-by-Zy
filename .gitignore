@@ -1,1 +1,6 @@
 test-output/
+
+# graphify: keep the graph, drop regenerable/heavy artifacts
+graphify-out/cache/
+graphify-out/graph.html
+graphify-out/GRAPH_TREE.html
