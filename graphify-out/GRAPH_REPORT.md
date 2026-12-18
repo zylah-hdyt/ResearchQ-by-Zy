@@ -1,7 +1,7 @@
 # Graph Report - ResearchQ-by-Zy  (2026-12-18)
 
 ## Corpus Check
-- 197 files · ~123,995 words
+- 197 files · ~124,065 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .example 2, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c88509d0`
+- Built from commit: `de9614af`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -97,10 +97,10 @@
 10. `Modal()` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Smart Insights` --references--> `buildInsights()`  [INFERRED]
-  docs/FEATURE_ARCHITECTURE.md → app/src/pages/Dashboard.tsx
 - `Fixed in this round` --references--> `parseNumber()`  [INFERRED]
   docs/AUDIT.md → app/src/lib/money.ts
+- `Smart Insights` --references--> `buildInsights()`  [INFERRED]
+  docs/FEATURE_ARCHITECTURE.md → app/src/pages/Dashboard.tsx
 - `Export pipeline` --references--> `buildWorkbook()`  [INFERRED]
   docs/COMPONENT_ARCHITECTURE.md → app/src/export/workbook.ts
 - `Export pipeline` --references--> `buildDataset()`  [INFERRED]
@@ -342,16 +342,16 @@ Nodes (3): graphify, MyFi (ResearchQ-by-Zy), Skill routing (use automatically, d
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `playwright` connect `common.cjs` to `package.json`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **What connects `PATH`, `PATH` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Reports.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.09581646423751687 - nodes in this community are weakly interconnected._
-- **Why does `useI18n()` connect `useI18n` to `Reports.tsx`, `ExportDialog.tsx`, `WalletDetail.tsx`, `money.ts`, `index.tsx`, `Business.tsx`, `Transactions`, `useData`, `importer.ts`, `types.ts`, `Budgets.tsx`, `Modal`, `ChatLinkCard.tsx`, `Dashboard.tsx`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `Component Architecture` connect `README.md` to `useI18n`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.051131354687040845 - nodes in this community are weakly interconnected._
-- **Why does `CurrencyCode` connect `types.ts` to `Reports.tsx`, `ExportDialog.tsx`, `finance.ts`, `auth/supabaseBackend.ts`, `money.ts`, `dataset.ts`, `WalletDetail.tsx`, `Transactions`, `useData`, `importer.ts`, `periods.ts`, `Modal`, `data/supabaseBackend.ts`, `workbook.ts`, `CurrencyCode`, `Dashboard.tsx`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Why does `react` connect `Transactions` to `Reports.tsx`, `WalletDetail.tsx`, `money.ts`, `index.tsx`, `Business.tsx`, `useData`, `types.ts`, `Budgets.tsx`, `useI18n`, `Modal`, `ExportDialog.tsx`, `auth/supabaseBackend.ts`, `importer.ts`, `package.json`, `ChatLinkCard.tsx`, `Dashboard.tsx`, `dependencies`, `main.tsx`, `motion.ts`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `useData` be split into smaller, more focused modules?**
   _Cohesion score 0.12298387096774194 - nodes in this community are weakly interconnected._
