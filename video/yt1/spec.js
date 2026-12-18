@@ -376,10 +376,10 @@ L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({
 
 const B=['AI','dokumen','riset','presentasi','berjam-jam','Claude','model','manfaatkan','limit','limitnya','habis','dasar','cerdas','Anthropic','Toyota','Avanza','verifikasi','salah','benar','browser','desktop','mobile','Mac','Windows','iOS','Android','HP','Haiku','Sonnet','Opus','Effort','kecepatan','seimbang','kompleks','penalaran','Chat','File','Upload','Web','Search','Projects','Project','Artifacts','Artifact','Skills','Skill','Connectors','Memory','Preferences','Research','Code','Chrome','gratis','berbayar','Pro','Max','berlangganan','upgrade','kuota','sesi','mingguan','Settings','Usage','topik','instruksi','efisien','efektif','partner','pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kedelapan','terakhir','fitur','fitur-fitur','konteks','sumber','PDF','spreadsheet','Google','Drive','Slack'];
 const bold=[];B.forEach(x=>{bold.push(x,x+'.',x+'?',x+':');});
-window.SPEC={watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
+window.SPEC={bgTiles:0,watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
  bold,accent:['Claude.','Claude?','Claude,'],scenes:L,total:V.dur,
  // per-section worlds: light and dark alternate so the video never sits on one white backdrop
- sections:[[0,'#7472F0',['#1B1A45','#08081A'],1],[9,'#D97757',['#FFF4EE','#F3D8CB']],[26,'#2F80FF',['#EEF5FF','#CFE0FA']],[35,'#9B8CFF',['#221B4D','#0B0820'],1],
-  [57,'#5D5BE4',['#F1F0FF','#D9D7F6']],[100,'#22C55E',['#EEFBF3','#CDEFD9']],[119,'#F08A3C',['#2A1A10','#0E0805'],1],[163,'#7472F0',['#1B1A45','#08081A'],1]]
+ sections:[[0,'#D97757',['#FBF6F0','#EFE3D6']],[9,'#D97757',['#FFFFFF','#EEEDF1']],[26,'#D97757',['#FBF6F0','#EFE3D6']],[35,'#D97757',['#FFFFFF','#EEEDF1']],
+  [57,'#D97757',['#FBF6F0','#EFE3D6']],[100,'#D97757',['#FFFFFF','#EEEDF1']],[119,'#D97757',['#FBF6F0','#EFE3D6']],[163,'#D97757',['#FFFFFF','#EEEDF1']]]
   .map(([i,color,bg,dark])=>({t0:i?S0(i)-0.35:0,color,bg,dark:!!dark}))};
 })();
