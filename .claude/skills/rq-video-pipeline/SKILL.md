@@ -42,6 +42,7 @@ Pick by content, brand tokens from Phase 0 override style defaults when the spec
 | Content | Style (first match) |
 |---|---|
 | Short in the user's reference look (cards, real screenshots, word-by-word captions) | `video/references/shorts-style-spec.md` (read fully, REAL captures only, no drawn mock-ups) |
+| YouTube in the user's reference look: calm isometric explainer (YT-A) or loud 3D promo collage (YT-B) | `video/references/youtube-style-spec.md` (read fully) |
 | Data, growth, trend | `animation-skills/skills/graph`, `motion-graphics/skills/animated-chart` |
 | Steps, concept, mindset | `minimalistic-graphics`, `dan-koe` |
 | Tool/software anatomy | `breakdown` (3D exploded view) |
