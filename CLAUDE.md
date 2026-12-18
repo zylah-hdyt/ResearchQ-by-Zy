@@ -8,6 +8,10 @@ Run: `cd app && npm install && npm run dev` · tests: `npm test` · build: `npm 
 The knowledge graph (`graphify-out/`) is rebuilt automatically at every session start by
 `.claude/hooks/graphify-setup.sh` (installs the `graphifyy` CLI if missing). Use it before grepping.
 
+Session memory: the `claude-mem` plugin is enabled for this project (`.claude/settings.json`) and installed by
+`.claude/hooks/claude-mem-setup.sh` (local-only, cloud sync and telemetry off). Past-session context is injected
+automatically; search it with the claude-mem MCP tools or `npx claude-mem search <query>` before re-deriving things.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
