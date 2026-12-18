@@ -20,8 +20,8 @@ const NF=window.NF||{};
 const foot=(x,y,src,at,o={})=>({type:'footage',x,y,src,at,n:NF[src],loop:o.loop,rate:o.rate,w:o.w||900,h:o.h||Math.round((o.w||900)*9/16),label:o.label,start:o.start,enter:o.enter||'rise',ed:o.ed||0.45,out:o.out,exit:o.exit,k:o.k,r:o.r,z:o.z});
 // full-bleed layer: real footage/UI filling the frame, or a full colour panel (o.bg)
 const full=(src,at,o={})=>({type:'full',x:960,y:540,src:o.bg?null:src,bg:o.bg,n:NF[src],at,start:o.start,loop:o.loop,rate:o.rate,tint:o.tint,scrim:o.scrim,z0:o.z0,z1:o.z1,enter:o.enter||'fade',ed:o.ed??0.3,out:o.out,exit:o.exit,z:0});
-const PANEL={red:'radial-gradient(ellipse 80% 90% at 50% 40%,#C8323A 0%,#6E0E18 100%)',blue:'radial-gradient(ellipse 80% 90% at 50% 40%,#2F80FF 0%,#0B2A6B 100%)',
-  indigo:'radial-gradient(ellipse 80% 90% at 50% 40%,#6D6AF2 0%,#1E1A6B 100%)',claude:'radial-gradient(ellipse 80% 90% at 50% 40%,#E08A6C 0%,#7A3420 100%)',green:'radial-gradient(ellipse 80% 90% at 50% 40%,#22C55E 0%,#0B5A2C 100%)'};
+const PANEL={red:'radial-gradient(ellipse 80% 90% at 50% 40%,#E8735A 0%,#C9503A 100%)',blue:'radial-gradient(ellipse 80% 90% at 50% 40%,#E39A5E 0%,#C8743E 100%)',
+  indigo:'radial-gradient(ellipse 80% 90% at 50% 40%,#DE8A6A 0%,#C2603F 100%)',claude:'radial-gradient(ellipse 80% 90% at 50% 40%,#E3906F 0%,#C96442 100%)',green:'radial-gradient(ellipse 80% 90% at 50% 40%,#7FB069 0%,#5C8F4A 100%)'};
 const badge=(x,y,at,ok=true)=>({type:'badge',x,y,at,ok,size:50,enter:'pop',z:3});
 const header=(micro,title,at,o={})=>({type:'header',x:o.x||230,y:o.y||CY,micro,title,sub:o.sub,at,fs:o.fs||88,enter:'fade',ed:0.01});
 const chips=(x,y,items,o={})=>({type:'chips',x,y,w:(o.w||560)*1.12,just:o.just||'center',fs:Math.round((o.fs||24)*1.15),at:items[0].at,enter:'fade',ed:0.01,items});
