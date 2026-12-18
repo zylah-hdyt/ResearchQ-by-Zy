@@ -103,9 +103,9 @@ const R={
  // I15 layer stack: n layers, highlight index gets irid, labels left
  stack:(p,t)=>{const s=p.size||300,n=p.n||3,gap=p.gap||s*0.16,a=t-p.at;let h='';for(let i=0;i<n;i++){const f=eo((a-i*0.12)/0.35);if(f<=0)continue;const y=(n-1-i)*gap*(p.spread??1)-(1-f)*30;
      const mat=(p.mats&&p.mats[i])||(i===p.hi?'irid':'white');h+=`<div style="position:absolute;left:0;top:${y}px;opacity:${f}">${tileSVG({size:s,mat,depth:s*.06,glyph:p.glyphs&&p.glyphs[i],gc:p.gcs&&p.gcs[i]})}</div>`;
-     if(p.labels){const lf=cl((a-p.labelAt[i])/0.35);if(lf>0)h+=`<div style="position:absolute;left:${-s*0.95}px;top:${y-14}px;opacity:${lf};display:flex;align-items:center;gap:14px;white-space:nowrap;transform:translate(-100%,0)"><span style="font-size:24px;font-weight:700;color:#1C1C1E">${p.labels[i]}</span><span style="font-size:16px;font-weight:700;color:#A1A0A8">0${i+1}</span><span class="skel" style="display:inline-block;width:70px;height:6px;border-radius:3px"></span></div>`;}}
+     if(p.labels){const lf=cl((t-p.labelAt[i])/0.35);if(lf>0)h+=`<div style="position:absolute;left:${-s*0.95}px;top:${y-14}px;opacity:${lf};display:flex;align-items:center;gap:14px;white-space:nowrap;transform:translate(-100%,0)"><span style="font-size:24px;font-weight:700;color:#1C1C1E">${p.labels[i]}</span><span style="font-size:16px;font-weight:700;color:#A1A0A8">0${i+1}</span><span class="skel" style="display:inline-block;width:70px;height:6px;border-radius:3px"></span></div>`;}}
    return h;},
- html:p=>`<div class="in">${p.html}</div>`,
+ html:p=>`<div class="in">${typeof p.html==='function'?p.html(p):p.html}</div>`,
 };
 // ---------- enter / exit presets (catalogue T1,T2,T4,T8...) ----------
 function motion(p,t){let s=1,o=1,dx=0,dy=0,b=0,rot=0;const a=t-p.at,E=p.enter||'pop',ed=p.ed||(E==='fly'||E==='flyL'?0.28:E==='rise'?0.4:0.26);
