@@ -22,11 +22,12 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 
 7. Audio default = narration only, no music, no SFX (that is what the references contain, `video/references/audio-spec.md`).
    SFX layer only on request, from `video/sfx/` with the cue table in audio-spec, 18-24 dB under the voice.
-8. Mascot (Shorts only, default, tunable at G2): appears only in the hook beat and the CTA/follow beat as a presenter, never in
-   value beats, so every value beat stays a real capture. Place it in the caption-free lower area, scaled to <= 40 % of frame
-   width, entering with the same ease-out as cards, hard cut out with the scene. Pick the pose from the table in
-   `video/assets/README.md` (hook = `m_warn` or `m_think`, CTA = `n_wink`). Lip-sync optional: overlay `mouths/mo_<pose>.png`
-   at the box in `mouth.json`. If the user wants no mascot for a video, skip it. Brand logos for the closing slide: `video/assets/logos/`.
+8. Mascot (Shorts only): in SOME beats only, never the whole video. At most 3 beats per Short (0-1 per 20 s), chosen where a
+   pose adds meaning: typically the hook, one warning/myth/tip beat, the CTA. Not required in any of them; a Short with no mascot
+   is fine. Mark the chosen beats in the G1 beat table (column `mascot pose` or `-`) so the user approves them. Value beats that
+   show a real capture stay mascot-free. Place it in the caption-free lower area, <= 40 % of frame width, enter with the card
+   ease-out, hard cut out with the scene. Poses and meanings: `video/assets/README.md` (`m_warn`/`m_think` hook, `n_idea` tip,
+   `n_wink` CTA). Lip-sync optional: `mouths/mo_<pose>.png` at the box in `mouth.json`. Closing-slide logos: `video/assets/logos/`.
 
 ## Steps
 **1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA keyword. Save `brief.md`.
