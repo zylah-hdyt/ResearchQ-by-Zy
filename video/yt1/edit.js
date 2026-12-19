@@ -201,5 +201,21 @@ sh(S0(172)-0.2,{k:'end',at:S0(172)-0.1,noWM:true});fx(S0(172)-0.2,'shimmer',-14)
 
 // resolve: sort, each shot ends where the next starts
 L.sort((a,b)=>a.t0-b.t0);L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;});
+// auto SFX from the user's pack (video/sfx/user): every cut and UI action gets a cue unless one is already near
+{const near=(t,r=0.22)=>FX.some(x=>Math.abs(x[0]-t)<r);const add=(t,n,g,r)=>{if(t>0&&t<V.dur-0.3&&!near(t,r))FX.push([t,n,g]);};
+ const TYPE={card:1,statement:1,index:1,numbers:1,reveal:1,triptych:1,compare:1,end:1};let f=0;
+ L.forEach((s,i)=>{const t=s.t0;
+  if(s.k==='card'){add(t-0.5,'riser',-11,0.1);}
+  else if(s.k==='foot'||s.k==='split'){add(t-0.12,(f++%2)?'swoosh':'whoosh',-12);}
+  else if(s.k==='ui'){add(t,'pop',-12);}
+  else if(s.k==='mg'){add(t,'shimmer',-13);}
+  else if(TYPE[s.k]){add(t-0.08,i%3?'streak':'thump',-13);}
+  if(s.lt&&s.lt.at!=null)add(s.lt.at,'tick',-11);
+  (s.rows||[]).forEach(r=>{if(r&&r.at)add(r.at,'tick',-12,0.15);});
+  (s.lines||[]).forEach((l,j)=>{if(j>0&&l.at)add(l.at,'tick',-13,0.15);});
+  (s.clicks||[]).forEach(c=>add(c,'click',-11,0.1));
+  if(s.typeText&&s.typeAt!=null){const d=s.typeText.length/(s.cps||20);for(let k=0;k<d;k+=0.45)add(s.typeAt+k,'keys',-15,0.2);}
+  if(s.sendAt!=null)add(s.sendAt+0.7,'ping',-13,0.3);
+ });}
 window.EDIT={shots:L,sfx:FX,total:V.dur,watermark:'NotYourLecture'};
 })();
