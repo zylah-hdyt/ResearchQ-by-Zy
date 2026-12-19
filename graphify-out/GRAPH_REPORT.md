@@ -1,7 +1,7 @@
 # Graph Report - ResearchQ-by-Zy  (2026-12-19)
 
 ## Corpus Check
-- 197 files · ~126,213 words
+- 197 files · ~126,237 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .example 2, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1e9a70e3`
+- Built from commit: `d6a45e32`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
