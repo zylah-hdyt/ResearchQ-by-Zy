@@ -63,6 +63,7 @@ sc(3,[ // 4 questions, 2x2 grid (T1 pop per sentence)
   card(560,560,'lucide/puzzle',C.blue,'Fitur apa saja?','yang bisa dimanfaatkan',S0(5),{w:400,enter:'flyL',enter:'riseblur'}),
   card(1360,560,'lucide/battery-low',C.red,'Limit cepat habis?','baru beberapa kali pakai',w('limitnya',6),{w:400,enter:'riseblur'})]);
 sc(7,[ // roadmap: 3 steps with leader lines (I21)
+  kt(960,230,[SC('Di video ini',110)],S0(7)+0.1),
   card(470,CY,'lucide/cpu',C.indigo,'Cara kerja',null,w('cara',7),{w:340,enter:'pop'}),
   line(640,CY,150,0,w('fitur',7)-0.25,{dash:true}),
   card(960,CY,'lucide/puzzle',C.blue,'Fitur penting',null,w('fitur',7),{w:340,enter:'pop'}),
@@ -80,6 +81,7 @@ sc(12,[ // I24 chat + capability chips
   foot(960,300,'ui_home',S0(12),{w:720,start:5}),
   chips(960,620,[chip('Menjawab pertanyaan',w('menjawab',12)),chip('Menulis',w('menulis',12)),chip('Merangkum dokumen',w('merangkum',12)),chip('Menganalisis data',w('menganalisis',12)),chip('Membuat file',w('membuat',12))],{w:980,fs:26})]);
 sc(13,[ // company vs product (Toyota / Avanza analogy)
+  kt(960,CY,[MI('Satu hal yang perlu',{color:'#D97757'}),BD('dibedakan',190)],S0(13)+0.1,{out:w('perusahaannya',14)-0.1}),
   pill(700,175,'Perusahaan','grey',w('perusahaannya',14),{fs:22}),pill(1220,175,'Produk','grey',w('produk',14),{fs:22}),
   logo(700,290,'brands/anthropic','#191919','Anthropic',w('Anthropic',14),{size:120}),
   line(790,290,340,0,w('Claude',14)-0.2,{dash:true}),
@@ -157,6 +159,7 @@ sc(39,[ // model family stack (I15) with labels, detail card swaps
     ${[['lucide/zap','#F08A3C','Haiku 5.5','tercepat',''],['lucide/scale','#5D5BE4','Sonnet 5.5','seimbang',''],['lucide/brain','#D97757','Opus 5.5','kompleks',''],['lucide/crown','#B184F5','Fable 5.2','paling mampu','paket berbayar'],['lucide/shield-check','#6B6B70','Mythos 5.2','akses terbatas','program terverifikasi']].map(([ic,c,n,d,tag])=>`<div style="display:flex;align-items:center;gap:16px;padding:9px 0;border-top:1px solid #EFEEF3"><div style="width:44px;height:44px;border-radius:12px;background:${c};display:flex;align-items:center;justify-content:center">${svgIcon(ic,'#fff',26)}</div><div style="font-size:27px;font-weight:800;color:#1C1C1E;white-space:nowrap">${n}</div><div style="font-size:20px;font-weight:600;color:#8E8E93;white-space:nowrap">${d}</div>${tag?`<div style="margin-left:auto;font-size:17px;font-weight:700;color:${c};background:${c}1f;padding:6px 10px;border-radius:8px;white-space:nowrap">${tag}</div>`:''}</div>`).join('')}</div>`},
   pill(1400,CY+250,'Tergantung paket & akun','amber',S0(49)+0.6,{fs:26,icon:'lucide/credit-card'})],{in:'whip',drift:0.02});
 sc(50,[ // Effort slider
+  kt(960,CY,[MI('Selain memilih model',{color:'#D97757'}),BD('Satu pengaturan lagi',130)],S0(50)+0.1,{out:w('Effort',50)-0.1}),
   kt(960,175,[BD('Effort',130)],w('Effort',50)),
   card(960,320,'lucide/brain',C.indigo,'Upaya penalaran','seberapa dalam model berpikir',S0(51),{w:520,enter:'pop'}),
   {type:'html',x:960,y:500,at:S0(51)+0.5,enter:'fade',html:`<div style="width:640px"><div style="height:14px;border-radius:7px;background:linear-gradient(90deg,#D9D8DE,#5D5BE4)"></div><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:600;color:#8E8E93;margin-top:30px"><span>Rendah</span><span>Standar</span><span>Tinggi</span></div></div>`},
@@ -279,6 +282,7 @@ sc(120,[ // limit notification (generic toast)
   chips(960,520,[chip('Pesan 1',S0(120)+0.3),chip('Pesan 2',S0(120)+0.6),chip('Pesan 3',S0(120)+0.9)],{w:600,fs:24}),
   pill(960,640,'Kenapa bisa begitu?','black',S0(122),{fs:26,icon:'lucide/circle-help'})]);
 sc(123,[ // not just message count
+  kt(960,230,[SC('Bukan cuma soal',100)],S0(123)+0.1),
   card(600,CY,'lucide/message-square',C.grey,'Jumlah pesan',null,w('berapa',123),{w:380,enter:'pop'}),
   pill(960,CY,'+','grey',w('tetapi',123),{fs:34}),
   card(1320,CY,'lucide/cpu',C.indigo,'Sumber daya','untuk memproses tiap permintaan',w('sumber',123),{w:460,enter:'pop'})]);
