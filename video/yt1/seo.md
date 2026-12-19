@@ -8,8 +8,10 @@ Draft only. Nothing is uploaded; you publish.
 3. `limit claude habis` / `claude gratis atau berbayar`
 
 ## Judul
-**`Claude Tutorial Untuk Pemula`** (28 karakter, pilihan kamu; memuat query 1 persis).
-Opsi kalau mau memuat query 2 dan 3 juga (55 karakter, belum terpotong): `Claude Tutorial Untuk Pemula: Cara Pakai, Fitur & Limit`
+```
+Claude Tutorial Untuk Pemula: Dari Nol Sampai Paham
+```
+(51 karakter, opsi 1 dipilih; memuat query 1 persis.)
 
 ## Deskripsi (copy semua)
 ```
