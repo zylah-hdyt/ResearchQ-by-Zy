@@ -5,7 +5,8 @@ const S=[
  { start:0, end:3.15, els:[
    { type:'burst', x:540, y:200, size:200, at:0.15 },
    { type:'head', text:'Baru mulai\npakai _Claude?_', at:0.2, y:330, size:128 },
-   { type:'chat', x:540, y:800, w:860, at:0.9, say:'Mulai dari mana ya?', t0:1.2, t1:2.6, tilt:6 } ] },
+   { type:'chat', x:540, y:800, w:860, at:0.9, say:'Mulai dari mana ya?', t0:1.2, t1:2.6, tilt:6 },
+   { type:'mascot', pose:'n_present', at:0.4, until:3.1 } ] },
  { start:3.15, end:4.65, els:[
    { type:'tag', text:'Tutorial *pemula*', img:'../assets/icons/color/youtube-icon.svg', at:3.2, y:520, size:48 },
    { type:'head', text:'Video ini\n_buat lo._', at:wt('Video'), y:700, size:150 } ] },
@@ -32,12 +33,21 @@ const S=[
      { text:'Projects', sub:'ruang kerja', on:wt('Projects') }, { text:'Skills', sub:'tugas berulang', on:wt('Skills') }, { text:'Research', sub:'riset + sumber', on:wt('Research') } ] } ] },
  { start:20.15, end:24.25, els:[
    { type:'head', text:'Dijelasin\n_pelan-pelan._', at:20.25, y:420, size:140 },
-   { type:'tag', text:'Tanpa teknis yang *ribet*', at:wt('ribet')-0.2, y:900, size:50 } ] },
- { start:24.25, end:28.5, els:[
+   { type:'tag', text:'Tanpa teknis yang *ribet*', at:wt('ribet')-0.2, y:900, size:50 },
+   { type:'mascot', pose:'n_idea', at:20.4, until:24.2 } ] },
+ { start:24.25, end:27.6, els:[
    { type:'head', text:'Caranya _gampang._', at:24.3, y:200, size:110 },
    { type:'video', src:'assets/thumb.png', title:'Claude Tutorial Untuk Pemula', sub:'NotYourLecture · 13 menit', y:420, w:920, ry:-8, rx:6, at:24.45 },
    { type:'tag', text:'Klik *link di bio*  →  YouTube', img:'../assets/icons/color/youtube-icon.svg', at:wt('link'), y:1250, size:46 },
-   { type:'cursor', x0:900, y0:1600, x:700, y:1290, at:wt('pilih')-0.5, dur:0.5, click:wt('YouTube') } ] }
+   { type:'cursor', x0:900, y0:1600, x:700, y:1290, at:wt('pilih')-0.5, dur:0.5, click:wt('YouTube') } ] },
+ // end card after the VO: Follow + Save CTA (user request), mascot winks
+ { start:27.6, end:31.0, els:[
+   { type:'head', text:'Biar ga ketinggalan,\n_follow & save!_', at:27.65, y:300, size:112 },
+   { type:'btn', text:'Follow @researchq.id', done:'Followed', icon:'people-24', primary:true, at:27.95, y:720, click:28.95 },
+   { type:'btn', text:'Save video ini', done:'Tersimpan', icon:'bookmark-24', at:28.15, y:910, click:29.85 },
+   { type:'cursor', x0:980, y0:1400, x:640, y:790, at:28.3, dur:0.6, click:28.95, until:29.25 },
+   { type:'cursor', x0:640, y0:790, x:600, y:980, at:29.25, dur:0.5, click:29.85 },
+   { type:'mascot', pose:'n_wink', at:27.75 } ] }
 ];
-window.SPEC={ fps:30, total:28.5, watermark:'@researchq.id', scenes:S };
+window.SPEC={ fps:30, total:31.0, watermark:'@researchq.id', scenes:S };
 })();
