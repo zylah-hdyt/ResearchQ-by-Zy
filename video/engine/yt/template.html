@@ -210,10 +210,15 @@ const HS=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
 function shotsOf(sc,idx){if(sc._sh)return sc._sh;const T=[sc.t0];sc.els.map(e=>e.at).filter(a=>a!=null).sort((a,b)=>a-b).forEach(a=>{if(a-T[T.length-1]>=2.4&&sc.t1-a>=1.6)T.push(a-0.03);});
   for(let i=0;i<T.length;i++){const nx=i+1<T.length?T[i+1]:sc.t1;if(nx-T[i]>5.5)T.splice(i+1,0,T[i]+(nx-T[i])/2),i--;}
   const DR=['in','l','out','r','in','r','l'];
-  return sc._sh=T.map((t,k)=>{const h=HS(sc.t0*3.1+k*1.7),h2=HS(sc.t0*5.3+k*2.9),fe=sc.els.filter(e=>e.at!=null&&e.at<=t+0.6&&e.x!=null&&e.type!=='full').pop();
+  // safe-area fit: content extents (left-aligned kt grows right from x) must stay inside x 80..1840 after the shot's scale + shift
+  const U=sc.scale??S.uiScale??1,EX=sc.els.filter(e=>e.x!=null&&e.type!=='full');
+  const fit=o=>{if(!EX.length)return o;let L=1e9,R=-1e9;EX.forEach(e=>{const kw=e.type==='kt'&&e.lines?Math.max(...e.lines.map(l=>(l.t||'').length*(l.fs||60)*(l.st==='script'?0.42:l.st==='micro'?0.55:0.48))):0,hw=(e.w||kw)/2,l=e.align==='left'?e.x:e.x-hw,r=e.align==='left'?e.x+(e.w||kw||520):e.x+hw;L=Math.min(L,l);R=Math.max(R,r);});
+    const sm=Math.min(L<960?(880)/(960-L):9,R>960?(880)/(R-960):9)/U;o.s=Math.max(Math.min(o.s,sm),Math.min(1,sm));
+    const S2=o.s*U,lo=80-(960+(L-960)*S2),hi=1840-(960+(R-960)*S2);o.dx=lo>hi?(lo+hi)/2:Math.max(lo,Math.min(hi,o.dx));return o;};
+  return sc._sh=T.map((t,k)=>fit((()=>{const h=HS(sc.t0*3.1+k*1.7),h2=HS(sc.t0*5.3+k*2.9),fe=sc.els.filter(e=>e.at!=null&&e.at<=t+0.6&&e.x!=null&&e.type!=='full').pop();
     const med=k%2===1,fx=fe?fe.x:960,fy=fe?fe.y:470;
     return {t,mv:k>0&&h<0.38,s:k===0?1:med?1.07:lerp(0.985,1.02,h2),dx:med?Math.max(-100,Math.min(100,(960-fx)*0.16)):(h2-0.5)*40,dy:med?Math.max(-60,Math.min(60,(470-fy)*0.18)):0,
-      ry:k===0?ORB[idx%ORB.length][0]*0.8:(h*2-1)*11,rx:k===0?ORB[idx%ORB.length][2]*0.6:(h2*2-1)*6,dr:DR[(idx+k)%DR.length]};});}
+      ry:k===0?ORB[idx%ORB.length][0]*0.8:(h*2-1)*11,rx:k===0?ORB[idx%ORB.length][2]*0.6:(h2*2-1)*6,dr:DR[(idx+k)%DR.length]};})()));}
 function camera(sc,t,idx){let s=1,dx=0,dy=0,b=0,o=1,clip=null,ry=0,rx=0,tz=0;const IN=sc.in||'cut',OUT=sc.outT||'cut',dIn=IN==='iris'?0.55:IN==='slide'?0.45:0.32,dOut=0.32;
   const fi=cl((t-sc.t0)/dIn),fo=cl((t-(sc.t1-dOut))/dOut);
   if(IN==='whip'){dx+=(1-eo(fi))*1150;b+=(1-fi)*55;ry-=(1-eo(fi))*38;}
