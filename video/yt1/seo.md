@@ -36,7 +36,7 @@ Yang dibahas di video ini:
 - Apa saja yang membuat limit cepat habis, dan 5 tips memakai Claude lebih efisien
 
 Video ini untuk pemula dan tidak butuh pengetahuan teknis. Ketersediaan model dan fitur bisa berbeda tergantung paket dan akun, jadi cek langsung di akun kamu.
-Claude dengan ccepat dan percaya diri pun tetap bisa salah, jadi angka, fakta, dan referensi penting tetap perlu diverifikasi.
+Claude tetap bisa salah, termasuk saat jawabannya terdengar meyakinkan, jadi angka, fakta, dan referensi penting tetap perlu diverifikasi.
 
 Cuplikan tampilan Claude: video demo resmi Anthropic (claude.com). Video ini tidak berafiliasi dengan Anthropic.
 
