@@ -1,6 +1,6 @@
 # yt1 — YouTube upload copy (NotYourLecture)
 
-**Judul:** Claude untuk Pemula: Cara Pakai, Model, Fitur & Sistem Limit (Panduan Lengkap)
+**Judul:** Claude Tutorial Untuk Pemula  _(deskripsi dan tag lengkap: seo.md)_
 
 **Deskripsi:**
 Panduan lengkap Claude dari nol: apa itu Claude, cara mengakses (browser, desktop, mobile), perbedaan model Haiku, Sonnet, dan Opus, pengaturan Effort, fitur-fitur penting (Projects, Artifacts, Skills, Connectors, Memory, Research), paket gratis vs berbayar, sampai cara kerja limit dan 5 tips biar pemakaian lebih efisien.
