@@ -201,5 +201,122 @@
   "page": "https://claude.com/product/overview",
   "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
   "why": "people at work with Claude"
+ },
+ {
+  "name": "d_typing",
+  "pexels": 853989,
+  "start": 1,
+  "dur": 10,
+  "wd": 1920,
+  "q": 4,
+  "why": "cold open: ECU fingers typing"
+ },
+ {
+  "name": "d_sunlapse",
+  "pexels": 5250811,
+  "start": 0,
+  "dur": 12,
+  "wd": 1920,
+  "q": 4,
+  "why": "\"berjam-jam\": sunlight moving across a wall, timelapse"
+ },
+ {
+  "name": "d_check",
+  "pexels": 7581380,
+  "start": 0,
+  "dur": 10,
+  "wd": 1920,
+  "q": 4,
+  "why": "verify sources: man checking printed documents with a pen"
+ },
+ {
+  "name": "d_whiteboard",
+  "pexels": 8632478,
+  "start": 0,
+  "dur": 12,
+  "wd": 1920,
+  "q": 4,
+  "why": "Opus: woman thinking at a dense whiteboard"
+ },
+ {
+  "name": "d_docstack",
+  "pexels": 7054942,
+  "start": 0,
+  "dur": 8,
+  "wd": 1920,
+  "q": 4,
+  "why": "file upload / file factor: thick stack of paperwork on a desk"
+ },
+ {
+  "name": "d_writing",
+  "pexels": 5583559,
+  "start": 2,
+  "dur": 10,
+  "wd": 1920,
+  "q": 4,
+  "why": "Sonnet: everyday writing at a desk"
+ },
+ {
+  "name": "d_binder",
+  "pexels": 8298007,
+  "start": 0,
+  "dur": 10,
+  "wd": 1920,
+  "q": 4,
+  "why": "Skills: repetitive paperwork, flipping a binder"
+ },
+ {
+  "name": "d_students",
+  "pexels": 5200028,
+  "start": 0,
+  "dur": 7,
+  "wd": 1920,
+  "q": 4,
+  "why": "free plan: students learning on laptops"
+ },
+ {
+  "name": "d_couch",
+  "pexels": 5664458,
+  "start": 0,
+  "dur": 10,
+  "wd": 1920,
+  "q": 4,
+  "why": "occasional user / quota: woman on a couch typing on her phone"
+ },
+ {
+  "name": "d_daily",
+  "pexels": 6985337,
+  "start": 0,
+  "dur": 8,
+  "wd": 1920,
+  "q": 4,
+  "why": "daily user: man working on a laptop at home"
+ },
+ {
+  "name": "d_frustrated",
+  "pexels": 8632780,
+  "start": 0,
+  "dur": 8,
+  "wd": 1920,
+  "q": 4,
+  "why": "limit reached: frustrated woman at a laptop"
+ },
+ {
+  "name": "d_office",
+  "pexels": 3977804,
+  "start": 0,
+  "dur": 9,
+  "wd": 1920,
+  "q": 4,
+  "why": "intensive use: office timelapse"
+ },
+ {
+  "name": "d_close",
+  "pexels": 4041801,
+  "start": 0,
+  "dur": 14,
+  "wd": 1920,
+  "q": 4,
+  "why": "outro: woman thinks, then closes her laptop"
  }
 ]
