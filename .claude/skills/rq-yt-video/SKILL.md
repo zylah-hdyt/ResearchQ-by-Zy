@@ -83,3 +83,9 @@ JSON spec + template over generated code. One SKILL.md per step. Reuse approved 
 - Entrances `riseblur`, `dot`; transition `streak` (light-streak wipe + warm flash) for section openers.
 - SFX: `window.sfxCues()` derives cues from transitions and element entrances (override per element with `sfx`, `sfxGain`, `sfxAt`). `node render.js <dir> sfx` -> `sfx_events.json`; `sfxprep.py map.json video/sfx/user` trims user clips; `mix.py <dir> video/sfx/user 3` -> `mix_master.wav` (post.sh picks it up). Target SFX ~8-10 dB under speech RMS, measured.
 - Apply the `antislop` skill (vendored) to on-screen design: no grid backgrounds, no generic icons, no wide-tracked caps labels, limited glow, soft shadows, no em dashes in copy. Write the reasons in `style.md`.
+
+**Engine v5 (yt1 v8 feedback: "ga harus ikuti semua frame contoh, mix biar tidak monoton, editing profesional"):**
+- The reference is a palette of moves, not a template: mix styles. Average scene was 12 s with one slow move = monotone.
+- Multi-cam shots (`shotsOf`, on by default, `shots:false` per scene/spec to disable): each scene is cut every ~2.4-5.5 s on action (element entrances), alternating wide / medium framing toward the newest element, new camera angle and drift per shot; ~38 % quick reframe moves (soft swoosh), the rest hard cuts.
+- Transition grammar in the spec: section openers alternate `streak` / `leak` (light leak); other scenes cycle hard `cut` (most common), `whip`, `glitch` (RGB split + slices), `zoom`, `shape` (coral panel wipe), `slide`, `flash`, `blur`, never twice in a row. Each has its SFX in `sfxCues`.
+- Impact shake on big bold `kt` words; cinematic letterbox bars while real footage fills the frame (`letterbox:false` to disable).

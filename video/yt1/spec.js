@@ -199,7 +199,7 @@ sc(71,[ // inside a project
   line(700,CY-20,370,-130,w('dokumen',71)-0.2,{dash:true}),line(700,CY-20,370,20,w('instruksi',71)-0.2,{dash:true}),
   pill(960,650,'Nggak perlu jelasin ulang','green',S0(72),{fs:26,icon:'lucide/check'})]);
 feat(4,'Artifacts','lucide/panels-top-left','indigo',73,[
-  scr(RX,320,'ui_artifact',w('ruang',74)-0.2,{w:780,ry0:-12,ry1:-4}),
+  scr(RX,430,'ui_artifact',w('ruang',74)-0.2,{w:780,ry0:-12,ry1:-4}),
   chips(RX,610,[chip('Dokumen',w('dokumen',75)),chip('Tabel',w('tabel',75)),chip('Halaman web',w('halaman',75)),chip('Aplikasi',w('aplikasi',75))],{w:680,fs:24}),
   chips(RX,690,[chip('Dilihat',w('dilihat',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Diperiksa',w('diperiksa',76),{bg:'#E9E8FB',c:'#5D5BE4'}),chip('Dikembangkan',w('dikembangkan',76),{bg:'#E9E8FB',c:'#5D5BE4'})],{w:680,fs:24})]);
 feat(5,'Skills','lucide/wand-sparkles','indigo',77,[
@@ -253,7 +253,9 @@ sc(102,[ // free plan
   chips(1320,500,[chip('Belajar',w('belajar',104)),chip('Mencoba',w('mencoba',104)),chip('Kebutuhan ringan',w('ringan',104))],{w:620,fs:28}),
   pill(1320,650,'Titik awal','indigo',w('titik',104),{fs:26})]);
 sc(105,[ // 3 differences
-  pill(960,170,'Gratis vs berbayar','black',S0(105),{fs:26}),
+  kt(960,CY,[SC('Gratis',150),MI('atau'),BD('Berbayar',180)],S0(105)+0.1,{out:S0(106)-0.05}),
+  kt(960,CY,[MI('Secara umum',{color:'#D97757'}),BD('3 hal utama',190)],S0(106),{out:S0(107)-0.1}),
+  pill(960,170,'Gratis vs berbayar','black',S0(107)-0.3,{fs:26}),
   card(960,320,'lucide/gauge',C.amber,'1  Batas penggunaan lebih besar',null,S0(107),{w:680,enter:'riseblur'}),
   card(960,450,'lucide/layers',C.indigo,'2  Lebih banyak model & kemampuan',null,S0(108),{w:680,enter:'riseblur'}),
   card(960,580,'lucide/zap',C.claude,'3  Fitur & kapasitas tambahan',null,S0(109),{w:680,enter:'riseblur'})]);
@@ -373,8 +375,11 @@ sc(171,[ // end card
 // resolve times: each scene starts 0.35 s before its first sentence and ends where the next begins
 L.forEach((s,i)=>{s.t0=i===0?0:S0(s.i0)-0.35;});
 // transition variety (catalog T#): section openers wipe, others rotate through whip/slide/zoom and blur/iris/zoom
-{let a=0,b=0;L.forEach((s,i)=>{if(i===0)return;if(s.in==='push')s.in='streak';else if(s.in==='whip')s.in=['whip','slide','zoom','whip','slide'][a++%5];else if(s.in==='blur')s.in=['blur','iris','zoom'][b++%3];});}
-L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',push:'push',blur:'blur',zoom:'zoom',slide:'slide',streak:'zoom'}[nx.in]||'cut'):'blur';s.els.forEach(e=>{if(e.at==null)e.at=s.t0+0.15;if(e.type==='full')e.until=s.t1;});});
+// edit grammar v5 ("editing profesional", not one template): section openers alternate streak / light leak,
+// everything else mixes hard cuts (most common, as in pro edits) with whip, glitch, zoom, shape wipe, slide, flash, blur; never the same twice
+{const G=['cut','whip','cut','glitch','zoom','cut','shape','slide','cut','flash','whip','cut','blur','glitch','shape','zoom'];let g=0,k=0,prev='';
+ L.forEach((s,i)=>{if(i===0)return;if(s.in==='push'){s.in=k++%2?'leak':'streak';prev=s.in;return;}let n=G[g++%G.length];if(n===prev)n=G[g++%G.length];s.in=n;prev=n;});}
+L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',blur:'blur',zoom:'zoom',slide:'slide',streak:'zoom',leak:'blur'}[nx.in]||'cut'):'blur';s.els.forEach(e=>{if(e.at==null)e.at=s.t0+0.15;if(e.type==='full')e.until=s.t1;});});
 
 const B=['AI','dokumen','riset','presentasi','berjam-jam','Claude','model','manfaatkan','limit','limitnya','habis','dasar','cerdas','Anthropic','Toyota','Avanza','verifikasi','salah','benar','browser','desktop','mobile','Mac','Windows','iOS','Android','HP','Haiku','Sonnet','Opus','Effort','kecepatan','seimbang','kompleks','penalaran','Chat','File','Upload','Web','Search','Projects','Project','Artifacts','Artifact','Skills','Skill','Connectors','Memory','Preferences','Research','Code','Chrome','gratis','berbayar','Pro','Max','berlangganan','upgrade','kuota','sesi','mingguan','Settings','Usage','topik','instruksi','efisien','efektif','partner','pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kedelapan','terakhir','fitur','fitur-fitur','konteks','sumber','PDF','spreadsheet','Google','Drive','Slack'];
 const bold=[];B.forEach(x=>{bold.push(x,x+'.',x+'?',x+':');});

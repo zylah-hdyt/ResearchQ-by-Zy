@@ -203,6 +203,17 @@ function renderScene(sc,t){const root=document.createElement('div');root.style.c
 const CAMS=['in','left','out','right','in','up'];
 // 3D orbit per scene [ry0,ry1,rx0,rx1] (deg): the viewer floats around the content ("another dimension")
 const ORB=[[9,-4,5,1],[-8,5,-2,4],[6,-7,6,2],[-6,6,4,-2],[10,0,2,6],[-9,-1,6,1]];
+// deterministic hash 0..1
+const HS=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// multi-cam edit (v5): a scene is cut into shots every ~2.4-5.5 s, cutting on action (when an element enters);
+// each shot has its own framing (wide / medium toward the newest element), camera angle and drift. 38 % of reframes are quick moves, the rest hard cuts.
+function shotsOf(sc,idx){if(sc._sh)return sc._sh;const T=[sc.t0];sc.els.map(e=>e.at).filter(a=>a!=null).sort((a,b)=>a-b).forEach(a=>{if(a-T[T.length-1]>=2.4&&sc.t1-a>=1.6)T.push(a-0.03);});
+  for(let i=0;i<T.length;i++){const nx=i+1<T.length?T[i+1]:sc.t1;if(nx-T[i]>5.5)T.splice(i+1,0,T[i]+(nx-T[i])/2),i--;}
+  const DR=['in','l','out','r','in','r','l'];
+  return sc._sh=T.map((t,k)=>{const h=HS(sc.t0*3.1+k*1.7),h2=HS(sc.t0*5.3+k*2.9),fe=sc.els.filter(e=>e.at!=null&&e.at<=t+0.6&&e.x!=null&&e.type!=='full').pop();
+    const med=k%2===1,fx=fe?fe.x:960,fy=fe?fe.y:470;
+    return {t,mv:k>0&&h<0.38,s:k===0?1:med?1.07:lerp(0.985,1.02,h2),dx:med?Math.max(-100,Math.min(100,(960-fx)*0.16)):(h2-0.5)*40,dy:med?Math.max(-60,Math.min(60,(470-fy)*0.18)):0,
+      ry:k===0?ORB[idx%ORB.length][0]*0.8:(h*2-1)*11,rx:k===0?ORB[idx%ORB.length][2]*0.6:(h2*2-1)*6,dr:DR[(idx+k)%DR.length]};});}
 function camera(sc,t,idx){let s=1,dx=0,dy=0,b=0,o=1,clip=null,ry=0,rx=0,tz=0;const IN=sc.in||'cut',OUT=sc.outT||'cut',dIn=IN==='iris'?0.55:IN==='slide'?0.45:0.32,dOut=0.32;
   const fi=cl((t-sc.t0)/dIn),fo=cl((t-(sc.t1-dOut))/dOut);
   if(IN==='whip'){dx+=(1-eo(fi))*1150;b+=(1-fi)*55;ry-=(1-eo(fi))*38;}
@@ -211,18 +222,31 @@ function camera(sc,t,idx){let s=1,dx=0,dy=0,b=0,o=1,clip=null,ry=0,rx=0,tz=0;con
   if(IN==='push'){s*=lerp(0.86,1,eo(fi));b+=(1-fi)*14;o*=cl(fi*3);}
   if(IN==='zoom'){s*=lerp(0.55,1,eo(fi));b+=(1-eo(fi))*26;o*=cl(fi*2.5);rx+=(1-eo(fi))*24;}
   if(IN==='slide'){dy+=(1-eio(fi))*1080;rx-=(1-eio(fi))*30;}
+  const fq=cl((t-sc.t0)/0.25);
+  if(IN==='cut'||IN==='shape')s*=lerp(1.045,1,eo(fq));                       // settle after a hard cut / under the shape wipe
+  if(IN==='flash')s*=lerp(1.09,1,eo(cl((t-sc.t0)/0.4)));
+  if(IN==='leak'){s*=lerp(1.1,1,eo(cl((t-sc.t0)/0.9)));b+=(1-eo(cl((t-sc.t0)/0.45)))*14;}
+  let rgb=0;if(IN==='glitch'){const g=cl((t-sc.t0)/0.24);if(g<1){dx+=(HS(Math.floor(t*60))-0.5)*110*(1-g);dy+=(HS(Math.floor(t*60)+7)-0.5)*24*(1-g);rgb=(1-g)*16;s*=1.03;}}
   if(IN==='iris'&&fi<1){clip=`circle(${eio(fi)*1250}px at ${sc.irisX||960}px ${sc.irisY||470}px)`;}
   if(OUT==='whip'){dx-=eo(fo)*1150;b+=fo*55;ry+=eo(fo)*38;}
   if(OUT==='blur'){b+=eo(fo)*30;s*=lerp(1,1.1,eo(fo));o*=1-cl((fo-.5)*2);}
   if(OUT==='push'){s*=lerp(1,2.1,eio(fo));b+=fo*20;o*=1-cl((fo-.6)*2.5);}
   if(OUT==='zoom'){s*=lerp(1,2.4,eio(fo));b+=fo*30;o*=1-cl((fo-.5)*2);}
   if(OUT==='slide'){const f2=cl((t-(sc.t1-0.45))/0.45);dy-=eio(f2)*1080;rx+=eio(f2)*30;}
+  const SH=S.shots!==false&&sc.shots!==false?shotsOf(sc,idx):null;
+  if(SH){let k=0;while(k+1<SH.length&&t>=SH[k+1].t)k++;const A0=SH[k],nx=SH[k+1],d=(nx?nx.t:sc.t1)-A0.t,f=eio(cl((t-A0.t)/Math.max(0.5,d)));
+    let P=A0;if(k>0&&A0.mv){const B=SH[k-1],m=eio(cl((t-A0.t)/0.38));P={s:lerp(B.s,A0.s,m),dx:lerp(B.dx,A0.dx,m),dy:lerp(B.dy,A0.dy,m),ry:lerp(B.ry,A0.ry,m),rx:lerp(B.rx,A0.rx,m)};b+=Math.sin(m*Math.PI)*6;}
+    const dr=A0.dr;s*=P.s*(dr==='in'?1+0.035*f:dr==='out'?1.035-0.035*f:1.02);dx+=P.dx+(dr==='l'?28-56*f:dr==='r'?-28+56*f:0);dy+=P.dy;
+    const k2=S.orbit??1;ry+=(P.ry+(dr==='l'?2-4*f:dr==='r'?-2+4*f:0))*k2;rx+=P.rx*k2;
+    // impact shake on big bold kinetic words
+    sc.els.forEach(e=>{if(e.type!=='kt'||!e.lines||e.lines[0].st!=='bold'||(e.lines[0].fs||0)<130)return;const a=t-(e.lines[0].at??e.at);if(a>0.05&&a<0.4){const q=1-a/0.4;dx+=Math.sin(a*95)*11*q;dy+=Math.cos(a*83)*7*q;}});
+    s*=sc.scale??S.uiScale??1;return {s,dx,dy,b,o,clip,ry,rx,rgb};}
   const cam=sc.cam||CAMS[idx%CAMS.length],A=sc.camAmt??1,f=eio(cl((t-sc.t0)/Math.max(1,sc.t1-sc.t0)));
   if(cam==='in')s*=1+0.07*A*f;if(cam==='out')s*=1.07-0.07*A*f;if(cam==='left')dx+=(50-100*f)*A;if(cam==='right')dx+=(-50+100*f)*A;if(cam==='up')dy+=(30-60*f)*A;if(cam==='down')dy+=(-30+60*f)*A;
   if(cam==='left'||cam==='right'||cam==='up'||cam==='down')s*=1.04;
   if(S.orbit!==0&&sc.orbit!==0){const q=sc.orb||ORB[idx%ORB.length],k=(sc.orbAmt??1)*(S.orbit??1);ry+=lerp(q[0],q[1],f)*k;rx+=lerp(q[2],q[3],f)*k;}
   s*=sc.scale??S.uiScale??1;
-  return {s,dx,dy,b,o,clip,ry,rx};}
+  return {s,dx,dy,b,o,clip,ry,rx,rgb};}
 // ---------- living background v3: per-section theme + 3D "dimension" (perspective floor & ceiling grids, horizon glow,
 // floating depth tiles with icons, drifting particles); everything parallaxes with the scene camera ----------
 let BG=null;const rnd=(i=>()=>{i=(i*16807)%2147483647;return (i-1)/2147483646;})(7);
@@ -257,10 +281,18 @@ function bg(t,cam){if(!BG)bgInit();const k=(S.bgLife??1),th=theme(t),col=th.colo
   return th;}
 // wipe overlay (shape transition): indigo + orange bands sweep across the cut
 function wipes(t){let h='';for(const s of S.scenes){
+  if(s.in==='shape'){const a=(t-(s.t0-0.34))/0.34,b2=(t-s.t0)/0.4;if(a>0&&b2<1){const x=a<1?lerp(1980,-60,eio(a)):lerp(-60,-2100,eio(cl(b2)));
+    h+=`<div style="position:absolute;top:-120px;left:${x}px;width:2100px;height:1320px;border-radius:120px;background:#D97757;transform:skewX(-10deg)"></div><div style="position:absolute;top:-120px;left:${x-90}px;width:70px;height:1320px;border-radius:35px;background:#F4CE6A;transform:skewX(-10deg)"></div>`;}continue;}
+  if(s.in==='flash'){const a=t-s.t0;if(a>-0.05&&a<0.3)h+=`<div style="position:absolute;inset:0;background:#fff;opacity:${(a<0?1+a*20:1-a/0.3).toFixed(3)}"></div>`;continue;}
+  if(s.in==='leak'){const a=(t-(s.t0-0.45))/1.3;if(a>0&&a<1){const k=Math.sin(a*Math.PI),x=lerp(-10,110,a);h+=`<div style="position:absolute;inset:0;mix-blend-mode:screen;opacity:${(k*0.95).toFixed(3)};background:radial-gradient(ellipse 55% 75% at ${x}% 40%,rgba(255,170,90,.95),rgba(217,119,87,.55) 40%,rgba(217,119,87,0) 75%),radial-gradient(ellipse 30% 40% at ${110-x}% 70%,rgba(255,228,170,.8),rgba(255,228,170,0) 70%)"></div><div style="position:absolute;inset:0;background:#FFF3E6;opacity:${(Math.max(0,1-Math.abs(a-0.36)*5)*0.8).toFixed(3)}"></div>`;}continue;}
+  if(s.in==='glitch'){const a=t-(s.t0-0.06);if(a>0&&a<0.3){const fr=Math.floor(t*60);for(let i=0;i<7;i++){const y=HS(fr*13+i)*1080,hh=6+HS(fr*7+i)*46;h+=`<div style="position:absolute;left:${(HS(fr+i*3)-0.5)*300}px;top:${y}px;width:1920px;height:${hh}px;background:${i%3===0?'rgba(217,119,87,.55)':i%3===1?'rgba(255,255,255,.7)':'rgba(25,25,25,.25)'};mix-blend-mode:${i%3===2?'multiply':'normal'}"></div>`;}}continue;}
   if(s.in==='streak'){const f=(t-(s.t0-0.38))/0.76;if(f>0&&f<1){const B=[[0,260,'rgba(255,248,240,.95)'],[-180,70,'rgba(217,119,87,.85)'],[230,40,'rgba(255,255,255,.9)'],[-420,140,'rgba(244,206,106,.55)'],[480,110,'rgba(217,119,87,.6)']];
     B.forEach(([off,wd,c],i)=>{const x=lerp(-900,2700,eio(cl(f*1.15-i*0.03)))+off,ww=wd*(1+Math.sin(f*Math.PI)*1.6);h+=`<div style="position:absolute;top:-100px;left:${x-ww/2}px;width:${ww}px;height:1280px;background:${c};filter:blur(${10+i*4}px);transform:skewX(-8deg)"></div>`;});
     h+=`<div style="position:absolute;inset:0;background:#FFF8F0;opacity:${(Math.max(0,1-Math.abs(f-0.5)*4)*0.75).toFixed(3)}"></div>`;}continue;}if(s.in!=='wipe')continue;const f=(t-(s.t0-0.32))/0.64;if(f<=0||f>=1)continue;const x=lerp(-2600,2200,eio(f));
   h+=`<div style="position:absolute;top:-200px;left:${x}px;width:2300px;height:1480px;transform:skewX(-14deg);background:#5D5BE4"></div><div style="position:absolute;top:-200px;left:${x-140}px;width:140px;height:1480px;transform:skewX(-14deg);background:#D97757"></div>`;}
+  // cinematic letterbox while real footage fills the frame
+  const cur=S.scenes.find(x=>t>=x.t0&&t<x.t1),fe=cur&&cur.els.find(e=>e.type==='full'&&e.src&&t>=e.at&&(e.out==null||t<e.out));
+  if(fe&&S.letterbox!==false){const k=eo(cl((t-fe.at)/0.5))*eo(cl(((fe.out??cur.t1)-t)/0.35)),hb=(110*k).toFixed(1);h+=`<div style="position:absolute;left:0;top:0;width:1920px;height:${hb}px;background:#0B0B0C"></div><div style="position:absolute;left:0;bottom:0;width:1920px;height:${hb}px;background:#0B0B0C"></div>`;}
   $('wp').innerHTML=h;}
 window.render=t=>{const sc=$('scene');sc.innerHTML='';GID=0;let mainCam={dx:0,dy:0,ry:0,rx:0};const th0=theme(t);
   const cur=S.scenes.find(s=>t>=s.t0-0.001&&t<s.t1),FULL=!!(cur&&cur.els.some(e=>e.type==='full'&&t>=e.at&&(e.out==null||t<e.out)));
@@ -268,14 +300,15 @@ window.render=t=>{const sc=$('scene');sc.innerHTML='';GID=0;let mainCam={dx:0,dy
   S.scenes.forEach((s,i)=>{const nx=S.scenes[i+1];const under=nx&&nx.in==='iris'&&t>=s.t1&&t<s.t1+0.55;   // keep prev scene under an iris reveal
     if(!under&&(t<s.t0-0.001||t>=s.t1))return;const tt=under?s.t1-0.001:t;const r=renderScene(s,tt),c=camera(s,tt,i);if(!under)mainCam=c;
     r.style.transform=`translate(${c.dx}px,${c.dy}px) rotateX(${c.rx||0}deg) rotateY(${c.ry||0}deg) scale(${c.s})`;r.style.transformOrigin=s.origin||'960px 470px';r.style.opacity=c.o;
-    let f=c.b>0.3?`blur(${c.b}px)`:'';if(f)r.style.filter=f;if(c.clip&&!under)r.style.clipPath=c.clip;if(!under&&s.in==='iris'&&c.clip)r.style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th0.bg[0]} 0%,${th0.bg[1]} 100%)`;
+    let f=(c.b>0.3?`blur(${c.b}px)`:'')+(c.rgb>0.5?` drop-shadow(${c.rgb}px 0 0 rgba(255,40,90,.55)) drop-shadow(${-c.rgb}px 0 0 rgba(0,190,255,.55))`:'');if(f)r.style.filter=f;if(c.clip&&!under)r.style.clipPath=c.clip;if(!under&&s.in==='iris'&&c.clip)r.style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th0.bg[0]} 0%,${th0.bg[1]} 100%)`;
     if(under)sc.insertBefore(r,sc.firstChild);else sc.appendChild(r);});
   bg(t,mainCam);wipes(t);captions(t);};
 window.SPEC_TOTAL=S.total||V.dur;
 // SFX cues (v4): derived from what happens on screen. names = video/sfx/user/<name>.wav, g = dB on a -1 dBFS-peak clip
 window.sfxCues=()=>{const ev=[],add=(t,n,g)=>ev.push({t:+t.toFixed(3),n,g});
-  const TR={whip:['whoosh',-7,-0.18],slide:['whoosh',-7,-0.2],zoom:['swoosh',-8,-0.15],blur:['swoosh',-9,-0.2],iris:['swoosh',-9,-0.1],push:['swoosh',-9,-0.15],streak:['streak',-5,-0.42],wipe:['streak',-6,-0.4]};
+  const TR={whip:['whoosh',-7,-0.18],slide:['whoosh',-7,-0.2],zoom:['swoosh',-8,-0.15],blur:['swoosh',-9,-0.2],iris:['swoosh',-9,-0.1],push:['swoosh',-9,-0.15],streak:['streak',-5,-0.42],wipe:['streak',-6,-0.4],glitch:['glitch',-7,-0.06],shape:['whoosh',-6,-0.36],flash:['thump',-8,-0.03],leak:['shimmer',-5,-0.45],cut:['click',-13,-0.01]};
   S.scenes.forEach((sc,i)=>{if(i&&TR[sc.in]){const [n,g,o]=TR[sc.in];add(sc.t0+o,n,g);}
+    if(S.shots!==false&&sc.shots!==false)shotsOf(sc,i).forEach((h,k)=>{if(k&&h.mv)add(h.t-0.08,'swoosh',-14);});
     let pops=0;sc.els.forEach(e=>{const at=e.at??sc.t0;if(e.sfx===false)return;if(e.sfx){add(e.sfxAt??at,e.sfx,e.sfxGain??-8);return;}
       if(e.type==='kt'){let k=0;e.lines.forEach((L,li)=>{const t0=L.at??(at+k*(e.stg??0.09));const st=L.st||'bold';
           if(st==='bold')add(t0,li===0?'impact':'thump',li===0?-6:-8);else if(st==='script')add(t0,'shimmer',-6);
