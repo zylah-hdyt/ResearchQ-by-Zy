@@ -15,7 +15,7 @@ Claude Tutorial Untuk Pemula: Dari Nol Sampai Paham
 
 ## Deskripsi (copy semua)
 ```
-Claude Tutorial Untuk Pemula: kenalan dengan Claude dari dasar, mulai dari cara kerjanya, cara mengaksesnya, perbedaan model Haiku, Sonnet, dan Opus, fitur-fitur pentingnya, sampai kenapa limit pemakaian bisa cepat habis.
+Claude Tutorial Untuk Pemula: Dari Nol Sampai Paham. Kenalan dengan Claude dari dasar, mulai dari cara kerjanya, cara mengaksesnya, perbedaan model Haiku, Sonnet, dan Opus, fitur-fitur pentingnya, sampai kenapa limit pemakaian bisa cepat habis.
 
 AI sekarang bukan cuma tempat buat nanya. Claude bisa dipakai untuk menganalisis dokumen, riset, menulis, sampai mengerjakan hal yang sebelumnya butuh berjam-jam. Di video ini lo bakal lihat apa saja yang bisa dilakukan Claude, fitur mana yang perlu dipelajari dulu, dan cara memakainya supaya limit nggak cepat habis.
 
