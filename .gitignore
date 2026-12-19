@@ -15,3 +15,6 @@ video/ars-skills/assets/vo/
 video/yt1/assets/vo/
 video/*/footage/*/
 !video/*/footage/sources.json
+
+# user-supplied SFX (extracted from third-party videos): local only
+video/sfx/user/

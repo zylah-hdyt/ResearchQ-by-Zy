@@ -54,3 +54,9 @@ These are not from the reference videos. They are higher quality than the synthe
 | Long build to a climax (long-form only) | `riser.mp3` (10 s, start at climax - 10.03 s) |
 | Wrong / failure beat | `error.mp3` |
 Mix 18-24 dB under narration (suggestion, not measured). Heavy files (impact, riser, cinematic) never during a stressed word.
+
+## User override (yt1 v7, Dec 2026)
+The user asked for clearly audible SFX ("pastikan sfx di video jelas"). For this channel the 18-24 dB rule is replaced by:
+SFX RMS about 8-10 dB under the speech RMS (measured per cue over 250 ms), transitions and impacts loudest, ticks quietest.
+Pipeline: `sfxprep.py` trims the user's clips to `video/sfx/user/` (gitignored), `render.js <dir> sfx` writes `sfx_events.json`
+from the spec (`window.sfxCues`), `mix.py <dir> video/sfx/user 3` mixes and re-masters to -14 LUFS / TP <= -1 dB.

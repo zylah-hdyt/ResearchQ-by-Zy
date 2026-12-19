@@ -17,9 +17,10 @@ for i,(s,t) in enumerate(L):
     e=L[i+1][0] if i+1<len(L) else float(sys.argv[2])
     print(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={s*1000}\nEND={int(e*1000)}\ntitle={t}')
 PY
+AUD="$OUT/vo_master.wav"; [ -f "$OUT/mix_master.wav" ] && AUD="$OUT/mix_master.wav"   # VO + SFX mix (engine/yt/mix.py) when present
 FO=$(python3 -c "print(round($DUR-1.2,3))")
 VF="tmix=frames=3:weights='1 2 1',eq=saturation=1.08,vignette=angle=PI/11,noise=alls=2:allf=t+u,fade=t=in:d=0.4,fade=t=out:st=$FO:d=1.2,format=yuv420p"
-"$FF" -y -hide_banner -loglevel error -stats -framerate 30 -i "$OUT/frames/f_%05d.jpg" -i "$OUT/vo_master.wav" -i "$OUT/chapters.txt" \
+"$FF" -y -hide_banner -loglevel error -stats -framerate 30 -i "$OUT/frames/f_%05d.jpg" -i "$AUD" -i "$OUT/chapters.txt" \
   -map 0:v -map 1:a -map_metadata 2 -map_chapters 2 -vf "$VF" -af "afade=t=out:st=$FO:d=1.2" \
   -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -movflags +faststart -shortest "$OUT/$NAME.mp4"
 "$FF" -y -hide_banner -loglevel error -ss "$TT" -i "$OUT/$NAME.mp4" -frames:v 1 -vf scale=1280:720 -q:v 2 "$OUT/${NAME}_thumb.jpg"

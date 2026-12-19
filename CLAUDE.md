@@ -24,6 +24,7 @@ Replies stay short; code, commands, paths and errors stay exact. User can say `s
 - Any other video/content topic or idea (script, hook, animation, 3D, render) -> invoke `rq-video-pipeline` FIRST. It runs the ordered pipeline and reads vendored third-party skills from `.claude/video-skills/` (not auto-listed; look up with `grep -i <word> .claude/video-skills/INDEX.md`, read one SKILL.md per stage). Static ResearchQ copy/carousel work -> `researchq-*`, `rq-*`, `carousel-instagram-content-creator` account skills.
 - YouTube channel craft (script/hook, title+thumbnail, retention, chapters, SEO, Shorts cutting, comments, plan, audit) -> vendored `yt-*` skills (`/yt-script`, `/yt-package`, `/yt-retention`, `/yt-chapters`, `/yt-seo`, `/yt-shorts`, `/yt-edit`, `/yt-comment`, `/yt-plan`, `/yt-viral`, `/yt-audit`; source in `.claude/skills/_yt-agent/SOURCE.md`). They only write; never upload. Video building stays `rq-yt-video`.
 - Thesis/skripsi help (BAB 1-4, SmartPLS, SPSS, abstrak, sidang) -> the matching account skills (`problem-master`, `theory-master`, `method-master`, `bab4-writer`, `smartpls-doctor`, ...).
+- Any UI, page, slide or video frame design, and on-screen copy -> also apply the vendored `antislop*` skills (`.claude/skills/antislop*`, MIT, source in `antislop/SOURCE.md`).
 - Ignore `trader-*`, `gmgn-*`, `write-swift`, `animate-expo` unless the user explicitly asks for trading, crypto, Swift or Expo work.
 - Keep replies short (caveman plugin); full sentences only for warnings and irreversible actions.
 
