@@ -67,3 +67,12 @@ thumbnail frame. Commit code/spec, push.
 Do not argue from the spec: extract 2 s contact sheets and 15 fps filmstrips of the reference around its transitions,
 list the concrete differences (layout, type sizes, motion, transitions, audio), fix them in the engine (not per video),
 update this skill and the style spec, and re-render.
+
+## Look v3 "clean" (user reference New_Style.mp4, promo-yt1-v3)
+Engine `video/engine/clean/` (`build.sh video/<slug>`, `render.js <dir> shot|sfx|srt`). Audit with numbers in `video/promo-yt1-v3/AUDIT.md`.
+- Transitions: overlapping whip (old layer ±520 px + vertical motion blur, new layer from the other side), `tr:'up'|'down'|'zoom'|'cut'` per scene; never blur-fade to an empty frame.
+- One hero holds 3-8 s; swap its content in place with `until` (exit up + blur) instead of a new scene per VO line. Camera keyframes `cam:[[t,scale,dy]]` point at the element being spoken about.
+- Typography: per-word rise by default, `letters:true` per-letter drop for a single emphasised phrase, number tiles slam in and count (`from`/`to`) with odometer blur.
+- Captions at `capY` 1330 with the English line (`SPEC.en`) as plain text below: the bottom ~25 % is covered by platform UI. Mascot grounded at the bottom-right edge, never floating.
+- Background #FDFDFD → #ECECF1 (cool), soft shadows; optional music bed `music.json` (-19 dB, sidechain ducked) so pauses are not silent.
+- Measure against the reference before claiming a match: `diff.py`-style motion signal (ref mean 1.65, 50 % moving frames) and audio floor (ref p5 -41 dBFS).
