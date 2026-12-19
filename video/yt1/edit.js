@@ -139,7 +139,7 @@ sh(S0(102)-0.1,{k:'foot',src:'d_students',off:0,cam:push(S0(102),S1(102),1,1.06,
 sh(S0(103)-0.1,{k:'ui',ui:'chat',bg:'peach',greet:'Good morning',file:'materi-kuliah.pdf',fileSub:'PDF · 12 halaman',fileAt:S0(103)+0.8,typeText:'Bikinin 5 pertanyaan latihan dari materi ini',typeAt:S0(103)+1.6,cps:24,
   cam:[[S0(103),...C(1.2,960,520)],[S1(104),...C(1.25,960,520)]]});fx(S0(103)+1.6,'keys',-16);
 sh(S0(105)-0.1,{k:'statement',x:150,y:360,lines:[{t:'Lalu, apa bedanya',fs:120,at:S0(105)},{t:'dengan paket berbayar?',fs:120,st:'italic',color:'#C8643E',at:w('berbayar',105)-0.4,mt:8}]});
-sh(S0(106)-0.1,{k:'numbers',rows:[{t:'Batas penggunaan lebih besar',at:S0(107)},{t:'Lebih banyak model dan kemampuan',at:S0(108)},{t:'Fitur dan kapasitas tambahan',at:S0(109)}]});
+sh(S0(106)-0.1,{k:'numbers',head:'Tiga hal utama',headAt:S0(106),rows:[{t:'Batas penggunaan lebih besar',at:S0(107)},{t:'Lebih banyak model dan kemampuan',at:S0(108)},{t:'Fitur dan kapasitas tambahan',at:S0(109)}]});
 sh(S0(110)-0.1,{k:'ui',ui:'plans',bg:'cream',cardAt:[S0(110),S0(110)+0.2,S0(110)+0.4],hl:[[S0(110),-1],[w('Pro',110),1],[w('Max',110),2],[S0(111)+0.5,2]],
   cam:[[S0(110),...C(1.0,960,540)],[w('Pro',110),...C(1.0,960,540)],[w('Pro',110)+0.5,...C(1.4,960,520)],[w('Max',110),...C(1.4,960,520)],[w('Max',110)+0.5,...C(1.25,1250,540)],[S1(111),...C(1.25,1250,540)]]});
 sh(S0(112)-0.1,{k:'statement',x:150,y:390,lines:[{t:'Siapa yang butuh paket berbayar?',fs:96,at:S0(112)}]});
