@@ -28,17 +28,17 @@ CHAPTER
 12:24 Penutup
 
 YANG DIBAHAS
-• Claude itu apa, dan bedanya Anthropic (perusahaan) dengan Claude (produk)
+• Claude itu apa, dan bedanya Anthropic sebagai perusahaan dengan Claude sebagai produk
 • Kenapa jawaban Claude yang terdengar meyakinkan tetap perlu diverifikasi
-• Cara mengakses Claude: browser (claude.ai), aplikasi desktop Mac dan Windows, aplikasi mobile iOS dan Android
-• Mengenal model Haiku (cepat dan efisien), Sonnet (seimbang untuk pekerjaan sehari-hari), dan Opus (untuk tugas yang lebih kompleks)
+• Cara mengakses Claude: lewat browser di claude.ai, aplikasi desktop Mac dan Windows, atau aplikasi mobile iOS dan Android
+• Mengenal model Haiku yang cepat dan efisien, Sonnet yang seimbang untuk pekerjaan sehari-hari, dan Opus untuk tugas yang lebih kompleks
 • Pengaturan Effort: kapan perlu dinaikkan, kapan cukup standar
 
 FITUR CLAUDE
 1. Chat dan File Upload: unggah PDF, spreadsheet, dokumen teks, atau gambar, lalu minta dirangkum atau dianalisis
 2. Web Search: cari informasi terbaru dari internet, dengan sumbernya
 3. Projects: ruang kerja terpisah untuk skripsi, kerjaan, atau bisnis, berisi dokumen referensi dan instruksi khusus
-4. Artifacts: hasil kerja Claude (dokumen, tabel, halaman web, aplikasi sederhana) tampil di ruang terpisah dari chat
+4. Artifacts: hasil kerja Claude seperti dokumen, tabel, halaman web, atau aplikasi sederhana tampil di ruang terpisah dari chat
 5. Skills: paket instruksi supaya Claude mengerjakan tugas berulang dengan format yang konsisten
 6. Connectors: sambungkan Claude ke aplikasi seperti Google Drive atau Slack
 7. Memory dan Preferences: atur gaya bahasa dan preferensi supaya tidak perlu mengulang
@@ -46,7 +46,7 @@ FITUR CLAUDE
 Plus sekilas: Claude Code, Claude in Chrome, dan kemampuan bekerja dengan spreadsheet dan presentasi
 
 GRATIS ATAU BERBAYAR
-Apa yang sudah bisa dilakukan di paket gratis, apa bedanya dengan paket berbayar (Pro dan Max), dan siapa yang sebenarnya perlu upgrade. Saran di video: mulai dari yang gratis dulu.
+Apa yang sudah bisa dilakukan di paket gratis, apa bedanya dengan paket berbayar Pro dan Max, dan siapa yang sebenarnya perlu upgrade. Saran di video: mulai dari yang gratis dulu.
 
 SISTEM LIMIT
 Kenapa baru beberapa pesan tapi limit sudah habis? Penjelasannya pakai analogi kuota internet, plus 4 hal yang memengaruhi pemakaian: panjang percakapan, file yang diunggah, model dan Effort, serta penggunaan fitur tambahan. Cara memantau sisa pemakaian lewat Settings > Usage.
@@ -64,7 +64,7 @@ Pemula yang baru mulai pakai Claude AI, mahasiswa yang butuh bantuan riset dan t
 CATATAN
 Ketersediaan model, fitur, dan batas pemakaian bisa berbeda tergantung paket, platform, dan akun, jadi cek langsung di akun lo. Claude tetap bisa salah, termasuk saat jawabannya terdengar meyakinkan, jadi angka, fakta, kutipan, dan referensi penting tetap perlu diverifikasi.
 
-Cuplikan tampilan Claude: video demo resmi Anthropic (claude.com). Video ini tidak berafiliasi dengan Anthropic.
+Cuplikan tampilan Claude: video demo resmi Anthropic di claude.com. Video ini tidak berafiliasi dengan Anthropic.
 
 Fitur Claude mana yang mau dibahas lebih dalam? Tulis di komentar, dan subscribe NotYourLecture.
 
