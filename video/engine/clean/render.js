@@ -1,0 +1,14 @@
+// Shorts look v3 "clean" renderer. node video/engine/clean/render.js video/<slug> [workers] | shot <t> <png> ... | sfx
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const {S,slug,root,dir}=require('../shorts/load')(process.argv[2]);
+const url='file://'+path.join(__dirname,'template.html')+'?slug='+encodeURIComponent(slug);
+const page=async b=>{const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+  p.on('pageerror',e=>{console.error('PAGEERR',e.message);process.exitCode=1;});await p.goto(url);
+  await p.evaluate(()=>Promise.all(['500','600','700','800'].map(x=>document.fonts.load(x+' 64px Inter')).concat([document.fonts.load('italic 64px Serif')])));return p;};
+(async()=>{const b=await chromium.launch();
+  if(process.argv[3]==='sfx'){const p=await page(b);const ev=await p.evaluate(()=>window.sfxCues());fs.writeFileSync(path.join(dir,'sfx_events.json'),JSON.stringify(ev));console.log(ev.length,'sfx cues');await b.close();return;}
+  if(process.argv[3]==='shot'){const p=await page(b);for(let i=4;i<process.argv.length;i+=2){await p.evaluate(t=>window.render(t),parseFloat(process.argv[i]));await p.screenshot({path:process.argv[i+1]});}await b.close();return;}
+  const W=parseInt(process.argv[3]||'4'),N=Math.round(S.total*30),OUT=path.join(root,'out',slug,'frames');
+  fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
+  await Promise.all(Array.from({length:W},async(_,w)=>{const p=await page(b);
+    for(let i=w;i<N;i+=W){await p.evaluate(t=>window.render(t),i/30);await p.screenshot({path:`${OUT}/f_${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:93});}}));
+  await b.close();console.log('frames',N,'->',OUT);})();
