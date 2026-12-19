@@ -18,7 +18,7 @@ html,body{margin:0}
 .pill{position:absolute;background:#fff;border-radius:999px;box-shadow:0 22px 44px rgba(20,24,40,.12),0 4px 10px rgba(20,24,40,.05);white-space:nowrap;display:flex;align-items:center;gap:16px;font-weight:700}
 .acc{font-family:Serif;font-style:italic;font-weight:400;color:#2F6BEF;letter-spacing:-0.01em}
 .blue{color:#2F6BEF}
-#wm{position:absolute;left:0;width:1080px;text-align:center;top:1812px;font-size:38px;font-weight:800;letter-spacing:-0.01em;color:#55555C;z-index:6}
+#wm{position:absolute;left:0;width:1080px;text-align:center;top:1838px;font-size:36px;font-weight:800;letter-spacing:-0.01em;color:#55555C;z-index:6}
 #ill{position:absolute;right:46px;top:46px;font-size:20px;font-weight:600;color:#A6A6AE}
 </style></head><body><div id="c"><div id="scene"></div><div id="ill"></div><div id="wm"></div></div>
 <script src="vo_phr.js"></script><script src="../engine/shorts/chunks.js"></script><script src="spec.js"></script><script src="../assets/mascot/mascot.js"></script><script src="assets/mouth_env.js"></script>
@@ -67,7 +67,7 @@ const R={
    `left:${e.x-(e.w??860)/2}px;top:${e.y}px;width:${e.w??860}px`,k,0.6,e.tilt?`perspective(1400px) rotateX(${e.tilt}deg)`:'');SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent='Ilustrasi';},
  // model picker card (illustration); sel: [[t,index],...]
  picker(e,t){const k=t-e.at;if(k<0)return;let si=e.sel[0][1],st=e.sel[0][0];e.sel.forEach(([tt,i])=>{if(t>=tt){si=i;st=tt;}});
-  const rows=e.models.map((m,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-radius:22px;${i===si?`background:rgba(47,107,239,${0.08+0.06*Math.exp(-(t-st)/0.25)})`:''}">
+  const rows=e.models.map((m,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:${e.models.length>3?'16px 26px':'24px 28px'};border-radius:22px;${i===si?`background:rgba(47,107,239,${0.08+0.06*Math.exp(-(t-st)/0.25)})`:''}">
    <div><div style="font-size:44px;font-weight:700">${m[0]}</div><div style="font-size:28px;color:#8A8A92;font-weight:500;margin-top:6px">${m[1]}</div></div>${i===si?`<svg width="40" viewBox="0 0 24 24" fill="none" stroke="${BL}" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:''}</div>`).join('');
   add(`<div style="padding:22px">${rows}</div>`,`left:${e.x-(e.w??760)/2}px;top:${e.y}px;width:${e.w??760}px`,k,0.6);SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent='Ilustrasi';},
  // video card: thumbnail + title row (YouTube style), optional cursor click
@@ -82,9 +82,9 @@ const R={
   n.innerHTML=`<img src="${CL}" style="width:100%;height:100%">`;SC.appendChild(n);},
  // mouse cursor gliding to a point and clicking
  // ResearchQ mascot, bottom-right above the caption, lip-synced from the VO envelope (assets/mouth_env.js); not blurred by scene exits
- mascot(e,t){const k=t-e.at;if(k<0||t>(e.until??1e9))return;const M=window.MASCOT_DATA[e.pose],dw=M.dw*(e.scale??0.64),dh=dw*M.h/M.w,s=dw/M.w,mo=M.mouth;
-  const out=e.until!=null?cl((t-(e.until-0.2))/0.2):0,rise=-Math.exp(-k/0.16)*50+out*40,bob=Math.sin(t*2.4)*4,lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0;
-  const g=document.createElement('div');g.className='a';g.dataset.cap=1;g.style.cssText=`left:${(e.right??1060)-dw}px;top:${(e.bottom??1625)-dh+rise+bob}px;width:${dw}px;height:${dh}px;opacity:${cl(k/0.15)*(1-out)};z-index:7;filter:drop-shadow(0 24px 30px rgba(20,24,40,.16))`;
+ mascot(e,t){const k=t-e.at;if(k<0||t>(e.until??1e9))return;const M=window.MASCOT_DATA[e.pose],dw=e.w??370,dh=dw*M.h/M.w,s=dw/M.w,mo=M.mouth;
+  const out=e.until!=null?eo((t-(e.until-0.25))/0.25):0,drop=(1-eo(k/0.35))*dh*0.5+out*dh*0.6,lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0;
+  const g=document.createElement('div');g.className='a';g.dataset.cap=1;g.style.cssText=`left:${(e.right??1036)-dw}px;top:${1920-dh+drop}px;width:${dw}px;height:${dh}px;z-index:7`;
   g.innerHTML=`<img src="../assets/mascot/poses/b_${e.pose}.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="../assets/mascot/mouths/mo_${e.pose}.png" style="position:absolute;left:${mo.x*s}px;top:${mo.y*s}px;width:${mo.w*s}px;height:${mo.h*s}px;transform-origin:50% 8%;transform:scaleY(${[0.12,0.4,0.7,1][lvl]})">`;$('c').appendChild(g);},
  // CTA button (Follow / Save): pops in, dips on click, then flips to its done state
  btn(e,t){const k=t-e.at;if(k<0)return;const d=e.click!=null&&t>=e.click,dip=e.click!=null&&t>=e.click&&t<e.click+0.3?1-0.08*Math.sin((t-e.click)/0.3*Math.PI):1;
@@ -98,13 +98,14 @@ const R={
 // bottom caption pill: the chunk being spoken, words appear one by one, key words blue
 function caption(t){let cur=null;for(const c of CHUNKS){const end=c.words[c.words.length-1].t+0.55;const nxt=CHUNKS[c.id+1];if(t>=c.s-0.02&&t<(nxt?Math.min(nxt.s-0.02,end+0.6):end+0.6))cur=c;}
   if(!cur)return;const html=cur.words.map(x=>{const k=t-x.t;return `<span style="display:inline-block;opacity:${k<0?0.25:1};color:${x.b?BL:(k<0?'#B5B5BB':'#141414')};transform:translateY(${k<0?6:(1-eo(k/0.2))*6}px)">${x.w}</span>`}).join(' ');
-  const n=document.createElement('div');n.className='a';n.style.cssText='left:0;width:1080px;top:1660px;display:flex;justify-content:center';
-  n.innerHTML=`<div class="pill" style="position:relative;padding:22px 40px;font-size:42px;gap:12px;font-weight:700;letter-spacing:-0.01em">${html}</div>`;$('c').appendChild(n);n.dataset.cap=1;}
+  const sc=S.scenes.find(s=>t>=s.start&&t<s.end),ms=sc&&sc.els.some(e=>e.type==='mascot'&&t>=e.at&&t<=(e.until??1e9)),en=(S.en||[])[cur.id];
+  const n=document.createElement('div');n.className='a';n.style.cssText=`left:${ms?40:0}px;width:${ms?640:1080}px;top:1650px;display:flex;justify-content:center;z-index:8`;
+  n.innerHTML=`<div class="pill" style="position:relative;padding:18px 36px;flex-direction:column;gap:4px;white-space:normal;max-width:${ms?620:980}px"><div style="font-size:42px;font-weight:700;letter-spacing:-0.01em;text-align:center;line-height:1.15">${html}</div>${en?`<div style="font-size:29px;font-weight:600;color:#7C7C84;text-align:center;line-height:1.2;opacity:${cl((t-cur.s)/0.2)}">${en}</div>`:''}</div>`;$('c').appendChild(n);n.dataset.cap=1;}
 window.render=t=>{SC=$('scene');SC.innerHTML='';document.querySelectorAll('[data-cap]').forEach(n=>n.remove());$('ill').textContent='';
   const sc=S.scenes.find(s=>t>=s.start&&t<s.end)||S.scenes[S.scenes.length-1],k=t-sc.start,len=sc.end-sc.start;
   const ex=cl((t-(sc.end-0.22))/0.22);   // soft blur-out exit into the next scene
   SC.style.transform=`scale(${1+0.035*k/len})`;SC.style.filter=ex>0&&sc!==S.scenes[S.scenes.length-1]?`blur(${ex*16}px)`:'none';SC.style.opacity=1-ex*0.6;
-  sc.els.forEach(e=>R[e.type](e,t));caption(t);$('wm').textContent=S.watermark||'';};
+  sc.els.forEach(e=>R[e.type](e,t));caption(t);const ms=sc.els.some(e=>e.type==='mascot'&&t>=e.at&&t<=(e.until??1e9));$('wm').style.width=ms?'640px':'1080px';$('wm').textContent=S.watermark||'';};
 // SFX cues from the spec (user's pack video/sfx/user): node render.js <dir> sfx
 window.sfxCues=()=>{const ev=[],add=(t,n,g)=>ev.push({t:+t.toFixed(3),n,g});
   S.scenes.forEach((sc,i)=>{if(i)add(sc.start-0.12,'whoosh',-15);sc.els.forEach(e=>{if(e.sfx===false)return;if(e.sfx){add(e.sfxAt??e.at,e.sfx,e.sfxGain??-12);return;}

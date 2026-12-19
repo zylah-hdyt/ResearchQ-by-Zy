@@ -26,7 +26,7 @@ const S=[
      { text:'Browser', on:14.0 }, { text:'Desktop', on:14.25 }, { text:'Mobile', on:14.5 } ] } ] },
  { start:15.15, end:16.55, els:[
    { type:'head', text:'Pilih _model_', at:15.2, y:300, size:120 },
-   { type:'picker', x:540, y:560, w:780, at:15.25, models:[['Opus 5.5','paling kompleks'],['Sonnet 5.5','kerja sehari-hari'],['Haiku 5.5','cepat dan ringan']], sel:[[15.25,1],[15.75,0],[16.15,2]] } ] },
+   { type:'picker', x:540, y:560, w:780, at:15.25, models:[['Haiku 5.5','tercepat'],['Sonnet 5.5','seimbang, kerja sehari-hari'],['Opus 5.5','tugas kompleks'],['Fable 5.2','paling mampu · paket berbayar'],['Mythos 5.2','akses terbatas · program terverifikasi']], sel:[[15.2,0],[15.5,1],[15.8,2],[16.1,3]] } ] },
  { start:16.55, end:20.15, els:[
    { type:'head', text:'Fitur _penting_', at:16.6, y:300, size:120 },
    { type:'checks', x:220, y:560, gap:170, size:76, at:16.65, items:[
@@ -49,5 +49,10 @@ const S=[
    { type:'cursor', x0:640, y0:790, x:600, y:980, at:29.25, dur:0.5, click:29.85 },
    { type:'mascot', pose:'n_wink', at:27.75 } ] }
 ];
-window.SPEC={ fps:30, total:31.0, watermark:'@researchq.id', scenes:S };
+window.SPEC={ fps:30, total:31.0, watermark:'@researchq.id',
+  // English line under each caption chunk (same order as the chunks of vo_phr.js)
+  en:['Just starting out with Claude','but not sure where to begin?','This video is for you.','Claude isn\'t just','a place to ask questions.',
+   'Use it for research,','reading documents,','even your own research projects.','In this tutorial','I teach you from zero:','how to access it,',
+   'the models in Claude,','key features like','Projects, Skills,','and Research.','All explained step by step,','no need to understand',
+   'complicated tech stuff.','It\'s easy.','Tap the link in bio,','then pick YouTube.'], scenes:S };
 })();

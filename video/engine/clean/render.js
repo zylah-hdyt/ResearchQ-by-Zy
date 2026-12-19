@@ -6,6 +6,10 @@ const page=async b=>{const p=await b.newPage({viewport:{width:1080,height:1920},
   await p.evaluate(()=>Promise.all(['500','600','700','800'].map(x=>document.fonts.load(x+' 64px Inter')).concat([document.fonts.load('italic 64px Serif')])));return p;};
 (async()=>{const b=await chromium.launch();
   if(process.argv[3]==='sfx'){const p=await page(b);const ev=await p.evaluate(()=>window.sfxCues());fs.writeFileSync(path.join(dir,'sfx_events.json'),JSON.stringify(ev));console.log(ev.length,'sfx cues');await b.close();return;}
+  if(process.argv[3]==='srt'){const p=await page(b);const cs=await p.evaluate(()=>CHUNKS.map(c=>({id:c.id,s:c.s,e:c.words[c.words.length-1].t+0.55,txt:c.words.map(w=>w.w).join(' ')})));
+    const f=x=>{const ms=Math.round(x*1000);return new Date(ms).toISOString().slice(11,23).replace('.',',');},O=path.join(root,'out',slug);fs.mkdirSync(O,{recursive:true});
+    const w=(name,get)=>fs.writeFileSync(path.join(O,slug+name),cs.map((c,i)=>`${i+1}\n${f(c.s)} --> ${f(Math.min(c.e,cs[i+1]?cs[i+1].s-0.02:c.e))}\n${get(c)}\n`).join('\n'));
+    w('_en.srt',c=>S.en[c.id]);w('_id.srt',c=>c.txt.replace(/\*/g,''));console.log(cs.length,'cues');await b.close();return;}
   if(process.argv[3]==='shot'){const p=await page(b);for(let i=4;i<process.argv.length;i+=2){await p.evaluate(t=>window.render(t),parseFloat(process.argv[i]));await p.screenshot({path:process.argv[i+1]});}await b.close();return;}
   const W=parseInt(process.argv[3]||'4'),N=Math.round(S.total*30),OUT=path.join(root,'out',slug,'frames');
   fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
