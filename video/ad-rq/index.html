@@ -45,7 +45,7 @@ const img=(f,css)=>`<img src="${SITE}${f}.webp" style="display:block;${css}">`;
 const poster=(f,x,y,w,k,rz,ry)=>{if(k<0)return '';const p=sp(k/.7),q=eo(k/.9);
   return `<div class="a" style="left:${x-w/2}px;top:${y}px;width:${w}px;opacity:${cl(k/.15)};filter:blur(${(1-eo(k/.3))*12}px);transform:perspective(1600px) translateY(${(1-p)*90}px) rotateY(${ry*(1-q)}deg) rotateZ(${rz*q}deg) scale(${.9+.1*p});border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(16,24,48,.18),0 8px 20px rgba(16,24,48,.08)">${img(f,'width:100%')}</div>`;};
 const footage=(n,k,max)=>`<img class="a" src="footage/${n}/f_${String(Math.min(max,Math.max(1,Math.floor(k*30)+1))).padStart(4,'0')}.jpg" style="left:0;top:0;width:1920px;height:1080px">`;
-const glass=(html,y,k)=>`<div class="a" style="left:0;width:1920px;top:${y}px;display:flex;justify-content:center;${ent(k,.5,30)}"><div class="pill" style="background:rgba(255,255,255,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.45);color:#fff;padding:22px 46px;font-size:56px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 20px 50px rgba(0,0,0,.18)">${html}</div></div>`;
+const glass=(html,y,k)=>`<div class="a" style="left:0;width:1920px;top:${y}px;display:flex;justify-content:center;${ent(k,.5,30)}"><div class="pill" style="background:rgba(24,20,16,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.28);color:#fff;padding:22px 46px;font-size:56px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 20px 50px rgba(0,0,0,.18)">${html}</div></div>`;
 let ILL=false;
 
 // ---------- scenes ----------
@@ -101,15 +101,19 @@ const SC=[
    <div style="display:flex;justify-content:center;gap:16px;margin-top:18px">${['#E9ECF2','#E9ECF2','#E5484D'].map(b=>`<div style="width:54px;height:54px;border-radius:50%;background:${b}"></div>`).join('')}</div></div>`;
   return {cam:`scale(${1+.04*io(k/2.4)})`,h:dots(t)+chips(t,4)+title([['One-on-One',25.92]],[['Academic',26.58,'b']],[['Guidance',27.08,'b']],t)+call+poster('bimbel-online',1690,200,350,t-26.55,4,26)};}},
 // S5 warm, personal
-{s:28.10,e:29.98,bg:'none',f(t,k){return {cam:`scale(${1.03+.06*io(k/1.9)})`,dark:1,h:footage('lifeA',k,90)+`<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,16,4,.35) 100%)"></div>`
-  +glass(W([['Whatever',28.26],['stage',28.58],["you're",29.42],['at',29.8]],t),760,t-28.22)};}},
+{s:28.10,e:29.98,bg:'none',f(t,k){return {cam:`scale(${1.03+.06*io(k/1.9)})`,dark:1,h:footage('lib',k,69)+`<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,16,4,.35) 100%)"></div>`
+  +glass(W([['Whatever',28.26],['stage',28.58],["you're",29.42],['at',29.8]],t),150,t-28.22)};}},
 {s:29.98,e:31.60,tr:'slide',bg:'cream',f(t,k){const X=[420,780,1140,1500],N=[30.06,30.3,30.54,30.78],pos=cl((t-30.02)/.8);
   const nodes=STAGES.map((s,i)=>{const on=t>=N[i],q=on?sp((t-N[i])/.4):0;return `<div class="a" style="left:${X[i]-34}px;top:606px;width:68px;height:68px;border-radius:50%;background:${on?s[3]:'#fff'};box-shadow:0 10px 26px rgba(60,40,10,.12);transform:scale(${.8+.2*q});display:flex;align-items:center;justify-content:center"><div style="width:34px;height:34px">${ICON[s[2]](on?'#fff':'#B9AFA0')}</div></div>
    <div class="a" style="left:${X[i]-120}px;width:240px;top:700px;text-align:center;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:${on?INK:'#B9AFA0'}">${s[1]}</div>`;}).join('');
   return {cam:`scale(${1+.03*io(k/1.6)})`,h:`<div class="a" style="left:${X[0]}px;top:638px;width:${X[3]-X[0]}px;height:5px;border-radius:5px;background:#E6DCCD"></div><div class="a" style="left:${X[0]}px;top:638px;width:${(X[3]-X[0])*eo(pos)}px;height:5px;border-radius:5px;background:linear-gradient(90deg,${BL},${TE},${GR},#D89A1E)"></div>`+nodes
    +`<div class="a" style="left:160px;width:1600px;top:300px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-0.05em">${W([['Research<span class="b">Q</span>',30.34],['is',30.94],['here',31.22],['to',31.42],['help.',31.54]],t)}</div>`};}},
-{s:31.60,e:34.56,tr:'slide',bg:'none',f(t,k){const f=1-eo((t-32.95)/.55);return {cam:`scale(${1.08-.04*io(k/3)})`,dark:1,h:`<div class="a" style="inset:0;filter:blur(${f*9}px)">${footage('lifeB',k,126)}</div><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,16,4,.35) 100%)"></div>`
-  +glass(W([['Your',32.02],['academic',32.2],['journey,',32.64],['more',33.06],['focused.',33.38]],t),760,t-31.98)};}},
+{s:31.60,e:34.56,tr:'slide',bg:'cream',f(t,k){const f=1-eo((t-32.95)/.55),n=Math.min(96,Math.max(1,Math.floor(k*30)+1));
+  return {cam:`scale(${1.05-.04*io(k/3)})`,h:`<div class="card" style="left:260px;top:64px;width:1400px;overflow:hidden;border-radius:22px;box-shadow:0 40px 90px rgba(60,40,10,.16),0 8px 20px rgba(60,40,10,.08);filter:blur(${f*8}px)">
+   <div style="height:48px;background:#F3F1EC;display:flex;align-items:center;gap:10px;padding:0 20px">${['#E5484D','#F2C14E','#5FA86E'].map(c=>`<div style="width:14px;height:14px;border-radius:50%;background:${c}"></div>`).join('')}
+   <div style="margin-left:24px;flex:0 0 520px;height:30px;border-radius:9px;background:#fff;font-size:17px;font-weight:600;color:#6B6F7A;display:flex;align-items:center;padding-left:16px">researchqofficial.netlify.app</div></div>
+   <img src="footage/site/f_${String(n).padStart(4,'0')}.jpg" style="display:block;width:1400px;height:875px"></div>`
+  +`<div class="a" style="left:0;width:1920px;top:900px;display:flex;justify-content:center;${ent(t-31.98,.5,30)}"><div class="pill" style="padding:22px 46px;font-size:54px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 20px 50px rgba(60,40,10,.18)">${W([['Your',32.02],['academic',32.2],['journey,',32.64],['more',33.06,'b'],['focused.',33.38,'b']],t)}</div></div>`};}},
 // S6 brand end-card
 {s:34.56,e:37.90,bg:'pale',f(t,k){const lg=t-34.6;return {cam:`scale(${1+.04*io(k/3.3)})`,h:dots(t)+orb(960,440,520,.28*eo(k/.8))
   +`<div class="a" style="left:0;width:1920px;top:300px;display:flex;justify-content:center;align-items:center;gap:34px;${ent(lg,.6,40)}"><div style="transform:scale(${.7+.3*sp(lg/.6)})">${LOGO(150)}</div><div style="font-size:150px;font-weight:800;letter-spacing:-0.055em">Research<span class="b">Q</span></div></div>`

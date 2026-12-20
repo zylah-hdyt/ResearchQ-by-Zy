@@ -21,13 +21,13 @@ bash video/ad-rq/build.sh                                 # music duck + frames 
 | 5.04-11.38 | from finding an idea ... final work | Idea, Method, Analysis, Final work cards; camera slides card to card, zooms out | hard cut |
 | 11.38-15.92 | At ResearchQ ... one ecosystem | cards gather round the ResearchQ logo, links draw, "One ecosystem" | hard cut (riser + chime) |
 | 15.92-28.10 | Explore 44 Claude Skills ... academic guidance | five offering scenes, one per phrase, progress chips | slides |
-| 28.10-34.56 | Whatever stage ... more focused | warm footage, research path, focus pull on "focused" | cut / slides |
+| 28.10-34.56 | Whatever stage ... more focused | paper-stack footage, research path, real site recording with focus pull on "focused" | cut / slides |
 | 34.56-37.90 | ResearchQ. Your Research Journey, Simplified. | brand end-card | hard cut |
 | 37.90-39.52 | Click the link in bio. | CTA button, cursor click, fade out | hard cut |
 
 ## Sources
 - Posters, path model and outer-loading table: ResearchQ's own site images (`assets/site/`, downloaded from researchqofficial.netlify.app, local only).
-- Footage: Pexels 6985337 and 3255268 (Pexels License), see `footage.json`; frames are gitignored.
+- Footage (no people, user feedback 2026-12-20): Pexels 7054942 paper stack (Pexels License) and a scripted screen recording of researchqofficial.netlify.app (About section); see `footage.json`; frames are gitignored.
 - Drawn (labelled "Ilustrasi"): the Idea note, the Final work document, the 1:1 call card.
 - Music: original, synthesized by `video/engine/ed/music.py` (no samples). SFX: the user's clean pack `video/sfx/user`.
   The reference cue crops (`video/sfx/user/reference_cues`) are not used: they are full-mix excerpts.
