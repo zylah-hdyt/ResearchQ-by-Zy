@@ -1,0 +1,113 @@
+{
+"_note": "clean pack video/sfx/user (local). Gains are dB relative to the cue's peak set at VO peak -10 dB. The reference cue crops are NOT used (full-mix excerpts with VO/music).",
+"cues": [
+[
+0.0,
+"whoosh",
+-3,
+"opening soft whoosh"
+],
+[
+0.16,
+"pop",
+-4,
+"opening small pop"
+],
+[
+6.58,
+"swoosh",
+-4,
+"card slide: Method"
+],
+[
+8.06,
+"swoosh",
+-4,
+"card slide: Analysis"
+],
+[
+10.95,
+"riser",
+-4,
+"riser into ecosystem"
+],
+[
+11.62,
+"ding",
+-3,
+"ResearchQ reveal chime"
+],
+[
+14.28,
+"pop",
+-5,
+"One ecosystem pill"
+],
+[
+15.86,
+"swoosh",
+-4,
+"slide to offerings"
+],
+[
+19.74,
+"swoosh",
+-5,
+"slide: Installation"
+],
+[
+19.92,
+"click",
+-5,
+"poster tap"
+],
+[
+23.22,
+"swoosh",
+-5,
+"slide: Playbooks"
+],
+[
+25.62,
+"swoosh",
+-5,
+"slide: Guidance"
+],
+[
+26.0,
+"ping",
+-7,
+"1:1 call UI accent"
+],
+[
+28.06,
+"whoosh",
+-5,
+"airy cut to warm footage"
+],
+[
+34.62,
+"pop",
+-3,
+"brand end-card"
+],
+[
+37.88,
+"swoosh",
+-6,
+"to CTA"
+],
+[
+38.62,
+"click",
+-1,
+"CTA click"
+],
+[
+38.66,
+"ding",
+-5,
+"CTA chime"
+]
+]
+}

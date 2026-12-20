@@ -28,3 +28,7 @@ video/promo-yt1-v3/assets/
 # Remotion/HyperFrames deps (installed by .claude/hooks/video-tools-setup.sh)
 video/tools/node_modules/
 video/tools/.hyperframes/
+
+# ResearchQ 16:9 ad: user VO and site images stay local
+video/ad-rq/assets/vo/
+video/ad-rq/assets/site/
