@@ -51,7 +51,7 @@ Timeline [M untuk cut, E untuk isi]:
 - 12.30 (change 108): cut ke foto hangat pria di laptop + panel gelap "Core Systems". 13-15: panel miring 3D dengan perspektif lalu membesar, daftar Authentication/Payment/Security/User Flow dengan ikon warna-warni, tombol biru ber-panah ditekan di 15.0.
 - 16.27: layar hitam, ikon panah hijau →| lalu "When something breaks" (kata "breaks" disorot kuning), teks diketik "push" dan ".collap". 19-20: kode muncul.
 - 20.60: foto hangat perempuan di laptop dengan teks "Make Ideas Real." di atas foto.
-- 22-26.4: bg terang, tombol hitam "Publish" diklik kursor, jadi pill "Build it with", lalu "Build it with blink.", lalu "Comment BLINK to get the link" kecil di tengah. Shot kedua dari akhir ditahan 4.33 s dan 4.64 s (CTA).
+- 22-26.4: bg terang, tombol hitam "Publish" diklik kursor, jadi pill "Build it with", lalu "Build it with blink.", lalu "Comment BLINK to get the link" kecil di tengah. Shot 4.33 s ('Publish' sampai 'Build it with blink.') dan shot terakhir 4.64 s ('Comment BLINK') ditahan sebagai CTA.
 
 ## 2. Motion dan transisi [M/E]
 - **Cut:** hampir semuanya hard cut, bukan blur-fade. Cut terkeras (change 108-229) dipakai untuk pindah dunia visual (UI→UI beda konteks), cut kecil (14-35) dipakai untuk "ganti tampilan di tempat yang sama".
