@@ -1,5 +1,5 @@
 {
-"_note": "clean pack video/sfx/user. gain = dB vs VO peak -8 dB; 5th field = playback rate (pitch). Star count-up is the hero cue (about 6 dB RMS under the VO): 12 ticks on the eo() count curve, pitch 1.0->1.6, ding+sparkle on landing; no other cue inside t0+0.3..t0+1.95. Other cues >= 0.22 s apart.",
+"_note": "clean pack video/sfx/user. gain = dB vs VO peak -8 dB; 5th field = playback rate. Hero cue = star count-up: soft riser + rolling counter bed + 12 pitched ticks on the on-screen count curve, then impact + ding + sparkle on landing; no other cue in t0+0.3..t0+1.95. Other cues >= 0.22 s apart.",
 "cues": [
 [
 0.0,
@@ -100,100 +100,128 @@
 1.0
 ],
 [
+9.15,
+"riser",
+-5,
+"star count build whisper",
+0.8
+],
+[
 9.25,
 "tick",
-0,
+1,
 "star count whisper 1/12",
+1.0
+],
+[
+9.25,
+"ticks",
+-5,
+"star count roll whisper a",
 1.0
 ],
 [
 9.281,
 "tick",
-0,
+1,
 "star count whisper 2/12",
-1.055
+1.064
 ],
 [
 9.315,
 "tick",
-0,
+1,
 "star count whisper 3/12",
-1.109
+1.127
 ],
 [
 9.351,
 "tick",
-0,
+1,
 "star count whisper 4/12",
-1.164
+1.191
 ],
 [
 9.389,
 "tick",
-0,
+1,
 "star count whisper 5/12",
-1.218
+1.255
 ],
 [
 9.431,
 "tick",
-0,
+1,
 "star count whisper 6/12",
-1.273
+1.318
 ],
 [
 9.477,
 "tick",
-0,
+1,
 "star count whisper 7/12",
-1.327
+1.382
 ],
 [
 9.528,
 "tick",
-0,
+1,
 "star count whisper 8/12",
-1.382
+1.445
 ],
 [
 9.587,
 "tick",
-0,
+1,
 "star count whisper 9/12",
-1.436
+1.509
 ],
 [
 9.657,
 "tick",
-0,
+1,
 "star count whisper 10/12",
-1.491
+1.573
 ],
 [
 9.745,
 "tick",
-0,
+1,
 "star count whisper 11/12",
-1.545
+1.636
+],
+[
+9.75,
+"ticks",
+-5,
+"star count roll whisper b",
+1.25
 ],
 [
 9.87,
 "tick",
-0,
+1,
 "star count whisper 12/12",
-1.6
+1.7
 ],
 [
 10.35,
 "ding",
-0,
+5,
 "star count lands whisper",
 1.0
 ],
 [
 10.35,
+"impact",
+1,
+"star count lands whisper hit",
+1.0
+],
+[
+10.4,
 "shimmer",
--6,
+-2,
 "star sparkle whisper",
 1.0
 ],
@@ -268,100 +296,128 @@
 1.0
 ],
 [
+20.37,
+"riser",
+-5,
+"star count build MinerU",
+0.8
+],
+[
 20.47,
 "tick",
-0,
+1,
 "star count MinerU 1/12",
+1.0
+],
+[
+20.47,
+"ticks",
+-5,
+"star count roll MinerU a",
 1.0
 ],
 [
 20.501,
 "tick",
-0,
+1,
 "star count MinerU 2/12",
-1.055
+1.064
 ],
 [
 20.535,
 "tick",
-0,
+1,
 "star count MinerU 3/12",
-1.109
+1.127
 ],
 [
 20.571,
 "tick",
-0,
+1,
 "star count MinerU 4/12",
-1.164
+1.191
 ],
 [
 20.609,
 "tick",
-0,
+1,
 "star count MinerU 5/12",
-1.218
+1.255
 ],
 [
 20.651,
 "tick",
-0,
+1,
 "star count MinerU 6/12",
-1.273
+1.318
 ],
 [
 20.697,
 "tick",
-0,
+1,
 "star count MinerU 7/12",
-1.327
+1.382
 ],
 [
 20.748,
 "tick",
-0,
+1,
 "star count MinerU 8/12",
-1.382
+1.445
 ],
 [
 20.807,
 "tick",
-0,
+1,
 "star count MinerU 9/12",
-1.436
+1.509
 ],
 [
 20.877,
 "tick",
-0,
+1,
 "star count MinerU 10/12",
-1.491
+1.573
 ],
 [
 20.965,
 "tick",
-0,
+1,
 "star count MinerU 11/12",
-1.545
+1.636
+],
+[
+20.97,
+"ticks",
+-5,
+"star count roll MinerU b",
+1.25
 ],
 [
 21.09,
 "tick",
-0,
+1,
 "star count MinerU 12/12",
-1.6
+1.7
 ],
 [
 21.57,
 "ding",
-0,
+5,
 "star count lands MinerU",
 1.0
 ],
 [
 21.57,
+"impact",
+1,
+"star count lands MinerU hit",
+1.0
+],
+[
+21.62,
 "shimmer",
--6,
+-2,
 "star sparkle MinerU",
 1.0
 ],
@@ -457,100 +513,128 @@
 1.0
 ],
 [
+33.47,
+"riser",
+-5,
+"star count build sci",
+0.8
+],
+[
 33.57,
 "tick",
-0,
+1,
 "star count sci 1/12",
+1.0
+],
+[
+33.57,
+"ticks",
+-5,
+"star count roll sci a",
 1.0
 ],
 [
 33.601,
 "tick",
-0,
+1,
 "star count sci 2/12",
-1.055
+1.064
 ],
 [
 33.635,
 "tick",
-0,
+1,
 "star count sci 3/12",
-1.109
+1.127
 ],
 [
 33.671,
 "tick",
-0,
+1,
 "star count sci 4/12",
-1.164
+1.191
 ],
 [
 33.709,
 "tick",
-0,
+1,
 "star count sci 5/12",
-1.218
+1.255
 ],
 [
 33.751,
 "tick",
-0,
+1,
 "star count sci 6/12",
-1.273
+1.318
 ],
 [
 33.797,
 "tick",
-0,
+1,
 "star count sci 7/12",
-1.327
+1.382
 ],
 [
 33.848,
 "tick",
-0,
+1,
 "star count sci 8/12",
-1.382
+1.445
 ],
 [
 33.907,
 "tick",
-0,
+1,
 "star count sci 9/12",
-1.436
+1.509
 ],
 [
 33.977,
 "tick",
-0,
+1,
 "star count sci 10/12",
-1.491
+1.573
 ],
 [
 34.065,
 "tick",
-0,
+1,
 "star count sci 11/12",
-1.545
+1.636
+],
+[
+34.07,
+"ticks",
+-5,
+"star count roll sci b",
+1.25
 ],
 [
 34.19,
 "tick",
-0,
+1,
 "star count sci 12/12",
-1.6
+1.7
 ],
 [
 34.67,
 "ding",
-0,
+5,
 "star count lands sci",
 1.0
 ],
 [
 34.67,
+"impact",
+1,
+"star count lands sci hit",
+1.0
+],
+[
+34.72,
 "shimmer",
--6,
+-2,
 "star sparkle sci",
 1.0
 ],
@@ -625,100 +709,128 @@
 1.0
 ],
 [
+46.33,
+"riser",
+-5,
+"star count build logseq",
+0.8
+],
+[
 46.43,
 "tick",
-0,
+1,
 "star count logseq 1/12",
+1.0
+],
+[
+46.43,
+"ticks",
+-5,
+"star count roll logseq a",
 1.0
 ],
 [
 46.461,
 "tick",
-0,
+1,
 "star count logseq 2/12",
-1.055
+1.064
 ],
 [
 46.495,
 "tick",
-0,
+1,
 "star count logseq 3/12",
-1.109
+1.127
 ],
 [
 46.531,
 "tick",
-0,
+1,
 "star count logseq 4/12",
-1.164
+1.191
 ],
 [
 46.569,
 "tick",
-0,
+1,
 "star count logseq 5/12",
-1.218
+1.255
 ],
 [
 46.611,
 "tick",
-0,
+1,
 "star count logseq 6/12",
-1.273
+1.318
 ],
 [
 46.657,
 "tick",
-0,
+1,
 "star count logseq 7/12",
-1.327
+1.382
 ],
 [
 46.708,
 "tick",
-0,
+1,
 "star count logseq 8/12",
-1.382
+1.445
 ],
 [
 46.767,
 "tick",
-0,
+1,
 "star count logseq 9/12",
-1.436
+1.509
 ],
 [
 46.837,
 "tick",
-0,
+1,
 "star count logseq 10/12",
-1.491
+1.573
 ],
 [
 46.925,
 "tick",
-0,
+1,
 "star count logseq 11/12",
-1.545
+1.636
+],
+[
+46.93,
+"ticks",
+-5,
+"star count roll logseq b",
+1.25
 ],
 [
 47.05,
 "tick",
-0,
+1,
 "star count logseq 12/12",
-1.6
+1.7
 ],
 [
 47.53,
 "ding",
-0,
+5,
 "star count lands logseq",
 1.0
 ],
 [
 47.53,
+"impact",
+1,
+"star count lands logseq hit",
+1.0
+],
+[
+47.58,
 "shimmer",
--6,
+-2,
 "star sparkle logseq",
 1.0
 ],
@@ -786,7 +898,7 @@
 1.0
 ],
 [
-57.22,
+56.62,
 "pop",
 0,
 "install icon",

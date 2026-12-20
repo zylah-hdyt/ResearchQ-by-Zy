@@ -21,7 +21,7 @@ html,body{margin:0;background:#000}
 #wm{position:absolute;left:0;width:1080px;text-align:center;top:1838px;font-size:34px;font-weight:800;color:#6A6E79;z-index:9}
 #ill{position:absolute;right:44px;top:1272px;font-size:20px;font-weight:600;color:#A4A8B2;z-index:9}
 #fade{position:absolute;inset:0;background:#F4F5F8;opacity:0;z-index:20}
-</style><script src="caps.js"></script></head><body>
+</style><script src="caps.js"></script><script src="en.js"></script><script src="assets/mouth_env.js"></script><script src="../assets/mascot/mascot.js"></script></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="hb0" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="hg0" stdDeviation="0 0"/></filter>
 <filter id="hb1" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="hg1" stdDeviation="0 0"/></filter></svg>
 <div id="c"><div id="prev" class="L"></div><div id="cur" class="L"></div><div id="ill"></div><div id="wm">@researchq.id</div><div id="fade"></div></div>
@@ -149,7 +149,7 @@ const SC=[
  +`<div class="cen" style="top:1110px;${ent(t-55.44,.45,30)}"><div style="font-size:54px;font-weight:800;color:${BL}">nyambung ke mana</div></div>`};}},
 // --- install ---
 {s:56.50,e:59.75,bg:'cream',f(t,k){return {cam:`scale(${t<58.16?1+.03*io(k/1.6):1.1+.03*io((t-58.16)/1.6)})`,h:dots(t)+glow(540,600,800,'radial-gradient(#C8D6FF,transparent 70%)',.7)
- +`<div class="cen" style="top:250px;${pop(t-57.22,.5)}"><div style="width:200px;height:200px;border-radius:56px;background:${INK};display:flex;align-items:center;justify-content:center">${ICO('file-code-24',116,'filter:invert(1)')}</div></div>`
+ +`<div class="cen" style="top:250px;${pop(t-56.62,.5)}"><div style="width:200px;height:200px;border-radius:56px;background:${INK};display:flex;align-items:center;justify-content:center">${ICO('file-code-24',116,'filter:invert(1)')}</div></div>`
  +bigText(W([['Cara',57.22],['install',57.4,'b'],['gimana?',57.84]],t),520,120)+`<div class="cen" style="top:880px;${pop(t-58.16,.45)}"><div class="pill" style="padding:22px 48px;font-size:70px;font-weight:800;background:${GR};color:#fff">Gampang banget</div></div>`};}},
 {s:59.75,e:62.40,tr:'slide',f(t,k){ILL=true;const q='openai whisper github',n=Math.floor(q.length*cl((t-61.0)/1.1));return {cam:`scale(${1+.05*io(k/2.6)})`,h:grid(t)
  +`<div class="cen" style="top:250px;${pop(t-59.84,.5)}"><div style="width:300px;height:300px;border-radius:80px;background:#fff;box-shadow:0 34px 80px rgba(16,24,48,.16);display:flex;align-items:center;justify-content:center">${GG(200)}</div></div>`
@@ -190,9 +190,16 @@ const SC=[
  +bigText(W([['Tips',88.2],['AI',88.36,'b'],['riset',88.64,'b'],['lainnya',88.98]],t),930,90)};}},
 ];
 const TIP=[['Apa',76.16],['saja',76.74],['isi',77.04],['skill',77.32],['ini',77.52],['dan',77.84],['bagaimana',78.36],['cara',78.88],['memakainya?',79.14],['Berikan',80.04],['contoh',80.44],['case-nya.',80.86]];
+function enLine(t){let cur=null;for(let j=0;j<EN.length;j++){if(t>=EN[j][0]-.05&&t<(EN[j+1]?EN[j+1][0]-.05:89.3))cur=EN[j];}if(!cur)return '';const k=t-cur[0];
+ return `<div style="opacity:${cl(k/.15)};max-width:100%;text-align:center;font-size:36px;font-weight:600;line-height:1.25;color:#fff;background:rgba(21,23,28,.78);padding:10px 24px;border-radius:14px">${cur[1]}</div>`;}
+// mascot: bottom-right, lip-synced from assets/mouth_env.js (vo.py), only in a few scenes
+const MD=window.MASCOT_DATA,MSC=[0.12,0.4,0.7,1],MASC=[[0.05,4.85,'m_open'],[56.5,59.75,'m_point'],[73.5,75.6,'m_think'],[85.3,89.64,'m_thumb']];
+function mascot(t){const m=MASC.find(x=>t>=x[0]&&t<x[1]);if(!m)return '';const M=MD[m[2]],dw=380,dh=Math.round(dw*M.h/M.w),s=dw/M.w,mo=M.mouth,k=t-m[0],ko=m[1]-t;
+ const rise=Math.exp(-k/0.16)*80+(ko<.25?(1-ko/.25)*120:0),bob=Math.sin(t*2.4)*4,lvl=(window.MOUTH_ENV||[])[Math.floor(t*30)]||0;
+ return `<div class="a" style="left:${1066-dw}px;top:${1500+rise+bob}px;width:${dw}px;height:${dh}px;opacity:${cl(k/.15)*cl(ko/.25)};z-index:7"><img src="../assets/mascot/poses/b_${m[2]}.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="../assets/mascot/mouths/mo_${m[2]}.png" style="position:absolute;left:${mo.x*s}px;top:${mo.y*s}px;width:${mo.w*s}px;height:${mo.h*s}px;transform-origin:50% 8%;transform:scaleY(${MSC[lvl]})"></div>`;}
 function caption(t){let g=null;for(const c of CAPS){const st=c[0][1]-.05,en=c[c.length-1]+.35;if(t>=st&&t<en)g=c;}if(!g)return '';
  const h=g.slice(0,-1).map(([w,wt,b])=>{const k=t-wt;return `<span class="w" style="opacity:${k<0?.3:1};color:${b?BL:(k<0?'#B5B8C0':INK)};transform:translateY(${k<0?6:(1-eo(k/.18))*6}px) scale(${k<0?1:1+.08*Math.exp(-k*9)})">${w}</span>`}).join(' ');
- return `<div class="cen" style="top:1330px;z-index:8"><div class="pill" style="padding:18px 36px;gap:12px;font-size:50px;font-weight:800;letter-spacing:-0.01em;max-width:960px;flex-wrap:wrap;justify-content:center;white-space:normal">${h}</div></div>`;}
+ return `<div class="pill" style="padding:18px 36px;gap:12px;font-size:50px;font-weight:800;letter-spacing:-0.01em;max-width:100%;box-sizing:border-box;flex-wrap:wrap;justify-content:center;white-space:normal">${h}</div>`;}
 const BGS={pale:'radial-gradient(ellipse 80% 60% at 50% 38%,#FFFFFF 0%,#F4F5F8 60%,#ECEEF3 100%)',cream:'radial-gradient(ellipse 80% 60% at 50% 38%,#FFFCF6 0%,#F8F1E6 65%,#F1E7D8 100%)',blue:'radial-gradient(ellipse 80% 60% at 50% 38%,#3D66E0 0%,#2148C0 60%,#183A9E 100%)'};
 const KICK=SC.map(sc=>CAPS.map(c=>c[0][1]).filter(x=>x>sc.s+.9&&x<sc.e-.5));
 function paint(sc,layer,t){ILL=false;const r=sc.f(t,t-sc.s),kk=KICK[SC.indexOf(sc)].reduce((a,x)=>a+e4((t-x)/.22),0);layer.innerHTML=r.h;layer.style.transform=(r.cam||'')+` scale(${1+.045*kk})`;layer.style.background=BGS[sc.bg||'pale'];layer.classList.toggle('inv',sc.bg==='blue');return Object.assign(r,{ill:ILL});}
@@ -202,7 +209,7 @@ window.render=t=>{let i=SC.findIndex(s=>t>=s.s&&t<s.e);if(i<0)i=SC.length-1;cons
   if(sc.tr==='slide'&&pv&&k<.32){const p=e4(k/.32);const pr=paint(pv,P,t);ill=ill||pr.ill;
     P.style.transform=`translateX(${-p*560}px) `+(P.style.transform||'');P.style.opacity=1-p*.85;$('hg0').setAttribute('stdDeviation',`${Math.sin(Math.PI*p)*34} 0`);P.style.filter='url(#hb0)';
     Cc.style.transform=`translateX(${(1-p)*460}px) `+(Cc.style.transform||'');$('hg1').setAttribute('stdDeviation',`${(1-p)*30} 0`);Cc.style.filter='url(#hb1)';}
-  const cap=caption(t);if(cap){const d=document.createElement('div');d.dataset.cap=1;d.innerHTML=cap;$('c').appendChild(d);}
-  $('ill').textContent=ill?'Ilustrasi':'';$('wm').style.display=r.nowm?'none':'block';$('wm').style.color=sc.bg==='blue'?'rgba(255,255,255,.85)':'#6A6E79';$('fade').style.opacity=cl((t-89.2)/.44);};
+  const mm=mascot(t),cap=`<div class="a" style="left:${mm?20:60}px;width:${mm?660:960}px;top:1310px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:8">${caption(t)}${enLine(t)}</div>`+mm;if(cap){const d=document.createElement('div');d.dataset.cap=1;d.innerHTML=cap;$('c').appendChild(d);}
+  $('ill').textContent='';$('wm').style.display=r.nowm?'none':'block';$('wm').style.color=sc.bg==='blue'?'rgba(255,255,255,.85)':'#6A6E79';$('fade').style.opacity=cl((t-89.2)/.44);};
 window.ready=()=>Promise.all([...document.images].map(i=>i.complete&&i.naturalWidth?1:(i.decode?i.decode().catch(()=>0):1)));
 </script></body></html>
