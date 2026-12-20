@@ -5,6 +5,9 @@ description: "RQ Shorts Video. Use automatically for any vertical short-form vid
 
 # RQ Shorts Video
 
+> **Standard (2026-12-20):** `researchq-video-intelligence` (`.claude/skills/researchq-video-intelligence/`) is the entry point for every video. It sets the pace/transition/sound bands this skill's output must meet (`scripts/check_standard.py`). Where this skill's look rules and the DNA disagree on pace or transitions, the DNA wins unless the storyboard documents why.
+
+
 Vertical Short, 30-90 s, 1080x1920, 30 fps. Look = `video/references/shorts-style-spec.md` (look v2, read it fully before
 step 4). Engine = `video/engine/shorts/` (read its README; never write a new template per video). Reference build that the
 user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene type in use). Shared vendored skills:

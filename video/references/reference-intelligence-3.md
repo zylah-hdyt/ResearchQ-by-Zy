@@ -1,3 +1,5 @@
+> Superseded in depth by `reverse-engineering-3-refs.md` (protocol A-K) and the skill `.claude/skills/researchq-video-intelligence/`. Numbers here are the first pass; where they differ, the skill's `dna.json` is current.
+
 # Video Reference Intelligence: 3 referensi pilihan user (AI-tool promo, 26-35 dtk)
 
 Tag data: **[M]** terukur (ffmpeg, `hyperframes measure`, faster-whisper), **[E]** estimasi dari contact sheet 1 fps dan filmstrip 15 fps, **[?]** belum bisa diverifikasi.

@@ -215,7 +215,7 @@ All timings from `hyperframes measure cuts` and my frame-difference [M].
 
 | type | where | evidence | how reproduced [E] |
 |---|---|---|---|
-| Hard cut, no effect | most of the 46 cuts; V2 7.8 (229.5), V1 4.556 (182.7), V1 2.5 (125.6), V1 12.611 (196.5), V3 12.3 (108) | frame t-1 → t full change, no intermediate frames | simple concatenation; cut falls on the beat of the VO phrase |
+| Hard cut, no effect | most of the 46 cuts; V2 7.8 (229.5), V1 4.556 (182.7), V1 2.5 (125.6), V1 12.611 (196.5), V3 12.3 (108) | frame t-1 → t full change, no intermediate frames | simple concatenation; cut position vs the VO is NOT consistent (see timing note) |
 | Cut after a scale/blur build-up | V1 4.556, V2 0.33 | huge blurred element on the last frame before cut | last frame of the outgoing shot has the hero scaled 3–5x and blurred; incoming shot starts at final size |
 | Mosaic reveal (3 frames) | V1 1.333 | cuts json `frames: 3` | block-quantise pass, 3 frames |
 | 2-frame flash cut | V2 18.400 / 18.467 | min shot 0.07 s | two single-frame shots between segments |
@@ -225,7 +225,7 @@ All timings from `hyperframes measure cuts` and my frame-difference [M].
 | Fade/dissolve | none observed | no intermediate blends in cuts data | n/a |
 | Whip pan | none observed | no motion-blur frames at cut boundaries | n/a |
 
-Timing [M]: an outgoing shot ends on the last frame of an animation (settle), cut falls within ±3 frames of a VO phrase boundary [E from Whisper vs cut times, not measured per cut]. Transition length = 0–3 frames. This is a **cut-driven** language, not the soft/whip language of the New_Style reference we used for promo v3. Do not mix the two.
+Timing: transition length = 0–3 frames [M]. CORRECTION (measured later, `scripts/analyze_media.py` + Whisper `en`): cuts are NOT reliably on phrase boundaries. Share of cuts within ±100 ms of a word start: V1 50 % (chance 47 %), V2 86 % (chance 53 %), V3 54 % (chance 54 %); cuts that fall inside a spoken word: V1 14 of 22, V2 7 of 14, V3 8 of 13. Only V2 is above chance. Whisper timing is ±0.2 s, so this is a weak test, but there is no evidence for word-synchronised cutting. An earlier version of this file said ±3 frames of a phrase boundary; that was an unmeasured guess and is withdrawn. The outgoing shot's last frame is usually a settled animation [O]. This is a **cut-driven** language, not the soft/whip language of the New_Style reference we used for promo v3. Do not mix the two.
 
 ---
 
@@ -239,12 +239,12 @@ Timing [M]: an outgoing shot ends on the last frame of an animation (settle), cu
 | Level p5 / p50 (dBFS) | −22.4 / −15.3 | −25.8 / −16.0 | −34.9 / −15.2 |
 | Strong audio onsets (all, flux) | 46 | 43 | 36 |
 | Onsets ≥ 0.12 s from any VO word start ("non-VO") | 13 | 9 | 10 |
-| Non-VO onsets per second | 0.41 | 0.26 | 0.38 |
+| Non-VO onsets per second | 0.41 | 0.26 | 0.42 (re-measured with scripts/analyze_media.py; first pass 0.38) |
 | Non-VO onsets that are high-band (hi-band energy > 25%) | 9 | 9 | 7 |
 | Non-VO onsets low-heavy (low-band > 35%) | 0 | 0 | 2 (12.37, 13.38) |
 | Mean spectral centroid of non-VO onsets | 3.4 kHz | 4.5 kHz | 2.9 kHz |
 | Non-VO onsets within 0.25 s of any visual event | 12 of 13 | 4 of 9 | 6 of 10 |
-| Median lag audio vs visual event | −32 ms | −124 ms | −30 ms |
+| Median lag audio vs visual event | −32 ms | −124 ms | −30 ms (first pass; `analyze_media.py` re-measure: −65 / −89 / −30 ms) |
 | Hard cuts with an onset within ±0.25 s | 0 of 16 | 0 of 16 | 3 of 14 (lags +180, −52, −25 ms) |
 
 Reading [E]:
@@ -356,7 +356,7 @@ Everything here is derived from I1 (3 of 3). Values are targets, with the tag fo
 - Photos: warm practical, slow push < 6%.
 
 ### J5 Transitions
-- Default hard cut on a VO phrase boundary (±3 frames).
+- Default hard cut. Placement relative to the VO is a free choice (refs: chance level in 2 of 3); our planner prefers a word start so a cut never slices a word [convention, not a reference property].
 - Allowed specials, at most one per 10 s: scale/blur build-up → cut, 3-frame mosaic, 2-frame flash, gradient wipe, side panel slide, match-cut on a persistent element.
 - No dissolves. No whip pans in this language.
 
@@ -382,7 +382,7 @@ Not implemented. Options for the user to choose from after the audit.
 
 1. **Engine**: keep one deterministic renderer: `render(t)` per frame at 30 fps. Candidates: HyperFrames (HTML/CSS/GSAP, installed), Remotion (React, installed), or the existing `video/engine/clean`. The references' tricks (per-word text, icon swap, scramble, cursor paths, 3D CSS panels, blur-to-sharp) are all DOM/CSS/SVG work; all three engines can do them. Recommendation: extend `video/engine/clean` first (already has head/letters/cam/whip) with the missing primitives (below), because it already ships a mixing and loudness pipeline. Switch to HyperFrames only if timeline authoring becomes the bottleneck [E].
 2. **Missing primitives to add** (from D2): icon-for-glyph swap, glyph scramble, caret-follow camera, accelerating stagger builds, named cursor with click ripple, mosaic 3-frame reveal, 2-frame flash, side-panel slide, 3D tilt panel, progressive blur wall.
-3. **Cuts as a first-class event list** in `spec.js` (`cut:[t,...]` generated from VO word times) so transitions land on phrase boundaries ±3 frames.
+3. **Cuts as a first-class event list** in `spec.js` (`cut:[t,...]` generated from VO word times) so cuts can be planned from the VO (preferring word starts; convention, see the timing correction in F).
 4. **SFX planner**: from the event list emit cues by class (click, tick, whoosh, thud) at `t − 40 ms`, density cap 0.4/s, cuts silent unless "big" (change ≥ 100); sidechain a bed.
 5. **Standard checker** (`video/tools/check_standard.py`): reads the render + spec and reports cuts/min, shot median/max, motion-event gap, non-VO cue density, loudness, TP, reused source IDs (> 5 min), and fails on violations.
 6. **Sharpness**: run the `tmix` A/B on yt1; if it confirms, drop tmix/grain/vignette for UI-heavy scenes and keep them only for footage; encode at 1080p with CRF 16–18, `-preset slow`, `yuv420p`, `-tune animation` is not recommended for mixed footage [E].

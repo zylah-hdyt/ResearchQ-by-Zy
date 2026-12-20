@@ -1,0 +1,480 @@
+{
+  "version": "1.0",
+  "source": "reference-analysis/protocol-A-K.md (3 references, measured with scripts/analyze_media.py)",
+  "evidence_note": "Short-form bands are the overlap of 3 measured references (+ margin). Long-form bands are EXTRAPOLATED from them [E]: no long-form reference was analysed.",
+  "references_measured": {
+    "V1": {
+      "scene_changes_per_min": 41.7,
+      "shot_median_s": 1.22,
+      "shot_max_s": 3.17,
+      "motion_events_per_s": 1.23,
+      "longest_motion_gap_s": 1.72,
+      "window_1s_coverage": 0.84,
+      "edge_p99": 62.0,
+      "lufs": -14.2,
+      "lra": 1.8,
+      "non_voice_cues_per_s": 0.41,
+      "note": "18 fps source; cut detector over-counts a few fast UI moves"
+    },
+    "V2": {
+      "scene_changes_per_min": 26.0,
+      "shot_median_s": 1.68,
+      "shot_max_s": 6.6,
+      "motion_events_per_s": 1.3,
+      "longest_motion_gap_s": 3.43,
+      "window_1s_coverage": 0.74,
+      "edge_p99": 54.1,
+      "lufs": -14.3,
+      "lra": 2.2,
+      "non_voice_cues_per_s": 0.26
+    },
+    "V3": {
+      "scene_changes_per_min": 29.5,
+      "shot_median_s": 1.35,
+      "shot_max_s": 4.53,
+      "motion_events_per_s": 1.13,
+      "longest_motion_gap_s": 3.27,
+      "window_1s_coverage": 0.69,
+      "edge_p99": 58.0,
+      "lufs": -14.2,
+      "lra": 3.9,
+      "non_voice_cues_per_s": 0.42
+    }
+  },
+  "profiles": {
+    "short": {
+      "label": "Shorts / TikTok / Reels (<= 90 s, 9:16)",
+      "max_duration_s": 90,
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            22,
+            44
+          ],
+          "fail": [
+            16,
+            null
+          ],
+          "unit": "/min",
+          "why": "refs 26-42"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            1.0,
+            2.4
+          ],
+          "fail": [
+            0.6,
+            3.5
+          ],
+          "unit": "s",
+          "why": "refs 1.2-1.7"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            6.6
+          ],
+          "fail": [
+            null,
+            8.0
+          ],
+          "unit": "s",
+          "why": "longest ref shot 6.6 s (CTA / push-in hold)"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            1.0,
+            null
+          ],
+          "fail": [
+            0.7,
+            null
+          ],
+          "unit": "/s",
+          "why": "refs 1.13-1.3"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            3.6
+          ],
+          "fail": [
+            null,
+            5.0
+          ],
+          "unit": "s",
+          "why": "refs 1.7-3.4 (hold)"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.65,
+            null
+          ],
+          "fail": [
+            0.5,
+            null
+          ],
+          "unit": "",
+          "why": "refs 0.69-0.84 of 1 s windows contain a motion event"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "refs 54-62 at 720 px short side"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard TP <= -1 (the Instagram re-encodes of the refs read above 0: not a target)"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            4.5
+          ],
+          "fail": [
+            null,
+            7.0
+          ],
+          "unit": "LU",
+          "why": "refs 1.8-3.9"
+        },
+        {
+          "id": "audio.first_audible_s",
+          "path": "audio.first_audible_s",
+          "warn": [
+            null,
+            0.3
+          ],
+          "fail": [
+            null,
+            0.8
+          ],
+          "unit": "s",
+          "why": "refs: VO from 0.0 s"
+        },
+        {
+          "id": "audio.non_voice_cues_per_s",
+          "path": "cues.non_voice_per_s",
+          "warn": [
+            0.2,
+            0.55
+          ],
+          "fail": [
+            0.1,
+            0.9
+          ],
+          "unit": "/s",
+          "why": "refs 0.26-0.42 (lower bound, masked by VO); needs --words",
+          "needs": "words"
+        },
+        {
+          "id": "audio.high_band_share",
+          "path": "cues.high_band_share",
+          "warn": [
+            0.45,
+            null
+          ],
+          "fail": [
+            0.25,
+            null
+          ],
+          "unit": "",
+          "why": "refs 0.62-1.0 of non-voice cues are high-band clicks/ticks",
+          "needs": "words"
+        }
+      ]
+    },
+    "long": {
+      "label": "YouTube long form (16:9, > 90 s)",
+      "min_duration_s": 90,
+      "evidence": "EXTRAPOLATED [E] from the short-form references, scaled for slower pacing; verify on the first long video and adjust here",
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            10,
+            26
+          ],
+          "fail": [
+            6,
+            36
+          ],
+          "unit": "/min",
+          "why": "[E] 12-20 target"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            2.0,
+            5.5
+          ],
+          "fail": [
+            1.2,
+            8.0
+          ],
+          "unit": "s",
+          "why": "[E] 3-5 target"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            10
+          ],
+          "fail": [
+            null,
+            20
+          ],
+          "unit": "s",
+          "why": "[E] only a deliberate hold"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            0.6,
+            null
+          ],
+          "fail": [
+            0.35,
+            null
+          ],
+          "unit": "/s",
+          "why": "[E] still motion about every 1-2 s"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            5.0
+          ],
+          "fail": [
+            null,
+            9.0
+          ],
+          "unit": "s",
+          "why": "[E]"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.5,
+            null
+          ],
+          "fail": [
+            0.35,
+            null
+          ],
+          "unit": "",
+          "why": "[E]"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "refs 54-62; yt1 final 67"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            6.0
+          ],
+          "fail": [
+            null,
+            9.0
+          ],
+          "unit": "LU",
+          "why": "[E] longer form allows more range"
+        },
+        {
+          "id": "audio.non_voice_cues_per_s",
+          "path": "cues.non_voice_per_s",
+          "warn": [
+            0.12,
+            0.55
+          ],
+          "fail": [
+            0.05,
+            0.9
+          ],
+          "unit": "/s",
+          "why": "[E]",
+          "needs": "words"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "footage_reuse_min_duration_s": 300,
+    "footage_reuse_text": "Videos over 5 minutes must not use the same footage source twice (user rule). A source key is the Pexels id or the url; overlapping [start, start+dur] windows of one source also count.",
+    "watermark": {
+      "youtube": "YouTube logo + NotYourLecture (no ResearchQ handle)",
+      "short": "@researchq.id"
+    },
+    "master": {
+      "lufs": -14,
+      "true_peak_dbtp": -1
+    },
+    "never_publish": true
+  },
+  "sfx_planner": {
+    "lead_s": 0.04,
+    "lead_range_ms": [
+      25,
+      125
+    ],
+    "max_cues_per_s": 0.4,
+    "min_gap_s": 0.5,
+    "kinds": {
+      "ui_click": {
+        "band": "high",
+        "gain_db": -10,
+        "priority": 3
+      },
+      "type_tick": {
+        "band": "high",
+        "gain_db": -15,
+        "priority": 2
+      },
+      "reveal": {
+        "band": "high",
+        "gain_db": -13,
+        "priority": 2
+      },
+      "whoosh": {
+        "band": "mid-high",
+        "gain_db": -13,
+        "priority": 4
+      },
+      "thud": {
+        "band": "low",
+        "gain_db": -12,
+        "priority": 5
+      },
+      "pop": {
+        "band": "high",
+        "gain_db": -13,
+        "priority": 2
+      },
+      "hard_cut": {
+        "band": "none",
+        "gain_db": null,
+        "priority": 0
+      }
+    },
+    "cut_policy": "Hard cuts are silent (0 of 16 / 0 of 16 / 3 of 14 in the references had a cue). Only a cut with change >= 100 (or flagged big) gets a low whoosh/thud.",
+    "big_change_threshold": 100
+  },
+  "cut_planner": {
+    "evidence": "Reference cuts are at chance level vs word starts in 2 of 3 videos (V1 50 % vs 47 % chance, V3 54 % vs 54 %, V2 86 % vs 53 %). Snapping to word starts is OUR convention (never slice a word), not a measured property of the references.",
+    "phrase_gap_s": 0.12,
+    "snap_frames_tolerance": 3,
+    "short": {
+      "target_shot_s": [
+        1.2,
+        2.0
+      ],
+      "min_shot_s": 0.9,
+      "max_shot_s": 6.0
+    },
+    "long": {
+      "target_shot_s": [
+        3.0,
+        5.0
+      ],
+      "min_shot_s": 1.5,
+      "max_shot_s": 10.0
+    }
+  }
+}

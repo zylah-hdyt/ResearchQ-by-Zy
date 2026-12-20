@@ -1,0 +1,33 @@
+{
+  "meta": {"title": "DNA demo: every reference primitive once", "profile": "short", "fps": 30, "total_s": 12.6, "aspect": "9:16", "language": "en", "watermark": "@researchq.id"},
+  "shots": [
+    {"id": 1, "t0": 0, "t1": 2.2, "beat": "Tired of flat videos?", "visual": "huge word shrinks to rest size, small line below", "hero": "the word 'Tired'",
+     "camera": {"move": "push", "from": 1.0, "to": 1.06, "dy": -30, "ease": "inOut3"},
+     "transition_in": {"type": "cut"},
+     "animations": [{"type": "pullout", "t": 0.1, "dur": 0.55, "ease": "out4", "params": {"text": "Tired", "y": 620, "size": 360}}],
+     "text": "of _flat_ videos?", "text_y": 1010, "text_size": 96,
+     "sfx": [{"t": 0.1, "kind": "whoosh", "label": "pull-out"}], "assets": []},
+    {"id": 2, "t0": 2.2, "t1": 4.4, "beat": "This graphic took one prompt", "visual": "headline where one word is an icon, cursor clicks it", "hero": "icon inside the headline",
+     "camera": {"move": "static"}, "transition_in": {"type": "mosaic", "at": 2.45, "sizes": [36, 16, 6]},
+     "animations": [{"type": "iconhead", "t": 2.25, "params": {"parts": ["This", {"icon": "../assets/icons/color/claude-icon.svg"}, "graphic"], "y": 640, "size": 112, "click": 3.1, "by": 0.14}}],
+     "sfx": [{"t": 3.1, "kind": "ui_click", "label": "cursor click on icon"}], "assets": []},
+    {"id": 3, "t0": 4.4, "t1": 6.4, "beat": "Type it. Watch it build.", "visual": "scramble line, then typewriter that follows its caret", "hero": "typed prompt",
+     "camera": {"move": "follow"}, "transition_in": {"type": "cut"},
+     "animations": [{"type": "scramble", "t": 4.5, "params": {"text": "It can edit too", "y": 520, "size": 96, "rate": 13}},
+                    {"type": "typecam", "t": 4.9, "params": {"text": "Create a 10 second motion graphic", "t0": 4.9, "t1": 6.2, "y": 900, "size": 100, "z0": 1, "z1": 1.5}}],
+     "sfx": [{"t": 4.9, "kind": "type_tick", "label": "typing"}], "assets": []},
+    {"id": 4, "t0": 6.4, "t1": 8.6, "beat": "Cards assemble faster and faster", "visual": "five cards fly in, stagger 0.4 s -> 0.1 s, named cursor clicks", "hero": "the dashboard being assembled",
+     "camera": {"move": "static"}, "transition_in": {"type": "gradwipe", "at": 6.15, "dur": 0.5},
+     "animations": [{"type": "build", "t": 6.45, "dur": 0.4, "params": {"g0": 0.4, "g1": 0.1, "items": [{"x": 90, "y": 360, "w": 420, "h": 260, "html": "<b>Photo</b>"}, {"x": 570, "y": 330, "w": 420, "h": 260, "html": "<b>Weather</b>"}]}},
+                    {"type": "ncursor", "t": 7.2, "dur": 0.7, "params": {"x0": 900, "y0": 1500, "x": 760, "y": 1100, "label": "You", "color": "#E5462F", "click": 7.95}}],
+     "sfx": [{"t": 7.95, "kind": "ui_click", "label": "cursor click"}], "assets": []},
+    {"id": 5, "t0": 8.6, "t1": 10.8, "beat": "Systems in 3D", "visual": "dark panel tilts in 3D and grows, rows appear one by one", "hero": "Core Systems panel",
+     "camera": {"move": "static"}, "transition_in": {"type": "flash", "frames": 2, "color": "#ffffff", "big": true},
+     "animations": [{"type": "tilt", "t": 8.65, "dur": 1.8, "params": {"title": "Core Systems", "y": 420, "rows": [{"label": "Authentication", "color": "#F26B3A"}, {"label": "Payment", "color": "#F5B82E"}]}}],
+     "sfx": [], "assets": []},
+    {"id": 6, "t0": 10.8, "t1": 12.6, "beat": "Comment DNA for the link", "visual": "end card: tile wall blurs behind the logo, CTA line", "hero": "logo on the blurred wall", "hold": true,
+     "camera": {"move": "static"}, "transition_in": {"type": "cut"},
+     "animations": [{"type": "blurwall", "t": 10.85, "dur": 1.4, "params": {"logo": "DNA", "sub": "Comment DNA for the link", "y": 760}}],
+     "sfx": [{"t": 10.85, "kind": "reveal", "label": "end card"}], "assets": []}
+  ]
+}

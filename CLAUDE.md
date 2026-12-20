@@ -19,6 +19,7 @@ Replies stay short; code, commands, paths and errors stay exact. User can say `s
 - Codebase questions / "where is X" / architecture -> graphify first (see below), never blind grep.
 - UI polish, animation, motion, gestures, mobile feel -> `emil-design-eng`, `animate`, `animation-performance`, `gestures`, `mobile-native`; review UI -> `review-animations`, `break-ui`; visual design/system -> `ui-ux-pro-max`.
 - Anything about past work, "did we do this before", decisions -> claude-mem `mem-search` before re-deriving.
+- ANY video (Short, TikTok, Reels, YouTube long form, promo, audit of a render, new reference video) -> invoke `researchq-video-intelligence` FIRST: it holds the approved production standard (Reference DNA from 3 measured references, `dna.json`), the storyboard/spec generator and `check_standard.py`. Then the format skill below builds it; its checker must pass before a render is handed over.
 - Vertical Shorts / TikTok / Reels (<= 90 s) -> invoke `rq-shorts-video` FIRST (RQ Shorts Video; look v2 in `video/references/shorts-style-spec.md`, engine `video/engine/shorts/`).
 - 16:9 YouTube video -> invoke `rq-yt-video` FIRST (RQ YT Video; look spec in `video/references/youtube-style-spec.md`).
 - Any other video/content topic or idea (script, hook, animation, 3D, render) -> invoke `rq-video-pipeline` FIRST. It runs the ordered pipeline and reads vendored third-party skills from `.claude/video-skills/` (not auto-listed; look up with `grep -i <word> .claude/video-skills/INDEX.md`, read one SKILL.md per stage). Static ResearchQ copy/carousel work -> `researchq-*`, `rq-*`, `carousel-instagram-content-creator` account skills.
@@ -40,5 +41,5 @@ Rules:
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
 ## Video tools (installed every session by `.claude/hooks/video-tools-setup.sh`)
-FFmpeg (`~/.local/ffmpeg`), yt-dlp, Remotion + HyperFrames CLI (`video/tools`, run with `cd video/tools && npx remotion|hyperframes ...`), faster-whisper (`python3 -I video/tools/whisper_words.py <audio>`).
+FFmpeg (`~/.local/ffmpeg`), yt-dlp, Remotion + HyperFrames CLI (`video/tools`, run with `cd video/tools && npx remotion|hyperframes ...`), faster-whisper (`python3 -I video/tools/whisper_words.py <audio> --lang en|id|auto`; `--lang` is required, no silent default).
 Use the Chromium in `/opt/pw-browsers` (the hook exports `PUPPETEER_EXECUTABLE_PATH`); Remotion needs `--browser-executable`, `--gl=swangle`. YouTube is blocked by the network policy, so yt-dlp cannot fetch it here. HyperFrames sends usage telemetry (blocked hosts, harmless): do not run its `events`/feedback commands without the user's OK.
