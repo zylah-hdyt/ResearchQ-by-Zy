@@ -22,3 +22,9 @@ Regenerate with `python3 mksfx.py` (numpy only). Replace any file with a license
 ## Library (licensed, 19 sounds)
 `library/` holds the HyperFrames sound library (Pixabay Content License: commercial use OK, no attribution needed, do not resell
 or share the files standalone). Cue mapping is in `../references/audio-spec.md` (Option B).
+
+## user/reference_cues/ (local only, gitignored)
+17 time-crops (`01_…` to `17_…`, plus `sfx_cue_index.json`) from the user's 26 s VO+SFX reference mix. NOT isolated
+stems: VO and music can bleed in, labels are approximate (mostly low confidence). Use them to audition cue character and
+timing, not as drop-in library sounds. Only #11 (glitch buzz) is medium confidence. Do not add them to the SFX planner
+without a listen-check by the user.
