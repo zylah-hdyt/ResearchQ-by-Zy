@@ -38,3 +38,7 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Video tools (installed every session by `.claude/hooks/video-tools-setup.sh`)
+FFmpeg (`~/.local/ffmpeg`), yt-dlp, Remotion + HyperFrames CLI (`video/tools`, run with `cd video/tools && npx remotion|hyperframes ...`), faster-whisper (`python3 -I video/tools/whisper_words.py <audio>`).
+Use the Chromium in `/opt/pw-browsers` (the hook exports `PUPPETEER_EXECUTABLE_PATH`); Remotion needs `--browser-executable`, `--gl=swangle`. YouTube is blocked by the network policy, so yt-dlp cannot fetch it here. HyperFrames sends usage telemetry (blocked hosts, harmless): do not run its `events`/feedback commands without the user's OK.

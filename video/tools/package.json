@@ -1,0 +1,13 @@
+{
+  "name": "rq-video-tools",
+  "private": true,
+  "description": "Remotion + HyperFrames for ResearchQ video work (separate from app/). Installed by .claude/hooks/video-tools-setup.sh",
+  "dependencies": {
+    "remotion": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "hyperframes": "^0.10.56"
+  }
+}

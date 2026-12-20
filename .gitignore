@@ -24,3 +24,6 @@ video/promo-yt1/assets/vo/
 video/promo-yt1/assets/*.jpg
 video/promo-yt1/assets/*.png
 video/promo-yt1-v3/assets/
+
+# Remotion/HyperFrames deps (installed by .claude/hooks/video-tools-setup.sh)
+video/tools/node_modules/
