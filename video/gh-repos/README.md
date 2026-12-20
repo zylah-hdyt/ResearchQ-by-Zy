@@ -18,6 +18,7 @@ Shown each time the VO says "GitHub" (1.46 s, 8.9/20.1/33.2/46.1 s repo names, 6
 Synthesised (labelled "Ilustrasi"): messy table, note graph, BAB 2 map, search pill, prompt box, install steps, guide steps.
 
 ## Audio
-SFX: `sfx.json` (126 cues, clean pack `video/sfx/user`), each peak set to VO peak -8 dB + gain (-4..+4 dB),
-so cue peaks sit about 4-12 dB under the voice peak. Music: `video/engine/ed/music.py` at -13 dB, ducked by the VO.
+SFX: `sfx.json` (clean pack `video/sfx/user`). Hero cue = star count-up: 12 ticks on the on-screen count curve, pitch 1.0->1.6,
+ding + sparkle when the number lands, no other cue in that window (measured ~5 dB RMS under the VO). Other cues are >= 0.22 s
+apart (no stacking) and sit ~10 dB under the VO (median, measured). `mix.py` accepts a 5th cue field = playback rate. Music: `video/engine/ed/music.py` at -13 dB, ducked by the VO.
 QC: `qc.md` (check_standard, short profile).

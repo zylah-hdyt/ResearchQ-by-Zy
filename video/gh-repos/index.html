@@ -55,13 +55,13 @@ function numScene(n,label,t0){const idx=+n;return (t,k)=>{const q=t-t0;return {c
  +`<div class="cen" style="top:370px;${pop(q+.06,.5)}"><div style="font-size:430px;font-weight:800;letter-spacing:-0.06em;line-height:1;color:#fff">${n}</div></div>`
  +`<div class="cen" style="top:900px;gap:22px">${[1,2,3,4].map(i=>`<div style="width:${i===idx?90:26}px;height:26px;border-radius:13px;background:${i<=idx?'#fff':'rgba(255,255,255,.3)'};${ent(q-.1-i*.05,.4,16)}"></div>`).join('')}</div>`};};}
 function nameScene(id,t0){const R=REPO[id];return (t,k)=>{const q=t-t0,sc=Math.min(2.5,960/R.w),cnt=eo((q-.35)/1.1),v=R.st*cnt;
- const num=R.st>=100?Math.round(v)+'k':(Math.round(v*10)/10).toFixed(R.st%1?1:0)+'k';
+ const num=cnt>=.999?R.lab:(R.st>=100?Math.round(v)+'k':v.toFixed(1)+'k'),land=q-1.45,pl=land>0?Math.exp(-land*6)*Math.sin(land*16)*.14+Math.exp(-land*5)*.06:0;
  return {cam:`scale(${1.02+.05*io(k/2)})`,h:dots(t)+glow(540,520,760,'radial-gradient(#C8D6FF,transparent 70%)',.7)
  +`<div class="cen" style="top:230px;${pop(q,.5)}">${GH(150)}</div>`
  +`<div class="cen" style="top:420px;${ent(q-.05,.5,24)}"><div style="font-size:40px;font-weight:700;color:${GY}">github.com/${R.n}</div></div>`
  +`<div class="cen" style="top:510px;${ent(q+.02,.55,50)}"><div class="card" style="position:relative;padding:10px 14px;border-radius:26px;box-shadow:0 30px 70px rgba(16,24,48,.16),0 0 0 3px ${BL}">${shot(id+'_name.png',Math.min(R.w*2.2,900))}</div></div>`
- +`<div class="cen" style="top:840px;gap:22px;${ent(q-.3,.5,30)}"><div style="transform:rotate(${(1-eo((q-.3)/.6))*-160}deg) scale(${.6+.4*sp((q-.3)/.6)})">${STAR(120)}</div><div style="font-size:150px;font-weight:800;letter-spacing:-0.05em;color:#B07A00">${num}</div></div>`
- +`<div class="cen" style="top:1060px;${ent(q-1.2,.5,30)}"><div style="border-radius:16px;box-shadow:0 18px 40px rgba(16,24,48,.14);overflow:hidden">${shot(id+'_starbtn.png',(id==='mineru'?244:id==='sci'?232:id==='whisper'?226:222)*1.5)}</div></div>`};};}
+ +glow(540,920,520,'radial-gradient(#FFD36A,transparent 70%)',land>0?.9*Math.exp(-land*1.5)+.35:.25*cl((q-.3)/.5))+`<div class="cen" style="top:800px;gap:26px;${ent(q-.3,.5,30)}"><div style="transform:rotate(${(1-eo((q-.3)/.6))*-160}deg) scale(${(.6+.4*sp((q-.3)/.6))*(1+pl)})">${STAR(150)}</div><div style="font-size:180px;font-weight:800;letter-spacing:-0.05em;color:#B07A00;font-variant-numeric:tabular-nums;transform-origin:0 50%;transform:scale(${1+pl});min-width:${R.st>=100?480:520}px;text-align:left">${num}</div></div>`+`<div class="cen" style="top:1010px;${ent(land,.4,16)}"><div style="font-size:40px;font-weight:800;color:${GY};letter-spacing:.08em">STARS DI GITHUB</div></div>`
+ +`<div class="cen" style="top:1090px;${ent(q-1.6,.5,30)}"><div style="border-radius:16px;box-shadow:0 18px 40px rgba(16,24,48,.14);overflow:hidden">${shot(id+'_starbtn.png',(id==='mineru'?244:id==='sci'?232:id==='whisper'?226:222)*1.5)}</div></div>`};};}
 // About box: real crop, highlighter sweep over the description lines [y0,y1] (image px) from time th
 function aboutScene(id,th,hl,pill,tp,w,pan){return (t,k)=>{const im={whisper:[576,420],mineru:[576,590],sci:[576,905],logseq:[576,730]}[id],s=w/im[0],H=im[1]*s,
  py=pan?-pan*io((t-pan[1])/2.2)*0:0,u=eo((t-th)/.7),off=pan?-(pan[0]*io((t-pan[1])/2.4)):0;

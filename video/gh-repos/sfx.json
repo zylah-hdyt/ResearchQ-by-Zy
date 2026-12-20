@@ -1,761 +1,1020 @@
 {
-"_note": "clean pack video/sfx/user (local). Gain = dB relative to VO peak -8 dB (audible: user asked for clear SFX).",
+"_note": "clean pack video/sfx/user. gain = dB vs VO peak -8 dB; 5th field = playback rate (pitch). Star count-up is the hero cue (about 6 dB RMS under the VO): 12 ticks on the eo() count curve, pitch 1.0->1.6, ding+sparkle on landing; no other cue inside t0+0.3..t0+1.95. Other cues >= 0.22 s apart.",
 "cues": [
 [
 0.0,
 "whoosh",
 -2,
-"open"
+"open",
+1.0
 ],
 [
 0.84,
 "impact",
 0,
-"big 4"
-],
-[
-1.4,
-"swoosh",
-0,
-"slide cut"
+"big 4",
+1.0
 ],
 [
 1.46,
 "impact",
 2,
-"GitHub logo slam"
+"GitHub logo slam",
+1.0
 ],
 [
 1.72,
 "pop",
 0,
-"GRATIS"
+"GRATIS",
+1.0
 ],
 [
 2.42,
 "pop",
 -2,
-"buat riset"
-],
-[
-3.18,
-"thump",
--1,
-"hard cut"
+"buat riset",
+1.0
 ],
 [
 3.3,
 "tick",
 2,
-"star btn"
-],
-[
-3.46,
-"tick",
-2,
-"star btn"
+"star btn",
+1.0
 ],
 [
 3.62,
 "tick",
 2,
-"star btn"
-],
-[
-3.78,
-"tick",
-2,
-"star btn"
-],
-[
-3.84,
-"shimmer",
-0,
-"puluhan ribu"
+"star btn",
+1.0
 ],
 [
 4.85,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 5.16,
 "click",
 3,
-"save"
+"save",
+1.0
 ],
 [
 5.8,
 "pop",
 -3,
-"list"
+"list",
+1.0
 ],
 [
 6.24,
 "pop",
 -3,
-"list"
+"list",
+1.0
 ],
 [
 6.68,
 "pop",
 -3,
-"list"
-],
-[
-7.7,
-"thump",
--1,
-"hard cut"
+"list",
+1.0
 ],
 [
 7.78,
 "impact",
 0,
-"repo number"
-],
-[
-8.85,
-"swoosh",
-0,
-"slide cut"
+"repo number",
+1.0
 ],
 [
 8.9,
 "pop",
 1,
-"repo name capture whisper"
+"repo name capture whisper",
+1.0
 ],
 [
 9.25,
-"ticks",
--1,
-"star count-up"
+"tick",
+0,
+"star count whisper 1/12",
+1.0
 ],
 [
-10.1,
-"click",
-1,
-"star button"
+9.281,
+"tick",
+0,
+"star count whisper 2/12",
+1.055
+],
+[
+9.315,
+"tick",
+0,
+"star count whisper 3/12",
+1.109
+],
+[
+9.351,
+"tick",
+0,
+"star count whisper 4/12",
+1.164
+],
+[
+9.389,
+"tick",
+0,
+"star count whisper 5/12",
+1.218
+],
+[
+9.431,
+"tick",
+0,
+"star count whisper 6/12",
+1.273
+],
+[
+9.477,
+"tick",
+0,
+"star count whisper 7/12",
+1.327
+],
+[
+9.528,
+"tick",
+0,
+"star count whisper 8/12",
+1.382
+],
+[
+9.587,
+"tick",
+0,
+"star count whisper 9/12",
+1.436
+],
+[
+9.657,
+"tick",
+0,
+"star count whisper 10/12",
+1.491
+],
+[
+9.745,
+"tick",
+0,
+"star count whisper 11/12",
+1.545
+],
+[
+9.87,
+"tick",
+0,
+"star count whisper 12/12",
+1.6
 ],
 [
 10.35,
 "ding",
 0,
-"star count lands"
+"star count lands whisper",
+1.0
+],
+[
+10.35,
+"shimmer",
+-6,
+"star sparkle whisper",
+1.0
 ],
 [
 10.9,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 12.88,
 "whoosh",
 -2,
-"arrow"
+"arrow",
+1.0
 ],
 [
 14.04,
 "ding",
 -1,
-"teks done"
+"teks done",
+1.0
 ],
 [
 14.6,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 15.04,
 "pop",
 -1,
-"Bahasa Indonesia"
+"Bahasa Indonesia",
+1.0
 ],
 [
 16.2,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 17.3,
 "pop",
 -2,
-"manual pill"
+"manual pill",
+1.0
 ],
 [
 18.06,
 "streak",
 0,
-"strike"
-],
-[
-19.25,
-"thump",
--1,
-"hard cut"
+"strike",
+1.0
 ],
 [
 19.32,
 "impact",
 0,
-"repo number"
-],
-[
-20.05,
-"swoosh",
-0,
-"slide cut"
+"repo number",
+1.0
 ],
 [
 20.12,
 "pop",
 1,
-"repo name capture MinerU"
+"repo name capture MinerU",
+1.0
 ],
 [
 20.47,
-"ticks",
--1,
-"star count-up"
+"tick",
+0,
+"star count MinerU 1/12",
+1.0
 ],
 [
-21.32,
-"click",
-1,
-"star button"
+20.501,
+"tick",
+0,
+"star count MinerU 2/12",
+1.055
+],
+[
+20.535,
+"tick",
+0,
+"star count MinerU 3/12",
+1.109
+],
+[
+20.571,
+"tick",
+0,
+"star count MinerU 4/12",
+1.164
+],
+[
+20.609,
+"tick",
+0,
+"star count MinerU 5/12",
+1.218
+],
+[
+20.651,
+"tick",
+0,
+"star count MinerU 6/12",
+1.273
+],
+[
+20.697,
+"tick",
+0,
+"star count MinerU 7/12",
+1.327
+],
+[
+20.748,
+"tick",
+0,
+"star count MinerU 8/12",
+1.382
+],
+[
+20.807,
+"tick",
+0,
+"star count MinerU 9/12",
+1.436
+],
+[
+20.877,
+"tick",
+0,
+"star count MinerU 10/12",
+1.491
+],
+[
+20.965,
+"tick",
+0,
+"star count MinerU 11/12",
+1.545
+],
+[
+21.09,
+"tick",
+0,
+"star count MinerU 12/12",
+1.6
 ],
 [
 21.57,
 "ding",
 0,
-"star count lands"
+"star count lands MinerU",
+1.0
 ],
 [
-21.95,
-"swoosh",
-0,
-"slide cut"
+21.57,
+"shimmer",
+-6,
+"star sparkle MinerU",
+1.0
 ],
 [
 23.4,
 "glitch",
 1,
-"table scatter"
+"table scatter",
+1.0
 ],
 [
 23.64,
 "thump",
 0,
-"berantakan"
+"berantakan",
+1.0
 ],
 [
 24.5,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 26.14,
 "pop",
 -1,
-"pdf->teks"
+"pdf->teks",
+1.0
 ],
 [
 27.1,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 27.58,
 "pop",
 0,
-"Tabel"
+"Tabel",
+1.0
 ],
 [
 28.16,
 "pop",
 0,
-"Rumus"
+"Rumus",
+1.0
 ],
 [
 29.4,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 30.0,
 "swoosh",
 -4,
-"flow"
+"flow",
+1.0
 ],
 [
 30.72,
 "swoosh",
 -4,
-"flow"
+"flow",
+1.0
 ],
 [
 31.14,
 "ding",
 -2,
-"AI"
-],
-[
-32.1,
-"thump",
--1,
-"hard cut"
+"AI",
+1.0
 ],
 [
 32.24,
 "impact",
 0,
-"repo number"
-],
-[
-33.15,
-"swoosh",
-0,
-"slide cut"
+"repo number",
+1.0
 ],
 [
 33.22,
 "pop",
 1,
-"repo name capture sci"
+"repo name capture sci",
+1.0
 ],
 [
 33.57,
-"ticks",
--1,
-"star count-up"
+"tick",
+0,
+"star count sci 1/12",
+1.0
 ],
 [
-34.42,
-"click",
-1,
-"star button"
+33.601,
+"tick",
+0,
+"star count sci 2/12",
+1.055
+],
+[
+33.635,
+"tick",
+0,
+"star count sci 3/12",
+1.109
+],
+[
+33.671,
+"tick",
+0,
+"star count sci 4/12",
+1.164
+],
+[
+33.709,
+"tick",
+0,
+"star count sci 5/12",
+1.218
+],
+[
+33.751,
+"tick",
+0,
+"star count sci 6/12",
+1.273
+],
+[
+33.797,
+"tick",
+0,
+"star count sci 7/12",
+1.327
+],
+[
+33.848,
+"tick",
+0,
+"star count sci 8/12",
+1.382
+],
+[
+33.907,
+"tick",
+0,
+"star count sci 9/12",
+1.436
+],
+[
+33.977,
+"tick",
+0,
+"star count sci 10/12",
+1.491
+],
+[
+34.065,
+"tick",
+0,
+"star count sci 11/12",
+1.545
+],
+[
+34.19,
+"tick",
+0,
+"star count sci 12/12",
+1.6
 ],
 [
 34.67,
 "ding",
 0,
-"star count lands"
+"star count lands sci",
+1.0
+],
+[
+34.67,
+"shimmer",
+-6,
+"star sparkle sci",
+1.0
 ],
 [
 35.3,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 37.04,
 "pop",
 -1,
-"pill"
+"pill",
+1.0
 ],
 [
 38.1,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 38.66,
 "pop",
 0,
-"chip"
+"chip",
+1.0
 ],
 [
 39.92,
 "pop",
 0,
-"chip"
+"chip",
+1.0
 ],
 [
 41.2,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 42.54,
 "ding",
 -1,
-"terarah"
+"terarah",
+1.0
 ],
 [
 43.78,
 "streak",
 0,
-"asal jawab strike"
-],
-[
-45.1,
-"thump",
--1,
-"hard cut"
+"asal jawab strike",
+1.0
 ],
 [
 45.18,
 "impact",
 0,
-"repo number"
-],
-[
-46.0,
-"swoosh",
-0,
-"slide cut"
+"repo number",
+1.0
 ],
 [
 46.08,
 "pop",
 1,
-"repo name capture logseq"
+"repo name capture logseq",
+1.0
 ],
 [
 46.43,
-"ticks",
--1,
-"star count-up"
+"tick",
+0,
+"star count logseq 1/12",
+1.0
 ],
 [
-47.28,
-"click",
-1,
-"star button"
+46.461,
+"tick",
+0,
+"star count logseq 2/12",
+1.055
+],
+[
+46.495,
+"tick",
+0,
+"star count logseq 3/12",
+1.109
+],
+[
+46.531,
+"tick",
+0,
+"star count logseq 4/12",
+1.164
+],
+[
+46.569,
+"tick",
+0,
+"star count logseq 5/12",
+1.218
+],
+[
+46.611,
+"tick",
+0,
+"star count logseq 6/12",
+1.273
+],
+[
+46.657,
+"tick",
+0,
+"star count logseq 7/12",
+1.327
+],
+[
+46.708,
+"tick",
+0,
+"star count logseq 8/12",
+1.382
+],
+[
+46.767,
+"tick",
+0,
+"star count logseq 9/12",
+1.436
+],
+[
+46.837,
+"tick",
+0,
+"star count logseq 10/12",
+1.491
+],
+[
+46.925,
+"tick",
+0,
+"star count logseq 11/12",
+1.545
+],
+[
+47.05,
+"tick",
+0,
+"star count logseq 12/12",
+1.6
 ],
 [
 47.53,
 "ding",
 0,
-"star count lands"
+"star count lands logseq",
+1.0
+],
+[
+47.53,
+"shimmer",
+-6,
+"star sparkle logseq",
+1.0
 ],
 [
 48.25,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 48.56,
 "pop",
 -1,
-"pill"
-],
-[
-50.6,
-"swoosh",
-0,
-"slide cut"
+"pill",
+1.0
 ],
 [
 50.62,
 "pop",
 -3,
-"nodes"
+"nodes",
+1.0
 ],
 [
 51.0,
 "shimmer",
 0,
-"connect"
+"connect",
+1.0
 ],
 [
 52.7,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 53.34,
 "pop",
 -1,
-"BAB 2"
+"BAB 2",
+1.0
 ],
 [
 55.0,
 "pop",
 -3,
-"theories"
+"theories",
+1.0
 ],
 [
 55.44,
 "shimmer",
 0,
-"connect"
+"connect",
+1.0
 ],
 [
 56.5,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 57.22,
 "pop",
 0,
-"install icon"
+"install icon",
+1.0
 ],
 [
 58.16,
 "ding",
 0,
-"gampang"
-],
-[
-59.75,
-"swoosh",
-0,
-"slide cut"
+"gampang",
+1.0
 ],
 [
 59.84,
 "pop",
 2,
-"Google logo"
+"Google logo",
+1.0
 ],
 [
 61.0,
 "keys",
-0,
-"typing"
-],
-[
-61.5,
-"keys",
--1,
-"typing"
-],
-[
-62.4,
-"swoosh",
-0,
-"slide cut"
+-3,
+"typing",
+1.0
 ],
 [
 62.46,
 "pop",
 1,
-"GitHub logo"
+"GitHub logo",
+1.0
 ],
 [
 63.12,
 "click",
 4,
-"copy"
+"copy",
+1.0
 ],
 [
 63.4,
 "notif",
 -1,
-"disalin"
-],
-[
-64.7,
-"swoosh",
-0,
-"slide cut"
+"disalin",
+1.0
 ],
 [
 64.76,
 "pop",
 -2,
-"paste"
+"paste",
+1.0
 ],
 [
 65.92,
 "pop",
 1,
-"Claude chat"
+"Claude chat",
+1.0
 ],
 [
 66.8,
 "pop",
 1,
-"Claude Code"
+"Claude Code",
+1.0
 ],
 [
 67.9,
 "thump",
 -1,
-"hard cut"
+"hard cut",
+1.0
 ],
 [
 68.24,
 "keys",
-0,
-"typing"
+-3,
+"typing",
+1.0
 ],
 [
 69.24,
 "keys",
-0,
-"typing"
-],
-[
-69.56,
-"keys",
--1,
-"typing"
+-3,
+"typing",
+1.0
 ],
 [
 70.4,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 71.81,
 "ping",
 -1,
-"step"
+"step",
+1.0
 ],
 [
 72.35,
 "ping",
 -1,
-"step"
+"step",
+1.0
 ],
 [
 72.91,
 "ping",
 -1,
-"step"
-],
-[
-73.5,
-"thump",
--1,
-"hard cut"
+"step",
+1.0
 ],
 [
 73.54,
 "pop",
 1,
-"?"
+"?",
+1.0
 ],
 [
 75.6,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 76.16,
 "keys",
-0,
-"typing"
-],
-[
-77.04,
-"keys",
--1,
-"typing"
-],
-[
-78.3,
-"thump",
--1,
-"hard cut"
+-3,
+"typing",
+1.0
 ],
 [
 78.36,
 "keys",
-0,
-"typing"
-],
-[
-79.14,
-"keys",
--1,
-"typing"
+-3,
+"typing",
+1.0
 ],
 [
 80.04,
 "keys",
-0,
-"typing"
-],
-[
-80.86,
-"keys",
--1,
-"typing"
+-3,
+"typing",
+1.0
 ],
 [
 81.75,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 82.48,
 "pop",
 -2,
-"step"
+"step",
+1.0
 ],
 [
 82.9,
 "pop",
 -2,
-"step"
+"step",
+1.0
 ],
 [
 83.48,
 "pop",
 -2,
-"step"
+"step",
+1.0
 ],
 [
 84.42,
 "ding",
 0,
-"ikutin"
+"ikutin",
+1.0
 ],
 [
 84.8,
 "riser",
 -1,
-"into CTA"
+"into CTA",
+1.0
 ],
 [
 85.3,
 "swoosh",
-0,
-"slide cut"
+-3,
+"slide cut",
+1.0
 ],
 [
 85.6,
 "pop",
 1,
-"follow btn"
+"follow btn",
+1.0
 ],
 [
 86.0,
 "click",
 4,
-"follow press"
+"follow press",
+1.0
 ],
 [
 86.25,
 "notif",
 0,
-"following"
+"following",
+1.0
 ],
 [
 88.2,
 "shimmer",
 -1,
-"outro"
+"outro",
+1.0
 ]
 ]
 }
