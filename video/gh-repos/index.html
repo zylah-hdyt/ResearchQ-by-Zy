@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- "4 repo GitHub gratis buat riset" - vertical 1080x1920, 30 fps, 89.64 s. VO: user's Indonesian male VO (assets/vo, local).
+Deterministic: window.render(t). Times from words.json (faster-whisper --lang id). Real imagery: GitHub pages captured with
+Playwright on 2026-12-20 (assets/cap: repo title row, Star button, About box, README section), official GitHub mark (Octicons),
+Google G, Claude / Claude Code marks. Synthesised: text, icons, search/prompt pills (labelled "Ilustrasi"). -->
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(../assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../assets/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(../assets/fonts/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#000}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#15171C;background:#F4F5F8}
+.L{position:absolute;inset:0;transform-origin:540px 760px}
+.a{position:absolute}
+.inv>div:first-child{opacity:.12!important}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 30px 70px rgba(16,24,48,.12),0 6px 18px rgba(16,24,48,.06)}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:999px;box-shadow:0 16px 36px rgba(16,24,48,.10);white-space:nowrap}
+.w{display:inline-block}
+.b{color:#2148C0}.g{color:#C98A00}
+.cen{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center}
+#wm{position:absolute;left:0;width:1080px;text-align:center;top:1838px;font-size:34px;font-weight:800;color:#6A6E79;z-index:9}
+#ill{position:absolute;right:44px;top:1272px;font-size:20px;font-weight:600;color:#A4A8B2;z-index:9}
+#fade{position:absolute;inset:0;background:#F4F5F8;opacity:0;z-index:20}
+</style><script src="caps.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="hb0" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="hg0" stdDeviation="0 0"/></filter>
+<filter id="hb1" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="hg1" stdDeviation="0 0"/></filter></svg>
+<div id="c"><div id="prev" class="L"></div><div id="cur" class="L"></div><div id="ill"></div><div id="wm">@researchq.id</div><div id="fade"></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),e4=x=>1-Math.pow(1-cl(x),4),
+ io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sp=x=>{x=cl(x);return 1-Math.exp(-6*x)*Math.cos(9*x)*(1-x)},lerp=(a,b,u)=>a+(b-a)*u;
+const BL='#2148C0',TE='#1E9E8F',GR='#2DA44E',RD='#D1453B',YE='#F2C14E',INK='#15171C',GY='#7B808C',CO='#D97757',I='../assets/icons/',C='assets/cap/',TOTAL=89.64;
+let ILL=false;
+const ent=(k,d=.5,dy=40)=>{if(k<0)return 'opacity:0';const p=sp(k/d);return `opacity:${cl(k/.14)};transform:translateY(${(1-p)*dy}px) scale(${.92+.08*p});filter:blur(${(1-eo(k/.28))*12}px)`;};
+const pop=(k,d=.45)=>{if(k<0)return 'opacity:0;transform:scale(.4)';const p=sp(k/d);return `opacity:${cl(k/.1)};transform:scale(${.4+.6*p})`;};
+const W=(list,t)=>list.map(([w,wt,c])=>{const k=t-wt;if(k<0)return `<span class="w" style="opacity:0">${w}</span>`;const p=sp(k/.5);
+  return `<span class="w ${c||''}" style="opacity:${cl(k/.12)};transform:translateY(${(1-p)*46}px);filter:blur(${(1-eo(k/.28))*9}px)">${w}</span>`}).join(' ');
+const dots=t=>`<div class="a" style="inset:-60px;background-image:radial-gradient(#D5D9E1 1.8px,transparent 2px);background-size:46px 46px;transform:translate(${-(t*7)%46}px,${-(t*4)%46}px);opacity:.6"></div>`;
+const grid=t=>`<div class="a" style="inset:-80px;background-image:linear-gradient(#E3E6EC 1.5px,transparent 1.5px),linear-gradient(90deg,#E3E6EC 1.5px,transparent 1.5px);background-size:80px 80px;transform:translate(${-(t*8)%80}px,${-(t*5)%80}px);opacity:.7"></div>`;
+const glow=(x,y,s,c,o)=>`<div class="a" style="left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;border-radius:50%;opacity:${o};filter:blur(${s*.2}px);background:${c}"></div>`;
+const GH=(s,c)=>`<img src="${I}mark-github-24.svg" style="width:${s}px;height:${s}px;display:block;${c||''}">`;
+const ICO=(f,s,css)=>`<img src="${I}${f}.svg" style="width:${s}px;height:${s}px;display:block;${css||''}">`;
+const GG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>`;
+const CCODE=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${CO}" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg>`;
+const STAR=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c||'#E3B341'}" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8L2.2 9.2l6.9-.7z"/></svg>`;
+const MIC=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>`;
+const REPO={whisper:{n:'openai/whisper',st:115,lab:'115k',w:380},mineru:{n:'opendatalab/MinerU',st:85.5,lab:'85.5k',w:366},sci:{n:'K-Dense-AI/scientific-agent-skills',st:61.1,lab:'61.1k',w:520},logseq:{n:'logseq/logseq',st:46,lab:'46k',w:356}};
+// real capture card: <img> of a GitHub crop on white, rounded
+const shot=(f,w,css)=>`<img src="${C}${f}" style="display:block;width:${w}px;${css||''}">`;
+const ghTag=(k,y)=>`<div class="cen" style="top:${y}px;${ent(k,.45,20)}"><div class="pill" style="padding:14px 28px;font-size:34px;font-weight:800">${GH(44)}GitHub</div></div>`;
+const bigText=(html,y,size)=>`<div class="a" style="left:50px;width:980px;top:${y}px;text-align:center;font-size:${size}px;font-weight:800;letter-spacing:-0.045em;line-height:1.04">${html}</div>`;
+
+// ---- scene builders ----
+function numScene(n,label,t0){const idx=+n;return (t,k)=>{const q=t-t0;return {cam:`scale(${1+.05*io(k/1.2)})`,h:grid(t)+glow(540,700,700,'radial-gradient(#9DB7FF,transparent 70%)',.5*eo(k/.4))
+ +`<div class="cen" style="top:250px;${ent(q,.45,20)}"><div class="pill" style="padding:14px 30px;font-size:38px;font-weight:800;letter-spacing:.12em;color:${GY}">${GH(42)}REPO</div></div>`
+ +`<div class="cen" style="top:370px;${pop(q+.06,.5)}"><div style="font-size:430px;font-weight:800;letter-spacing:-0.06em;line-height:1;color:#fff">${n}</div></div>`
+ +`<div class="cen" style="top:900px;gap:22px">${[1,2,3,4].map(i=>`<div style="width:${i===idx?90:26}px;height:26px;border-radius:13px;background:${i<=idx?'#fff':'rgba(255,255,255,.3)'};${ent(q-.1-i*.05,.4,16)}"></div>`).join('')}</div>`};};}
+function nameScene(id,t0){const R=REPO[id];return (t,k)=>{const q=t-t0,sc=Math.min(2.5,960/R.w),cnt=eo((q-.35)/1.1),v=R.st*cnt;
+ const num=R.st>=100?Math.round(v)+'k':(Math.round(v*10)/10).toFixed(R.st%1?1:0)+'k';
+ return {cam:`scale(${1.02+.05*io(k/2)})`,h:dots(t)+glow(540,520,760,'radial-gradient(#C8D6FF,transparent 70%)',.7)
+ +`<div class="cen" style="top:230px;${pop(q,.5)}">${GH(150)}</div>`
+ +`<div class="cen" style="top:420px;${ent(q-.05,.5,24)}"><div style="font-size:40px;font-weight:700;color:${GY}">github.com/${R.n}</div></div>`
+ +`<div class="cen" style="top:510px;${ent(q+.02,.55,50)}"><div class="card" style="position:relative;padding:10px 14px;border-radius:26px;box-shadow:0 30px 70px rgba(16,24,48,.16),0 0 0 3px ${BL}">${shot(id+'_name.png',Math.min(R.w*2.2,900))}</div></div>`
+ +`<div class="cen" style="top:840px;gap:22px;${ent(q-.3,.5,30)}"><div style="transform:rotate(${(1-eo((q-.3)/.6))*-160}deg) scale(${.6+.4*sp((q-.3)/.6)})">${STAR(120)}</div><div style="font-size:150px;font-weight:800;letter-spacing:-0.05em;color:#B07A00">${num}</div></div>`
+ +`<div class="cen" style="top:1060px;${ent(q-1.2,.5,30)}"><div style="border-radius:16px;box-shadow:0 18px 40px rgba(16,24,48,.14);overflow:hidden">${shot(id+'_starbtn.png',(id==='mineru'?244:id==='sci'?232:id==='whisper'?226:222)*1.5)}</div></div>`};};}
+// About box: real crop, highlighter sweep over the description lines [y0,y1] (image px) from time th
+function aboutScene(id,th,hl,pill,tp,w,pan){return (t,k)=>{const im={whisper:[576,420],mineru:[576,590],sci:[576,905],logseq:[576,730]}[id],s=w/im[0],H=im[1]*s,
+ py=pan?-pan*io((t-pan[1])/2.2)*0:0,u=eo((t-th)/.7),off=pan?-(pan[0]*io((t-pan[1])/2.4)):0;
+ const hls=hl.map(([y0,y1,x1],i)=>{const uu=eo((t-th-i*.3)/.55);return `<div class="a" style="left:${26*s}px;top:${y0*s}px;width:${(x1||540)*s*uu}px;height:${(y1-y0)*s}px;background:rgba(242,193,78,.42);border-radius:6px;mix-blend-mode:multiply"></div>`;}).join('');
+ return {cam:`scale(${1+.04*io(k/2.5)})`,h:grid(t)+ghTag(k,190)
+ +`<div class="a" style="left:${540-w/2}px;top:300px;width:${w}px;height:${Math.min(H,900)}px;overflow:hidden;border-radius:26px;${ent(k,.55,60)};box-shadow:0 34px 80px rgba(16,24,48,.16)"><div class="a" style="left:0;top:${off}px;width:${w}px">${shot(id+'_ab.png',w)}${hls}</div></div>`
+ +(pill?`<div class="cen" style="top:${Math.min(300+H,1200)-40}px;${ent(t-tp,.5,30)}"><div class="pill" style="padding:18px 36px;font-size:44px;font-weight:800;background:${INK};color:#fff">${pill}</div></div>`:'')};};}
+// README section: real crop, slow vertical pan inside a card
+function readmeScene(id,h,over){return (t,k)=>{const w=1000,H={whisper:1260,mineru:820,sci:2380,logseq:1520}[id]*w/1740,win=900,off=-Math.max(0,H-win)*io(k/(h||3));
+ return {cam:`scale(${1.03+.04*io(k/3)})`,h:dots(t)+ghTag(k,170)
+ +`<div class="a" style="left:40px;top:270px;width:${w}px;height:${Math.min(win,H)}px;overflow:hidden;border-radius:26px;background:#fff;${ent(k,.55,60)};box-shadow:0 34px 80px rgba(16,24,48,.16)"><div class="a" style="left:0;top:${off}px">${shot(id+'_rd.jpg',w)}</div></div>`+(over?over(t,k):'')};};}
+const chip=(txt,k,bg,fg,x,y,sz)=>`<div class="a" style="left:${x}px;top:${y}px;${pop(k,.45)}"><div class="pill" style="padding:16px 32px;font-size:${sz||46}px;font-weight:800;background:${bg||'#fff'};color:${fg||INK}">${txt}</div></div>`;
+// prompt box (illustration): words revealed on VO timing
+function promptBox(words,t,y,label,attach){const txt=words.map(([w,wt])=>t>=wt?w:'').filter(Boolean).join(' '),blink=Math.floor(t*2.2)%2?1:0;
+ return `<div class="a" style="left:70px;top:${y}px;width:940px;background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(16,24,48,.14);border:2px solid #E6E1DA;padding:34px 38px 30px;box-sizing:border-box">
+ ${attach?`<div class="pill" style="padding:10px 22px;font-size:28px;font-weight:700;background:#F3F0EC;box-shadow:none;margin-bottom:22px">${ICO('link-24',30)} github.com/openai/whisper</div>`:''}
+ <div style="font-size:50px;font-weight:600;line-height:1.25;min-height:126px;letter-spacing:-0.01em">${txt}<span style="display:inline-block;width:4px;height:52px;background:${CO};vertical-align:-8px;margin-left:4px;opacity:${blink}"></span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px"><div style="display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;color:${GY}"><img src="${I}color/claude-icon.svg" style="width:38px;height:38px">${label}</div>
+ <div style="width:64px;height:64px;border-radius:18px;background:${CO};display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div></div>`;}
+
+const SC=[
+{s:0,e:1.40,f(t,k){return {cam:`scale(${1+.08*io(k/1.4)})`,h:dots(t)+glow(540,700,800,'radial-gradient(#9DB7FF,transparent 70%)',.6)
+ +bigText(W([['Ini',0],['dia,',.36]],t),380,120)+`<div class="cen" style="top:560px;gap:30px"><div style="font-size:400px;font-weight:800;color:${BL};letter-spacing:-0.06em;line-height:1;${pop(t-.84,.5)}">4</div><div style="font-size:150px;font-weight:800;letter-spacing:-0.05em;${ent(t-1.2,.4,40)}">repo</div></div>`};}},
+{s:1.40,e:3.18,tr:'slide',f(t,k){const q=t-1.46;return {cam:`scale(${1.02+.05*io(k/1.8)})`,h:grid(t)+glow(540,560,820,'radial-gradient(#C8D6FF,transparent 70%)',.8)
+ +`<div class="cen" style="top:250px;${pop(q,.55)}"><div style="width:380px;height:380px;border-radius:96px;background:#fff;box-shadow:0 40px 90px rgba(16,24,48,.18);display:flex;align-items:center;justify-content:center">${GH(270)}</div></div>`
+ +`<div class="cen" style="top:690px;${ent(q+.05,.45,30)}"><div style="font-size:150px;font-weight:800;letter-spacing:-0.05em">GitHub</div></div>`
+ +`<div class="cen" style="top:880px;gap:20px"><div style="${pop(t-1.72,.45)}"><div class="pill" style="padding:18px 40px;font-size:64px;font-weight:800;background:${GR};color:#fff;transform:rotate(-4deg)">GRATIS</div></div><div style="${pop(t-2.42,.45)}"><div class="pill" style="padding:18px 40px;font-size:64px;font-weight:800">buat riset</div></div></div>`};}},
+{s:3.18,e:4.85,f(t,k){const ids=['whisper','mineru','sci','logseq'];return {cam:`scale(${1.06-.04*io(k/1.6)})`,h:dots(t)+glow(540,700,760,'radial-gradient(#FFE29A,transparent 70%)',.7)
+ +`<div class="cen" style="top:210px;gap:18px;${ent(t-3.22,.45,30)}">${STAR(96)}<div style="font-size:92px;font-weight:800;letter-spacing:-0.04em">${W([['Star',3.22],['puluhan',3.84,'g'],['ribu',4.26,'g']],t)}</div></div>`
+ +ids.map((id,i)=>`<div class="cen" style="top:${400+i*200}px;${ent(t-(3.3+i*.16),.45,60)}"><div style="border-radius:18px;box-shadow:0 20px 44px rgba(16,24,48,.14);overflow:hidden;transform:rotate(${(i%2?2:-2)}deg)">${shot(id+'_starbtn.png',[226,244,232,222][i]*1.9)}</div></div>`).join('')};}},
+{s:4.85,e:7.70,tr:'slide',bg:'cream',f(t,k){const ids=['whisper','mineru','sci','logseq'];return {cam:`scale(${1+.05*io(k/2.8)})`,h:grid(t)
+ +`<div class="cen" style="top:200px;gap:26px;${ent(t-4.9,.5,30)}"><div style="width:130px;height:130px;border-radius:36px;background:${BL};display:flex;align-items:center;justify-content:center;transform:scale(${1+.12*Math.exp(-(t-5.16)*5)*(t>5.16)})">${ICO('bookmark-24',78,'filter:invert(1)')}</div><div style="font-size:104px;font-weight:800;letter-spacing:-0.05em">${W([['Save',4.9,'b'],['dulu',5.16]],t)}</div></div>`
+ +ids.map((id,i)=>`<div class="a" style="left:110px;top:${420+i*190}px;display:flex;align-items:center;gap:26px;${ent(t-(5.8+i*.22),.45,40)}"><div style="width:96px;font-size:64px;font-weight:800;color:${BL};letter-spacing:-0.04em">0${i+1}</div><div class="card" style="position:relative;padding:8px 12px;border-radius:20px">${shot(id+'_name.png',REPO[id].w*1.5)}</div></div>`).join('')};}},
+// --- 1 Whisper ---
+{s:7.70,e:8.85,bg:'blue',f:numScene('01','Yang pertama',7.78)},
+{s:8.85,e:10.90,tr:'slide',f:nameScene('whisper',8.90)},
+{s:10.90,e:14.60,tr:'slide',f(t,k){const a=eo((t-12.88)/.6),bars=Array.from({length:22},(_,i)=>{const h=20+70*Math.abs(Math.sin(t*7+i*1.3))*Math.abs(Math.sin(i*.7+t*2));return `<div style="width:12px;height:${h}px;border-radius:6px;background:${BL};opacity:.85"></div>`}).join('');
+ const lines=[.9,.75,.95,.6].map((w,i)=>`<div style="height:24px;border-radius:12px;background:#D9DEE8;margin:22px 0;width:${w*100*eo((t-13.2-i*.18)/.4)}%"></div>`).join('');
+ return {cam:`scale(${t<12.88?1+.03*io(k/2):1.1+.03*io((t-12.88)/1.7)})`,h:dots(t)
+ +`<div class="card" style="left:90px;top:250px;width:900px;height:330px;${ent(t-10.9,.5,50)}"><div style="display:flex;align-items:center;gap:26px;padding:40px 44px 10px"><div style="width:110px;height:110px;border-radius:30px;background:${BL}18;display:flex;align-items:center;justify-content:center">${MIC(64,BL)}</div><div><div style="font-size:52px;font-weight:800;letter-spacing:-0.03em">Rekaman wawancara</div><div style="font-size:40px;font-weight:700;color:${GY};margin-top:6px;${ent(t-10.94,.4,14)}">atau FGD</div></div></div><div style="display:flex;align-items:center;gap:8px;height:110px;padding:0 50px">${bars}</div></div>`
+ +`<div class="cen" style="top:610px;${ent(t-12.88,.45,30)}"><svg width="90" height="120" viewBox="0 0 90 120"><path d="M45 5v${90*a}" stroke="${BL}" stroke-width="10" stroke-linecap="round"/><path d="M15 75l30 35 30-35" fill="none" stroke="${BL}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="${a}"/></svg></div>`
+ +`<div class="card" style="left:90px;top:760px;width:900px;height:400px;${ent(t-13.16,.5,50)}"><div style="display:flex;align-items:center;gap:24px;padding:36px 44px 0">${ICO('color/file-type-text',96)}<div style="font-size:60px;font-weight:800;letter-spacing:-0.03em">Jadi <span class="b">teks</span></div><div style="margin-left:auto;${pop(t-14.04,.4)}">${ICO('check-circle-24',70,'filter:invert(48%) sepia(70%) saturate(600%) hue-rotate(90deg)')}</div></div><div style="padding:6px 44px">${lines}</div></div>`};}},
+{s:14.60,e:16.20,bg:'cream',f:aboutScene('whisper',14.74,[[110,210]],'Bahasa Indonesia ✓',15.04,900)},
+{s:16.20,e:19.25,tr:'slide',f:readmeScene('whisper',3,(t,k)=>{const s=eo((t-18.06)/.5);return `<div class="cen" style="top:1080px;${ent(t-17.3,.45,40)}"><div class="pill" style="position:relative;padding:20px 40px;font-size:50px;font-weight:800;background:${INK};color:#fff">⏱ Transkrip manual berjam-jam<div class="a" style="left:30px;top:50%;height:7px;width:${s*92}%;background:${RD};border-radius:4px"></div></div></div>`;})},
+// --- 2 MinerU ---
+{s:19.25,e:20.05,bg:'blue',f:numScene('02','Kedua',19.32)},
+{s:20.05,e:21.95,tr:'slide',f:nameScene('mineru',20.12)},
+{s:21.95,e:24.50,tr:'slide',f(t,k){ILL=true;const mess=eo((t-23.4)/.5);const cells=Array.from({length:12},(_,i)=>{const r=Math.floor(i/3),c=i%3,j=Math.sin(i*12.9898)*43758.5453%1;
+  return `<div class="a" style="left:${c*270+20+mess*j*120}px;top:${r*100+20+mess*Math.cos(i*7)*50}px;width:250px;height:80px;border-radius:12px;background:${r?'#F1F3F7':'#DCE4F7'};transform:rotate(${mess*j*30}deg);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:${GY}">${r?(['0.82','1.45','0.03','12.4','0.67','3.21','0.91','2.08','0.44'][i-3]):['Variabel','β','Sig.'][c]}</div>`}).join('');
+ return {cam:`scale(${1+.04*io(k/2.5)}) rotate(${mess*Math.sin(t*40)*.4}deg)`,h:dots(t)
+ +`<div class="cen" style="top:220px;gap:22px;${ent(t-21.46,.45,30)}">${ICO('copy-24',72)}<div style="font-size:72px;font-weight:800;letter-spacing:-0.04em">Copy tabel dari <span style="color:${RD}">PDF</span></div></div>`
+ +`<div class="a" style="left:70px;top:420px;width:940px;height:500px;background:#fff;border-radius:28px;box-shadow:0 30px 70px rgba(16,24,48,.12);${ent(t-21.66,.5,50)}"><div class="a" style="left:40px;top:40px;width:850px;height:420px">${cells}</div></div>`
+ +`<div class="cen" style="top:980px;${pop(t-23.64,.45)}"><div class="pill" style="padding:20px 44px;font-size:62px;font-weight:800;background:${RD};color:#fff;transform:rotate(-3deg)">Berantakan!</div></div>`};}},
+{s:24.50,e:27.10,bg:'cream',f:aboutScene('mineru',25.32,[[110,330]],'PDF → teks rapi',26.14,860)},
+{s:27.10,e:29.40,tr:'slide',f:readmeScene('mineru',2.3,(t,k)=>chip('Tabel',t-27.58,BL,'#fff',140,1040)+chip('Rumus',t-28.16,TE,'#fff',560,1040))},
+{s:29.40,e:32.10,tr:'slide',f(t,k){const a=eo((t-30.0)/.5),b=eo((t-30.72)/.5);return {cam:`scale(${1+.05*io(k/2.7)})`,h:grid(t)
+ +`<div class="a" style="left:80px;top:420px;${ent(t-29.44,.5,40)}"><div class="card" style="position:relative;width:250px;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${ICO('color/file-type-pdf2',130)}<div style="font-size:36px;font-weight:800">Jurnal</div></div></div>`
+ +`<div class="a" style="left:345px;top:550px;width:${70*a}px;height:8px;border-radius:4px;background:${BL}"></div>`
+ +`<div class="a" style="left:415px;top:420px;${ent(t-30.0,.5,40)}"><div class="card" style="position:relative;width:250px;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${ICO('color/file-type-text',130)}<div style="font-size:36px;font-weight:800">Teks rapi</div></div></div>`
+ +`<div class="a" style="left:680px;top:550px;width:${70*b}px;height:8px;border-radius:4px;background:${CO}"></div>`
+ +`<div class="a" style="left:750px;top:420px;${ent(t-30.72,.5,40)}"><div class="card" style="position:relative;width:250px;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><img src="${I}color/claude-icon.svg" style="width:130px;height:130px"><div style="font-size:36px;font-weight:800">AI</div></div></div>`
+ +bigText(W([['Enak',28.68],['dibaca',30.72,'b'],['pakai',30.96],['AI',31.14,'b']],t),860,96)};}},
+// --- 3 Scientific Agent Skills ---
+{s:32.10,e:33.15,bg:'blue',f:numScene('03','Ketiga',32.24)},
+{s:33.15,e:35.30,tr:'slide',f:nameScene('sci',33.22)},
+{s:35.30,e:38.10,f:aboutScene('sci',35.6,[[110,175,540],[175,255,540]],'Skill AI khusus ilmiah',37.04,880,[260,35.9])},
+{s:38.10,e:41.20,tr:'slide',bg:'cream',f:readmeScene('sci',3.1,(t,k)=>chip('Analisis data',t-38.66,BL,'#fff',90,1030)+chip('→',t-39.36,'#fff',INK,520,1030)+chip('Nulis artikel',t-39.92,TE,'#fff',650,1030,44))},
+{s:41.20,e:45.10,tr:'slide',f(t,k){const x=eo((t-43.78)/.4);return {cam:`scale(${t<43.78?1+.03*io(k/2.5):1.09+.03*io((t-43.78)/1.3)})`,h:grid(t)
+ +`<div class="cen" style="top:220px;gap:20px;${ent(t-41.22,.45,30)}"><img src="${I}color/claude-icon.svg" style="width:96px;height:96px"><div style="font-size:84px;font-weight:800;letter-spacing:-0.04em">AI kamu</div></div>`
+ +`<div class="card" style="left:90px;top:420px;width:900px;height:290px;${ent(t-42.54,.5,50)};border:4px solid ${GR}"><div style="display:flex;align-items:center;gap:30px;padding:60px 54px">${ICO('check-circle-24',120,'filter:invert(48%) sepia(70%) saturate(600%) hue-rotate(90deg)')}<div style="font-size:84px;font-weight:800;letter-spacing:-0.04em">Lebih <span style="color:${GR}">terarah</span></div></div></div>`
+ +`<div class="card" style="left:90px;top:760px;width:900px;height:290px;${ent(t-43.78,.5,50)};opacity:${t<43.78?0:.9}"><div style="display:flex;align-items:center;gap:30px;padding:60px 54px;position:relative">${ICO('x-circle-24',120,'filter:invert(35%) sepia(80%) saturate(1500%) hue-rotate(340deg)')}<div style="position:relative;font-size:84px;font-weight:800;letter-spacing:-0.04em;color:${GY}">Asal jawab<div class="a" style="left:0;top:52%;height:9px;width:${x*100}%;background:${RD};border-radius:5px"></div></div></div></div>`};}},
+// --- 4 Logseq ---
+{s:45.10,e:46.00,bg:'blue',f:numScene('04','Terakhir',45.18)},
+{s:46.00,e:48.25,tr:'slide',f:nameScene('logseq',46.08)},
+{s:48.25,e:50.60,bg:'cream',f:aboutScene('logseq',48.3,[[110,250,500]],'Catatan yang saling nyambung',48.56,860)},
+{s:50.60,e:52.70,tr:'slide',f(t,k){ILL=true;const P=[[300,420,'Jurnal A'],[780,380,'Jurnal B'],[250,900,'Jurnal C'],[800,880,'Jurnal D'],[540,650,'Catatan']];const u=eo((t-51.0)/.8);
+ const ln=[[0,4],[1,4],[2,4],[3,4],[0,1],[2,3]].map(([a,b],i)=>{const v=cl(u*1.6-i*.12);return `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${lerp(P[a][0],P[b][0],v)}" y2="${lerp(P[a][1],P[b][1],v)}" stroke="${i<4?BL:TE}" stroke-width="6" stroke-linecap="round" opacity="${cl(v*4)}"/>`}).join('');
+ return {cam:`scale(${1+.06*io(k/2.1)}) rotate(${-1+2*io(k/2.1)}deg)`,h:dots(t)+`<svg class="a" style="left:0;top:0" width="1080" height="1280">${ln}</svg>`
+ +P.map(([x,y,l],i)=>`<div class="a" style="left:${x-150}px;top:${y-58}px;${pop(t-(50.62+i*.12),.45)}"><div class="pill" style="width:300px;justify-content:center;padding:26px 0;font-size:${i==4?46:40}px;font-weight:800;background:${i==4?INK:'#fff'};color:${i==4?'#fff':INK}">${ICO(i==4?'pencil-24':'book-24',42,i==4?'filter:invert(1)':'')}${l}</div></div>`).join('')};}},
+{s:52.70,e:56.50,tr:'slide',f(t,k){ILL=true;const T=[[290,640,'Teori A'],[790,640,'Teori B'],[540,960,'Teori C']],u=eo((t-55.44)/.7);
+ return {cam:`scale(${1+.05*io(k/3.8)})`,h:grid(t)
+ +`<div class="cen" style="top:220px;${ent(t-52.72,.5,40)}"><div class="card" style="position:relative;padding:34px 60px;display:flex;align-items:center;gap:26px">${ICO('book-24',80)}<div><div style="font-size:34px;font-weight:700;color:${GY}">Skripsi</div><div style="font-size:92px;font-weight:800;letter-spacing:-0.04em;line-height:1">BAB 2</div></div></div></div>`
+ +`<svg class="a" style="left:0;top:0" width="1080" height="1280"><line x1="290" y1="640" x2="${lerp(290,790,u)}" y2="640" stroke="${BL}" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round"/><line x1="290" y1="640" x2="${lerp(290,540,u)}" y2="${lerp(640,960,u)}" stroke="${TE}" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round"/><line x1="790" y1="640" x2="${lerp(790,540,u)}" y2="${lerp(640,960,u)}" stroke="${TE}" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round"/></svg>`
+ +T.map(([x,y,l],i)=>`<div class="a" style="left:${x-160}px;top:${y-60}px;${pop(t-(55.0+i*.1),.45)}"><div class="pill" style="width:320px;justify-content:center;padding:28px 0;font-size:50px;font-weight:800;box-shadow:0 18px 40px rgba(16,24,48,.12),0 0 0 ${u*6}px ${BL}22">${l}</div></div>`).join('')
+ +`<div class="cen" style="top:1110px;${ent(t-55.44,.45,30)}"><div style="font-size:54px;font-weight:800;color:${BL}">nyambung ke mana</div></div>`};}},
+// --- install ---
+{s:56.50,e:59.75,bg:'cream',f(t,k){return {cam:`scale(${t<58.16?1+.03*io(k/1.6):1.1+.03*io((t-58.16)/1.6)})`,h:dots(t)+glow(540,600,800,'radial-gradient(#C8D6FF,transparent 70%)',.7)
+ +`<div class="cen" style="top:250px;${pop(t-57.22,.5)}"><div style="width:200px;height:200px;border-radius:56px;background:${INK};display:flex;align-items:center;justify-content:center">${ICO('file-code-24',116,'filter:invert(1)')}</div></div>`
+ +bigText(W([['Cara',57.22],['install',57.4,'b'],['gimana?',57.84]],t),520,120)+`<div class="cen" style="top:880px;${pop(t-58.16,.45)}"><div class="pill" style="padding:22px 48px;font-size:70px;font-weight:800;background:${GR};color:#fff">Gampang banget</div></div>`};}},
+{s:59.75,e:62.40,tr:'slide',f(t,k){ILL=true;const q='openai whisper github',n=Math.floor(q.length*cl((t-61.0)/1.1));return {cam:`scale(${1+.05*io(k/2.6)})`,h:grid(t)
+ +`<div class="cen" style="top:250px;${pop(t-59.84,.5)}"><div style="width:300px;height:300px;border-radius:80px;background:#fff;box-shadow:0 34px 80px rgba(16,24,48,.16);display:flex;align-items:center;justify-content:center">${GG(200)}</div></div>`
+ +`<div class="cen" style="top:610px;${ent(t-60.16,.45,30)}"><div style="font-size:96px;font-weight:800;letter-spacing:-0.04em">Buka Google</div></div>`
+ +`<div class="a" style="left:80px;top:800px;width:920px;${ent(t-60.98,.45,40)}"><div class="pill" style="width:920px;box-sizing:border-box;padding:30px 40px;font-size:48px;font-weight:600;border:2px solid #DADCE0">${ICO('search-24',50,'opacity:.6')}<span>${q.slice(0,n)}<span style="display:inline-block;width:4px;height:50px;background:${BL};vertical-align:-8px;opacity:${Math.floor(t*2.2)%2}"></span></span></div></div>`
+ +`<div class="cen" style="top:960px;${ent(t-61.34,.45,20)}"><div style="font-size:40px;font-weight:700;color:${GY}">cari nama repo-nya</div></div>`};}},
+{s:62.40,e:64.70,tr:'slide',f(t,k){ILL=true;const cp=t>=63.12,ok=eo((t-63.4)/.4);return {cam:`scale(${1+.05*io(k/2.3)})`,h:dots(t)
+ +`<div class="cen" style="top:220px;${pop(t-62.46,.5)}">${GH(170)}</div>`
+ +`<div class="cen" style="top:440px;${ent(t-62.5,.5,40)}"><div class="card" style="position:relative;padding:10px 14px;border-radius:24px">${shot('whisper_name.png',380*1.9)}</div></div>`
+ +`<div class="a" style="left:70px;top:680px;width:940px;${ent(t-62.7,.45,40)}"><div class="pill" style="width:940px;box-sizing:border-box;padding:26px 34px;font-size:44px;font-weight:600;justify-content:space-between;border:2px solid ${cp?BL:'#DADCE0'};box-shadow:0 0 0 ${cp?8*Math.exp(-(t-63.12)*3):0}px ${BL}33"><span style="display:flex;align-items:center;gap:16px">${ICO('link-24',44,'opacity:.6')}github.com/openai/whisper</span><span style="width:82px;height:82px;border-radius:20px;background:${cp?BL:'#F1F3F7'};display:flex;align-items:center;justify-content:center;transform:scale(${cp?1-.15*Math.exp(-(t-63.12)*8):1})">${ICO('copy-24',44,cp?'filter:invert(1)':'')}</span></div></div>`
+ +`<div class="cen" style="top:880px;opacity:${ok};transform:translateY(${(1-ok)*30}px)"><div class="pill" style="padding:18px 38px;font-size:50px;font-weight:800;background:${INK};color:#fff">${ICO('check-circle-24',50,'filter:invert(1)')}Link GitHub disalin</div></div>`};}},
+{s:64.70,e:67.90,tr:'slide',f(t,k){const a=t>=66.8;return {cam:`scale(${1+.05*io(k/3.2)})`,h:grid(t)
+ +`<div class="cen" style="top:210px;${ent(t-64.76,.45,40)}"><div class="pill" style="padding:22px 40px;font-size:46px;font-weight:700">${ICO('link-24',46)}Paste link-nya ke</div></div>`
+ +`<div class="a" style="left:80px;top:420px;${ent(t-65.92,.5,60)}"><div class="card" style="position:relative;width:430px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border:${!a&&t>=65.92?'5px solid '+CO:'5px solid transparent'}"><img src="${I}color/claude-icon.svg" style="width:220px;height:220px"><div style="font-size:56px;font-weight:800;letter-spacing:-0.03em">Claude chat</div></div></div>`
+ +`<div class="a" style="left:570px;top:420px;${ent(t-66.8,.5,60)}"><div class="card" style="position:relative;width:430px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border:${a?'5px solid '+CO:'5px solid transparent'}">${CCODE(220)}<div style="font-size:56px;font-weight:800;letter-spacing:-0.03em">Claude Code</div></div></div>`
+ +`<div class="cen" style="top:1010px;${ent(t-66.48,.4,20)}"><div style="font-size:48px;font-weight:800;color:${GY}">pilih salah satu</div></div>`};}},
+{s:67.90,e:70.40,bg:'cream',f(t,k){ILL=true;return {cam:`scale(${1.04+.05*io(k/2.5)})`,h:dots(t)
+ +`<div class="cen" style="top:240px;${ent(t-67.96,.45,30)}"><div style="font-size:84px;font-weight:800;letter-spacing:-0.04em">Ketik:</div></div>`
+ +promptBox([['installkan',68.24],['repo',69.24],['ini',69.56]],t,420,'Claude',1)};}},
+{s:70.40,e:73.50,tr:'slide',f(t,k){ILL=true;const S=['Baca isi repo','Jalankan perintah install','Cek hasilnya'],T=[71.46,72.0,72.56];return {cam:`scale(${1+.05*io(k/3)})`,h:grid(t)
+ +`<div class="cen" style="top:220px;gap:22px;${ent(t-70.48,.45,30)}"><img src="${I}color/claude-icon.svg" style="width:110px;height:110px"><div style="font-size:78px;font-weight:800;letter-spacing:-0.04em">Claude yang urus</div></div>`
+ +S.map((s,i)=>{const d=t>=T[i]+.35;return `<div class="card" style="left:110px;top:${440+i*210}px;width:860px;height:170px;display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box;${ent(t-T[i],.45,40)}"><div style="width:84px;height:84px;border-radius:50%;background:${d?GR:'#EEF0F4'};display:flex;align-items:center;justify-content:center;transform:scale(${d?1+.2*Math.exp(-(t-T[i]-.35)*6):1})">${d?'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':`<div style="font-size:40px;font-weight:800;color:${GY}">${i+1}</div>`}</div><div style="font-size:52px;font-weight:800;letter-spacing:-0.03em">${s}</div></div>`;}).join('')};}},
+// --- tip ---
+{s:73.50,e:75.60,bg:'cream',f(t,k){return {cam:`scale(${1+.06*io(k/2.1)})`,h:dots(t)+glow(540,560,800,'radial-gradient(#FFE29A,transparent 70%)',.7)
+ +`<div class="cen" style="top:220px;${pop(t-73.54,.5)}"><div style="width:240px;height:240px;border-radius:50%;background:${YE};display:flex;align-items:center;justify-content:center;font-size:180px;font-weight:800;color:${INK};transform:rotate(${Math.sin(t*5)*6}deg)">?</div></div>`
+ +bigText(W([['Nggak',74.04],['ngerti',74.22,'b'],['cara',74.46],['pakainya?',74.64,'b']],t),560,118)};}},
+{s:75.60,e:78.30,tr:'slide',f(t,k){ILL=true;return {cam:`scale(${1+.04*io(k/2.7)})`,h:grid(t)+`<div class="cen" style="top:220px;${ent(t-75.6,.45,30)}"><div style="font-size:84px;font-weight:800;letter-spacing:-0.04em">Cukup ketik:</div></div>`+promptBox(TIP,t,400,'Claude',0)};}},
+{s:78.30,e:81.75,bg:'cream',f(t,k){ILL=true;return {cam:`scale(${1.12+.04*io(k/3.4)})`,h:grid(t)+promptBox(TIP,t,330,'Claude',0)};}},
+{s:81.75,e:85.30,tr:'slide',f(t,k){ILL=true;const T=[82.48,82.9,83.48];return {cam:`scale(${1+.05*io(k/3.5)})`,h:dots(t)
+ +`<div class="cen" style="top:210px;gap:20px;${ent(t-81.82,.45,30)}"><img src="${I}color/claude-icon.svg" style="width:96px;height:96px"><div style="font-size:72px;font-weight:800;letter-spacing:-0.04em">Panduan langkah demi langkah</div></div>`.replace('font-size:72px','font-size:62px')
+ +T.map((tt,i)=>`<div class="card" style="left:110px;top:${420+i*200}px;width:860px;height:160px;display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box;${ent(t-tt,.45,40)}"><div style="width:80px;height:80px;border-radius:22px;background:${CO};color:#fff;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center">${i+1}</div><div style="flex:1"><div style="height:26px;border-radius:13px;background:#E4E7ED;width:${[86,70,92][i]}%"></div><div style="height:22px;border-radius:11px;background:#EEF0F4;width:${[60,78,52][i]}%;margin-top:18px"></div></div></div>`).join('')
+ +`<div class="cen" style="top:1050px;${pop(t-84.42,.45)}"><div class="pill" style="padding:20px 44px;font-size:56px;font-weight:800;background:${GR};color:#fff">Tinggal ikutin ✓</div></div>`};}},
+// --- CTA ---
+{s:85.30,e:TOTAL+1,tr:'slide',f(t,k){const pr=t>=86.0&&t<86.25;return {cam:`scale(${1+.05*io(k/4)})`,nowm:1,h:grid(t)+glow(540,620,900,'radial-gradient(#C8D6FF,transparent 70%)',.8)
+ +`<div class="cen" style="top:300px;gap:28px;${ent(t-85.36,.55,40)}"><svg width="150" height="150" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1d1f"/><circle cx="14.4" cy="14.4" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="m19.6 19.6 5.2 5.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div style="font-size:130px;font-weight:800;letter-spacing:-0.05em">Research<span class="b">Q</span></div></div>`
+ +`<div class="cen" style="top:540px;${ent(t-86.44,.5,30)}"><div style="font-size:64px;font-weight:800;color:${GY}">@researchq.id</div></div>`
+ +`<div class="cen" style="top:690px;${pop(t-85.6,.5)}"><div class="pill" style="padding:30px 80px;font-size:76px;font-weight:800;background:${t>=86.25?INK:'#FE2C55'};color:#fff;transform:scale(${pr?.92:1})">${t>=86.25?'Following ✓':'+ Follow'}</div></div>`
+ +bigText(W([['Tips',88.2],['AI',88.36,'b'],['riset',88.64,'b'],['lainnya',88.98]],t),930,90)};}},
+];
+const TIP=[['Apa',76.16],['saja',76.74],['isi',77.04],['skill',77.32],['ini',77.52],['dan',77.84],['bagaimana',78.36],['cara',78.88],['memakainya?',79.14],['Berikan',80.04],['contoh',80.44],['case-nya.',80.86]];
+function caption(t){let g=null;for(const c of CAPS){const st=c[0][1]-.05,en=c[c.length-1]+.35;if(t>=st&&t<en)g=c;}if(!g)return '';
+ const h=g.slice(0,-1).map(([w,wt,b])=>{const k=t-wt;return `<span class="w" style="opacity:${k<0?.3:1};color:${b?BL:(k<0?'#B5B8C0':INK)};transform:translateY(${k<0?6:(1-eo(k/.18))*6}px) scale(${k<0?1:1+.08*Math.exp(-k*9)})">${w}</span>`}).join(' ');
+ return `<div class="cen" style="top:1330px;z-index:8"><div class="pill" style="padding:18px 36px;gap:12px;font-size:50px;font-weight:800;letter-spacing:-0.01em;max-width:960px;flex-wrap:wrap;justify-content:center;white-space:normal">${h}</div></div>`;}
+const BGS={pale:'radial-gradient(ellipse 80% 60% at 50% 38%,#FFFFFF 0%,#F4F5F8 60%,#ECEEF3 100%)',cream:'radial-gradient(ellipse 80% 60% at 50% 38%,#FFFCF6 0%,#F8F1E6 65%,#F1E7D8 100%)',blue:'radial-gradient(ellipse 80% 60% at 50% 38%,#3D66E0 0%,#2148C0 60%,#183A9E 100%)'};
+const KICK=SC.map(sc=>CAPS.map(c=>c[0][1]).filter(x=>x>sc.s+.9&&x<sc.e-.5));
+function paint(sc,layer,t){ILL=false;const r=sc.f(t,t-sc.s),kk=KICK[SC.indexOf(sc)].reduce((a,x)=>a+e4((t-x)/.22),0);layer.innerHTML=r.h;layer.style.transform=(r.cam||'')+` scale(${1+.045*kk})`;layer.style.background=BGS[sc.bg||'pale'];layer.classList.toggle('inv',sc.bg==='blue');return Object.assign(r,{ill:ILL});}
+window.render=t=>{let i=SC.findIndex(s=>t>=s.s&&t<s.e);if(i<0)i=SC.length-1;const sc=SC[i],pv=SC[i-1],k=t-sc.s,P=$('prev'),Cc=$('cur');
+  P.innerHTML='';P.style.cssText='';Cc.style.filter='';Cc.style.opacity=1;document.querySelectorAll('[data-cap]').forEach(n=>n.remove());
+  const r=paint(sc,Cc,t);let ill=r.ill;
+  if(sc.tr==='slide'&&pv&&k<.32){const p=e4(k/.32);const pr=paint(pv,P,t);ill=ill||pr.ill;
+    P.style.transform=`translateX(${-p*560}px) `+(P.style.transform||'');P.style.opacity=1-p*.85;$('hg0').setAttribute('stdDeviation',`${Math.sin(Math.PI*p)*34} 0`);P.style.filter='url(#hb0)';
+    Cc.style.transform=`translateX(${(1-p)*460}px) `+(Cc.style.transform||'');$('hg1').setAttribute('stdDeviation',`${(1-p)*30} 0`);Cc.style.filter='url(#hb1)';}
+  const cap=caption(t);if(cap){const d=document.createElement('div');d.dataset.cap=1;d.innerHTML=cap;$('c').appendChild(d);}
+  $('ill').textContent=ill?'Ilustrasi':'';$('wm').style.display=r.nowm?'none':'block';$('wm').style.color=sc.bg==='blue'?'rgba(255,255,255,.85)':'#6A6E79';$('fade').style.opacity=cl((t-89.2)/.44);};
+window.ready=()=>Promise.all([...document.images].map(i=>i.complete&&i.naturalWidth?1:(i.decode?i.decode().catch(()=>0):1)));
+</script></body></html>

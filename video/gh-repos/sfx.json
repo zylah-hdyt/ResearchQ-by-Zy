@@ -1,0 +1,761 @@
+{
+"_note": "clean pack video/sfx/user (local). Gain = dB relative to VO peak -8 dB (audible: user asked for clear SFX).",
+"cues": [
+[
+0.0,
+"whoosh",
+-2,
+"open"
+],
+[
+0.84,
+"impact",
+0,
+"big 4"
+],
+[
+1.4,
+"swoosh",
+0,
+"slide cut"
+],
+[
+1.46,
+"impact",
+2,
+"GitHub logo slam"
+],
+[
+1.72,
+"pop",
+0,
+"GRATIS"
+],
+[
+2.42,
+"pop",
+-2,
+"buat riset"
+],
+[
+3.18,
+"thump",
+-1,
+"hard cut"
+],
+[
+3.3,
+"tick",
+2,
+"star btn"
+],
+[
+3.46,
+"tick",
+2,
+"star btn"
+],
+[
+3.62,
+"tick",
+2,
+"star btn"
+],
+[
+3.78,
+"tick",
+2,
+"star btn"
+],
+[
+3.84,
+"shimmer",
+0,
+"puluhan ribu"
+],
+[
+4.85,
+"swoosh",
+0,
+"slide cut"
+],
+[
+5.16,
+"click",
+3,
+"save"
+],
+[
+5.8,
+"pop",
+-3,
+"list"
+],
+[
+6.24,
+"pop",
+-3,
+"list"
+],
+[
+6.68,
+"pop",
+-3,
+"list"
+],
+[
+7.7,
+"thump",
+-1,
+"hard cut"
+],
+[
+7.78,
+"impact",
+0,
+"repo number"
+],
+[
+8.85,
+"swoosh",
+0,
+"slide cut"
+],
+[
+8.9,
+"pop",
+1,
+"repo name capture whisper"
+],
+[
+9.25,
+"ticks",
+-1,
+"star count-up"
+],
+[
+10.1,
+"click",
+1,
+"star button"
+],
+[
+10.35,
+"ding",
+0,
+"star count lands"
+],
+[
+10.9,
+"swoosh",
+0,
+"slide cut"
+],
+[
+12.88,
+"whoosh",
+-2,
+"arrow"
+],
+[
+14.04,
+"ding",
+-1,
+"teks done"
+],
+[
+14.6,
+"thump",
+-1,
+"hard cut"
+],
+[
+15.04,
+"pop",
+-1,
+"Bahasa Indonesia"
+],
+[
+16.2,
+"swoosh",
+0,
+"slide cut"
+],
+[
+17.3,
+"pop",
+-2,
+"manual pill"
+],
+[
+18.06,
+"streak",
+0,
+"strike"
+],
+[
+19.25,
+"thump",
+-1,
+"hard cut"
+],
+[
+19.32,
+"impact",
+0,
+"repo number"
+],
+[
+20.05,
+"swoosh",
+0,
+"slide cut"
+],
+[
+20.12,
+"pop",
+1,
+"repo name capture MinerU"
+],
+[
+20.47,
+"ticks",
+-1,
+"star count-up"
+],
+[
+21.32,
+"click",
+1,
+"star button"
+],
+[
+21.57,
+"ding",
+0,
+"star count lands"
+],
+[
+21.95,
+"swoosh",
+0,
+"slide cut"
+],
+[
+23.4,
+"glitch",
+1,
+"table scatter"
+],
+[
+23.64,
+"thump",
+0,
+"berantakan"
+],
+[
+24.5,
+"thump",
+-1,
+"hard cut"
+],
+[
+26.14,
+"pop",
+-1,
+"pdf->teks"
+],
+[
+27.1,
+"swoosh",
+0,
+"slide cut"
+],
+[
+27.58,
+"pop",
+0,
+"Tabel"
+],
+[
+28.16,
+"pop",
+0,
+"Rumus"
+],
+[
+29.4,
+"swoosh",
+0,
+"slide cut"
+],
+[
+30.0,
+"swoosh",
+-4,
+"flow"
+],
+[
+30.72,
+"swoosh",
+-4,
+"flow"
+],
+[
+31.14,
+"ding",
+-2,
+"AI"
+],
+[
+32.1,
+"thump",
+-1,
+"hard cut"
+],
+[
+32.24,
+"impact",
+0,
+"repo number"
+],
+[
+33.15,
+"swoosh",
+0,
+"slide cut"
+],
+[
+33.22,
+"pop",
+1,
+"repo name capture sci"
+],
+[
+33.57,
+"ticks",
+-1,
+"star count-up"
+],
+[
+34.42,
+"click",
+1,
+"star button"
+],
+[
+34.67,
+"ding",
+0,
+"star count lands"
+],
+[
+35.3,
+"thump",
+-1,
+"hard cut"
+],
+[
+37.04,
+"pop",
+-1,
+"pill"
+],
+[
+38.1,
+"swoosh",
+0,
+"slide cut"
+],
+[
+38.66,
+"pop",
+0,
+"chip"
+],
+[
+39.92,
+"pop",
+0,
+"chip"
+],
+[
+41.2,
+"swoosh",
+0,
+"slide cut"
+],
+[
+42.54,
+"ding",
+-1,
+"terarah"
+],
+[
+43.78,
+"streak",
+0,
+"asal jawab strike"
+],
+[
+45.1,
+"thump",
+-1,
+"hard cut"
+],
+[
+45.18,
+"impact",
+0,
+"repo number"
+],
+[
+46.0,
+"swoosh",
+0,
+"slide cut"
+],
+[
+46.08,
+"pop",
+1,
+"repo name capture logseq"
+],
+[
+46.43,
+"ticks",
+-1,
+"star count-up"
+],
+[
+47.28,
+"click",
+1,
+"star button"
+],
+[
+47.53,
+"ding",
+0,
+"star count lands"
+],
+[
+48.25,
+"thump",
+-1,
+"hard cut"
+],
+[
+48.56,
+"pop",
+-1,
+"pill"
+],
+[
+50.6,
+"swoosh",
+0,
+"slide cut"
+],
+[
+50.62,
+"pop",
+-3,
+"nodes"
+],
+[
+51.0,
+"shimmer",
+0,
+"connect"
+],
+[
+52.7,
+"swoosh",
+0,
+"slide cut"
+],
+[
+53.34,
+"pop",
+-1,
+"BAB 2"
+],
+[
+55.0,
+"pop",
+-3,
+"theories"
+],
+[
+55.44,
+"shimmer",
+0,
+"connect"
+],
+[
+56.5,
+"thump",
+-1,
+"hard cut"
+],
+[
+57.22,
+"pop",
+0,
+"install icon"
+],
+[
+58.16,
+"ding",
+0,
+"gampang"
+],
+[
+59.75,
+"swoosh",
+0,
+"slide cut"
+],
+[
+59.84,
+"pop",
+2,
+"Google logo"
+],
+[
+61.0,
+"keys",
+0,
+"typing"
+],
+[
+61.5,
+"keys",
+-1,
+"typing"
+],
+[
+62.4,
+"swoosh",
+0,
+"slide cut"
+],
+[
+62.46,
+"pop",
+1,
+"GitHub logo"
+],
+[
+63.12,
+"click",
+4,
+"copy"
+],
+[
+63.4,
+"notif",
+-1,
+"disalin"
+],
+[
+64.7,
+"swoosh",
+0,
+"slide cut"
+],
+[
+64.76,
+"pop",
+-2,
+"paste"
+],
+[
+65.92,
+"pop",
+1,
+"Claude chat"
+],
+[
+66.8,
+"pop",
+1,
+"Claude Code"
+],
+[
+67.9,
+"thump",
+-1,
+"hard cut"
+],
+[
+68.24,
+"keys",
+0,
+"typing"
+],
+[
+69.24,
+"keys",
+0,
+"typing"
+],
+[
+69.56,
+"keys",
+-1,
+"typing"
+],
+[
+70.4,
+"swoosh",
+0,
+"slide cut"
+],
+[
+71.81,
+"ping",
+-1,
+"step"
+],
+[
+72.35,
+"ping",
+-1,
+"step"
+],
+[
+72.91,
+"ping",
+-1,
+"step"
+],
+[
+73.5,
+"thump",
+-1,
+"hard cut"
+],
+[
+73.54,
+"pop",
+1,
+"?"
+],
+[
+75.6,
+"swoosh",
+0,
+"slide cut"
+],
+[
+76.16,
+"keys",
+0,
+"typing"
+],
+[
+77.04,
+"keys",
+-1,
+"typing"
+],
+[
+78.3,
+"thump",
+-1,
+"hard cut"
+],
+[
+78.36,
+"keys",
+0,
+"typing"
+],
+[
+79.14,
+"keys",
+-1,
+"typing"
+],
+[
+80.04,
+"keys",
+0,
+"typing"
+],
+[
+80.86,
+"keys",
+-1,
+"typing"
+],
+[
+81.75,
+"swoosh",
+0,
+"slide cut"
+],
+[
+82.48,
+"pop",
+-2,
+"step"
+],
+[
+82.9,
+"pop",
+-2,
+"step"
+],
+[
+83.48,
+"pop",
+-2,
+"step"
+],
+[
+84.42,
+"ding",
+0,
+"ikutin"
+],
+[
+84.8,
+"riser",
+-1,
+"into CTA"
+],
+[
+85.3,
+"swoosh",
+0,
+"slide cut"
+],
+[
+85.6,
+"pop",
+1,
+"follow btn"
+],
+[
+86.0,
+"click",
+4,
+"follow press"
+],
+[
+86.25,
+"notif",
+0,
+"following"
+],
+[
+88.2,
+"shimmer",
+-1,
+"outro"
+]
+]
+}
