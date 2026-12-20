@@ -32,3 +32,8 @@ bash video/ad-rq/build.sh                                 # music duck + frames 
 - Music: original, synthesized by `video/engine/ed/music.py` (no samples). SFX: the user's clean pack `video/sfx/user`.
   The reference cue crops (`video/sfx/user/reference_cues`) are not used: they are full-mix excerpts.
 - Claims on screen only repeat the VO; "44 Claude Skills" matches the site ("44 Claude Skill khusus").
+
+## TikTok 9:16 version
+`tiktok.html` (1080x1920) re-lays out the same scenes, times and audio; word-by-word caption pill (y 1330) only for
+5.0-15.9 s, where the VO is not already on screen; main visuals stay in y 200-1260 (bottom ~25 % is TikTok UI).
+Build: `bash video/ad-rq/build_tiktok.sh` (needs `out/ad-rq/mix_full.wav` from `build.sh`). QC: `qc_tiktok.md`.
