@@ -43,7 +43,7 @@ const feat=(n,name,glyph,mat,i0,extra=[],o={})=>sc(i0,[
 const plan=(x,y,name,sub,h,at,col)=>({type:'html',x,y,at,enter:'dot',html:`<div class="card" style="width:300px;height:${h}px;box-sizing:border-box;padding:34px 30px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;border-radius:34px;background:linear-gradient(170deg,#FFFFFF,#F6EFE7);">
   <div style="font-family:Anton,Inter;font-size:110px;line-height:1;color:${col};text-transform:uppercase">${name}</div><div style="font-size:26px;font-weight:700;color:#6B6B70">${sub}</div></div>`});
 // ---- scenes ----
-const L=[];function sc(i0,els,o={}){const s={i0,els,in:o.in||'blur',drift:o.drift??0.03,origin:o.origin};L.push(s);return s;}
+const L=[];function sc(i0,els,o={}){const s={i0,els,in:o.in||'blur',drift:o.drift??0.11,origin:o.origin};L.push(s);return s;}
 const BLUE='#2D5BFF';
 {const _BD=BD,_SC=SC;
  var BD2=(t,fs,o={})=>({t,st:'bold',fs:Math.round(fs*0.58),...o});
@@ -57,7 +57,7 @@ const open=(n,name,i0)=>sc(i0,[kt(960,CY,[mi(`Fitur`,{color:'#CFE0FF',fs:34}),bd
 // screen scene: big device screen right, short statement left
 const shot=(i0,src,l1,l2,o={})=>sc(i0,[
   kt(TX,CY-30,[bd(l1,o.f1||78),ky(l2,o.f2||78)],S0(i0),{stg:0.1,align:'left'}),
-  scr(SX,CY,src,S0(i0)+0.25,{w:o.w||940,ry0:o.ry0??-10,ry1:o.ry1??-3,label:o.label})],{in:o.in||'slide'});
+  scr(SX,CY,src,S0(i0)+0.25,{w:o.w||940,dur:14,ry0:o.ry0??-10,ry1:o.ry1??-3,label:o.label})],{in:o.in||'slide'});
 const row=(i0,items,o={})=>sc(i0,items.map((it,k)=>clogo(o.x0+k*(o.dx),o.y||LOGO_CY,it[0],it[1],it[2],{size:o.size||150})).concat(o.extra||[]),{in:o.in||'cut'});
 
 // ===== Pembuka =====
@@ -153,7 +153,7 @@ const bold=['Claude','Anthropic','Sheets','Whiteboards','Docs','Slides','Design'
 const LT=['#FFFFFF','#EEF2FA'],BL=['#3A63FF','#1F3FD0'];
 const OPEN=[8,13,18,22,28,33,41,45,49,54,60];
 const secs=[[0,LT]];OPEN.forEach((o,k)=>{secs.push([o,BL,true]);const n=[9,14,19,23,29,34,42,46,50,55,61][k];secs.push([n,LT]);});
-window.SPEC={captions:false,lucide:false,bgGrid:0,flatGrid:1,boldFont:'Inter',orbit:0.35,bgTiles:0,bgLife:0,watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
+window.SPEC={captions:false,lucide:false,bgGrid:0,flatGrid:1,boldFont:'Inter',orbit:0.8,bgTiles:0,bgLife:0,watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
  bold,accent:[],scenes:L,total:V.dur,
  sections:secs.map(([i,bg,dark])=>({t0:i?S0(i)-0.35:0,color:BLUE,bg,dark:!!dark}))};
 })();
