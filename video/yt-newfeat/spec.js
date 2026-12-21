@@ -100,9 +100,9 @@ const opener=(t,a,n,name,sub)=>{const u=t-a,nn=String(n).padStart(2,'0');let h='
  [0.1,0.38].forEach(d=>{const g=cl((u-d)/1.2);if(g>0&&g<1)h+=P(960,360,`<div style="width:${170+g*600}px;height:${170+g*600}px;border-radius:50%;border:${(3*(1-g)+1).toFixed(1)}px solid rgba(232,145,111,${(0.65*(1-g)).toFixed(3)})"></div>`);});
  for(let k=0;k<12;k++){const g=cl((u-0.15)/0.9);if(g<=0||g>=1)continue;const ang=k*30+u*20,r=120+g*240;h+=P(960+Math.cos(ang*Math.PI/180)*r,360+Math.sin(ang*Math.PI/180)*r,`<div style="width:${10*(1-g)+3}px;height:${10*(1-g)+3}px;border-radius:50%;background:${OR2};opacity:${(1-g).toFixed(2)}"></div>`);}
  const f=cl(u/0.85);h+=P(960,360,`<div style="transform:scale(${(bk(f)*(1+0.03*Math.sin(u*3))).toFixed(4)});opacity:${cl(f*3)}">${spark(230,lerp(-150,0,eo(f))+u*16)}</div>`);
- h+=P(960,578,E(t,a+0.3,`<div style="font:600 32px Inter;color:#A59D93;white-space:nowrap">Fitur ${nn} dari 10</div>`,{dy:14}));
+ h+=P(960,578,E(t,a+0.3,`<div style="font:600 32px Inter;color:#CFC6BB;white-space:nowrap">Fitur ${nn} dari 10</div>`,{dy:14}));
  const fs=name.length>22?92:name.length>16?104:118;
- h+=P(960,680,`<div style="display:flex;gap:${fs*.24}px;font:800 ${fs}px Inter;letter-spacing:-.04em;color:#fff;white-space:nowrap">${name.split(' ').map((x,i)=>{const g=eo((u-0.4-i*0.08)/0.55);return `<span style="display:inline-block;overflow:hidden;padding:0 .04em .14em"><span style="display:inline-block;transform:translateY(${((1-g)*115).toFixed(1)}%)">${x}</span></span>`;}).join('')}</div>`);
+ h+=P(960,680,`<div style="display:flex;gap:${fs*.24}px;font:800 ${fs}px Inter;letter-spacing:-.04em;color:#fff;white-space:nowrap">${name.split(' ').map((x,i)=>{const g=eo((u-0.4-i*0.09)/0.6);return `<span style="display:inline-block;opacity:${cl(g*1.6).toFixed(3)};filter:blur(${((1-g)*10).toFixed(1)}px);transform:translateY(${((1-g)*34).toFixed(1)}px)">${x}</span>`;}).join('')}</div>`);
  if(sub)h+=P(960,790,E(t,a+0.8,`<div style="font:600 36px Inter;color:${OR2};white-space:nowrap">${sub}</div>`,{dy:16}));
  h+=P(960,905,`<div style="display:flex;gap:14px;align-items:center">${Array.from({length:10},(_,i)=>{const cur=i===n-1;return `<span style="width:${cur?46:14}px;height:14px;border-radius:7px;background:${cur?OR:i<n?'rgba(232,145,111,.5)':'rgba(255,255,255,.16)'};opacity:${cl((u-0.3-i*0.04)/0.3).toFixed(2)}"></span>`;}).join('')}</div>`);
  return h;};
@@ -115,9 +115,9 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
 
 // ===== Intro =====
 {const T=0;sc(T,t=>{let h='';
-  h+=P(1270,540,E(t,0.1,win(t,0.1,'ui_home',{w:1160,title:'claude.ai',start:4.0}),{dy:40,s0:.96}));
+  h+=P(1310,560,E(t,0.1,win(t,0.1,'ui_home',{w:1100,title:'claude.ai',start:4.0}),{dy:40,s0:.96}));
   [['chat','Menjawab pertanyaan','menjawab',0],['pen','Menulis','menulis',0],['file','Menganalisis dokumen','menganalisis',0]].forEach(([ic,tl,wd],k)=>{
-    h+=P(90,370+k*190,ncard(t,w(wd,0)-0.1,'0'+(k+1),ico(ic,OR,44),tl,'',{w:540,fs:34}),{l:1});});
+    h+=P(90,370+k*190,ncard(t,w(wd,0)-0.1,'0'+(k+1),ico(ic,OR,44),tl,'',{w:600,fs:32}),{l:1});});
   h+=P(90,220,E(t,0.2,`<div style="display:flex;align-items:center;gap:16px">${spark(54,t*20)}${H('Claude yang kita kenal',44)}</div>`,{dy:12}),{l:1});
   return h;},{in:'cut',cam:'in'});}
 {const T=ST(1);sc(T,t=>{let h='';const u=t-T;
@@ -540,8 +540,8 @@ L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({
 const cues=[{t:0.15,n:'pool/04_whoosh_click',g:-13}];
 L.forEach(s=>{if(s.opener){cues.push({t:+(s.t0-0.25).toFixed(3),n:'pool/ref_15_crisp_transition_swish',g:-11});cues.push({t:+(s.t0+0.12).toFixed(3),n:'pool/13_hollow_pop_tinkle',g:-17});}});
 window.CUES=cues;
-const LT=['#FFFFFF','#EEF1F6'],BK=['#1B1A19','#050505'];
-const secs=[{t0:0,color:OR,bg:LT,dark:false}];L.forEach((s,i)=>{if(s.opener){secs.push({t0:s.t0,color:OR,bg:BK,dark:true});secs.push({t0:s.t1,color:OR,bg:LT,dark:false});}});
-window.SPEC={captions:false,lucide:false,bgGrid:0,flatGrid:1,flatGridDark:0,boldFont:'Inter',orbit:0,shots:false,letterbox:false,bgTiles:0,bgLife:0,
+const LT=['#FFFFFF','#F7F8FB'],CR=['#FCF8F2','#F4EADF'],BK=['#1B1A19','#050505'];
+let oi=0;const secs=[{t0:0,color:OR,bg:LT,dark:false}];L.forEach((s,i)=>{if(s.opener){secs.push({t0:s.t0,color:OR,bg:BK,dark:true});secs.push({t0:s.t1,color:OR,bg:(++oi%3===2)?CR:LT,dark:false});}});
+window.SPEC={captions:false,lucide:false,bgGrid:0,flatGrid:1,flatGridDark:0,glowLight:0.2,boldFont:'Inter',orbit:0,shots:false,letterbox:false,bgTiles:0,bgLife:0,
  watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1,bold:[],accent:[],scenes:L,total:V.dur,sections:secs};
 })();
