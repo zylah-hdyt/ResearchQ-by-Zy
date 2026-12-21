@@ -36,3 +36,10 @@ video/gh-repos/assets/vo/
 video/gh-repos/assets/cap/*_top.png
 video/gh-repos/assets/cap/*_about.png
 video/gh-repos/assets/cap/*_readme.png
+
+# yt-newfeat (personal VO, third-party footage/images)
+video/yt-newfeat/assets/vo/
+video/yt-newfeat/footage/_src/
+video/yt-newfeat/footage/frames/
+video/yt-newfeat/words_raw.json
+video/yt-newfeat/whisper.log

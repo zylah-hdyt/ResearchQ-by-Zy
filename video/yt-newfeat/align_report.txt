@@ -1,0 +1,69 @@
+matched 806/865 script words to 871 ASR words
+  0 b0    0.00-   7.16 | Selama ini, kita mengenal Claude sebagai AI yang bisa membantu menjawab pertanya
+  1 b0    7.78-  10.96 | Tapi sekarang, kemampuannya sudah berkembang jauh lebih dari itu.
+  2 b0   11.46-  22.10 | Bayangkan, kamu bisa meminta Claude membuat spreadsheet lengkap dengan rumus, me
+  3 b0   22.66-  27.38 | Dan beberapa kemampuan ini bukan lagi sekadar eksperimen, sudah ada yang bisa ka
+  4 b0   27.38-  32.82 | Dalam beberapa bulan terakhir, Anthropic merilis banyak pembaruan yang mungkin b
+  5 b0   33.30-  41.84 | Nah, di video kali ini, kita akan membahas sepuluh fitur terbaru Claude sampai D
+  6 b0   42.56-  49.90 | Sebelum lanjut, jangan lupa subscribe dan aktifkan lonceng notifikasinya supaya 
+  7 b0   50.30-  51.14 | Oke, kita mulai.
+  8 b1   51.66-  55.64 | Pertama, sekarang Claude bisa membuat widget langsung di home screen hape kamu.
+  9 b1   55.64-  61.96 | Misalnya, kamu ingin membuat countdown menuju tanggal sidang, daftar target hari
+ 10 b1   62.46-  66.84 | Kamu cukup menjelaskan widget seperti apa yang diinginkan, dan Claude akan memba
+ 11 b1   67.26-  70.06 | Fitur ini tersedia di iPhone, iPad dan Android.
+ 12 b1   70.40-  74.36 | Namun, masih dalam tahap beta dan khusus pengguna Pro, Max dan Ultra.
+ 13 b2   74.98-  76.84 | Berikutnya, ada Claude Sheets.
+ 14 b2   77.38-  83.94 | Sekarang, kamu bisa meminta Claude membuat spreadsheet lengkap dengan tab, formu
+ 15 b2   83.94-  89.70 | Misalnya, tracker progres skripsi, pencatatan keuangan, atau recap data peneliti
+ 16 b2   90.22-  94.30 | Menariknya, spreadsheet ini juga bisa diedit bersama Claude dan anggota tim lain
+ 17 b2   94.80-  99.46 | Sejak 17 Desember, fitur ini sudah tersedia secara umum, termasuk untuk pengguna
+ 18 b3  100.08- 103.80 | Kalau kamu sering melakukan brainstorming, ada juga Claude Whiteboards.
+ 19 b3  104.38- 111.14 | Melalui fitur ini, kamu bisa menuangkan ide, membuat catatan, dan menyusun konse
+ 20 b3  111.14- 120.82 | Setelah selesai, hasil brainstorming tersebut bahkan bisa diubah menjadi dokumen
+ 21 b3  121.34- 123.26 | Fitur ini juga sudah tersedia secara umum.
+ 22 b4  124.02- 127.50 | Selanjutnya, Claude juga semakin serius dalam urusan produktivitas.
+ 23 b4  127.92- 135.04 | Sejak Oktober, Docs, Slides, dan Design sudah keluar dari tahap beta dan tersedi
+ 24 b4  135.66- 139.66 | Kamu bisa membuat dokumen, presentasi, dan desain langsung dari percakapan.
+ 25 b4  139.66- 143.22 | Kemudian, Claude Design juga sudah terintegrasi langsung ke dalam chat.
+ 26 b4  143.56- 145.38 | Jadi, nggak perlu lagi membuka situs terpisah.
+ 27 b4  145.72- 151.66 | Bahkan, sebagian besar dokumen Claude Docs yang dibagikan melalui link, sekarang
+ 28 b5  152.38- 154.20 | Kamu mungkin sudah tahu Claude Artifacts.
+ 29 b5  154.78- 159.96 | Tempat Claude membuat berbagai tools interaktif seperti kalkulator, quiz, atau a
+ 30 b5  160.66- 167.44 | Nah, sekarang, artifact bisa diinstal menjadi aplikasi desktop di Mac dan Window
+ 31 b5  167.44- 173.62 | Selain itu, kamu juga bisa meminta Claude mengubah artifact langsung dari dalam 
+ 32 b5  174.08- 176.72 | Namun, kedua kemampuan ini masih dalam tahap beta.
+ 33 b6  177.26- 182.38 | Bagian berikutnya cukup menarik, karena Claude juga mendapatkan banyak pembaruan
+ 34 b6  182.88- 190.44 | Sekarang, melalui voice mode, kamu bisa meminta Claude membuat atau mengubah dok
+ 35 b6  191.10- 195.52 | Claude juga sudah hadir di Apple Watch, sehingga kamu bisa berinteraksi langsung
+ 36 b6  195.52- 198.54 | Ada juga fitur terjemahan percakapan secara langsung.
+ 37 b6  198.98- 204.98 | Jadi, ketika berbicara dengan orang yang menggunakan bahasa berbeda, Claude bisa
+ 38 b6  205.52- 212.06 | Selain itu, ada Quick Write, yang memungkinkan kamu mendiktekan sesuatu dan lang
+ 39 b6  212.72- 215.86 | Dukungan bahasa untuk voice mode dan diktasi juga semakin diperluas.
+ 40 b6  216.36- 219.64 | Sebagian besar kemampuan ini masih beta dan dirilis secara bertahap.
+ 41 b7  220.10- 226.00 | Buat kamu yang sering menggunakan Google Docs, Sheets, dan Slides, ada integrasi
+ 42 b7  226.60- 231.22 | Melalui integrasi ini, Claude bisa membantu pekerjaan langsung di dalam aplikasi
+ 43 b7  231.62- 235.68 | Jadi, kamu tidak perlu terus-menerus berpindah aplikasi atau melakukan copy past
+ 44 b7  236.24- 239.90 | Integrasi ini tersedia dalam versi beta publik untuk pengguna paket berbayar.
+ 45 b8  240.32- 245.24 | Berikutnya, Claude semakin terintegrasi dengan layanan Google dan aplikasi ekste
+ 46 b8  245.74- 258.42 | Melalui konektor Gmail, Claude bisa membaca dan menggunakan lampiran email seper
+ 47 b8  258.82- 265.46 | Dan sejak 18 Desember, Claude juga sudah bisa mengirim file ke aplikasi yang ter
+ 48 b8  265.84- 270.56 | Jadi, proses membaca dan memindahkan file bisa dilakukan dengan lebih praktis.
+ 49 b9  271.18- 274.04 | Sekarang kita masuk ke Plugins dan Claude Marketplace.
+ 50 b9  274.70- 279.30 | Sebelumnya, pengaturan skill, konektor dan plugin berada di beberapa tempat berb
+ 51 b9  279.30- 284.04 | Namun, sejak November, semuanya mulai disatukan dalam satu halaman Plugins.
+ 52 b9  284.54- 290.90 | Ada juga Claude Marketplace, tempat kamu bisa menemukan berbagai konektor, plugi
+ 53 b9  291.48- 295.24 | Dengan begitu, mencari dan mengelola kemampuan tambahan jadi lebih mudah.
+ 54 b10  295.72- 296.98 | Terakhir ada Library.
+ 55 b10  297.78- 303.86 | Fitur ini membantu mengumpulkan chat dan artifact dalam satu tempat sehingga has
+ 56 b10  304.44- 308.08 | Selain itu, sekarang kamu juga bisa memindahkan percakapan lama ke dalam proyek.
+ 57 b10  308.08- 313.80 | Misalnya, semua percakapan tentang skripsi bisa dikumpulkan dalam satu proyek ag
+ 58 b10  314.26- 316.80 | Library tersedia untuk pengguna gratis dan berbayar.
+ 59 b10  317.06- 321.12 | Sedangkan pemindahan chat ke proyek masih beta untuk Pro, Max dan Ultra.
+ 60 b11  321.64- 325.84 | Nah, itu tadi sepuluh pembaruan Claude yang mungkin belum kamu ketahui.
+ 61 b11  326.36- 330.34 | Kalau diperhatikan, Claude sekarang bukan hanya AI untuk menjawab pertanyaan.
+ 62 b11  330.76- 336.58 | Ekosistemnya semakin berkembang untuk membantu kita membuat tools, mengelola pek
+ 63 b11  336.58- 342.30 | Perlu diingat beberapa fitur masih beta, dan ketersediaannya bisa berbeda di set
+ 64 b11  342.82- 349.16 | Semua sumber pembaruan ini bisa kamu cek langsung melalui changelog resmi Anthro
+ 65 b11  349.64- 352.44 | Oh iya, Claude Design juga sudah aku bahas di video sebelumnya.
+ 66 b11  352.82- 353.64 | Linknya ada di layar.
+ 67 b11  353.94- 358.64 | Jangan lupa like, subscribe, dan tulis di komentar fitur mana yang paling menari

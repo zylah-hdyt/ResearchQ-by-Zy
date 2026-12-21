@@ -1,0 +1,144 @@
+[
+ {
+  "name": "widgets",
+  "url": "https://claude.com/changelog/still_widgets.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/home-screen-widgets-from-claude",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for widgets"
+ },
+ {
+  "name": "sheets",
+  "url": "https://claude.com/changelog/still_sheets.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/claude-sheets-is-generally-available",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for sheets"
+ },
+ {
+  "name": "board",
+  "url": "https://claude.com/changelog/still_board.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for board"
+ },
+ {
+  "name": "doclink",
+  "url": "https://claude.com/changelog/still_doclink.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for doclink"
+ },
+ {
+  "name": "install",
+  "url": "https://claude.com/changelog/still_install.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/install-claude-artifacts-as-apps",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for install"
+ },
+ {
+  "name": "watch",
+  "url": "https://claude.com/changelog/still_watch.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/claude-comes-to-apple-watch",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for watch"
+ },
+ {
+  "name": "qwrite",
+  "url": "https://claude.com/changelog/still_qwrite.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/dictate-with-quick-write",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for qwrite"
+ },
+ {
+  "name": "gmail",
+  "url": "https://claude.com/changelog/still_gmail.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/connect-multiple-google-accounts",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for gmail"
+ },
+ {
+  "name": "files",
+  "url": "https://claude.com/changelog/still_files.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/files-now-work-with-connectors",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for files"
+ },
+ {
+  "name": "library",
+  "url": "https://claude.com/changelog/still_library.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/your-library",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for library"
+ },
+ {
+  "name": "translate",
+  "url": "https://claude.com/changelog/still_translate.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for translate"
+ },
+ {
+  "name": "inart",
+  "url": "https://claude.com/changelog/still_inart.mp4",
+  "start": 0,
+  "dur": 2,
+  "wd": 1600,
+  "q": 2,
+  "page": "https://claude.com/changelog/ask-claude-inside-artifacts-beta",
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for inart"
+ },
+ {
+  "name": "design",
+  "url": "https://assets.claude.com/91c5326c2b3c1a5c8aac7765e41a6758008c31b7.webm",
+  "start": 0,
+  "dur": 12,
+  "wd": 1600,
+  "page": "https://claude.com/product/overview",
+  "licence": "Official Anthropic product demo",
+  "why": "Claude Design builds a deck in chat"
+ }
+]
