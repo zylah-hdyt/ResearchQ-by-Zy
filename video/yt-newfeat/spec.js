@@ -537,8 +537,8 @@ L.forEach((s,i)=>{s.t0=i===0?0:s.T;});
 L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',blur:'blur',zoom:'blur',slide:'slide'}[nx.in]||'cut'):'blur';
   s.els.forEach(e=>{if(e.type==='full')e.until=s.t1;});});
 // SFX (YouTube = minimal): soft airy whoosh into each feature opener, a light pop on the spark, nothing on ordinary cuts
-const cues=[{t:0.15,n:'pool/ref_01_opening_whoosh_pop',g:-13}];
-L.forEach(s=>{if(s.opener){cues.push({t:+(s.t0-0.25).toFixed(3),n:'pool/ref_04_airy_transition_whoosh',g:-11});cues.push({t:+(s.t0+0.12).toFixed(3),n:'pool/13_hollow_pop_tinkle',g:-17});}});
+const cues=[{t:0.15,n:'pool/04_whoosh_click',g:-13}];
+L.forEach(s=>{if(s.opener){cues.push({t:+(s.t0-0.25).toFixed(3),n:'pool/ref_15_crisp_transition_swish',g:-11});cues.push({t:+(s.t0+0.12).toFixed(3),n:'pool/13_hollow_pop_tinkle',g:-17});}});
 window.CUES=cues;
 const LT=['#FFFFFF','#EEF1F6'],BK=['#1B1A19','#050505'];
 const secs=[{t0:0,color:OR,bg:LT,dark:false}];L.forEach((s,i)=>{if(s.opener){secs.push({t0:s.t0,color:OR,bg:BK,dark:true});secs.push({t0:s.t1,color:OR,bg:LT,dark:false});}});
