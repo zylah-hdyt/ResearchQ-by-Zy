@@ -129,7 +129,7 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
   h+=P(960,900,E(t,w('jauh',1)-0.1,H('Kemampuannya jauh lebih dari itu',72),{dy:20}));
   return h;},{in:'zoom',cam:'out',camAmt:0.5});}
 {const T=ST(2);sc(T,t=>{let h='';
-  const tiles=[['ui_sheets','Spreadsheet + rumus',w('spreadsheet',2),0.5],['wid_wall','Widget di hape',w('widget',2),0],['ui_artifact','Aplikasi sendiri',w('aplikasi',2),0.3],['ui_dispatch','Lewat suara',w('suara',2),0.5]];
+  const tiles=[['ui_sheets','Spreadsheet + rumus',w('spreadsheet',2),0.5],['wid_wall','Widget di layar utama',w('widget',2),0],['ui_artifact','Aplikasi sendiri',w('aplikasi',2),0.3],['qwrite','Lewat suara',w('suara',2),0]];
   tiles.forEach(([src,lab,a],k)=>{const x=k%2?1415:505,y=k<2?300:770,next=k<3?tiles[k+1][2]:1e9,on=t>=a&&t<next+0.0001||k===3&&t>=a;
     h+=P(x,y,E(t,a-0.15,`<div style="position:relative;opacity:${on?1:0.42};transform:scale(${on?1:0.96});transition:none">${clip(t,a-0.15,src,{w:820,h:430,start:tiles[k][3],r:24})}
       <div style="position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 20px rgba(0,0,0,.18);font:800 30px Inter;color:${INK}"><span style="font:800 26px Inter;color:${OR}">0${k+1}</span>${lab}</div></div>`,{s0:.9,dy:30}));});
@@ -166,19 +166,20 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
 // ===== 01 Widget =====
 op(ST(8),1,'Widget di Home Screen','Beta · iPhone, iPad, Android');
 {const T=w('langsung',8)-0.2;sc(T,t=>lt(t,T+0.3,'Bikin widget sendiri','Video resmi Claude'),{in:'blur',pre:[full('wid_wall',T,{start:0.2,z0:1.0,z1:1.08})],cam:'in',camAmt:0.2});}
-{const T=ST(9);sc(T,t=>{let h='';
-  h+=P(1270,500,E(t,T+0.1,clip(t,T+0.1,'wid_ex',{w:1100,h:620,start:5.8,zoom:[[w('countdown',9)-0.2,1.22,60,50,1.0]]}),{dx:60,dy:0,s0:.97}));
-  h+=P(110,250,E(t,T+0.05,H('Contohnya:',52,{al:'left'}),{dy:12}),{l:1});
-  [['clock','Countdown','tanggal sidang',w('countdown',9)],['target','Target harian','daftar tugas hari ini',w('target',9)],['bell','Pengingat','aktivitas rutin',w('pengingat',9)]].forEach(([ic,tl,sb,a],k,arr)=>{
-    h+=P(110,400+k*170,ncard(t,a-0.1,'',ico(ic,OR,44),tl,sb,{w:560,on:[a-0.1,k<2?arr[k+1][3]-0.1:1e9]}),{l:1});});
-  return h;},{in:'slide',cam:'in',camAmt:0.25});}
-{const T=ST(10);sc(T,t=>lt(t,T+0.4,'Jelaskan widget yang kamu mau','lalu kirim ke Claude'),{in:'whip',pre:[full('wid_prompt',T,{start:0.3,z0:1.06,z1:1.16})],cam:'in',camAmt:0.15});}
-{const T=w('Claude',10)-0.25;sc(T,t=>lt(t,T+0.3,'Claude yang membuatkan','widget langsung jadi'),{in:'blur',pre:[full('wid_build',T,{start:1.2,z0:1.0,z1:1.1})],cam:'in',camAmt:0.15});}
+{const T=ST(9);sc(T,t=>{let h='';const a1=w('countdown',9),a2=w('target',9),a3=w('pengingat',9);
+  h+=P(960,170,E(t,T+0.05,H('Contoh widget yang bisa kamu buat',56),{dy:12}));
+  const wg=(bg,inner)=>`<div style="width:500px;height:500px;box-sizing:border-box;border-radius:64px;background:${bg};padding:48px;box-shadow:0 30px 70px rgba(30,30,40,.18);text-align:left;display:flex;flex-direction:column;justify-content:space-between">${inner}</div>`;
+  const days=Math.round(31-eo((t-a1)/1.2)*0)+0;
+  h+=P(370,590,E(t,a1-0.1,wg('#1F1E1D',`<div style="display:flex;align-items:center;gap:14px;font:700 30px Inter;color:#BDB5AA">${ico('clock',OR2,36)}Sidang skripsi</div><div><div style="font:800 190px Inter;letter-spacing:-.06em;color:#fff;line-height:.9">${Math.round(lerp(60,31,eo((t-a1)/1.1)))}</div><div style="font:700 40px Inter;color:${OR2}">hari lagi</div></div>`),{dy:50,s0:.85}));
+  const items=['Baca 2 jurnal','Revisi Bab 2','Olah data SPSS','Bimbingan 14.00'];
+  h+=P(960,590,E(t,a2-0.1,wg('#fff',`<div style="display:flex;align-items:center;gap:14px;font:800 34px Inter;color:${INK}">${ico('target',OR,38)}Target hari ini</div><div style="display:flex;flex-direction:column;gap:16px">${items.map((x,k)=>{const d=t>a2+0.5+k*0.4&&k<2;return `<div style="display:flex;align-items:center;gap:16px;font:600 32px Inter;color:${d?'#A39D94':INK};${d?'text-decoration:line-through;':''}"><span style="width:38px;height:38px;border-radius:50%;flex:none;background:${d?GREEN:'#fff'};box-shadow:inset 0 0 0 3px ${d?GREEN:'#D6D0C6'};display:flex;align-items:center;justify-content:center">${d?CHK(22):''}</span>${x}</div>`;}).join('')}</div>`),{dy:50,s0:.85}));
+  h+=P(1550,590,E(t,a3-0.1,wg(OR,`<div style="display:flex;align-items:center;gap:14px;font:800 34px Inter;color:#fff">${ico('bell','#fff',38)}Pengingat</div><div><div style="font:800 96px Inter;letter-spacing:-.04em;color:#fff;line-height:1">19.30</div><div style="font:700 36px Inter;color:#FFE3D6;margin-top:10px">Minum obat, lalu tulis jurnal harian</div></div>`),{dy:50,s0:.85}));
+  return h;},{in:'slide',cam:'in',camAmt:0.2});}
+{const T=ST(10);sc(T,t=>t<w('Claude',10)-0.2?lt(t,T+0.4,'Jelaskan widget yang kamu mau','lalu kirim ke Claude'):lt(t,w('Claude',10)-0.2,'Claude yang membuatkan','widget langsung jadi'),{in:'whip',pre:[full('wid_prompt',T,{start:0.2,z0:1.06,z1:1.16})],cam:'in',camAmt:0.15});}
 {const T=ST(11);sc(T,t=>{let h='';
-  h+=P(560,540,E(t,T+0.1,clip(t,T+0.1,'wid_home',{w:640,h:820,start:1.6,pos:'90% 50%',zoom:[[T+0.4,1.08,50,40,2.5]]}),{dx:-60,dy:0,s0:.97}));
-  h+=P(1020,250,E(t,T+0.2,H('Tersedia di',60,{al:'left'}),{dy:14}),{l:1});
+  h+=P(960,240,E(t,T+0.1,H('Tersedia di',72),{dy:14}));
   [['brands/apple','#000','iPhone',w('iPhone',11)],['brands/apple','#000','iPad',w('iPad',11)],['color/android-icon','','Android',w('Android',11)]].forEach(([g,c,n,a],k)=>{
-    h+=P(1020,420+k*180,E(t,a-0.1,`<div style="display:flex;align-items:center;gap:28px">${chipIcon(lg(g,c,70),130)}${H(n,74,{al:'left'})}</div>`,{dx:50,dy:0,s0:.9}),{l:1});});
+    h+=P(420+k*540,600,E(t,a-0.1,`<div style="width:460px;height:400px;box-sizing:border-box;background:#fff;border-radius:40px;box-shadow:0 24px 60px rgba(30,30,40,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">${lg(g,c,150)}${H(n,72)}</div>`,{dy:60,s0:.88}));});
   return h;},{in:'blur',cam:'in'});}
 {const T=ST(12);sc(T,t=>{let h='';
   h+=P(960,250,E(t,T+0.1,`<div style="display:flex;align-items:center;gap:22px">${chipIcon(ico('app',OR,56),110)}${H('Widget Claude',80)}</div>`,{dy:16}));
@@ -332,7 +333,7 @@ op(ST(33),6,'Fitur suara','Voice mode · Apple Watch · Quick Write');
   h+=P(960,800,E(t,T+0.3,H('Banyak update kemampuan suara',72),{dy:20}));
   return h;},{in:'blur',cam:'in',camAmt:0.5});}
 {const T=ST(34);sc(T,t=>{let h='';
-  h+=P(420,560,E(t,T+0.1,phone(t,T+0.1,'ui_dispatch',{w:400,start:0.5,pos:'50% 30%'}),{dy:50,s0:.95}));
+  h+=P(420,560,E(t,T+0.1,`<div style="width:600px;height:760px;box-sizing:border-box;border-radius:44px;background:radial-gradient(ellipse 80% 60% at 50% 40%,#3A2A22,#141312);box-shadow:0 40px 90px rgba(20,20,30,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px"><div style="width:${230+Math.sin(t*4)*14}px;height:${230+Math.sin(t*4)*14}px;border-radius:50%;background:radial-gradient(circle,${OR2},${OR} 60%,rgba(217,119,87,.0) 72%);display:flex;align-items:center;justify-content:center">${spark(110,t*30).replace(/#d97757/gi,'#fff')}</div>${wave(t,20,90,'#F1E7DE',{bw:8,g:7})}<div style="font:700 30px Inter;color:#CFC5BA">Mendengarkan...</div></div>`,{dy:50,s0:.95}));
   h+=P(1250,250,E(t,T+0.2,`<div style="display:flex;align-items:center;gap:26px;background:#fff;border-radius:60px;padding:16px 34px 16px 18px;box-shadow:0 14px 34px rgba(30,30,40,.12)"><div style="width:76px;height:76px;border-radius:50%;background:${OR};display:flex;align-items:center;justify-content:center">${ico('mic','#fff',40)}</div>${wave(t,22,70,INK,{bw:7,g:6})}<span style="font:700 30px Inter;color:${SUB}">Voice mode</span></div>`,{dy:20}));
   h+=P(1250,430,bubble(t,w('meminta',34)-0.1,'“Buatkan presentasi lima slide dari catatan rapat ini.”',{w:900,fs:34}));
   [['color/file-type-word','Dokumen',w('dokumen',34)],['color/file-type-powerpoint','Presentasi',w('presentasi',34)],['color/file-type-excel','Spreadsheet',w('spreadsheet',34)]].forEach(([g,x,a],k)=>{
@@ -441,15 +442,15 @@ op(ST(49),9,'Plugins dan Marketplace','Satu halaman untuk semuanya');
   h+=P(960,140,E(t,w('sejak',51),SUBT('Sejak November',34,{c:OR}),{dy:10}));
   return h;},{in:'blur',cam:'in',camAmt:0.2});}
 {const T=ST(52);sc(T,t=>{let h='';
-  h+=P(390,560,E(t,T+0.1,phone(t,T+0.1,'rec_skills',{w:390,start:1.2,pos:'50% 18%'}),{dy:50,s0:.95}));
-  h+=P(720,210,E(t,T+0.2,`<div style="display:flex;align-items:center;gap:18px">${chipIcon(ico('store',OR,52),100)}${H('Claude Marketplace',66,{al:'left'})}</div>`,{dx:30,dy:0}),{l:1});
+  h+=P(470,600,E(t,T+0.1,win(t,T+0.1,'ui_skills',{w:820,h:620,title:'Claude di aplikasi kerja',start:5.4}),{dx:-50,dy:0,s0:.97}));
+  h+=P(960,200,E(t,T+0.2,`<div style="display:flex;align-items:center;gap:18px">${chipIcon(ico('store',OR,52),100)}${H('Claude Marketplace',66,{al:'left'})}</div>`,{dx:30,dy:0}),{l:1});
   const G=[['color/slack-icon','Slack','Konektor',w('konektor',52)],['color/notion-icon','Notion','Konektor',w('konektor',52)+0.12],['color/google-drive','Google Drive','Konektor',w('konektor',52)+0.24],['color/chrome','Claude in Chrome','Produk',w('produk',52)],['ic:book','Academic skills','Plugin',w('plugin',52)],['ic:tool','Skill kamu sendiri','Plugin',w('plugin',52)+0.12]];
-  G.forEach(([g,n,k2,a],k)=>{const x=720+(k%3)*380,y=400+Math.floor(k/3)*270;
-    h+=P(x,y,E(t,a-0.1,`<div style="width:350px;box-sizing:border-box;background:#fff;border-radius:24px;padding:24px;box-shadow:0 14px 34px rgba(30,30,40,.10),0 0 0 1px rgba(0,0,0,.05);text-align:left">${g.startsWith('ic:')?chipIcon(ico(g.slice(3),OR,40),70,'#F6F3EE'):lg(g,'',62)}<div style="font:800 30px Inter;color:${INK};margin-top:16px;white-space:nowrap">${n}</div><div style="font:600 22px Inter;color:${SUB};margin-top:4px">${k2}</div></div>`,{s0:.85}),{l:1,t:1});});
-  h+=P(390,1020,E(t,T+0.6,SUBT('Rekaman layar: menyimpan skill',24),{dy:6}));
+  G.forEach(([g,n,k2,a],k)=>{const x=960+(k%3)*300,y=360+Math.floor(k/3)*300;
+    h+=P(x,y,E(t,a-0.1,`<div style="width:280px;box-sizing:border-box;background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(30,30,40,.10),0 0 0 1px rgba(0,0,0,.05);text-align:left">${g.startsWith('ic:')?chipIcon(ico(g.slice(3),OR,40),70,'#F6F3EE'):lg(g,'',62)}<div style="font:800 30px Inter;color:${INK};margin-top:16px;white-space:nowrap">${n}</div><div style="font:600 22px Inter;color:${SUB};margin-top:4px">${k2}</div></div>`,{s0:.85}),{l:1,t:1});});
+  
   return h;},{in:'whip',cam:'in',camAmt:0.15});}
 {const T=ST(53);sc(T,t=>{let h='';
-  h+=P(1460,560,E(t,T+0.1,phone(t,T+0.1,'rec_chat',{w:390,start:0.5,pos:'50% 10%'}),{dy:50,s0:.95}));
+  h+=P(1340,540,E(t,T+0.1,win(t,T+0.1,'ui_connect',{w:960,h:620,title:'Claude',start:0}),{dx:50,dy:0,s0:.97}));
   [['search','Cari',w('mencari',53)],['plug','Pasang',w('mencari',53)+0.5],['grid','Kelola',w('mengelola',53)]].forEach(([ic,x,a],k)=>{
     h+=P(160,330+k*200,E(t,a-0.1,`<div style="display:flex;align-items:center;gap:28px">${chipIcon(ico(ic,OR,58),120)}${H(x,110,{al:'left'})}</div>`,{dx:-50,dy:0}),{l:1});});
   h+=P(160,940,E(t,w('mudah',53)-0.2,SUBT('Kemampuan tambahan jadi lebih mudah diatur',34,{al:'left',c:OR}),{dy:10}),{l:1});

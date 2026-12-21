@@ -108,36 +108,6 @@
   "why": "typing a widget prompt"
  },
  {
-  "name": "wid_build",
-  "url": "https://claude.com/local/widgets_ios.mp4",
-  "start": 6.3,
-  "dur": 4.5,
-  "wd": 1920,
-  "page": "user upload",
-  "licence": "Official Claude \"Introducing widgets on iOS\" video, provided by the user (local only)",
-  "why": "Claude builds the widget"
- },
- {
-  "name": "wid_home",
-  "url": "https://claude.com/local/widgets_ios.mp4",
-  "start": 18.8,
-  "dur": 5.5,
-  "wd": 1600,
-  "page": "user upload",
-  "licence": "Official Claude \"Introducing widgets on iOS\" video, provided by the user (local only)",
-  "why": "widget on the home screen"
- },
- {
-  "name": "wid_ex",
-  "url": "https://claude.com/local/widgets_ios.mp4",
-  "start": 24.0,
-  "dur": 10.5,
-  "wd": 1600,
-  "page": "user upload",
-  "licence": "Official Claude \"Introducing widgets on iOS\" video, provided by the user (local only)",
-  "why": "example widget prompts incl. countdown"
- },
- {
   "name": "wid_wall",
   "url": "https://claude.com/local/widgets_ios.mp4",
   "start": 34.3,
@@ -246,25 +216,5 @@
   "page": "https://claude.com/",
   "licence": "Official Claude product demo (assets.claude.com)",
   "why": "real Claude UI"
- },
- {
-  "name": "rec_skills",
-  "url": "https://claude.com/local/rec_skills.mp4",
-  "start": 0,
-  "dur": 15.9,
-  "wd": 720,
-  "page": "user screen recording (local)",
-  "licence": "user own recording",
-  "why": "saving skills on Claude iOS"
- },
- {
-  "name": "rec_chat",
-  "url": "https://claude.com/local/rec_chat.mp4",
-  "start": 11.5,
-  "dur": 10,
-  "wd": 720,
-  "page": "user screen recording (local)",
-  "licence": "user own recording",
-  "why": "asking Claude to install a skill"
  }
 ]
