@@ -127,7 +127,7 @@ const R={
  // p.lines=[{t:'text',st:'bold'|'script'|'sans'|'micro',fs,color,at}] ; word stagger p.stg ; p.hl=[lineIndex,wordIndex] marker sweep
  kt:(p,t)=>{const stg=p.stg??0.09;let k=0,out='';const align=p.align||'center';
    p.lines.forEach((L,li)=>{const st=L.st||'bold',fs=L.fs||(st==='bold'?150:st==='script'?120:st==='micro'?26:64);
-     const fam=st==='bold'?'Anton,Inter,sans-serif':st==='script'?'Serif,Georgia,serif':'Inter,sans-serif',it=st==='script'?'italic':'normal',wt=st==='sans'?800:st==='micro'?700:400;
+     const fam=st==='bold'?((S.boldFont||'Anton')+',Inter,sans-serif'):st==='script'?'Serif,Georgia,serif':'Inter,sans-serif',it=st==='script'?'italic':'normal',wt=st==='sans'?800:st==='micro'?700:(st==='bold'&&S.boldFont)?800:400;
      const col=L.color||(st==='script'?'#D97757':st==='micro'?'var(--sub)':'var(--ink)');
      const ws=L.t.split(' '),t0=L.at??(p.at+k*stg);
      const glow=st==='script'&&L.glow?`text-shadow:0 0 ${fs*.28}px ${L.glow}`:(L.shadow?`text-shadow:${L.shadow}`:'');
@@ -135,7 +135,7 @@ const R={
        const a=t-(L.at!=null?L.at+wi*stg:t0+wi*stg);if(L.at==null)k++;const f=cl(a/(L.ed||0.42));if(f<=0)return `<span style="opacity:0;font-family:${fam};font-style:${it};font-size:${fs}px">${w}</span>`;
        const e=back(f),bl=(1-eo(f))*(st==='script'?22:16);let hl='';
        if(p.hl&&p.hl[0]===li&&p.hl[1]===wi){const g=cl((t-(p.hlAt??(p.at+0.5)))/0.35);hl=`<span style="position:absolute;left:-.08em;right:-.08em;bottom:.08em;height:.36em;background:${p.hlc||'#F4CE6A'};transform-origin:0 50%;transform:scaleX(${eo(g)});z-index:-1;border-radius:4px"></span>`;}
-       return `<span style="position:relative;display:inline-block;opacity:${cl(f*2.2)};transform:translateY(${(1-e)*fs*.42}px) scale(${lerp(st==='bold'?1.18:1.06,1,eo(f))});filter:blur(${bl.toFixed(1)}px);font-family:${fam};font-style:${it};font-weight:${wt};font-size:${fs}px;color:${col};letter-spacing:${st==='bold'?'.005em':st==='micro'?'.01em':'-.01em'};${glow};text-transform:${st==='bold'?'uppercase':'none'}">${hl}${w}</span>`;}).join('')+`</div>`;});
+       return `<span style="position:relative;display:inline-block;opacity:${cl(f*2.2)};transform:translateY(${(1-e)*fs*.42}px) scale(${lerp(st==='bold'?1.18:1.06,1,eo(f))});filter:blur(${bl.toFixed(1)}px);font-family:${fam};font-style:${it};font-weight:${wt};font-size:${fs}px;color:${col};letter-spacing:${st==='bold'?(S.boldFont?'-.035em':'.005em'):st==='micro'?'.01em':'-.01em'};${glow};text-transform:${st==='bold'&&!S.boldFont?'uppercase':'none'}">${hl}${w}</span>`;}).join('')+`</div>`;});
    return `<div class="in" style="display:flex;flex-direction:column;align-items:${align==='left'?'flex-start':'center'};${align==='left'?'transform:translate(0,-50%)':''}">${out}</div>`;},
  // device screen (v4): real footage in a dark bezel with glass reflection; slow 3D tilt p.ry0->p.ry1 / p.rx over the shot
  screen:(p,t)=>{const fps=30,a=t-p.at,raw=Math.floor((a*(p.rate||1)+(p.start||0))*fps),i=p.loop&&p.n?(raw%p.n)+1:Math.min(p.n||99999,Math.max(1,raw+1)),w=p.w||1100,h=p.h||Math.round(w*9/16);
@@ -271,7 +271,8 @@ function bgInit(){const g0=GID;GID=90000;const c=$('c'),bg=document.createElemen
   BG={floor,ceil,glow,halo,tiles,pts};GID=g0;}
 const hex=(c,a)=>c+Math.round(cl(a)*255).toString(16).padStart(2,'0');
 function bg(t,cam){if(!BG)bgInit();const k=(S.bgLife??1),th=theme(t),col=th.color,D=th.dark;
-  $('c').style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th.bg[0]} 0%,${th.bg[1]} 100%)`;
+  $('c').style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th.bg[0]} 0%,${th.bg[1]} 100%)`
+  if(S.flatGrid){const ga=th.dark?'rgba(255,255,255,.07)':'rgba(40,70,140,.06)';$('c').style.backgroundImage=`linear-gradient(90deg,${ga} 1px,transparent 1px),linear-gradient(0deg,${ga} 1px,transparent 1px),`+$('c').style.backgroundImage.replace(/^.*?(radial-gradient)/,'$1');$('c').style.backgroundSize='64px 64px,64px 64px,100% 100%';}
   const ry=cam.ry||0,rx=cam.rx||0,lnA=D?.30:.16,grid=a=>`linear-gradient(90deg,${hex(col,a)} 1.5px,transparent 1.5px),linear-gradient(0deg,${hex(col,a)} 1.5px,transparent 1.5px)`;
   [[BG.floor,1],[BG.ceil,-1]].forEach(([pl,sg])=>{pl.style.backgroundImage=grid(sg>0?lnA:lnA*.6);pl.style.backgroundSize='140px 140px';
     pl.style.backgroundPosition=`${(-cam.dx*0.5+ry*40)%140}px ${(sg*t*38)%140}px`;

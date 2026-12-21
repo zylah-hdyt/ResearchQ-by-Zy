@@ -44,162 +44,116 @@ const plan=(x,y,name,sub,h,at,col)=>({type:'html',x,y,at,enter:'dot',html:`<div 
   <div style="font-family:Anton,Inter;font-size:110px;line-height:1;color:${col};text-transform:uppercase">${name}</div><div style="font-size:26px;font-weight:700;color:#6B6B70">${sub}</div></div>`});
 // ---- scenes ----
 const L=[];function sc(i0,els,o={}){const s={i0,els,in:o.in||'blur',drift:o.drift??0.03,origin:o.origin};L.push(s);return s;}
+const BLUE='#2D5BFF';
+{const _BD=BD,_SC=SC;
+ var BD2=(t,fs,o={})=>({t,st:'bold',fs:Math.round(fs*0.58),...o});
+ var SC2=(t,fs,o={})=>({t,st:'bold',fs:Math.round(fs*0.58),color:BLUE,...o});}
 
-// ===== yt-newfeat: "10 fitur terbaru Claude" (look v7: kinetic type, real product images inside a device bezel) =====
-const SX=1330;                                                       // right column for the device screens
-const avail=(at,txt,col,y=700,x=LX)=>pill(x,y,txt,col,at,{fs:26});
-// feature opener: micro label + two-line title, section wipe
-const open=(n,title,i0,o={})=>sc(i0,[kt(960,CY,[MI(`Fitur ${String(n).padStart(2,'0')}`,{color:'#D97757',fs:34}),...title.split('|').map(l=>BD(l,o.fs||170))],S0(i0)-0.1,{stg:0.08})],{in:'push'});
+const SX=1340,TX=190;
+const LOGO_CY=CY+20;
+const bd=(t,fs=84,o={})=>({t,st:'bold',fs,...o}),ky=(t,fs=84,o={})=>({t,st:'bold',fs,color:BLUE,...o}),mi=(t,o={})=>({t,st:'micro',fs:28,color:BLUE,...o});
+// blue feature opener: number + name (reference: blue "03" scene)
+const open=(n,name,i0)=>sc(i0,[kt(960,CY,[mi(`Fitur`,{color:'#CFE0FF',fs:34}),bd(String(n).padStart(2,'0'),300,{color:'#fff'}),bd(name,96,{color:'#FFE08A'})],S0(i0)-0.1,{stg:0.1})],{in:'push'});
+// screen scene: big device screen right, short statement left
+const shot=(i0,src,l1,l2,o={})=>sc(i0,[
+  kt(TX,CY-30,[bd(l1,o.f1||78),ky(l2,o.f2||78)],S0(i0),{stg:0.1,align:'left'}),
+  scr(SX,CY,src,S0(i0)+0.25,{w:o.w||940,ry0:o.ry0??-10,ry1:o.ry1??-3,label:o.label})],{in:o.in||'slide'});
+const row=(i0,items,o={})=>sc(i0,items.map((it,k)=>clogo(o.x0+k*(o.dx),o.y||LOGO_CY,it[0],it[1],it[2],{size:o.size||150})).concat(o.extra||[]),{in:o.in||'cut'});
 
-// ===== BLOK 0 — Pembuka =====
-sc(0,[kt(960,CY,[SC('Claude bukan lagi',118),BD('sekadar tanya jawab',150)],0.2,{stg:0.11,hl:[1,1],hlAt:w('menjawab',0)})],{in:'cut'});
-sc(1,[kt(960,CY,[SC('Kemampuannya berkembang',100),BD('jauh lebih dari itu',160)],S0(1),{stg:0.1,hl:[1,2],hlAt:w('jauh',1)})],{in:'blur'});
-sc(2,[
-  kt(LX,CY-10,[MI('Sekarang kamu bisa minta',{fs:30,color:'#D97757'}),BD('Claude buatkan',110),SC('hal-hal ini',120)],S0(2),{stg:0.08}),
-  chips(SX,CY-20,[chip('Spreadsheet dengan rumus',w('spreadsheet',2)),chip('Widget di hape',w('widget',2)),chip('Aplikasi sendiri',w('aplikasi',2)),chip('Dokumen lewat suara',w('suara',2))],{w:640,fs:32})],{in:'whip'});
-sc(3,[kt(960,CY,[BD('Bukan lagi eksperimen',140),SC('sudah bisa dipakai sekarang',96)],S0(3),{stg:0.1,hl:[1,2],hlAt:w('sekarang',3)})],{in:'blur'});
-sc(4,[kt(960,CY,[MI('Beberapa bulan terakhir',{fs:32,color:'#D97757'}),BD('Anthropic merilis',130),SC('banyak pembaruan',130)],S0(4),{stg:0.1,hl:[2,0],hlAt:w('pembaruan',4)})],{in:'push'});
-sc(5,[kt(960,CY-10,[MI('Sampai Desember 2026',{fs:34,color:'#D97757'}),BD('10 fitur',230),SC('terbaru Claude',120)],S0(5),{stg:0.12,hl:[1,0],hlAt:w('sepuluh',5)})],{in:'whip'});
-sc(6,[
-  kt(LX,CY,[BD('Jangan lupa',110),SC('subscribe',150)],S0(6),{stg:0.1,hl:[1,0],hlAt:w('subscribe',6)}),
-  pill(SX,CY-40,'Subscribe','black',w('subscribe',6),{fs:34}),
-  pill(SX,CY+70,'Aktifkan lonceng notifikasi','white',w('lonceng',6),{fs:30})],{in:'blur'});
+// ===== Pembuka =====
+sc(0,[kt(960,CY,[bd('Claude bukan lagi',120),ky('sekadar tanya jawab',120)],0.2,{stg:0.12,hl:[1,0],hlAt:w('menjawab',0)})],{in:'cut'});
+sc(1,[kt(960,CY,[bd('Kemampuannya berkembang',90),ky('jauh lebih dari itu',110)],S0(1),{stg:0.1})],{in:'blur'});
+sc(2,[...[['file-type-excel','Spreadsheet',w('spreadsheet',2)],['android-icon','Widget di hape',w('widget',2)],['claude-icon','Aplikasi sendiri',w('aplikasi',2)],['file-type-word','Dokumen via suara',w('suara',2)]].map((it,k)=>clogo(420+k*360,CY,it[0],it[1],it[2],{size:170}))],{in:'blur'});
+sc(3,[kt(960,CY,[bd('Bukan lagi eksperimen,',90),ky('sudah bisa dipakai',110)],S0(3),{stg:0.1})],{in:'cut'});
+sc(4,[clogo(960,CY-130,'anthropic-icon','',S0(4),{size:170}),kt(960,CY+120,[bd('Anthropic merilis banyak',80),ky('pembaruan',100)],S0(4)+0.2,{stg:0.1})],{in:'blur'});
+sc(5,[kt(960,CY-10,[mi('Sampai Desember 2026',{fs:34}),bd('10',360),bd('fitur terbaru Claude',90)],S0(5),{stg:0.1,hl:[1,0],hlAt:w('sepuluh',5)})],{in:'cut'});
+sc(6,[pill(960,CY-60,'Subscribe','black',w('subscribe',6),{fs:48}),pill(960,CY+70,'Aktifkan lonceng notifikasi','white',w('lonceng',6),{fs:36})],{in:'blur'});
 
-// ===== FITUR 1 — Widget =====
-open(1,'Widget di|home screen',8);
-sc(9,[
-  kt(LX,CY-60,[BD('Countdown',110),BD('sidang',110)],S0(9),{stg:0.08,hl:[0,0],hlAt:w('countdown',9)}),
-  chips(LX,CY+170,[chip('Target harian',w('target',9)),chip('Pengingat aktivitas',w('pengingat',9))],{w:520,fs:30,just:'flex-start'}),
-  scr(SX,CY,'widgets',S0(9)+0.3,{w:900,ry0:-12,ry1:-4,label:'Widget dari Claude, gambar resmi changelog'})],{in:'whip'});
-sc(10,[kt(960,CY,[SC('Cukup jelaskan',110),BD('widget yang kamu mau',130)],S0(10),{stg:0.1,hl:[1,1],hlAt:w('widget',10)})],{in:'blur'});
-sc(11,[chips(960,CY,[chip('iPhone',w('iPhone',11)),chip('iPad',w('iPad',11)),chip('Android',w('Android',11))],{w:900,fs:56})],{in:'zoom'});
-sc(12,[kt(LX,CY,[MI('Status',{fs:30,color:'#D97757'}),BD('Masih beta',130)],S0(12),{stg:0.1}),
-  pill(SX,CY-40,'Pro, Max, Ultra','black',w('Pro',12),{fs:34}),pill(SX,CY+70,'Tahap beta','amber',w('beta',12),{fs:30})],{in:'blur'});
+// ===== 1 Widget =====
+open(1,'Widget di home screen',8);
+shot(9,'widgets','Countdown sidang,','target harian',{label:'Widget dari Claude (gambar resmi changelog)'});
+sc(11,[logo(620,LOGO_CY,'brands/apple','#1C1C1E','iPhone dan iPad',w('iPhone',11),{size:170}),clogo(1300,LOGO_CY,'android-icon','Android',w('Android',11),{size:170})],{in:'cut'});
+sc(12,[pill(960,CY-70,'Beta','amber',S0(12),{fs:56}),pill(960,CY+60,'Pro, Max, Ultra','black',w('Pro',12),{fs:44})],{in:'blur'});
 
-// ===== FITUR 2 — Sheets =====
-open(2,'Claude|Sheets',13);
-sc(14,[
-  kt(LX,CY-40,[BD('Spreadsheet',108),SC('lengkap dengan',72),BD('tab dan formula',92)],S0(14),{stg:0.08,hl:[2,0],hlAt:w('formula',14)}),
-  scr(SX,CY,'sheets',S0(14)+0.3,{w:940,ry0:-10,ry1:-3,label:'Claude Sheets, gambar resmi changelog'})],{in:'whip'});
-sc(15,[
-  kt(LX,CY-90,[MI('Contohnya',{fs:30,color:'#D97757'}),BD('Tracker skripsi',90)],S0(15),{stg:0.08}),
-  chips(LX,CY+110,[chip('Tracker progres skripsi',S0(15)+0.2),chip('Pencatatan keuangan',w('keuangan',15)),chip('Recap data penelitian',w('recap',15))],{w:560,fs:28,just:'flex-start'}),
-  scr(SX,CY,'sheets',S0(15)+0.3,{w:940,ry0:-4,ry1:-12,start:1})],{in:'cut'});
-sc(16,[kt(960,CY,[BD('Diedit bersama',140),SC('Claude dan timmu',110)],S0(16),{stg:0.1,hl:[1,1],hlAt:w('tim',16)})],{in:'blur'});
-sc(17,[kt(LX,CY,[MI('17 Desember',{fs:30,color:'#D97757'}),BD('Rilis umum',130)],S0(17),{stg:0.1,hl:[1,0],hlAt:w('umum',17)}),
-  pill(SX,CY-30,'Termasuk pengguna gratis','green',w('gratis',17),{fs:32})],{in:'whip'});
+// ===== 2 Sheets =====
+open(2,'Claude Sheets',13);
+shot(14,'sheets','Tab, formula,','sesuai kebutuhan',{label:'Claude Sheets (gambar resmi changelog)',w:980});
+sc(16,[kt(TX,CY,[bd('Diedit bareng',84),ky('Claude dan tim',84)],S0(16),{stg:0.1,align:'left'}),clogo(1180,CY,'file-type-excel','Claude Sheets',S0(16)+0.3,{size:220})],{in:'slide'});
+sc(17,[pill(960,CY-70,'Rilis umum 17 Desember','green',S0(17),{fs:48}),pill(960,CY+60,'Termasuk pengguna gratis','white',w('gratis',17),{fs:40})],{in:'blur'});
 
-// ===== FITUR 3 — Whiteboards =====
-open(3,'Claude|Whiteboards',18);
-sc(19,[
-  kt(LX,CY-70,[BD('Papan kolaborasi',100),SC('bersama Claude',92)],S0(19),{stg:0.08}),
-  chips(LX,CY+130,[chip('Tuang ide',w('menuangkan',19)),chip('Buat catatan',w('catatan',19)),chip('Susun konsep',w('konsep',19))],{w:560,fs:30,just:'flex-start'}),
-  scr(SX,CY,'board',S0(19)+0.3,{w:900,ry0:-10,ry1:-4,label:'Claude Whiteboards, gambar resmi changelog'})],{in:'whip'});
-sc(20,[kt(960,CY-20,[SC('Hasil brainstorming bisa jadi',80),BD('dokumen atau presentasi',120)],S0(20),{stg:0.1,hl:[1,0],hlAt:w('dokumen',20)}),
-  chips(960,CY+190,[chip('Ide penelitian',w('ide',20)),chip('Kerangka berpikir tim',w('kerangka',20))],{w:760,fs:30})],{in:'blur'});
-sc(21,[kt(LX,CY,[MI('Status',{fs:30,color:'#D97757'}),BD('Rilis umum',130)],S0(21),{stg:0.1,hl:[1,0],hlAt:w('umum',21)})],{in:'cut'});
+// ===== 3 Whiteboards =====
+open(3,'Claude Whiteboards',18);
+shot(19,'board','Papan kolaborasi','bareng Claude',{label:'Claude Whiteboards (gambar resmi changelog)'});
+sc(20,[clogo(560,CY,'file-type-word','Dokumen',w('dokumen',20),{size:190}),clogo(1000,CY,'file-type-powerpoint','Presentasi',w('presentasi',20),{size:190}),kt(1470,CY,[bd('Dari papan',64),ky('jadi hasil',64)],S0(20),{stg:0.1,align:'left'})],{in:'slide'});
+sc(21,[pill(960,CY,'Rilis umum','green',S0(21),{fs:56})],{in:'blur'});
 
-// ===== FITUR 4 — Docs, Slides, Design =====
-open(4,'Docs, Slides,|Design',22,{fs:150});
-sc(23,[kt(LX,CY-40,[MI('Sejak Oktober',{fs:30,color:'#D97757'}),BD('Keluar dari',100),BD('beta',150)],S0(23),{stg:0.08,hl:[2,0],hlAt:w('beta',23)}),
-  pill(SX,CY-70,'Docs, Slides, Design','black',w('Docs',23),{fs:34}),pill(SX,CY+40,'Semua paket, termasuk gratis','green',w('semua',23),{fs:30})],{in:'whip'});
-sc(24,[chips(960,CY,[chip('Dokumen',w('dokumen',24)),chip('Presentasi',w('presentasi',24)),chip('Desain',w('desain',24))],{w:1100,fs:56})],{in:'zoom'});
-sc(25,[
-  kt(LX,CY-40,[BD('Claude Design',100),SC('di dalam chat',96)],S0(25),{stg:0.08,hl:[1,0],hlAt:w('chat',25)}),
-  scr(SX,CY,'design',S0(25)+0.2,{w:940,ry0:-10,ry1:-3,dur:12,label:'Claude Design menyusun deck, demo resmi'})],{in:'whip'});
-sc(27,[
-  kt(LX,CY-40,[BD('Link Docs',110),SC('tanpa akun Claude',96)],S0(27),{stg:0.08,hl:[1,0],hlAt:w('tanpa',27)}),
-  scr(SX,CY,'doclink',S0(27)+0.3,{w:900,ry0:-8,ry1:-2,label:'Diagram resmi dari changelog'})],{in:'blur'});
+// ===== 4 Docs, Slides, Design =====
+open(4,'Docs, Slides, Design',22);
+sc(23,[clogo(520,CY,'file-type-word','Docs',w('Docs',23),{size:190}),clogo(960,CY,'file-type-powerpoint','Slides',w('Slides',23),{size:190}),clogo(1400,CY,'claude-icon','Design',w('Design',23),{size:190}),
+  pill(960,CY+250,'Keluar beta sejak Oktober, semua paket','black',w('semua',23),{fs:34})],{in:'slide'});
+shot(25,'design','Claude Design','di dalam chat',{label:'Claude Design menyusun deck (demo resmi Anthropic)',w:980,ry0:-8,ry1:-2});
+shot(27,'doclink','Link Docs dibuka','tanpa akun Claude',{label:'Diagram resmi changelog'});
 
-// ===== FITUR 5 — Artifacts =====
-open(5,'Claude|Artifacts',28);
-sc(29,[kt(LX,CY-40,[MI('Tools interaktif',{fs:30,color:'#D97757'}),BD('Dibuat Claude',100)],S0(29),{stg:0.08}),
-  chips(SX,CY,[chip('Kalkulator',w('kalkulator',29)),chip('Quiz',w('quiz',29)),chip('Aplikasi sederhana',w('aplikasi',29))],{w:640,fs:34})],{in:'whip'});
-sc(30,[
-  kt(LX,CY-60,[BD('Instal jadi',100),BD('app desktop',110),SC('Mac dan Windows',64)],S0(30),{stg:0.08,hl:[1,0],hlAt:w('desktop',30)}),
-  scr(SX,CY,'install',S0(30)+0.3,{w:900,ry0:-10,ry1:-4,label:'Install as app, gambar resmi changelog'})],{in:'blur'});
-sc(31,[
-  kt(LX,CY-60,[SC('Ubah artifact',96),BD('dari dalam',100),BD('tampilannya',100)],S0(31),{stg:0.08,hl:[2,0],hlAt:w('tampilannya',31)}),
-  scr(SX,CY,'inart',S0(31)+0.3,{w:900,ry0:-4,ry1:-12,label:'Ask Claude in artifact, gambar resmi changelog'})],{in:'whip'});
-sc(32,[kt(LX,CY,[MI('Kedua kemampuan',{fs:30,color:'#D97757'}),BD('Masih beta',130)],S0(32),{stg:0.1})],{in:'cut'});
+// ===== 5 Artifacts =====
+open(5,'Claude Artifacts',28);
+sc(29,[kt(TX,CY,[bd('Tools interaktif',78),ky('buatan Claude',78)],S0(29),{stg:0.1,align:'left'}),pill(1330,CY-120,'Kalkulator','white',w('kalkulator',29),{fs:44}),pill(1330,CY,'Quiz','white',w('quiz',29),{fs:44}),pill(1330,CY+120,'Aplikasi sederhana','white',w('aplikasi',29),{fs:44})],{in:'slide'});
+shot(30,'install','Instal jadi','app desktop',{label:'Install as app (gambar resmi changelog)'});
+shot(31,'inart','Ubah artifact','dari dalam tampilannya',{label:'Ask Claude in artifact (gambar resmi changelog)',ry0:-4,ry1:-12});
+sc(32,[pill(960,CY,'Kedua kemampuan: beta','amber',S0(32),{fs:52})],{in:'blur'});
 
-// ===== FITUR 6 — Voice =====
-open(6,'Suara|dan Voice',33);
-sc(34,[kt(LX,CY-40,[BD('Voice mode',110),SC('sambil bicara',100)],S0(34),{stg:0.08,hl:[0,1],hlAt:w('voice',34)}),
-  chips(SX,CY,[chip('Dokumen',w('dokumen',34)),chip('Presentasi',w('presentasi',34)),chip('Spreadsheet',w('spreadsheet',34))],{w:640,fs:34})],{in:'whip'});
-sc(35,[kt(LX,CY-40,[BD('Apple Watch',110),SC('dari pergelangan tangan',72)],S0(35),{stg:0.08,hl:[0,0],hlAt:w('Apple',35)}),
-  scr(SX,CY,'watch',S0(35)+0.3,{w:900,ry0:-10,ry1:-4,label:'Claude di Apple Watch, gambar resmi changelog'})],{in:'blur'});
-sc(36,[kt(LX,CY-40,[BD('Terjemahan',110),SC('percakapan langsung',80)],S0(36),{stg:0.08,hl:[0,0],hlAt:w('terjemahan',36)}),
-  scr(SX,CY,'translate',S0(36)+0.3,{w:900,ry0:-4,ry1:-12,label:'Live translation, gambar resmi changelog'})],{in:'whip'});
-sc(38,[kt(LX,CY-40,[BD('Quick Write',110),SC('dikte ke app lain',80)],S0(38),{stg:0.08,hl:[0,0],hlAt:w('Quick',38)}),
-  scr(SX,CY,'qwrite',S0(38)+0.3,{w:900,ry0:-10,ry1:-3,label:'Quick Write, gambar resmi changelog'})],{in:'blur'});
-sc(39,[kt(960,CY,[SC('Dukungan bahasa',100),BD('makin luas',150)],S0(39),{stg:0.1,hl:[1,1],hlAt:w('diperluas',39)})],{in:'zoom'});
-sc(40,[kt(LX,CY,[MI('Status',{fs:30,color:'#D97757'}),BD('Sebagian besar',100),BD('masih beta',100)],S0(40),{stg:0.08}),
-  pill(SX,CY-30,'Dirilis bertahap','amber',w('bertahap',40),{fs:34})],{in:'whip'});
+// ===== 6 Suara =====
+open(6,'Suara dan Voice',33);
+sc(34,[kt(960,CY-60,[bd('Voice mode',110),ky('sambil tetap bicara',90)],S0(34),{stg:0.1}),pill(960,CY+190,'Dokumen, presentasi, spreadsheet','white',w('dokumen',34),{fs:38})],{in:'slide'});
+shot(35,'watch','Claude di','Apple Watch',{label:'Claude di Apple Watch (gambar resmi changelog)'});
+shot(36,'translate','Terjemahan','percakapan langsung',{label:'Live translation (gambar resmi changelog)',ry0:-4,ry1:-12});
+shot(38,'qwrite','Quick Write:','dikte ke app lain',{label:'Quick Write (gambar resmi changelog)'});
+sc(39,[kt(960,CY-40,[bd('Dukungan bahasa',90),ky('makin luas',110)],S0(39),{stg:0.1}),pill(960,CY+170,'Sebagian besar masih beta, rilis bertahap','amber',S0(40),{fs:36})],{in:'blur'});
 
-// ===== FITUR 7 — Google Workspace =====
-open(7,'Claude for|Google Workspace',41,{fs:140});
-sc(42,[kt(LX,CY-30,[BD('Bekerja langsung',100),SC('di dalam app Google',80)],S0(42),{stg:0.08}),
-  chips(SX,CY,[chip('Google Docs',w('Docs',41)),chip('Google Sheets',w('Sheets',41)),chip('Google Slides',w('Slides',41))],{w:640,fs:34})],{in:'whip'});
-sc(43,[kt(960,CY,[BD('Tanpa',120),SC('copy paste',140),BD('antar app',110)],S0(43),{stg:0.1,hl:[1,0],hlAt:w('copy',43)})],{in:'blur'});
-sc(44,[kt(LX,CY,[MI('Status',{fs:30,color:'#D97757'}),BD('Beta publik',120)],S0(44),{stg:0.1}),
-  pill(SX,CY-30,'Paket berbayar','black',w('paket',44),{fs:34})],{in:'cut'});
+// ===== 7 Google Workspace =====
+open(7,'Claude for Google Workspace',41);
+sc(42,[logo(520,CY,'brands/googledocs','#4285F4','Docs',w('Docs',41),{size:190}),logo(960,CY,'brands/googlesheets','#0F9D58','Sheets',w('Sheets',41),{size:190}),logo(1400,CY,'brands/googleslides','#F4B400','Slides',w('Slides',41),{size:190}),
+  pill(960,CY+250,'Claude bekerja langsung di dalam app Google','black',S0(42)+0.2,{fs:34})],{in:'slide'});
+sc(43,[kt(960,CY,[bd('Tanpa',100),ky('copy paste',130)],S0(43),{stg:0.1})],{in:'cut'});
+sc(44,[pill(960,CY-60,'Beta publik','amber',S0(44),{fs:56}),pill(960,CY+60,'Paket berbayar','black',w('paket',44),{fs:44})],{in:'blur'});
 
-// ===== FITUR 8 — Konektor =====
-open(8,'Konektor|Gmail dan Drive',45,{fs:140});
-sc(46,[
-  kt(LX,CY-70,[BD('Lampiran email',96),SC('PDF dan Office',84)],S0(46),{stg:0.08,hl:[1,0],hlAt:w('PDF',46)}),
-  chips(LX,CY+130,[chip('Banyak akun Gmail',w('lebih',46)),chip('Google Kalender',w('Kalender',46)),chip('Google Drive',w('Drive',46))],{w:560,fs:28,just:'flex-start'}),
-  scr(SX,CY,'gmail',S0(46)+0.3,{w:900,ry0:-10,ry1:-4,label:'Banyak akun Google, gambar resmi changelog'})],{in:'whip'});
-sc(47,[
-  kt(LX,CY-70,[MI('Sejak 18 Desember',{fs:30,color:'#D97757'}),BD('Kirim dan simpan',92),SC('file ke app lain',84)],S0(47),{stg:0.08}),
-  scr(SX,CY,'files',S0(47)+0.3,{w:900,ry0:-4,ry1:-12,label:'File dan konektor, gambar resmi changelog'})],{in:'blur'});
-sc(48,[kt(960,CY,[SC('Baca dan pindahkan file',90),BD('jadi lebih praktis',130)],S0(48),{stg:0.1,hl:[1,1],hlAt:w('praktis',48)})],{in:'zoom'});
+// ===== 8 Konektor =====
+open(8,'Konektor Gmail dan Drive',45);
+shot(46,'gmail','Lampiran PDF dan','banyak akun Google',{label:'Banyak akun Google (gambar resmi changelog)',w:980});
+sc(47,[kt(TX,CY,[bd('Kirim dan simpan',78),ky('file ke app lain',78)],S0(47),{stg:0.1,align:'left'}),clogo(1230,CY,'google-gmail','Gmail',w('mengirim',47),{size:170}),clogo(1500,CY,'google-drive','Drive',w('menyimpan',47),{size:170})],{in:'slide'});
+sc(48,[clogo(520,CY,'google-gmail','Gmail',w('Gmail',45),{size:170}),clogo(960,CY,'google-calendar','Kalender',w('Kalender',46),{size:170}),clogo(1400,CY,'google-drive','Drive',w('Drive',46),{size:170})],{in:'cut'});
 
-// ===== FITUR 9 — Plugins dan Marketplace =====
-open(9,'Plugins dan|Marketplace',49,{fs:150});
-sc(50,[kt(LX,CY-40,[MI('Dulu tersebar',{fs:30,color:'#D97757'}),BD('Skill, konektor,',90),BD('plugin',120)],S0(50),{stg:0.08}),
-  chips(SX,CY,[chip('Skill',w('skill',50)),chip('Konektor',w('konektor',50)),chip('Plugin',w('plugin',50))],{w:640,fs:38})],{in:'whip'});
-sc(51,[kt(960,CY,[MI('Sejak November',{fs:32,color:'#D97757'}),BD('Satu halaman',140),SC('Plugins',150)],S0(51),{stg:0.1,hl:[2,0],hlAt:w('Plugins',51)})],{in:'blur'});
-sc(52,[kt(LX,CY-40,[BD('Claude',100),BD('Marketplace',100)],S0(52),{stg:0.08,hl:[1,0],hlAt:w('Marketplace',52)}),
-  chips(SX,CY,[chip('Konektor',w('konektor',52)),chip('Plugin',w('plugin',52)),chip('Produk berbasis Claude',w('produk',52))],{w:640,fs:32})],{in:'whip'});
+// ===== 9 Plugins dan Marketplace =====
+open(9,'Plugins dan Marketplace',49);
+sc(50,[pill(520,CY,'Skill','white',w('skill',50),{fs:56}),pill(960,CY,'Konektor','white',w('konektor',50),{fs:56}),pill(1400,CY,'Plugin','white',w('plugin',50),{fs:56}),kt(960,CY+220,[bd('dulu tersebar di banyak tempat',60)],S0(50)+0.4,{stg:0.1})],{in:'slide'});
+sc(51,[kt(960,CY-20,[mi('Sejak November',{fs:34}),bd('Satu halaman',110),ky('Plugins',130)],S0(51),{stg:0.1})],{in:'blur'});
+sc(52,[clogo(960,CY-90,'claude-icon','',S0(52),{size:170}),kt(960,CY+140,[bd('Claude Marketplace',92)],S0(52)+0.2,{stg:0.1}),pill(960,CY+260,'Konektor, plugin, produk berbasis Claude','white',w('konektor',52),{fs:34})],{in:'slide'});
 
-// ===== FITUR 10 — Library =====
-open(10,'Library',54,{fs:190});
-sc(55,[
-  kt(LX,CY-40,[BD('Chat dan artifact',96),SC('satu tempat',100)],S0(55),{stg:0.08,hl:[1,0],hlAt:w('satu',55)}),
-  scr(SX,CY,'library',S0(55)+0.3,{w:900,ry0:-10,ry1:-4,label:'Menu Library, gambar resmi changelog'})],{in:'whip'});
-sc(56,[kt(960,CY,[SC('Pindahkan chat lama',100),BD('ke proyek',160)],S0(56),{stg:0.1,hl:[1,1],hlAt:w('proyek',56)})],{in:'blur'});
-sc(57,[chips(960,CY,[chip('Semua chat skripsi',w('skripsi',57)),chip('Satu proyek',w('proyek',57)),chip('Lebih rapi',w('terorganisir',57))],{w:1200,fs:50})],{in:'zoom'});
-sc(58,[kt(LX,CY,[MI('Library',{fs:30,color:'#D97757'}),BD('Gratis dan',110),BD('berbayar',110)],S0(58),{stg:0.08}),
-  pill(SX,CY-30,'Pindah chat ke proyek: beta','amber',S0(59),{fs:30}),pill(SX,CY+80,'Pro, Max, Ultra','black',w('Pro',59),{fs:30})],{in:'whip'});
+// ===== 10 Library =====
+open(10,'Library',54);
+shot(55,'library','Chat dan artifact','di satu tempat',{label:'Menu Library (gambar resmi changelog)'});
+sc(56,[kt(960,CY,[bd('Pindahkan chat lama',100),ky('ke proyek',130)],S0(56),{stg:0.1}),pill(960,CY+200,'Contoh: semua chat skripsi','white',w('skripsi',57),{fs:38})],{in:'slide'});
+sc(58,[pill(960,CY-70,'Library: gratis dan berbayar','green',S0(58),{fs:46}),pill(960,CY+60,'Pindah chat ke proyek: beta, Pro, Max, Ultra','amber',S0(59),{fs:34})],{in:'blur'});
 
-// ===== BLOK 11 — Rekap =====
-sc(60,[kt(960,CY,[MI('Rekap',{fs:34,color:'#D97757'}),BD('10 pembaruan',150),SC('Claude',140)],S0(60),{stg:0.1,hl:[1,0],hlAt:w('sepuluh',60)})],{in:'push'});
-sc(61,[kt(960,CY,[SC('Bukan hanya AI',100),BD('untuk menjawab',130),BD('pertanyaan',130)],S0(61),{stg:0.1,hl:[2,0],hlAt:w('pertanyaan',61)})],{in:'blur'});
-sc(62,[chips(960,CY,[chip('Membuat tools',w('tools',62)),chip('Mengelola pekerjaan',w('mengelola',62)),chip('Berkolaborasi',w('berkolaborasi',62))],{w:1300,fs:50})],{in:'whip'});
-sc(63,[kt(960,CY,[SC('Sebagian fitur masih beta,',90),BD('ketersediaan beda',110),BD('tiap akun',110)],S0(63),{stg:0.1,hl:[2,0],hlAt:w('akun',63)})],{in:'blur'});
-sc(64,[kt(960,CY-80,[MI('Cek sumbernya',{fs:34,color:'#D97757'}),BD('Changelog resmi',120)],S0(64),{stg:0.1}),
-  pill(960,CY+130,'claude.com/changelog','black',w('claude.com',64)-0.1,{fs:46})],{in:'zoom'});
-sc(65,[kt(LX,CY,[BD('Claude Design',100),SC('sudah dibahas',90),MI('Link ada di layar',{fs:30})],S0(65),{stg:0.08,hl:[0,0],hlAt:w('Design',65)})],{in:'blur'});
-sc(67,[ // end card
+// ===== Rekap =====
+sc(60,[kt(960,CY-10,[mi('Rekap',{fs:34}),bd('10 pembaruan',150),ky('Claude',130)],S0(60),{stg:0.1})],{in:'push'});
+sc(61,[kt(960,CY,[bd('Bukan hanya AI',100),ky('untuk menjawab pertanyaan',100)],S0(61),{stg:0.1})],{in:'blur'});
+sc(62,[pill(520,CY,'Membuat tools','white',w('tools',62),{fs:44}),pill(960,CY,'Mengelola kerja','white',w('mengelola',62),{fs:44}),pill(1400,CY,'Berkolaborasi','white',w('berkolaborasi',62),{fs:44})],{in:'cut'});
+sc(63,[kt(960,CY,[bd('Sebagian fitur masih beta,',84),ky('ketersediaan beda tiap akun',84)],S0(63),{stg:0.1})],{in:'blur'});
+sc(64,[kt(960,CY-80,[mi('Cek sumbernya',{fs:34}),bd('Changelog resmi',110)],S0(64),{stg:0.1}),pill(960,CY+130,'claude.com/changelog','black',w('claude.com',64)-0.1,{fs:50})],{in:'cut'});
+sc(65,[clogo(960,CY-80,'claude-icon','',S0(65),{size:150}),kt(960,CY+130,[bd('Claude Design sudah dibahas,',64),ky('link ada di layar',64)],S0(65)+0.2,{stg:0.1})],{in:'blur'});
+sc(67,[
   {type:'html',x:960,y:300,at:S0(67),enter:'pop',html:()=>`<div style="display:flex;align-items:center;gap:18px"><span style="line-height:0">${svgIcon('brands/youtube','#FF0000',84)}</span><span style="font-size:64px;font-weight:800;letter-spacing:-.02em">NotYourLecture</span></div>`},
-  chips(960,450,[chip('Like',w('like',67)),chip('Subscribe',w('subscribe',67)),chip('Komentar',w('komentar',67))],{w:800,fs:36}),
-  text(960,640,'Fitur mana yang paling menarik buat kamu?',w('fitur',67),{fs:44,color:C.indigo})],{in:'push'});
+  chips(960,470,[chip('Like',w('like',67)),chip('Subscribe',w('subscribe',67)),chip('Komentar',w('komentar',67))],{w:800,fs:36}),
+  text(960,640,'Fitur mana yang paling menarik buat kamu?',w('fitur',67),{fs:40,color:BLUE})],{in:'push'});
 
-// resolve times: each scene starts 0.35 s before its first sentence and ends where the next begins
 L.forEach((s,i)=>{s.t0=i===0?0:S0(s.i0)-0.35;});
-// transition variety (catalog T#): section openers wipe, others rotate through whip/slide/zoom and blur/iris/zoom
-// edit grammar v5 ("editing profesional", not one template): section openers alternate streak / light leak,
-// everything else mixes hard cuts (most common, as in pro edits) with whip, glitch, zoom, shape wipe, slide, flash, blur; never the same twice
-{const G=['cut','whip','cut','glitch','zoom','cut','shape','slide','cut','flash','whip','cut','blur','glitch','shape','zoom'];let g=0,k=0,prev='';
- L.forEach((s,i)=>{if(i===0)return;if(s.in==='push'){s.in=k++%2?'leak':'streak';prev=s.in;return;}let n=G[g++%G.length];if(n===prev)n=G[g++%G.length];s.in=n;prev=n;});}
+{let k=0;L.forEach((s,i)=>{if(i===0)return;if(s.in==='push'){s.in=k++%2?'leak':'streak';}});}
 L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',blur:'blur',zoom:'zoom',slide:'slide',streak:'zoom',leak:'blur'}[nx.in]||'cut'):'blur';s.els.forEach(e=>{if(e.at==null)e.at=s.t0+0.15;if(e.type==='full')e.until=s.t1;});});
-
-const bold=[];['Claude','Anthropic','widget','Sheets','Whiteboards','Docs','Slides','Design','Artifacts','Voice','Quick','Write','Library','Marketplace','Plugins','beta','gratis','Desember'].forEach(x=>{bold.push(x,x+'.',x+'?',x+':',x+',');});
-window.SPEC={captions:false,lucide:false,bgGrid:0,orbit:0.6,bgTiles:0,watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
- bold,accent:['Claude.','Claude?','Claude,'],scenes:L,total:V.dur,
- sections:[[0,'#D97757',['#FBF6F0','#EFE3D6']],[8,'#D97757',['#FFFFFF','#EEEDF1']],[13,'#D97757',['#FBF6F0','#EFE3D6']],[18,'#D97757',['#FFFFFF','#EEEDF1']],[22,'#D97757',['#FBF6F0','#EFE3D6']],
-  [28,'#D97757',['#FFFFFF','#EEEDF1']],[33,'#D97757',['#FBF6F0','#EFE3D6']],[41,'#D97757',['#FFFFFF','#EEEDF1']],[45,'#D97757',['#FBF6F0','#EFE3D6']],[49,'#D97757',['#FFFFFF','#EEEDF1']],[54,'#D97757',['#FBF6F0','#EFE3D6']],[60,'#D97757',['#FFFFFF','#EEEDF1']]]
-  .map(([i,color,bg,dark])=>({t0:i?S0(i)-0.35:0,color,bg,dark:!!dark}))};
+const bold=['Claude','Anthropic','Sheets','Whiteboards','Docs','Slides','Design','Artifacts','Voice','Library','Marketplace','Plugins','beta','gratis'];
+const LT=['#FFFFFF','#EEF2FA'],BL=['#3A63FF','#1F3FD0'];
+const OPEN=[8,13,18,22,28,33,41,45,49,54,60];
+const secs=[[0,LT]];OPEN.forEach((o,k)=>{secs.push([o,BL,true]);const n=[9,14,19,23,29,34,42,46,50,55,61][k];secs.push([n,LT]);});
+window.SPEC={captions:false,lucide:false,bgGrid:0,flatGrid:1,boldFont:'Inter',orbit:0.35,bgTiles:0,bgLife:0,watermark:{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'},uiScale:1.1,
+ bold,accent:[],scenes:L,total:V.dur,
+ sections:secs.map(([i,bg,dark])=>({t0:i?S0(i)-0.35:0,color:BLUE,bg,dark:!!dark}))};
 })();
