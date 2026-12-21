@@ -17,13 +17,14 @@ Logos: GitHub mark (Octicons `mark-github-24`), Google G, Claude and Claude Code
 Shown each time the VO says "GitHub" (1.46 s, 8.9/20.1/33.2/46.1 s repo names, 62.5 s) and "Google"/"Claude" (59.8, 65.9, 66.8 s).
 Synthesised (no "Ilustrasi" label: the user asked to remove it): messy table, note graph, BAB 2 map, search pill, prompt box, install steps, guide steps.
 
-## English subtitles and mascot
-`en.js`: one English line per VO sentence, burned under the Indonesian caption.
-Mascot (lip-synced from `assets/mouth_env.js`, made by `video/engine/shorts/vo.py` from `assets/vo/vo_full.wav`):
-hook 0-4.85 s, "Cara install" 56.5-59.75 s, "Nggak ngerti?" 73.5-75.6 s, CTA 85.3 s-end. Captions move left while it is on screen.
+## English kinetic subtitles and mascot
+English only, no box. `en.js` (one line per VO sentence, `word@sec` pins a word to the VO) -> `python3 -I video/gh-repos/encaps.py` -> `encaps.js`
+(chunks of 1-3 words). Rendered by `kinetic()` in `index.html`: 7 forms (row/stack/stair) x 7 entrances (pop, rise, slide, drop, tracking, mask) x
+3 alignments rotate per chunk, key word bigger + coloured + underline sweep, vertical position varies (sparser scenes allow a higher band).
+Mascot (lip-synced from `assets/mouth_env.js`, made by `video/engine/shorts/vo.py` from `assets/vo/vo_full.wav`): hook 0-4.85 s,
+"Cara install" 56.5-59.75 s, "Nggak ngerti?" 73.5-75.6 s, CTA 85.3 s-end; text moves left while it is on screen.
 
 ## Audio
-SFX: `sfx.json` (clean pack `video/sfx/user`). Hero cue = star count-up: soft riser + rolling counter + 12 pitched ticks on the on-screen count curve,
-impact + ding + sparkle when the number lands, no other cue in that window (measured ~2-3 dB RMS under the VO). Other cues are >= 0.22 s
-apart (no stacking) and sit ~10 dB under the VO (median, measured). `mix.py` accepts a 5th cue field = playback rate. Music: `video/engine/ed/music.py` at -13 dB, ducked by the VO.
+SFX: `sfx.json` (clean pack `video/sfx/user`). Star/number reveal is kept minimal on purpose (user found it excessive): one soft ding when the count lands.
+Other cues are >= 0.22 s apart. Star window measured ~21 dB under the VO. `mix.py` accepts a 5th cue field = playback rate.
 QC: `qc.md` (check_standard, short profile).
