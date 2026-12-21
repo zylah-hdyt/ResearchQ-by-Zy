@@ -64,7 +64,7 @@ window.EN=[
 "Its ecosystem keeps growing to help us build tools, manage work, and collaborate.",
 "Keep in mind that some features are still in beta, and availability can differ per account.",
 "You can check all these update sources directly in Anthropic's official changelog at claude.com/changelog.",
-"Oh, and I already covered Claude Design in a previous video.",
+"Oh, and I already covered Claude Duet in a previous video.",
 "The link is on screen.",
 "Don't forget to like, subscribe, and tell us in the comments which feature interests you most."
 ];

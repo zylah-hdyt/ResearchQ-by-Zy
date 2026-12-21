@@ -76,6 +76,6 @@ Kalau diperhatikan, Claude sekarang bukan hanya AI untuk menjawab pertanyaan.
 Ekosistemnya semakin berkembang untuk membantu kita membuat tools, mengelola pekerjaan, dan berkolaborasi.
 Perlu diingat beberapa fitur masih beta, dan ketersediaannya bisa berbeda di setiap akun.
 Semua sumber pembaruan ini bisa kamu cek langsung melalui changelog resmi Anthropic di claude.com/changelog.
-Oh iya, Claude Design juga sudah aku bahas di video sebelumnya.
+Oh iya, Claude Duet juga sudah aku bahas di video sebelumnya.
 Linknya ada di layar.
 Jangan lupa like, subscribe, dan tulis di komentar fitur mana yang paling menarik buat kamu.

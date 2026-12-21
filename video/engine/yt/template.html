@@ -146,7 +146,7 @@ const R={
       <img src="footage/${p.src}/f_${String(i).padStart(4,'0')}.jpg" style="width:100%;height:100%;object-fit:cover;${p.pos?`object-position:${p.pos}`:''}">
       <div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)"></div></div></div>
     ${p.label?`<div style="position:absolute;left:50%;top:${h+bz*2+30}px;transform:translateX(-50%);font-size:${p.ls||30}px;font-weight:700;white-space:nowrap;color:var(--sub)">${p.label}</div>`:''}</div>`;},
- html:p=>`<div class="in">${typeof p.html==='function'?p.html(p):p.html}</div>`,
+ html:(p,t)=>`<div class="in">${typeof p.html==="function"?p.html(p,t):p.html}</div>`,
 };
 // ---------- enter / exit presets (catalogue T1,T2,T4,T8...) ----------
 function motion(p,t){let s=1,o=1,dx=0,dy=0,b=0,rot=0;const a=t-p.at,E=p.enter||'pop',ed=p.ed||(E==='fly'||E==='flyL'?0.28:E==='rise'?0.4:E==='riseblur'?0.6:E==='dot'?0.45:0.26);
@@ -272,7 +272,7 @@ function bgInit(){const g0=GID;GID=90000;const c=$('c'),bg=document.createElemen
 const hex=(c,a)=>c+Math.round(cl(a)*255).toString(16).padStart(2,'0');
 function bg(t,cam){if(!BG)bgInit();const k=(S.bgLife??1),th=theme(t),col=th.color,D=th.dark;
   $('c').style.background=`radial-gradient(ellipse 80% 85% at 50% 42%,${th.bg[0]} 0%,${th.bg[1]} 100%)`
-  if(S.flatGrid){const ga=th.dark?'rgba(255,255,255,.07)':'rgba(40,70,140,.06)';$('c').style.backgroundImage=`linear-gradient(90deg,${ga} 1px,transparent 1px),linear-gradient(0deg,${ga} 1px,transparent 1px),`+$('c').style.backgroundImage.replace(/^.*?(radial-gradient)/,'$1');$('c').style.backgroundSize='64px 64px,64px 64px,100% 100%';}
+  if(S.flatGrid&&!(th.dark&&S.flatGridDark===0)){const ga=th.dark?'rgba(255,255,255,.07)':'rgba(40,70,140,.06)';$('c').style.backgroundImage=`linear-gradient(90deg,${ga} 1px,transparent 1px),linear-gradient(0deg,${ga} 1px,transparent 1px),`+$('c').style.backgroundImage.replace(/^.*?(radial-gradient)/,'$1');$('c').style.backgroundSize='64px 64px,64px 64px,100% 100%';}
   const ry=cam.ry||0,rx=cam.rx||0,lnA=D?.30:.16,grid=a=>`linear-gradient(90deg,${hex(col,a)} 1.5px,transparent 1.5px),linear-gradient(0deg,${hex(col,a)} 1.5px,transparent 1.5px)`;
   [[BG.floor,1],[BG.ceil,-1]].forEach(([pl,sg])=>{pl.style.backgroundImage=grid(sg>0?lnA:lnA*.6);pl.style.backgroundSize='140px 140px';
     pl.style.backgroundPosition=`${(-cam.dx*0.5+ry*40)%140}px ${(sg*t*38)%140}px`;

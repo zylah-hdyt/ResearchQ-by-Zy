@@ -64,6 +64,6 @@ matched 806/865 script words to 871 ASR words
  62 b11  330.76- 336.58 | Ekosistemnya semakin berkembang untuk membantu kita membuat tools, mengelola pek
  63 b11  336.58- 342.30 | Perlu diingat beberapa fitur masih beta, dan ketersediaannya bisa berbeda di set
  64 b11  342.82- 349.16 | Semua sumber pembaruan ini bisa kamu cek langsung melalui changelog resmi Anthro
- 65 b11  349.64- 352.44 | Oh iya, Claude Design juga sudah aku bahas di video sebelumnya.
+ 65 b11  349.64- 352.44 | Oh iya, Claude Duet juga sudah aku bahas di video sebelumnya.
  66 b11  352.82- 353.64 | Linknya ada di layar.
  67 b11  353.94- 358.64 | Jangan lupa like, subscribe, dan tulis di komentar fitur mana yang paling menari
