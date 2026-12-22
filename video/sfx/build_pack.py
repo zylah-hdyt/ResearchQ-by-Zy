@@ -20,15 +20,21 @@ shutil.rmtree(PACK, ignore_errors=True); shutil.rmtree(TMP, ignore_errors=True)
 os.makedirs(PACK); os.makedirs(TMP)
 
 CATS = [  # (folder, label, keywords) first match = primary folder
-    ('glitch',        'Glitch / error',            ['glitch', 'buzz', 'error', 'static']),
-    ('bel-notifikasi', 'Notifikasi / bel / ding',  ['notification', 'notif', 'ping', 'ding', 'chime', 'bling', 'chirp', 'bell']),
-    ('riser',         'Riser (naik sebelum reveal)', ['riser', 'rising']),
-    ('transisi',      'Transisi (whoosh / swipe)', ['whoosh', 'swish', 'swipe', 'swoosh', 'zip', 'streak', 'scrub']),
-    ('benturan',      'Benturan / thud / impact',  ['thud', 'thump', 'impact', 'clunk', 'crunch', 'clink', 'landing', 'clack', 'crash']),
+    ('musik-mix-panjang', 'Musik / mix panjang (bukan SFX pendek)', ['minute mix', '30 sec', 'paro', 'motivation', 'neon blade', 'long suspense']),
+    ('suspense-horor', 'Suspense / horor / jumpscare', ['horor', 'jumpscare', 'suspense', 'empact']),
+    ('komedi-reaksi', 'Komedi / reaksi / meme', ['fart', 'hmmm', 'huh', 'party horn', 'anime', 'wrong answer', 'correct', 'yeet', 'awww', 'yeyy', 'kartun', 'fail_1', 'fail 1', 'comedy', 'cartoon', 'flexatone', 'tuwiwi', 'arcade', 'bonus']),
+    ('ledakan-api-listrik', 'Ledakan / api / listrik / angin', ['explosion', 'fire', 'electric', 'listrik', 'lighting', 'lightning', 'wind', 'teleport', 'liquid', 'splat', 'glass']),
+    ('kertas', 'Kertas (sobek / balik halaman)', ['paper', 'kertas', 'page flip', 'crumble', 'rip', 'rustle']),
+    ('kamera', 'Kamera / shutter / flash', ['camera', 'flash', 'shutter', 'focusing', 'screenshot']),
+    ('glitch',        'Glitch / error',            ['glitch', 'buzz', 'error', 'static', 'noise']),
+    ('bel-notifikasi', 'Notifikasi / bel / ding',  ['notification', 'notif', 'ping', 'ding', 'chime', 'bling', 'chirp', 'bell', 'beep', 'alarm', 'iphone']),
+    ('riser',         'Riser (naik sebelum reveal)', ['riser', 'rising', 'buildup', 'deep breath']),
+    ('transisi',      'Transisi (whoosh / swipe)', ['whoosh', 'woosh', 'swish', 'swipe', 'swoosh', 'zip', 'streak', 'scrub', 'suction', 'sweep', 'zhwoop', 'whip', 'stinger', 'transisi']),
+    ('benturan',      'Benturan / thud / impact',  ['thud', 'thump', 'impact', 'clunk', 'crunch', 'clink', 'landing', 'clack', 'crash', 'hit', 'slam', 'drop', 'boom', 'scrape', 'punch', 'pukul', 'logam']),
     ('pop',           'Pop / bubble',              ['pop', 'bubble', 'watery']),
-    ('kilau',         'Kilau / shimmer',           ['shimmer', 'sparkle', 'tinkle', 'crystalline']),
-    ('klik-ketik',    'Klik / tap / ketik',        ['click', 'tap', 'tick', 'key', 'typing', 'button', 'stutter', 'ratchet', 'wheel', 'shutter']),
-    ('ambient-lain',  'Ambient / mesin / lain',    ['engine', 'tire', 'screech', 'wave', 'spray', 'snow', 'icy', 'splash', 'hum', 'drifting']),
+    ('kilau',         'Kilau / shimmer',           ['shimmer', 'sparkle', 'tinkle', 'crystalline', 'kilau', 'magic']),
+    ('klik-ketik',    'Klik / tap / ketik',        ['click', 'tap', 'tick', 'key', 'typing', 'button', 'stutter', 'ratchet', 'wheel', 'ui', 'menu', 'digit', 'count', 'speech bubble', 'cable', 'tape', 'tombol', 'spidol', 'stempel', 'text readout']),
+    ('ambient-lain',  'Ambient / mesin / lain',    ['engine', 'tire', 'screech', 'wave', 'spray', 'snow', 'icy', 'splash', 'hum', 'drifting', 'alam', 'ambience', 'kendaraan', 'lift', 'langkah', 'benda', 'elektronik', 'miscellaneous', 'alien', 'rustle']),
 ]
 LABEL = {c[0]: c[1] for c in CATS}; LABEL['lain'] = 'Lain-lain'
 
@@ -90,11 +96,28 @@ for n, d in synth.items():
     f = os.path.join(SFX, n + '.wav')
     if os.path.exists(f): items.append(dict(src='synth', srcname='Buatan sendiri (disintesis, bebas pakai)', orig=n + '.wav', path=f, desc=d, note='Sintetis, agak berdesis'))
 
+
+# ---- pack2: the user's big "SOUND EFFECTS" upload, extracted to video/sfx/user/pack2 (local, gitignored)
+P2 = os.path.join(SFX, 'user', 'pack2')
+SKIP_DIRS = ('NO COPYRIGHT MUSIC',)  # full songs, not SFX
+if os.path.isdir(P2):
+    have = {md5(i['path']) for i in items}
+    for f in sorted(glob.glob(P2 + '/**/*', recursive=True)):
+        if not os.path.isfile(f) or os.path.splitext(f)[1].lower() not in ('.wav', '.mp3'): continue
+        rel = os.path.relpath(f, P2)
+        if any(d in rel for d in SKIP_DIRS): continue
+        h = md5(f)
+        if h in have: continue
+        have.add(h)
+        base = re.sub(r'^(Copy of |y2mate\.com - )', '', os.path.splitext(os.path.basename(f))[0])
+        folder = os.path.dirname(rel).replace('MY PACK/', '').replace('Essential Sound Pack/', '').replace('drive-download-20250624T042404Z-1-001', 'drive')
+        items.append(dict(src='pack2', srcname='Upload besar "SOUND EFFECTS" (folder: %s)' % (folder or '-'), orig=os.path.basename(f), path=f, desc=base + ((' [' + folder + ']') if folder else ''), note='Bukan stem dari video; nama dari file asli, level belum disamakan'))
+
 rows = []
 for it in items:
     prim, tags = classify(it['orig'] + ' ' + it['desc'])
     ext = os.path.splitext(it['orig'])[1]
-    name = f"{it['src']}_{it['orig']}"
+    name = f"{it['src']}_" + re.sub(r'[^A-Za-z0-9._-]+', '_', it['orig'])
     dst = os.path.join(PACK, prim); os.makedirs(dst, exist_ok=True)
     shutil.copy2(it['path'], os.path.join(dst, name))
     dur, mx, mn = probe(it['path'])
@@ -134,6 +157,7 @@ Nama file diawali kode sumber:
   engine_ klip yang dipakai mixer video (salinan terpotong dari upload lo)
   lib_    library berlisensi Pixabay
   synth_  buatan sendiri (disintesis)
+  pack2_  upload besar "SOUND EFFECTS" (nama asli dirapikan)
 
 Baca INDEX.md (tabel, ada durasi dan level) atau INDEX.csv / INDEX.json (buat dibaca program).
 
