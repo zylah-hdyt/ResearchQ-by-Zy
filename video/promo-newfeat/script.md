@@ -1,28 +1,34 @@
-# Naskah promo (copy langsung ke TTS / rekaman, tanpa timestamp)
+# Naskah promo 30 detik (copy langsung ke TTS / rekaman, tanpa timestamp)
 
-Claude sekarang bisa bikin widget di home screen HP lo.
-Bisa bikin spreadsheet lengkap sama rumusnya, sampai papan brainstorming bareng tim.
-Bahkan lo bisa bikin dokumen cuma pakai suara.
-Banyak update Claude yang mungkin belum lo tahu.
-Semuanya gue rangkum di YouTube NotYourLecture.
+Claude sekarang bisa bikin widget langsung di home screen HP lo.
+Mau bikin spreadsheet lengkap sama rumusnya? Bisa.
+Mau brainstorming bareng tim di papan kolaborasi? Bisa juga.
+Bahkan lo bisa bikin dan edit dokumen cuma pakai suara, sambil ngomong terus.
+Dan itu baru sebagian dari update terbaru Claude yang mungkin belum lo tahu.
+Gue rangkum semuanya, lengkap sama cara pakainya, di YouTube NotYourLecture.
+Biar lo nggak ketinggalan.
 Klik link di bio, pilih YouTube ya.
 
+(76 kata. Perkiraan durasi 28-32 detik di tempo bicara cepat, sekitar 2,5 kata per detik. Ini perkiraan, belum diukur dari rekaman.)
+
 ## Beat table
-| # | VO | Scene | Aset asli | 
+| # | VO | Scene | Aset asli |
 |---|----|-------|-----------|
-| 1 | Claude sekarang bisa bikin widget di home screen HP lo. | hook: tile widget "hari lagi" muncul besar + caption kata kunci | frame widget yt-newfeat |
-| 2 | Bisa bikin spreadsheet ... bareng tim. | Sheets (tab, formula) lalu Whiteboards (sticky notes) | frame Sheets, Whiteboards |
-| 3 | Bahkan lo bisa bikin dokumen cuma pakai suara. | voice mode card + waveform, kartu Dokumen/Presentasi/Spreadsheet | frame voice mode |
-| 4 | Banyak update Claude yang mungkin belum lo tahu. | kolase cepat fitur (Artifacts, Gmail, Library) | frame yt-newfeat |
-| 5 | Semuanya gue rangkum di YouTube NotYourLecture. | thumbnail baru + logo YouTube + nama channel | thumb_dark_collage_no_swoosh.jpg |
-| 6 | Klik link di bio, pilih YouTube ya. | CTA: tombol "Link di bio" -> YouTube | logo YouTube |
+| 1 | Claude sekarang bisa bikin widget ... HP lo. | hook: tile widget "hari lagi" besar + caption kata kunci | frame widget yt-newfeat |
+| 2 | Mau bikin spreadsheet ... Bisa. | Claude Sheets (tab, formula) | frame Sheets |
+| 3 | Mau brainstorming ... Bisa juga. | Whiteboards (sticky notes) | frame Whiteboards |
+| 4 | Bahkan lo bisa bikin dan edit dokumen ... suara | voice mode card + waveform, kartu Dokumen/Presentasi/Spreadsheet | frame voice mode |
+| 5 | Dan itu baru sebagian ... belum lo tahu. | kolase cepat fitur (Artifacts, Gmail/Drive, Library, Apple Watch) | frame yt-newfeat |
+| 6 | Gue rangkum semuanya ... NotYourLecture. | thumbnail baru + logo YouTube + nama channel | thumb_dark_collage_no_swoosh.jpg |
+| 7 | Biar lo nggak ketinggalan. | thumbnail tetap, ikon Claude + badge | thumbnail |
+| 8 | Klik link di bio, pilih YouTube ya. | CTA: tombol "Link di bio" -> YouTube | logo YouTube |
 
-## Klaim yang perlu dicek (diambil dari VO video, belum gue cek ulang ke claude.com/changelog)
-- Widget home screen: masih beta, hanya Pro/Max/Ultra (di promo tidak disebut, tapi layar tidak boleh bilang "untuk semua").
-- Spreadsheet/Claude Sheets bisa dibuat dan diedit bareng tim.
-- Whiteboards: papan brainstorming kolaboratif.
-- Voice mode bisa membuat atau mengedit dokumen (masih beta).
-- Tidak ada angka (tidak menyebut "10 fitur") dan tidak ada klaim "semua update".
+## Klaim yang perlu dicek (dari VO video, belum gue cek ulang ke claude.com/changelog)
+- Widget home screen: masih beta, hanya Pro/Max/Ultra. Layar tidak boleh bilang "untuk semua".
+- Claude Sheets: spreadsheet dengan tab dan rumus, bisa diedit bareng tim.
+- Whiteboards: papan kolaboratif bareng Claude dan tim.
+- Voice mode bisa membuat atau mengedit dokumen sambil bicara (masih beta).
+- Tidak ada angka "10 fitur" dan tidak ada klaim "semua update".
 
-## Prompt suara (untuk TTS/Manus), santai, cepat, bersemangat
-Bahasa Indonesia santai (lo/gue), laki-laki atau perempuan sesuai suara video utama, tempo cepat tapi jelas, nada semangat seperti membagikan tips ke teman, jeda singkat antar kalimat, tanpa musik.
+## Prompt suara (untuk TTS/Manus)
+Bahasa Indonesia santai (lo/gue), tempo cepat tapi jelas, nada semangat seperti membagikan tips ke teman, jeda singkat antar kalimat, tanpa musik.
