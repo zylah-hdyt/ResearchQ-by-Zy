@@ -19,6 +19,7 @@ One entry point for every video. It does not replace the account skills (`rq-sho
    | task | read |
    |---|---|
    | new video (any format) | `workflows/video-production.md`, then `production/short-form.md` **or** `production/youtube-long-form.md` |
+   | any 16:9 YouTube video | `production/long-form-visual-standard.md` (mandatory, anti-slideshow, reference ledger) |
    | storyboard / shot list / specs | `production/storyboard-template.md`, `templates/storyboard.example.json` |
    | on-screen type | `motion-design/typography-system.md` |
    | motion, easing, build sequences | `motion-design/animation-principles.md`, `catalog.json` |

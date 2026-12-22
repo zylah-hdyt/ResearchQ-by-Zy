@@ -1,5 +1,7 @@
 # YouTube long form (16:9, > 90 s)
 
+**Read `long-form-visual-standard.md` first** (anti-slideshow rules, reference ledger from ALL references, acceptance numbers). It overrides the softer wording below where they differ.
+
 Profile `long` in `dna.json`. **Extrapolated [E]** from the short references: no long-form reference was analysed. Bands: 10-26 scene changes/min (target 12-20), median shot 2.0-5.5 s (target 3-5), longest shot <= 10 s unless a deliberate hold, motion events >= 0.6/s, longest gap <= 5 s, 1 s windows with motion >= 50 %. After the first long video made under this standard, re-measure and update `dna.json`.
 
 ## Measured baseline: yt1 final v9b (our last long video, 2026-12-20)
