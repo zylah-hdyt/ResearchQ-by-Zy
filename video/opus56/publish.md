@@ -5,6 +5,10 @@
 2. Is Claude Opus 5.6 Worth 2x the Price of Sonnet 5.6?
 3. Claude Opus 5.6 vs Sonnet 5.6 in 7 Minutes
 
+## Thumbnail pairing (the thumbnail must not repeat the title)
+- A "Worth 2x?" (two release textures) or B "5.6 Worth 2x?" (demo collage): title 1
+- C mascot with $4 / $2 (API input price per 1M tokens): title 1 or 2
+
 ## Description
 Anthropic released two models on the same day: Claude Opus 5.6 and Claude Sonnet 5.6. Opus costs twice as much. This video compares the benchmarks, the demos Anthropic published, and the limits you should know before you choose.
 
