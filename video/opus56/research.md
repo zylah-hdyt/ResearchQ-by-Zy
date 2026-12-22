@@ -56,6 +56,34 @@ Catatan jujur untuk video: Gemini 4 Neon masih menang di AutomationBench (71% vs
 - JetBrains: 217 dari 220 tugas (Opus 5.5: 192). Mozilla: temukan bug keamanan baru di kode Firefox yang sudah dipindai.
 - Tenable: peringkat attack path lebih akurat dalam 6 sampai 9 giliran vs 16 sampai 24.
 
+
+## 1b. Opus 5.6 vs Sonnet 5.6 (semua [OFC], dari tabel benchmark dan docs; dihitung ulang dari angka di halaman)
+| | Opus 5.6 | Sonnet 5.6 | Selisih |
+|---|---|---|---|
+| Harga input / output per juta token | $4 / $20 | $2 / $10 | Sonnet setengah harga |
+| Latensi (docs) | Moderate | Fast | Sonnet lebih cepat |
+| Konteks / output maks | 1M / 128K | 1M / 128K | sama |
+| Default effort | medium | medium | sama |
+| Knowledge cutoff | Okt 2026 | Okt 2026 | sama |
+| FrontierCode 2.0 (xhigh) | 57.6% | 52.1% | 5,5 poin |
+| Terminal-Bench 4.1 | 73.0% | 67.9% | 5,1 poin |
+| Terminal-Bench-Science 0.1 | 79.3% | 74.9% | 4,4 poin |
+| Harvey LAB 2.0 (Elo) | 2219 | 2109 | 110 |
+| AA Intelligence Index v5.1 | 65 | 59 | 6 |
+| AutomationBench 1.5 | 63.0% | 50.0% | 13 poin |
+| HealthBench Professional | 76.7% | 76.1% | 0,6 poin (hampir sama) |
+| BenchCAD 2.1 | 91.4% | 82.0% | 9,4 poin |
+| RoboDojo Sim | 82.2% | 59.6% | 22,6 poin (selisih terbesar) |
+| CVE Rediscovery (safeguard off) | 91.2% | 85.6% | 5,6 poin |
+| Klasifier pretraining LLM | ada | tidak ada | hanya Opus |
+| Pengaman bio | ambang CB-2 terlewati tanpa pengaman | tidak lewat CB-2, tapi pengaman yang sama dipasang (pertama kali di model Sonnet) | |
+| Akses | semua paket berbayar, Duet, API | semua paket termasuk Free (default), Duet, API | |
+Hal menarik untuk video:
+- Sonnet 5.6 vs Sonnet 5.5: AA 59 vs 52, FrontierCode 52.1 vs 42.2, Terminal-Bench-Science 74.9 vs 59.9. TAPI Terminal-Bench 4.1: Sonnet 5.5 68.8% vs Sonnet 5.6 67.9% (sedikit turun; tabel Anthropic).
+- Sonnet 5.6 melewati Fable 5.2 di dua benchmark coding [NEWS: The New Stack, Fable 49.1% dan 65.8%; angka Fable di tabel Anthropic berbeda untuk FrontierCode (50.2% vs 49.1%), jangan sebut angka Fable tanpa memilih satu sumber].
+- Anthropic menyebut Sonnet 5.6 untuk kerja berulang bervolume besar (cek inbox, spreadsheet); Opus 5.6 untuk coding berjam-jam, kerja visual dan teknik, masalah sulit.
+- Ramp (Sonnet): "model Sonnet pertama yang layak jadi daily driver". HubSpot: tulisan Sonnet 5.6 lebih jelas, lebih banyak tabel dan diagram.
+
 ## 2. Fitur baru yang rilis bareng
 - **Claude 3D Builds** (beta, Pro/Max/Ultra) [OFC: claude.com/resources/articles/claude-3d-builds]: jenis artifact baru. Deskripsikan benda (atau kirim foto, sketsa, file CAD), Claude bikin model 3D. Tiga langkah: Design it, Try it (simulasi fisika, stress test, "untuk yang menahan beban uji juga di dunia nyata"), Build it (daftar bagian, langkah rakit, file untuk 3D print atau template cetak). Pemakaian lebih besar dari chat biasa. Senjata dan karakter berhak cipta ditolak. Contoh resmi: dudukan LED display, unicorn bersayap (dibuat dengan Fable 5.2, bukan Opus 5.6).
 - **Claude Duet**: model Opus 5.6 dan Sonnet 5.6 masuk; pilih model dan effort kini juga di paket Pro/Max/Ultra (changelog 21 Des).
