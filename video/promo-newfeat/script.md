@@ -9,7 +9,7 @@ Gue rangkum semuanya, lengkap sama cara pakainya, di YouTube NotYourLecture.
 Biar lo nggak ketinggalan.
 Klik link di bio, pilih YouTube ya.
 
-(76 kata. Perkiraan durasi 28-32 detik di tempo bicara cepat, sekitar 2,5 kata per detik. Ini perkiraan, belum diukur dari rekaman.)
+(74 kata. Perkiraan durasi 28-32 detik di tempo bicara cepat, sekitar 2,5 kata per detik. Ini perkiraan, belum diukur dari rekaman.)
 
 ## Beat table
 | # | VO | Scene | Aset asli |
