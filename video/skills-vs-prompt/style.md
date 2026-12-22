@@ -16,4 +16,11 @@ Look: NotYourLecture Style DNA (`.claude/skills/nyl-style-dna`), the approved op
 - The Plugins upload page follows the Help Center menu names; its layout is approximated (no official screenshot found).
 - Demo answers and the sample report are written for the video. They are not a recorded Claude run.
 - GitHub and ResearchQ are real captures: `node film/shots.js` (kept local).
-- `film/scenes.js` is the preview (one slot per key frame). Timing is rebuilt on the VO words.
+
+## Full build (2026-12-22, on the user's VO)
+- The VO is the source of truth (11:40, wording differs from `naskah.md`). `words.py` turns `vo/words.json`
+  (`whisper_words.py --lang id`) into `film/words.js` and the Indonesian `.srt`; mishearings go in `FIX`.
+- `film/story.js`: one `cue(phrase, scene)` per shot, in VO order. `film/lib.js`: scene builders.
+- Build: `python3 words.py && cd film && bash build.sh && python3 -I mix.py silent.mp4 out.mp4`.
+- Checks: `node render.js info` (no gap, no shot over 9 s), `node check_layout.js`.
+- `thumb.html` + `node thumb.js`: thumbnails. `publish.md`: title, description, chapters, tags.
