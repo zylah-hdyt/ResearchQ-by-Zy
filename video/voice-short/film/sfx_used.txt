@@ -1,0 +1,39 @@
+  0.03  hit   pack2/SFX/HIT/Mountain Audio - Hit/Mountain Audio - Hit.mp3
+  0.90  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
+  2.18  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Complex 01.wav
+  2.74  ui    pool/ref_05_pop_whoosh_accent.wav
+  4.28  move  pack2/MY PACK/Whoosh/Copy of Reverse Suction Whoosh 03.wav
+  4.85  ui    pool/ref_16_resonant_ui_ding.wav
+  5.64  ui    pack2/SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3
+  6.52  ui    pool/07_ui_success_chirp.wav
+  7.78  move  pack2/drive-download-20250624T042404Z-1-001/Short Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+  8.55  ui    pool/08_watery_pops.wav
+  9.22  move  pack2/SFX/Swoosh/SFX- Swoosh18.mp3
+  9.95  ui    pack2/MY PACK/Shutter/Shutter Zenit.mp3
+ 10.45  ui    pack2/SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3
+ 11.58  move  pack2/MY PACK/Whoosh/Copy of Whoosh Slow 02.wav
+ 12.12  bed   pack2/SFX 2/Mekanik - Detak Jam Dinding Stabil.mp3
+ 13.45  move  pack2/drive-download-20250624T042404Z-1-001/Trail Swoosh.mp3
+ 14.22  hit   pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor G.wav
+ 15.68  move  pack2/drive-download-20250624T042404Z-1-001/Whip Low Sound Effect ( By Ashish Editz )_01.mp3
+ 16.18  ui    pool/ref_10_hollow_pop.wav
+ 16.98  move  pack2/drive-download-20250624T042404Z-1-001/Flash Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 19.55  ui    pool/14_ding_swipe.wav
+ 20.70  move  pack2/drive-download-20250624T042404Z-1-001/Deep Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 21.08  hit   pack2/MY PACK/Hit/Hit 3.mp3
+ 23.44  ui    pool/19_shimmer_bling.wav
+ 23.90  ui    pool/13_hollow_pop_tinkle.wav
+ 24.50  move  pack2/MY PACK/Random Mix/swipes.mp3
+ 26.68  bed   pool/02_button_clicks.wav
+ 28.12  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Magical 01.wav
+ 29.40  ui    pack2/MY PACK/iPhone/iPhone Notification Sound Effect.mp3
+ 30.18  ui    pack2/MY PACK/Paper/4 paper rip.wav
+ 30.82  ui    pool/12_clack_whoosh.wav
+ 31.64  ui    pack2/MY PACK/Beep/Beep 5.wav
+ 32.62  move  pack2/MY PACK/Whoosh/Copy of Whoosh Glass Debris 01.wav
+ 33.70  bed   pack2/Riser Khusus/Risers Deep Breath Major_Minor/Riser Deep Breath Major_Minor F.wav
+ 34.78  ui    pack2/MY PACK/Random Mix/wrong answer.mp3
+ 35.88  hit   pool/11_thump_zip.wav
+ 36.52  move  pool/ref_17_closing_digital_whoosh.wav
+ 37.92  ui    pack2/drive-download-20250624T042404Z-1-001/Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3
+ 39.02  ui    pool/ref_09_ui_tap_click.wav
