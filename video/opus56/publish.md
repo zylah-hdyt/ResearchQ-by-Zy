@@ -6,6 +6,7 @@
 3. Claude Opus 5.6 vs Sonnet 5.6 in 7 Minutes
 
 ## Thumbnail pairing (the thumbnail must not repeat the title)
+- CHOSEN: "Opus 5.6 | Sonnet 5.6, Don't overpay!" (thumbnail_dont_overpay.jpg): title 1
 - A "Worth 2x?" (two release textures) or B "5.6 Worth 2x?" (demo collage): title 1
 - C mascot with $4 / $2 (API input price per 1M tokens): title 1 or 2
 
