@@ -22,42 +22,37 @@ CUES = [
     (.03, 'Mountain Audio - Hit.mp3', 'hit'),
     (.90, 'Pop Bubble Sound Effect.mp3', 'ui'),
     (2.18, 'Copy of SFX Whoosh Complex 01.wav', 'move'),
-    (2.74, 'pool/ref_05_pop_whoosh_accent.wav', 'ui'),
+    (2.74, 'SFX- Swoosh06.mp3', 'move'),
     (4.28, 'Copy of Reverse Suction Whoosh 03.wav', 'move'),
-    (4.85, 'pool/ref_16_resonant_ui_ding.wav', 'ui'),
-    (5.64, 'UI - Notifikasi Pesan Terkirim Klasik.mp3', 'ui'),
-    (6.52, 'pool/07_ui_success_chirp.wav', 'ui'),
+    (4.85, 'SFX- Ui03.mp3', 'ui'),
+    (6.52, 'SFX- Ui07.mp3', 'ui'),
     (7.78, 'Short Swoosh Sound Effect ( By Ashish Editz )_01.mp3', 'move'),
-    (8.55, 'pool/08_watery_pops.wav', 'ui'),
+    (8.45, 'SFX- Ui05.mp3', 'ui'),
     (9.22, 'SFX- Swoosh18.mp3', 'move'),
-    (9.95, 'Shutter Zenit.mp3', 'ui'),
     (10.45, 'Kertas - Membalik Halaman Kertas Tebal.mp3', 'ui'),
     (11.58, 'Copy of Whoosh Slow 02.wav', 'move'),
-    (12.12, 'Mekanik - Detak Jam Dinding Stabil.mp3', 'bed'),
+    (12.12, 'Safety Cable Fasteners 1.mp3', 'ui'),
+    (12.62, 'Safety Cable Fasteners 3.wav', 'ui'),
     (13.45, 'Trail Swoosh.mp3', 'move'),
     (14.22, 'Ping Boom Major_Minor G.wav', 'hit'),
     (15.68, 'Whip Low Sound Effect ( By Ashish Editz )_01.mp3', 'move'),
-    (16.18, 'pool/ref_10_hollow_pop.wav', 'ui'),
     (16.98, 'Flash Swoosh Sound Effect ( By Ashish Editz )_01.mp3', 'move'),
-    (19.55, 'pool/14_ding_swipe.wav', 'ui'),
+    (19.55, 'correct sfx.mp3', 'ui'),
     (20.70, 'Deep Swoosh Sound Effect ( By Ashish Editz )_01.mp3', 'move'),
     (21.08, 'Hit 3.mp3', 'hit'),
-    (23.44, 'pool/19_shimmer_bling.wav', 'ui'),
-    (23.90, 'pool/13_hollow_pop_tinkle.wav', 'ui'),
-    (24.50, 'swipes.mp3', 'move'),
-    (26.68, 'pool/02_button_clicks.wav', 'bed'),
+    (23.44, 'Shimmering Light 02.mp3', 'ui'),
+    (24.95, 'swipes.mp3', 'move'),
+    (26.68, 'Copy of Whoosh Airy Suction 01.wav', 'move'),
     (28.12, 'Copy of SFX Whoosh Magical 01.wav', 'move'),
-    (29.40, 'iPhone Notification Sound Effect.mp3', 'ui'),
     (30.18, '4 paper rip.wav', 'ui'),
-    (30.82, 'pool/12_clack_whoosh.wav', 'ui'),
+    (30.82, 'SFX- Swoosh03.mp3', 'move'),
     (31.64, 'Beep 5.wav', 'ui'),
     (32.62, 'Copy of Whoosh Glass Debris 01.wav', 'move'),
-    (33.70, 'Riser Deep Breath Major_Minor F.wav', 'bed'),
     (34.78, 'wrong answer.mp3', 'ui'),
-    (35.88, 'pool/11_thump_zip.wav', 'hit'),
-    (36.52, 'pool/ref_17_closing_digital_whoosh.wav', 'move'),
-    (37.92, 'Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3', 'ui'),
-    (39.02, 'pool/ref_09_ui_tap_click.wav', 'ui'),
+    (35.90, 'Hit 2.mp3', 'hit'),
+    (36.52, 'SFX- Swoosh09.mp3', 'move'),
+    (37.95, 'Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3', 'ui'),
+    (39.02, 'mouse click.mp3', 'ui'),
 ]
 
 
@@ -75,7 +70,7 @@ out = np.zeros((N, 2), np.float32)
 out[:len(vo)] += vo[:N]
 voice = rms(vo[SR:int(36 * SR)])
 
-files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p)]
+files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p) and '/pool/' not in p and '/reference_cues/' not in p]  # both are cut from reference videos and carry voices
 sfx = np.zeros_like(out)
 used = []
 for t, name, kind in CUES:
@@ -105,6 +100,7 @@ assert len({u.split(None, 2)[2] for u in used}) == len(used), 'a sample repeats'
 open(H + '/sfx_used.txt', 'w').write('\n'.join(used) + '\n')
 print('cues', len(used), 'different files', len(used), '| per s %.2f' % (len(used) / D))
 out += sfx
+sfx.astype(np.float32).tofile(W + 'sfx.f32')  # SFX alone, to check it for voices
 f = int(1.2 * SR)
 out[-f:] *= np.linspace(1, 0, f)[:, None]
 raw = W + 'mix.f32'
