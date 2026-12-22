@@ -44,7 +44,7 @@ References show 0 whips and 0 dissolves in 46 cuts. "Smooth" comes from:
 - tilt panels with perspective ~1200 px for cards (never a flat slide).
 
 ## 4. Footage and real imagery
-- Real products appear as real captures, official demos or official logos. Never a drawn fake UI.
+- Real products appear as real captures, official demos or official logos. User decision 2026-12-22: no screen recordings for now; the Claude UI (chat, composer, model picker, artifacts, 3D Builds editor) is RECREATED IN CODE, built by Claude, and must look realistic: copy layout, colours, type and controls from official screenshots (e.g. assets.claude.com images on claude.com and anthropic.com pages) and the earlier real captures. Only show features that exist (never invent buttons or outputs); recreated screens must be interactive in the video (cursor, click, typing, scroll). User may add real screen recordings later; the recreated scenes are then swappable.
 - Official demo videos (e.g. on anthropic.com) fill the frame with a slow push; add one kinetic overlay (a number, label or cursor) so every second has an event.
 - Videos over 5 minutes: no source used twice (`check_standard.py --footage`). Vary scale between consecutive clips.
 - Keep third-party and personal files local and gitignored; cite sources in the description.

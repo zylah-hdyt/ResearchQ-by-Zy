@@ -83,7 +83,7 @@ Catatan: angka kasar, akan dipecah per kalimat setelah VO ada (`cuts_from_vo.py 
 
 ## 9. Rencana footage dan aset
 - Klip resmi Anthropic dari halaman rilis (host `assets.claude.com`). Baru satu URL mp4 yang ketemu dari HTML halaman; demo lain mungkin dimuat dinamis [?]. Perlu dicek sebelum G2. Kalau kurang, fallback: capture layar user di claude.ai, atau animasi desain sendiri (data viz, bukan UI palsu).
-- UI produk asli harus nyata (screen user atau demo resmi), tidak menggambar UI palsu. Logo asli. Tanpa stok orang.
+- Keputusan user (22 Des): belum pakai screen recording. UI Claude (chat, kotak ketik, pilihan model, artifact, editor 3D Builds) dibuat ulang dengan kode, harus realistis dan meniru UI asli dari gambar resmi Anthropic. Hanya fitur yang memang ada, tidak mengarang tombol atau hasil. Nanti user mungkin menambah screen recording asli, jadi scene tiruan dibuat mudah diganti. Contoh di `style-menu/menu.png` panel 7 dan 8. Logo asli. Tanpa stok orang.
 - Video > 5 menit: tidak boleh memakai sumber klip yang sama dua kali (`check_standard.py --footage`).
 - Atribusi: sebutkan sumber Anthropic di deskripsi. Klip resmi dipakai sebagai ulasan berita; user memutuskan soal izin sebelum publish.
 - Watermark: `{logo:'color/youtube-icon',logoSize:46,text:'NotYourLecture'}`. Nama model yang disebut di layar diverifikasi: Opus 5.6, Sonnet 5.6, Fable 5.2, Opus 5.5, Mythos 5.2 (akses terbatas).
