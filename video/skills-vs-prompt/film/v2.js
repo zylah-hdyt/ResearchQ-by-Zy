@@ -6,7 +6,10 @@ window.TRS=['whip','zthru','stack','whipu','push','zthru','whip','cover'];
 
 // every statement card gets a living background
 const liveFor=bg=>({black:'ribbons',ink:'beams',amber:'ribbons',green:'waves',terra:'waves',sky:'waves',paper:'beams',warm:'ribbons','#E3DACC':'waves'})[bg];
-const say0=say;say=(c,bg,text,o)=>Object.assign(say0(c,bg,text,o),{live:liveFor(bg)});
+// no empty screens: a statement whose first word is spoken late is shown from the start of its shot
+const early=(sc,t0)=>{const re=/a="mask (\d+\.\d+)/g,lead=Math.min(...[...sc.html.matchAll(re)].map(m=>+m[1]))-t0-.06;
+ if(lead>.3&&isFinite(lead))sc.html=sc.html.replace(re,(m,t)=>`a="mask ${(t-lead).toFixed(2)}`);return sc};
+const say0=say;say=(c,bg,text,o)=>Object.assign(early(say0(c,bg,text,o),c.t0),{live:liveFor(bg)});
 opener=(c,n,label,sub='')=>scene('black',box(150,250,0,0,`font:700 190px/1 SG;letter-spacing:-.05em;color:#E6794F`,`a="mask ${c.t0+.05} .5"`,n)+
  kt(label,{x:150,y:470,w_:1500,size:190,al:'left',at:c.t0+.2,col:'#F5F5F7'})+(sub?box(160,720,1400,0,'font:500 48px IN;color:#B5B3AC',`a="up ${c.t0+.7} .5"`,sub):'')+
  box(1390,330,330,330,'',`a="pop ${c.t0+.15} .7 .3;spin ${c.t0} 1 14"`,spark(330)),{tr:['slab',.75],live:'ribbons',sfx:[[c.t0,'section',0]]});
@@ -150,6 +153,9 @@ redo('Membalas komplain pelanggan',c=>vd(c,'black','balas komplain<br>tiap hari'
 redo('Skill mengatur bagaimana',c=>duo(c,{bg:'green',word:'Skill',size:240,line:'cara kerjanya: format, aturan, urutan',wy:300,ly:620},{bg:'warm',word:'Prompt',size:240,line:'tugasnya hari ini',wy:300,ly:620,at:c.a('prompt',1.6)}));
 redo('Tes paling gampang',c=>scene('ink',head(c,'ink','Tes paling gampang')+[1,2,3].map((n,i)=>word(200+i*540,260,440,String(n),{size:460,al:'center',at:c.a('mengetik',1)+i*.55,k:'pop',st:i===2?'color:#E6794F':''})).join('')+
  note(0,820,1920,'kali ngetik instruksi yang sama',{size:64,col:'#F5F5F7',al:'center',at:c.a('sama',2)}),{live:'beams'}));
+// big numbers count when the voice says them; their label is already up before that
+for(const p of['Menurut dokumentasi Anthropic','Instruksi lengkapnya yang','Kalau semuanya ditempel']){const f=orig(p);redo(p,c=>{const sc=f(c);
+ sc.html=sc.html.replace(/a="up [\d.]+ \.45 40"/,`a="up ${(c.t0+.1).toFixed(2)} .45 40"`);return Object.assign(sc,{live:liveFor(sc.bg)})})}
 build();
 // soft sounds only where the picture changes hands
 SC.forEach(s=>{if(s.tr&&s.tr[0]!=='slab')s.sfx=[...(s.sfx||[]),[s.t0,'move',0]]});

@@ -42,5 +42,7 @@ Catatan: tampilan Claude di video ini dibuat ulang (animasi), laporan dan jawaba
 claude skills, claude ai, claude skills vs prompt, apa itu claude skills, cara pakai claude, prompt claude, skill.md, agent skills, anthropic, claude bahasa indonesia, tutorial claude, hemat token, skill claude gratis, researchq, notyourlecture
 
 ## Cek sebelum upload
+- File yang di-upload: `skills_vs_prompt_v2.mp4` (versi 1 tetap ada sebagai cadangan). Chapter sama untuk dua versi.
+- Versi 2 memakai 9 klip stok Pexels dan 1 cuplikan demo resmi Anthropic (ada label sumber di layar). Daftar sumber: `video/skills-vs-prompt/film/footage.json`.
 - Upload `skills_vs_prompt_id.srt` sebagai subtitle Indonesia.
 - Video 11:45, jadi iklan mid-roll bisa dipasang (di atas 8 menit).
