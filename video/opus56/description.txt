@@ -1,0 +1,46 @@
+Claude Opus 5.6 vs Sonnet 5.6: price, benchmarks, demos and limits, so you can pick the right Claude model for your work.
+Opus 5.6 costs twice as much per token as Sonnet 5.6. Is it worth it for what you actually do?
+
+📌 Official announcement: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+
+⏱ Chapters
+00:00 Two new Claude models
+00:37 The short version: price and context window
+01:20 Benchmarks
+02:30 What Claude Opus 5.6 can do
+03:42 What Claude Sonnet 5.6 can do
+04:38 Claude 3D Builds
+05:03 Safeguards and the trade-off
+05:55 Which one should you choose?
+06:34 Double usage limits until January 3
+
+In this video
+Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on December 21, 2026. Here is what you get:
+• API pricing: Opus 5.6 is $4 per million input tokens and $20 per million output tokens. Sonnet 5.6 is $2 and $10. This is API pricing, not the Claude subscription price.
+• Benchmarks: FrontierCode 2.0, AA Intelligence Index and AutomationBench, including where another model comes out ahead.
+• Demos Anthropic published: a Linux computer in a browser tab, a motor on a circuit board, jigsaw puzzles with computer use, and a Golden Gate Bridge animation in Blender.
+• Sonnet 5.6 on everyday work: document audits, slide edits and app bug fixes.
+• Claude 3D Builds (beta).
+• The safeguards on Opus 5.6 and when they can get in the way.
+• Which model to pick for writing, coding, analysis and research.
+
+Good for anyone who uses Claude at work or for study. No coding background needed.
+
+The benchmark numbers and demos come from Anthropic's own materials. They are not my tests.
+
+🔗 Official Anthropic sources
+Announcement: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+System card (PDF): https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+Changelog: https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6
+API pricing: https://platform.claude.com/docs/en/about-claude/pricing
+Claude 3D Builds: https://claude.com/resources/articles/claude-3d-builds
+Holiday usage limits, terms: https://support.claude.com/en/articles/19096155
+
+The usage limit promo is for eligible paid plans and ends January 3, 2027 at 4 p.m. PT.
+
+Demo clips: Anthropic. The Claude interface and the Linux browser tab shown on screen are recreations made for this video.
+NotYourLecture is an independent channel and is not affiliated with Anthropic.
+
+NotYourLecture: learn AI, research and statistics in plain language. Subscribe for more.
+
+#Claude #ClaudeOpus #AI
