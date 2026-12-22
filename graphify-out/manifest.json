@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797919783.4992433,
-    "seen": 1797921602.96544,
-    "ast_hash": "f8b98f7a6a6c11f4e7d4c8bff41010ac",
+    "mtime": 1797942659.9681711,
+    "seen": 1797944389.3403563,
+    "ast_hash": "5ca66035e35b99e40ea8090794bdad28",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1242,9 +1242,9 @@
     "semantic_hash": ""
   },
   ".claude/hooks/video-tools-setup.sh": {
-    "mtime": 1797759319.5111036,
-    "seen": 1797759969.5410018,
-    "ast_hash": "b12590117b8dcad0fe54d9e1de94fa08",
+    "mtime": 1797942632.9708164,
+    "seen": 1797944389.3401303,
+    "ast_hash": "08a14e4ee36a00c72926b83b49874a07",
     "semantic_hash": ""
   },
   "app/package-lock.json": {
