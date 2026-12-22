@@ -1,0 +1,576 @@
+1
+00:00:00,000 --> 00:00:03,630
+Hasta ahora conocíamos a
+Claude como una IA que ayuda
+
+2
+00:00:03,670 --> 00:00:07,410
+a responder preguntas,
+escribir y analizar documentos.
+
+3
+00:00:07,780 --> 00:00:11,210
+Pero ahora, sus capacidades
+han ido mucho más allá.
+
+4
+00:00:11,460 --> 00:00:14,235
+Imagina pedirle a Claude
+que cree una hoja de cálculo
+
+5
+00:00:14,275 --> 00:00:17,476
+con fórmulas, que haga un widget
+directamente en tu teléfono,
+
+6
+00:00:17,516 --> 00:00:18,698
+que cree tu propia app,
+
+7
+00:00:18,738 --> 00:00:22,350
+incluso que trabaje en documentos
+solo con una conversación por voz.
+
+8
+00:00:22,660 --> 00:00:25,269
+Y algunas de estas capacidades
+ya no son solo experimentos;
+
+9
+00:00:25,309 --> 00:00:27,330
+algunas están listas
+para usarse ahora mismo.
+
+10
+00:00:27,380 --> 00:00:30,306
+En los últimos meses,
+Anthropic ha lanzado muchas
+
+11
+00:00:30,346 --> 00:00:33,070
+actualizaciones que
+quizá todavía no conoces.
+
+12
+00:00:33,300 --> 00:00:36,229
+En este video repasaremos
+diez de las funciones más
+
+13
+00:00:36,269 --> 00:00:38,615
+nuevas de Claude hasta diciembre de 2026,
+
+14
+00:00:38,655 --> 00:00:42,090
+incluyendo cómo pueden ayudarte
+en tus actividades diarias.
+
+15
+00:00:42,560 --> 00:00:45,280
+Antes de continuar,
+no olvides suscribirte y activar
+
+16
+00:00:45,320 --> 00:00:47,775
+la campanita de notificaciones
+para no perderte
+
+17
+00:00:47,815 --> 00:00:50,150
+nuestros próximos videos
+de tecnología e IA.
+
+18
+00:00:50,300 --> 00:00:51,390
+Bien, empecemos.
+
+19
+00:00:51,660 --> 00:00:53,334
+Primero, Claude ahora puede crear widgets
+
+20
+00:00:53,374 --> 00:00:55,590
+directamente en la pantalla
+de inicio de tu teléfono.
+
+21
+00:00:55,640 --> 00:00:59,161
+Por ejemplo, una cuenta regresiva
+para la fecha de defensa de tu tesis,
+
+22
+00:00:59,201 --> 00:01:02,210
+una lista de metas diarias o
+un recordatorio de actividades.
+
+23
+00:01:02,460 --> 00:01:07,090
+Solo describes el widget que quieres,
+y Claude te ayuda a crearlo.
+
+24
+00:01:07,260 --> 00:01:10,310
+Esta función está disponible
+en iPhone, iPad y Android.
+
+25
+00:01:10,400 --> 00:01:12,435
+Sin embargo, todavía está en beta y
+
+26
+00:01:12,475 --> 00:01:14,610
+solo para usuarios Pro, Max y Ultra.
+
+27
+00:01:14,980 --> 00:01:17,090
+Luego tenemos Claude Sheets.
+
+28
+00:01:17,380 --> 00:01:21,151
+Ahora puedes pedirle a Claude que
+cree una hoja de cálculo con pestañas,
+
+29
+00:01:21,191 --> 00:01:23,890
+fórmulas y ajustes a la
+medida de lo que necesitas.
+
+30
+00:01:23,940 --> 00:01:26,661
+Por ejemplo, un seguimiento
+del avance de tu tesis,
+
+31
+00:01:26,701 --> 00:01:29,950
+el control de gastos o un resumen
+de datos de investigación.
+
+32
+00:01:30,220 --> 00:01:32,297
+Lo interesante es que
+estas hojas de cálculo
+
+33
+00:01:32,337 --> 00:01:34,550
+se pueden editar junto
+con Claude y tu equipo.
+
+34
+00:01:34,800 --> 00:01:38,033
+Desde el 17 de diciembre, esta
+función está disponible para todos,
+
+35
+00:01:38,073 --> 00:01:39,710
+incluidos los usuarios gratuitos.
+
+36
+00:01:40,080 --> 00:01:42,246
+Si haces lluvia de ideas con frecuencia,
+
+37
+00:01:42,286 --> 00:01:44,050
+también está Claude Whiteboards.
+
+38
+00:01:44,380 --> 00:01:47,838
+Con esta función puedes volcar
+ideas, tomar notas y dar forma
+
+39
+00:01:47,878 --> 00:01:51,090
+a conceptos en un tablero
+colaborativo junto con Claude.
+
+40
+00:01:51,140 --> 00:01:54,479
+Cuando termines, la lluvia de
+ideas incluso se puede convertir en
+
+41
+00:01:54,519 --> 00:01:57,755
+un documento o una presentación,
+ideal para darle forma a ideas
+
+42
+00:01:57,795 --> 00:02:01,070
+de investigación o armar un marco
+de pensamiento con tu equipo.
+
+43
+00:02:01,340 --> 00:02:03,510
+Esta función también está
+disponible para todos.
+
+44
+00:02:04,020 --> 00:02:07,750
+A continuación, Claude se toma
+más en serio la productividad.
+
+45
+00:02:07,920 --> 00:02:11,405
+Desde octubre, Docs, Slides
+y Design salieron de beta y
+
+46
+00:02:11,445 --> 00:02:15,290
+están disponibles en todos los
+planes, incluido el gratuito.
+
+47
+00:02:15,660 --> 00:02:17,525
+Puedes crear documentos, presentaciones y
+
+48
+00:02:17,565 --> 00:02:19,610
+diseños directamente
+desde una conversación.
+
+49
+00:02:19,660 --> 00:02:23,470
+Además, Claude Design ahora
+está integrado en el chat.
+
+50
+00:02:23,560 --> 00:02:25,630
+Así que ya no hace falta
+abrir un sitio aparte.
+
+51
+00:02:25,720 --> 00:02:28,859
+Y lo mejor: la mayoría de los
+Claude Docs compartidos por
+
+52
+00:02:28,899 --> 00:02:31,910
+enlace ahora se pueden abrir
+sin una cuenta de Claude.
+
+53
+00:02:32,380 --> 00:02:34,450
+Quizá ya conoces Claude Artifacts.
+
+54
+00:02:34,780 --> 00:02:37,534
+El lugar donde Claude crea
+herramientas interactivas,
+
+55
+00:02:37,574 --> 00:02:40,210
+como calculadoras,
+cuestionarios o apps sencillas.
+
+56
+00:02:40,660 --> 00:02:44,124
+Ahora, los artifacts se pueden
+instalar como apps de escritorio
+
+57
+00:02:44,164 --> 00:02:47,390
+en Mac y Windows, con su propio
+ícono y su propia ventana.
+
+58
+00:02:47,440 --> 00:02:50,518
+También puedes pedirle a
+Claude que modifique un
+
+59
+00:02:50,558 --> 00:02:53,870
+artifact desde su propia
+vista, sin volver al chat.
+
+60
+00:02:54,080 --> 00:02:56,970
+Sin embargo, ambas capacidades
+todavía están en beta.
+
+61
+00:02:57,260 --> 00:02:59,128
+La siguiente parte es
+bastante interesante,
+
+62
+00:02:59,168 --> 00:03:02,630
+porque Claude también recibe muchas
+actualizaciones en sus capacidades de voz.
+
+63
+00:03:02,880 --> 00:03:05,291
+Ahora, con el modo de
+voz, puedes pedirle a
+
+64
+00:03:05,331 --> 00:03:07,287
+Claude que cree o edite documentos,
+
+65
+00:03:07,327 --> 00:03:10,690
+presentaciones y hojas de
+cálculo mientras sigues hablando.
+
+66
+00:03:11,100 --> 00:03:12,827
+Claude también está en el Apple Watch,
+
+67
+00:03:12,867 --> 00:03:15,470
+así que puedes interactuar
+directamente desde tu muñeca.
+
+68
+00:03:15,520 --> 00:03:18,790
+También hay traducción de
+conversaciones en vivo.
+
+69
+00:03:18,980 --> 00:03:21,951
+Así, cuando hablas con
+alguien que habla otro idioma,
+
+70
+00:03:21,991 --> 00:03:25,230
+Claude puede ayudarte a traducir
+la conversación por voz.
+
+71
+00:03:25,520 --> 00:03:28,739
+Además está Quick Write,
+que te permite dictar y
+
+72
+00:03:28,779 --> 00:03:32,310
+convertir tu voz en texto
+en otras apps al instante.
+
+73
+00:03:32,720 --> 00:03:34,417
+El soporte de idiomas para el modo de voz
+
+74
+00:03:34,457 --> 00:03:36,110
+y el dictado también se está ampliando.
+
+75
+00:03:36,360 --> 00:03:38,085
+La mayoría de estas
+capacidades todavía están
+
+76
+00:03:38,125 --> 00:03:39,890
+en beta y se están
+lanzando de forma gradual.
+
+77
+00:03:40,100 --> 00:03:43,225
+Para quienes usan mucho
+Google Docs, Sheets y Slides,
+
+78
+00:03:43,265 --> 00:03:46,250
+existe la integración
+Claude for Google Workspace.
+
+79
+00:03:46,600 --> 00:03:48,971
+Con esta integración,
+Claude puede ayudarte con el
+
+80
+00:03:49,011 --> 00:03:51,470
+trabajo directamente dentro
+de esas apps de Google.
+
+81
+00:03:51,620 --> 00:03:55,930
+Así no necesitas cambiar de app
+constantemente ni copiar y pegar.
+
+82
+00:03:56,240 --> 00:03:58,203
+Esta integración está disponible como beta
+
+83
+00:03:58,243 --> 00:04:00,150
+pública para usuarios de planes de pago.
+
+84
+00:04:00,320 --> 00:04:02,928
+Después, Claude está más integrado con los
+
+85
+00:04:02,968 --> 00:04:05,490
+servicios de Google y con apps externas.
+
+86
+00:04:05,740 --> 00:04:09,199
+Con el conector de Gmail,
+Claude puede leer y usar archivos
+
+87
+00:04:09,239 --> 00:04:12,284
+adjuntos de correo, como
+PDF y documentos de Office.
+
+88
+00:04:12,324 --> 00:04:15,309
+También puedes conectar
+más de una cuenta de Gmail,
+
+89
+00:04:15,349 --> 00:04:18,670
+Google Calendar y Google Drive
+en una sola conversación.
+
+90
+00:04:18,820 --> 00:04:22,320
+Y desde el 18 de diciembre,
+Claude puede enviar archivos
+
+91
+00:04:22,360 --> 00:04:25,710
+a las apps conectadas y
+guardar archivos desde ellas.
+
+92
+00:04:25,840 --> 00:04:30,810
+Así, leer y mover archivos
+resulta más práctico.
+
+93
+00:04:31,180 --> 00:04:34,290
+Ahora pasemos a Plugins
+y Claude Marketplace.
+
+94
+00:04:34,700 --> 00:04:36,194
+Antes, los ajustes de skills,
+
+95
+00:04:36,234 --> 00:04:39,250
+conectores y plugins estaban
+en varios lugares distintos.
+
+96
+00:04:39,300 --> 00:04:41,655
+Pero desde noviembre, han empezado a
+
+97
+00:04:41,695 --> 00:04:44,290
+reunirse en una sola página de Plugins.
+
+98
+00:04:44,540 --> 00:04:48,601
+También está Claude Marketplace,
+donde puedes encontrar conectores,
+
+99
+00:04:48,641 --> 00:04:51,150
+plugins y productos creados sobre Claude.
+
+100
+00:04:51,480 --> 00:04:55,490
+Eso facilita encontrar y
+administrar capacidades adicionales.
+
+101
+00:04:55,720 --> 00:04:57,230
+Por último, Library.
+
+102
+00:04:57,780 --> 00:05:00,844
+Esta función reúne tus
+chats y artifacts en un solo
+
+103
+00:05:00,884 --> 00:05:04,110
+lugar para que tu trabajo
+sea más fácil de encontrar.
+
+104
+00:05:04,440 --> 00:05:08,030
+Ahora también puedes mover
+conversaciones antiguas a un proyecto.
+
+105
+00:05:08,080 --> 00:05:10,920
+Por ejemplo, todas tus
+conversaciones sobre la tesis se
+
+106
+00:05:10,960 --> 00:05:14,050
+pueden reunir en un proyecto
+para mantener todo organizado.
+
+107
+00:05:14,260 --> 00:05:17,010
+Library está disponible para
+usuarios gratuitos y de pago.
+
+108
+00:05:17,060 --> 00:05:21,370
+Mover chats a proyectos todavía
+está en beta para Pro, Max y Ultra.
+
+109
+00:05:21,640 --> 00:05:26,090
+Esas fueron diez actualizaciones
+de Claude que quizá no conocías.
+
+110
+00:05:26,360 --> 00:05:28,376
+Si lo piensas bien, Claude ya no es
+
+111
+00:05:28,416 --> 00:05:30,590
+solo una IA para responder preguntas.
+
+112
+00:05:30,760 --> 00:05:33,751
+Su ecosistema sigue creciendo
+para ayudarnos a crear
+
+113
+00:05:33,791 --> 00:05:36,530
+herramientas, gestionar
+el trabajo y colaborar.
+
+114
+00:05:36,580 --> 00:05:39,634
+Ten en cuenta que algunas
+funciones todavía están en beta
+
+115
+00:05:39,674 --> 00:05:42,550
+y que la disponibilidad
+puede variar según la cuenta.
+
+116
+00:05:42,820 --> 00:05:46,275
+Puedes revisar todas las fuentes de
+estas actualizaciones directamente
+
+117
+00:05:46,315 --> 00:05:49,410
+en el changelog oficial de Anthropic,
+en claude.com/changelog.
+
+118
+00:05:49,640 --> 00:05:52,690
+Ah, y ya hablé de Claude
+Duet en un video anterior.
+
+119
+00:05:52,820 --> 00:05:53,890
+El enlace está en pantalla.
+
+120
+00:05:53,940 --> 00:05:56,457
+No olvides dar like,
+suscribirte y contarnos en
+
+121
+00:05:56,497 --> 00:05:58,890
+los comentarios qué
+función te interesa más.

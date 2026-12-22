@@ -1,0 +1,68 @@
+Hasta ahora conocíamos a Claude como una IA que ayuda a responder preguntas, escribir y analizar documentos.
+Pero ahora, sus capacidades han ido mucho más allá.
+Imagina pedirle a Claude que cree una hoja de cálculo con fórmulas, que haga un widget directamente en tu teléfono, que cree tu propia app, incluso que trabaje en documentos solo con una conversación por voz.
+Y algunas de estas capacidades ya no son solo experimentos; algunas están listas para usarse ahora mismo.
+En los últimos meses, Anthropic ha lanzado muchas actualizaciones que quizá todavía no conoces.
+En este video repasaremos diez de las funciones más nuevas de Claude hasta diciembre de 2026, incluyendo cómo pueden ayudarte en tus actividades diarias.
+Antes de continuar, no olvides suscribirte y activar la campanita de notificaciones para no perderte nuestros próximos videos de tecnología e IA.
+Bien, empecemos.
+Primero, Claude ahora puede crear widgets directamente en la pantalla de inicio de tu teléfono.
+Por ejemplo, una cuenta regresiva para la fecha de defensa de tu tesis, una lista de metas diarias o un recordatorio de actividades.
+Solo describes el widget que quieres, y Claude te ayuda a crearlo.
+Esta función está disponible en iPhone, iPad y Android.
+Sin embargo, todavía está en beta y solo para usuarios Pro, Max y Ultra.
+Luego tenemos Claude Sheets.
+Ahora puedes pedirle a Claude que cree una hoja de cálculo con pestañas, fórmulas y ajustes a la medida de lo que necesitas.
+Por ejemplo, un seguimiento del avance de tu tesis, el control de gastos o un resumen de datos de investigación.
+Lo interesante es que estas hojas de cálculo se pueden editar junto con Claude y tu equipo.
+Desde el 17 de diciembre, esta función está disponible para todos, incluidos los usuarios gratuitos.
+Si haces lluvia de ideas con frecuencia, también está Claude Whiteboards.
+Con esta función puedes volcar ideas, tomar notas y dar forma a conceptos en un tablero colaborativo junto con Claude.
+Cuando termines, la lluvia de ideas incluso se puede convertir en un documento o una presentación, ideal para darle forma a ideas de investigación o armar un marco de pensamiento con tu equipo.
+Esta función también está disponible para todos.
+A continuación, Claude se toma más en serio la productividad.
+Desde octubre, Docs, Slides y Design salieron de beta y están disponibles en todos los planes, incluido el gratuito.
+Puedes crear documentos, presentaciones y diseños directamente desde una conversación.
+Además, Claude Design ahora está integrado en el chat.
+Así que ya no hace falta abrir un sitio aparte.
+Y lo mejor: la mayoría de los Claude Docs compartidos por enlace ahora se pueden abrir sin una cuenta de Claude.
+Quizá ya conoces Claude Artifacts.
+El lugar donde Claude crea herramientas interactivas, como calculadoras, cuestionarios o apps sencillas.
+Ahora, los artifacts se pueden instalar como apps de escritorio en Mac y Windows, con su propio ícono y su propia ventana.
+También puedes pedirle a Claude que modifique un artifact desde su propia vista, sin volver al chat.
+Sin embargo, ambas capacidades todavía están en beta.
+La siguiente parte es bastante interesante, porque Claude también recibe muchas actualizaciones en sus capacidades de voz.
+Ahora, con el modo de voz, puedes pedirle a Claude que cree o edite documentos, presentaciones y hojas de cálculo mientras sigues hablando.
+Claude también está en el Apple Watch, así que puedes interactuar directamente desde tu muñeca.
+También hay traducción de conversaciones en vivo.
+Así, cuando hablas con alguien que habla otro idioma, Claude puede ayudarte a traducir la conversación por voz.
+Además está Quick Write, que te permite dictar y convertir tu voz en texto en otras apps al instante.
+El soporte de idiomas para el modo de voz y el dictado también se está ampliando.
+La mayoría de estas capacidades todavía están en beta y se están lanzando de forma gradual.
+Para quienes usan mucho Google Docs, Sheets y Slides, existe la integración Claude for Google Workspace.
+Con esta integración, Claude puede ayudarte con el trabajo directamente dentro de esas apps de Google.
+Así no necesitas cambiar de app constantemente ni copiar y pegar.
+Esta integración está disponible como beta pública para usuarios de planes de pago.
+Después, Claude está más integrado con los servicios de Google y con apps externas.
+Con el conector de Gmail, Claude puede leer y usar archivos adjuntos de correo, como PDF y documentos de Office. También puedes conectar más de una cuenta de Gmail, Google Calendar y Google Drive en una sola conversación.
+Y desde el 18 de diciembre, Claude puede enviar archivos a las apps conectadas y guardar archivos desde ellas.
+Así, leer y mover archivos resulta más práctico.
+Ahora pasemos a Plugins y Claude Marketplace.
+Antes, los ajustes de skills, conectores y plugins estaban en varios lugares distintos.
+Pero desde noviembre, han empezado a reunirse en una sola página de Plugins.
+También está Claude Marketplace, donde puedes encontrar conectores, plugins y productos creados sobre Claude.
+Eso facilita encontrar y administrar capacidades adicionales.
+Por último, Library.
+Esta función reúne tus chats y artifacts en un solo lugar para que tu trabajo sea más fácil de encontrar.
+Ahora también puedes mover conversaciones antiguas a un proyecto.
+Por ejemplo, todas tus conversaciones sobre la tesis se pueden reunir en un proyecto para mantener todo organizado.
+Library está disponible para usuarios gratuitos y de pago.
+Mover chats a proyectos todavía está en beta para Pro, Max y Ultra.
+Esas fueron diez actualizaciones de Claude que quizá no conocías.
+Si lo piensas bien, Claude ya no es solo una IA para responder preguntas.
+Su ecosistema sigue creciendo para ayudarnos a crear herramientas, gestionar el trabajo y colaborar.
+Ten en cuenta que algunas funciones todavía están en beta y que la disponibilidad puede variar según la cuenta.
+Puedes revisar todas las fuentes de estas actualizaciones directamente en el changelog oficial de Anthropic, en claude.com/changelog.
+Ah, y ya hablé de Claude Duet en un video anterior.
+El enlace está en pantalla.
+No olvides dar like, suscribirte y contarnos en los comentarios qué función te interesa más.
