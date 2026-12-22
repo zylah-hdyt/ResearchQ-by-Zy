@@ -94,7 +94,7 @@ const key=(t,a,label,o={})=>{const down=o.press&&t>o.press&&t<o.press+(o.hold||0
 const arrow=(t,a,len,o={})=>{const f=eo((t-a)/0.5);return `<svg width="${len}" height="40" style="display:block;overflow:visible"><path d="M0 20 H${len*f-8}" stroke="${o.c||'#BDB7AE'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${o.dash?'2 12':'none'}"/>${f>0.7?`<path d="M${len*f-22} 8 L${len*f-6} 20 L${len*f-22} 32" fill="none" stroke="${o.c||'#BDB7AE'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:''}</svg>`;};
 const sticky=(t,a,text,col,rot,o={})=>E(t,a,`<div style="width:${o.w||250}px;height:${o.h||210}px;box-sizing:border-box;padding:24px;background:${col};border-radius:8px;box-shadow:0 14px 30px rgba(30,30,40,.14);transform:rotate(${rot}deg);font:700 ${o.fs||30}px Inter;line-height:1.25;color:#2A2723;text-align:left">${text}</div>`,{s0:.7,dy:-30,b:6});
 // ---------- the 10-feature opener: black world, animated Claude spark ----------
-const opener=(t,a,n,name,sub)=>{const u=t-a,nn=String(n).padStart(2,'0');let h='';
+const opener=(t,a,n,name,sub)=>{const u=t-a,nn=String(n);let h='';
  h+=P(960,520,`<div style="font:800 660px Inter;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,${(0.09*eo(u/0.8)).toFixed(3)});transform:scale(${lerp(1.22,1,eo(u/1.4)).toFixed(4)})">${nn}</div>`);
  h+=P(960,360,`<div style="width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,${(0.34*eo(u/0.6)*(1+0.12*Math.sin(u*2.4))).toFixed(3)}) 0%,rgba(217,119,87,0) 62%)"></div>`);
  [0.1,0.38].forEach(d=>{const g=cl((u-d)/1.2);if(g>0&&g<1)h+=P(960,360,`<div style="width:${170+g*600}px;height:${170+g*600}px;border-radius:50%;border:${(3*(1-g)+1).toFixed(1)}px solid rgba(232,145,111,${(0.65*(1-g)).toFixed(3)})"></div>`);});
@@ -117,7 +117,7 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
 {const T=0;sc(T,t=>{let h='';
   h+=P(1310,560,E(t,0.1,win(t,0.1,'ui_home',{w:1100,title:'claude.ai',start:4.0}),{dy:40,s0:.96}));
   [['chat','Menjawab pertanyaan','menjawab',0],['pen','Menulis','menulis',0],['file','Menganalisis dokumen','menganalisis',0]].forEach(([ic,tl,wd],k)=>{
-    h+=P(90,370+k*190,ncard(t,w(wd,0)-0.1,'0'+(k+1),ico(ic,OR,44),tl,'',{w:600,fs:32}),{l:1});});
+    h+=P(90,370+k*190,ncard(t,w(wd,0)-0.1,String(k+1),ico(ic,OR,44),tl,'',{w:600,fs:32}),{l:1});});
   h+=P(90,220,E(t,0.2,`<div style="display:flex;align-items:center;gap:16px">${spark(54,t*20)}${H('Claude yang kita kenal',44)}</div>`,{dy:12}),{l:1});
   return h;},{in:'cut',cam:'in'});}
 {const T=ST(1);sc(T,t=>{let h='';const u=t-T;
@@ -132,7 +132,7 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
   const tiles=[['ui_sheets','Spreadsheet + rumus',w('spreadsheet',2),0.5],['wid_wall','Widget di layar utama',w('widget',2),0],['ui_artifact','Aplikasi sendiri',w('aplikasi',2),0.3],['qwrite','Lewat suara',w('suara',2),0]];
   tiles.forEach(([src,lab,a],k)=>{const x=k%2?1415:505,y=k<2?300:770,next=k<3?tiles[k+1][2]:1e9,on=t>=a&&t<next+0.0001||k===3&&t>=a;
     h+=P(x,y,E(t,a-0.15,`<div style="position:relative;opacity:${on?1:0.42};transform:scale(${on?1:0.96});transition:none">${clip(t,a-0.15,src,{w:820,h:430,start:tiles[k][3],r:24})}
-      <div style="position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 20px rgba(0,0,0,.18);font:800 30px Inter;color:${INK}"><span style="font:800 26px Inter;color:${OR}">0${k+1}</span>${lab}</div></div>`,{s0:.9,dy:30}));});
+      <div style="position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 20px rgba(0,0,0,.18);font:800 30px Inter;color:${INK}"><span style="font:800 26px Inter;color:${OR}">${k+1}</span>${lab}</div></div>`,{s0:.9,dy:30}));});
   h+=P(960,535,E(t,T+0.1,`<div style="background:${INK};color:#fff;font:800 34px Inter;padding:14px 30px;border-radius:40px;white-space:nowrap;letter-spacing:-.01em">Bayangkan kamu minta Claude...</div>`,{dy:0,s0:.8,out:w('spreadsheet',2)-0.3}));
   return h;},{in:'slide',cam:'in',camAmt:0.2});}
 {const T=ST(3);sc(T,t=>{let h='';
@@ -151,7 +151,7 @@ const full=(src,at,o={})=>({type:'full',x:960,y:540,src,n:NF[src],at,start:o.sta
  sc(T,t=>{let h='';const a=w('sepuluh',5),f=eo((t-a)/1.4),num=Math.round(f*10);
   h+=P(420,470,E(t,T+0.1,`<div style="text-align:center"><div style="font:800 420px Inter;letter-spacing:-.07em;line-height:.9;color:${INK}">${num}</div>${H('fitur terbaru',70)}<div style="margin-top:14px">${SUBT('sampai Desember 2026',36,{c:OR})}</div></div>`,{dy:30}));
   F.forEach((x,k)=>{const col=k%2,row=Math.floor(k/2),at=a+0.15+k*0.13;
-    h+=P(1030+col*420,200+row*150,E(t,at,`<div style="display:flex;align-items:center;gap:18px;width:390px;box-sizing:border-box;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 12px 30px rgba(30,30,40,.08),0 0 0 1px rgba(0,0,0,.05)"><span style="font:800 32px Inter;color:${OR};width:46px;text-align:left">${String(k+1).padStart(2,'0')}</span><span style="font:800 30px Inter;letter-spacing:-.02em;color:${INK};white-space:nowrap">${x}</span></div>`,{dx:40,dy:0,s0:.95}),{l:1});});
+    h+=P(1030+col*420,200+row*150,E(t,at,`<div style="display:flex;align-items:center;gap:18px;width:390px;box-sizing:border-box;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 12px 30px rgba(30,30,40,.08),0 0 0 1px rgba(0,0,0,.05)"><span style="font:800 32px Inter;color:${OR};width:46px;text-align:left">${String(k+1)}</span><span style="font:800 30px Inter;letter-spacing:-.02em;color:${INK};white-space:nowrap">${x}</span></div>`,{dx:40,dy:0,s0:.95}),{l:1});});
   return h;},{in:'slide',cam:'in',camAmt:0.3});}
 {const T=ST(6);sc(T,t=>{let h='';const sub=w('subscribe',6)+0.1,bell=w('lonceng',6)+0.1,subd=t>=sub;
   h+=P(960,250,E(t,T+0.1,`<div style="display:flex;align-items:center;gap:22px">${chipIcon(lg('color/youtube-icon','',70),120)}<div style="text-align:left">${H('NotYourLecture',64,{al:'left'})}${SUBT('Bahas teknologi dan AI',30,{al:'left'})}</div></div>`,{dy:20}));
@@ -487,7 +487,7 @@ op(ST(54),10,'Library','Chat dan artifact di satu tempat');
 // ===== Rekap =====
 {const T=ST(60);const F=['Widget','Sheets','Whiteboards','Docs, Slides, Design','Artifacts','Suara','Google Workspace','Konektor','Plugins','Library'];
  sc(T,t=>{let h='';h+=P(960,150,E(t,T+0.1,`<div style="display:flex;align-items:center;gap:18px">${spark(60,t*25)}${H('10 pembaruan Claude',72)}</div>`,{dy:14}));
-  F.forEach((x,k)=>{const col=k%5,row=Math.floor(k/5);h+=P(230+col*365,420+row*300,E(t,T+0.35+k*0.12,`<div style="width:330px;height:250px;box-sizing:border-box;background:${k%3===0?INK:'#fff'};border-radius:28px;padding:28px;box-shadow:0 16px 40px rgba(30,30,40,.10);display:flex;flex-direction:column;justify-content:space-between;text-align:left"><span style="font:800 56px Inter;letter-spacing:-.04em;color:${OR}">${String(k+1).padStart(2,'0')}</span><span style="font:800 34px Inter;letter-spacing:-.02em;color:${k%3===0?'#fff':INK};line-height:1.1">${x}</span></div>`,{s0:.85,dy:30}));});
+  F.forEach((x,k)=>{const col=k%5,row=Math.floor(k/5);h+=P(230+col*365,420+row*300,E(t,T+0.35+k*0.12,`<div style="width:330px;height:250px;box-sizing:border-box;background:${k%3===0?INK:'#fff'};border-radius:28px;padding:28px;box-shadow:0 16px 40px rgba(30,30,40,.10);display:flex;flex-direction:column;justify-content:space-between;text-align:left"><span style="font:800 56px Inter;letter-spacing:-.04em;color:${OR}">${String(k+1)}</span><span style="font:800 34px Inter;letter-spacing:-.02em;color:${k%3===0?'#fff':INK};line-height:1.1">${x}</span></div>`,{s0:.85,dy:30}));});
   return h;},{in:'zoom',cam:'out',camAmt:0.3});}
 {const T=ST(61);sc(T,t=>{let h='';
   h+=P(560,520,E(t,T+0.1,`<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">${bubble(t,T+0.2,'Apa itu variabel moderasi?',{fs:38,w:700})}${bubble(t,T+0.6,'Variabel moderasi adalah...',{fs:38,w:700,bg:'#fff'})}</div>`,{dx:-40,dy:0}));
@@ -537,8 +537,8 @@ L.forEach((s,i)=>{s.t0=i===0?0:s.T;});
 L.forEach((s,i)=>{s.t1=i<L.length-1?L[i+1].t0:V.dur;const nx=L[i+1];s.outT=nx?({whip:'whip',blur:'blur',zoom:'blur',slide:'slide'}[nx.in]||'cut'):'blur';
   s.els.forEach(e=>{if(e.type==='full')e.until=s.t1;});});
 // SFX (YouTube = minimal): soft airy whoosh into each feature opener, a light pop on the spark, nothing on ordinary cuts
-const cues=[{t:0.15,n:'pool/04_whoosh_click',g:-13}];
-L.forEach(s=>{if(s.opener){cues.push({t:+(s.t0-0.25).toFixed(3),n:'pool/ref_15_crisp_transition_swish',g:-11});cues.push({t:+(s.t0+0.12).toFixed(3),n:'pool/13_hollow_pop_tinkle',g:-17});}});
+const cues=[{t:0.15,n:'whoosh',g:-16}];
+L.forEach(s=>{if(s.opener){cues.push({t:+(s.t0-0.25).toFixed(3),n:'swoosh',g:-11});cues.push({t:+(s.t0+0.12).toFixed(3),n:'pop',g:-17});}});
 window.CUES=cues;
 const LT=['#FFFFFF','#F7F8FB'],CR=['#FCF8F2','#F4EADF'],BK=['#1B1A19','#050505'];
 let oi=0;const secs=[{t0:0,color:OR,bg:LT,dark:false}];L.forEach((s,i)=>{if(s.opener){secs.push({t0:s.t0,color:OR,bg:BK,dark:true});secs.push({t0:s.t1,color:OR,bg:(++oi%3===2)?CR:LT,dark:false});}});
