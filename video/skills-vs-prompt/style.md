@@ -11,6 +11,7 @@ Look: NotYourLecture Style DNA (`.claude/skills/nyl-style-dna`), the approved op
 | y1 to y3 YouTube references | row-by-row build of lists and tables, count-ups and growing bars | isometric tiles (user rejected) |
 
 ## Screens
+- No video clip from an earlier video (list: `video/footage-used.json`). The preview frames contain no video footage.
 - No screen recording (user decision): the Claude UI is recreated in code, `film/claude.js`.
 - The Plugins upload page follows the Help Center menu names; its layout is approximated (no official screenshot found).
 - Demo answers and the sample report are written for the video. They are not a recorded Claude run.

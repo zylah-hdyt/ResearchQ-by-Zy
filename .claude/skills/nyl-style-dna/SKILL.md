@@ -40,7 +40,7 @@ No icons or tiles inside a kinetic scene. Invent new moves from the new script; 
 ## What is on screen
 - Real material first: official product footage, real logos, real screenshots. Recreated UI only for Claude's interface or a simple tool view, never as a claim of a real recording.
 - Numbers only from a cited source, with a source line. Where the VO is wrong, show the correct fact and tell the user.
-- No footage range used twice.
+- No footage range used twice, and **no footage clip that an earlier video already used** (user, 2026-12-22: the same raw video feels monotonous). Check every new source against `video/footage-used.json` and add the new ones to it after the build.
 - Every video: subscribe + bell moment when the VO says subscribe, end card with avatar.
 
 ## Never
