@@ -3,7 +3,7 @@
 Status: DRAFT 1. Dibaca user dulu. Setelah disetujui: versi English, VO, storyboard, G2 pratinjau satu frame, build.
 Sapaan: "kamu" untuk penonton, "gue" untuk narator (sama seperti naskah promo yang sudah disetujui).
 Sumber: semua angka dari `research.md` (Anthropic dulu). Tanda [OFC] = halaman resmi Anthropic, [NEWS] = media, [SOSMED] = pendapat pengguna.
-Perkiraan durasi: sekitar 1.050 kata, 150 kata per menit = sekitar 7:00 sampai 7:10. Dihitung dari jumlah kata, bukan dari rekaman. Dihitung ulang setelah VO.
+Perkiraan durasi: 950 kata. Pada 150 kata per menit = 6:20, pada bicara santai 140 kata per menit = sekitar 6:45. Sisa waktu sampai 7:00 untuk jeda visual (demo, animasi subscribe). Dihitung dari jumlah kata, bukan dari rekaman; dihitung ulang setelah VO.
 
 ## Hook (dua pilihan)
 Skor `hookscore.py` hanya bisa membaca bahasa Inggris, jadi skor di bawah dari terjemahan Inggrisnya. Itu petunjuk kasar, bukan hukum.
