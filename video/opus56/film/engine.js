@@ -26,9 +26,6 @@ function bgCSS(k,t){const s=Math.sin,c=Math.cos,A=t*.5;const r=(w,h,x,y,col,st=6
  case'amber':return r(1000,700,50+20*s(A),6,'rgba(255,170,40,.34)')+','+r(900,700,80+12*c(A),96,'rgba(230,70,30,.30)')+',#0B0705';
  case'paper':return'#F8F7F3';case'jig':return'#262424';case'cream3':return'#E8E5DB';
  default:return k}}
-function gridCSS(k,t){const dark={black:.075,ink:.05,green:.09,amber:.06,sky:.13,terra:.12}[k];
- if(dark)return{im:`linear-gradient(rgba(255,255,255,${dark}) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,${dark}) 1.5px,transparent 1.5px)`,s:'96px 96px',p:`${t*20}px ${t*20}px`,m:1};
- if(k=='white'||k=='warm')return{im:'radial-gradient(rgba(0,0,0,.13) 1.7px,transparent 2px)',s:'44px 44px',p:`${t*14}px ${t*10}px`,m:0};return null}
 
 function anim(el,t){ // entrance + exit + float, composed in one transform
  let tx=0,ty=0,sc=1,ro=0,op=1,bl=0,extra='',clip='';
@@ -43,6 +40,7 @@ function anim(el,t){ // entrance + exit + float, composed in one transform
   else if(k=='wipe'){const p=io(p0);clip=`inset(-20% ${(1-p)*100}% -20% 0)`;op*=p0>0?1:0}
   else if(k=='rise'){const p=o4(p0);clip=`inset(0 -10% ${(1-p)*100}% -10%)`;ty+=(1-p)*100;op*=p0>0?1:0}
   else if(k=='tilt'){const p=o4(p0);extra+=` rotateY(${L(v??40,(v??40)/8,p)}deg) rotateX(${L(12,2,p)}deg)`;ty+=(1-p)*120;op*=cl(p0*3)}
+  else if(k=='mask'){const p=o5(p0),d=(1-p)*125;extra+=` translateY(${d}%)`;clip=`inset(-30% -10% ${(d-22).toFixed(1)}% -10%)`;op*=p0>0?1:0}
   else if(k=='growx'){sc*=1;extra+=` scaleX(${Math.max(.0001,o4(p0))})`}
   else if(k=='growy'){extra+=` scaleY(${Math.max(.0001,o4(p0))})`}
   else if(k=='scale'){sc*=L(v??1,1,io(p0))}
@@ -57,7 +55,7 @@ function anim(el,t){ // entrance + exit + float, composed in one transform
  for(const sp of el._x){const p=o3((t-sp.at)/sp.d);if(sp.k=='up')ty-=p*90;if(sp.k=='down')ty+=p*90;if(sp.k=='left')tx-=p*260;if(sp.k=='right')tx+=p*260;if(sp.k=='zoom')sc*=1+p*.5;op*=1-p}
  if(el._f){const[a,s,ph]=el._f;ty+=Math.sin(t*s+ph)*a;ro+=Math.cos(t*s*.7+ph)*a*.05}
  el.style.opacity=op;el.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${sc.toFixed(4)}) rotate(${ro.toFixed(3)}deg)${extra}`;
- el.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'';if(clip)el.style.clipPath=op>0&&!clip.includes(' 0% ')?clip:'none';}
+ el.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'';if(clip)el.style.clipPath=op>0&&!clip.includes(' 0% ')&&!clip.includes(' -22.0% ')?clip:'none';}
 const parse=s=>(s||'').split(';').map(z=>z.trim()).filter(Boolean).map(z=>{const[k,at,d,v]=z.split(/\s+/);return{k,at:+at,d:+(d||.5),v:v===undefined?undefined:+v}});
 
 // helpers that return HTML -------------------------------------------------
@@ -65,11 +63,11 @@ const box=(x,y,w_,h,st='',at='',inner='')=>`<div style="position:absolute;left:$
 const ic=(n,s,st='',at='')=>`<img src="ico/${n}.svg" style="width:${s}px;height:${s}px;object-fit:contain;${st}" ${at}>`;
 const app=(n,x,y,s,at='')=>box(x,y,s,s,`border-radius:${s*.23}px;background:#fff;box-shadow:0 ${s*.09}px ${s*.2}px rgba(20,14,8,.20),0 0 0 1.5px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center`,at,ic(n,s*.58));
 // kinetic line: each word enters on its spoken time. '*word*' = accent. after = search start
-function kt(txt,{x=0,y=0,w_=1920,size=170,al='center',after=0,k='up',d=.42,col='',lh=1.02,gap=.24,at=null,ex=''}={}){
+function kt(txt,{x=0,y=0,w_=1920,size=170,al='center',after=0,k='mask',d=.6,col='',lh=1.02,gap=.24,at=null,ex=''}={}){
  let cur=after,last=after,i=0;txt=txt.replace(/\*([^*|]+)\*/g,(m,g)=>g.split(' ').map(q=>'*'+q+'*').join(' '));const lines=txt.split('|').map(ln=>ln.trim().split(/\s+/).map(tok=>{const ac=/^\*.*\*[.,?!]*$/.test(tok);const cln=tok.replace(/\*/g,'');let tt;
   if(at!=null)tt=at+i*.09;else{try{tt=w(cln.split('/')[0],cur);if(tt-last>(i?2.6:4))tt=last+.12}catch(e){tt=last+.12}cur=tt+.05;last=tt}i++;
   return`<span class="${ac?'ac':''}" style="display:inline-block;margin:0 ${gap/2}em" a="${k} ${(tt-.08).toFixed(2)} ${d}">${cln}</span>`}).join('')).join('<br>');
- return`<div style="position:absolute;left:${x}px;top:${y}px;width:${w_}px;text-align:${al};font:700 ${size}px/${lh} SG;letter-spacing:-.045em;${col?`color:${col};`:''}" ${ex?`x="${ex}"`:''}>${lines}</div>`}
+ return`<div class="${/\*/.test(txt)&&!col?'kx':''}" style="position:absolute;left:${x}px;top:${y}px;width:${w_}px;text-align:${al};font:600 ${size}px/${lh} SG;letter-spacing:-.035em;${col?`color:${col};`:''}" ${ex?`x="${ex}"`:''}>${lines}</div>`}
 const clip=(n,t0,{x=0,y=0,w_=1920,h=1080,fit='cover',st='',rate=1,loop=0,at='',hold=1,pos='50% 50%'}={})=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w_}px;height:${h}px;overflow:hidden;${st}" ${at}><img class="ft" data-n="${n}" data-t0="${t0}" data-r="${rate}" data-l="${loop}" style="width:100%;height:100%;object-fit:${fit};object-position:${pos};display:block"></div>`;
 const cnt=(from,to,at,d,{dec=0,pre='',suf='',st=''}={})=>`<span class="cnt" data-c="${from},${to},${at},${d},${dec}" data-pre="${pre}" data-suf="${suf}" style="${st}">${pre}${from}${suf}</span>`;
 const typ=(txt,at,cps=22,st='',caret=1)=>`<span class="typ" data-t="${at}" data-c="${cps}" data-k="${caret}" data-x="${txt.replace(/"/g,'&quot;')}" style="${st}"></span>`;
@@ -87,7 +85,6 @@ const cache=new Map();
 function setImg(im,src){if(im._s===src)return null;im._s=src;im.src=src;return im.decode().catch(()=>{})}
 function fmt(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function draw(s,t,jobs){const lt=t-s.t0,D=s.t1-s.t0;s.B.style.background=bgCSS(s.bg,t);
- const g=gridCSS(s.bg,t);if(g&&!s.nogrid){s.G.style.backgroundImage=g.im;s.G.style.backgroundSize=g.s;s.G.style.backgroundPosition=g.p;s.G.style.maskImage=g.m?'radial-gradient(ellipse at 50% 50%,#000 25%,transparent 78%)':'none'}
  const p=cl(lt/D);s.C.style.transform=`scale(${L(s.cam[0],s.cam[1],p)}) translate(${L(0,s.cam[2]||0,p)}px,${L(0,s.cam[3]||0,p)}px)`;
  for(const el of s.A)anim(el,t);
  for(const im of s.F){const n=im.dataset.n,c=FT[n];if(!c)throw new Error('no footage '+n);let k=Math.floor(Math.max(0,(t-im.dataset.t0))*30*im.dataset.r);k=+im.dataset.l?k%c:Math.min(c-1,k);const j=setImg(im,`footage/f/${n}/${String(k+1).padStart(4,'0')}.jpg`);if(j)jobs.push(j)}
