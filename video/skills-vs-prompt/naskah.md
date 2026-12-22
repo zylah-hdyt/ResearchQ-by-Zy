@@ -6,7 +6,7 @@ Channel NotYourLecture. Target 10 menit. Teks thumbnail: WHAT A SKILL!
 VISUAL: Layar dibelah dua. Kiri: prompt panjang diketik. Kanan: satu kalimat "Rangkum laporan ini", hasilnya langsung rapi. Judul besar "Prompt vs Skills".
 VO:
 Kamu masih ngetik prompt sepanjang ini tiap buka chat baru? Jelasin formatnya, gaya bahasanya, apa yang nggak boleh, terus besok ngulang lagi dari awal.
-Sekarang liat layar sebelah kanan. Tugasnya sama, tapi aku cuma ngetik satu kalimat: rangkum laporan ini. Formatnya keluar sesuai aturan aku, karena aturannya udah disimpan di sebuah skill.
+Sekarang liat layar sebelah kanan. Tugasnya sama, tapi aku cuma ngetik satu kalimat: rangkum laporan ini. Formatnya keluar sesuai aturanku, karena aturannya udah disimpan di sebuah skill.
 Di video ini aku jelasin apa itu Claude Skills, bedanya sama prompt biasa, beneran lebih hemat token atau nggak, dan dari mana kamu bisa dapetin skill.
 
 ## 0:40-2:00 | Memahami Prompt
@@ -64,7 +64,7 @@ VO:
 Terus kalau butuh skill di luar itu, dapetnya dari mana? Ada tiga jalan.
 Pertama, GitHub. Anthropic punya repositori resmi, alamatnya github dot com, garis miring anthropics, garis miring skills. Isinya contoh skill yang bisa kamu pelajari. Unduh, ambil satu folder skill, jadiin file ZIP, lalu unggah ke Claude.
 Kedua, bikin sendiri, dan kamu nggak harus bisa coding. Buka chat, ceritain kerjaan yang sering kamu ulang. Misalnya: bikinin aku skill buat balas komplain pelanggan dengan bahasa yang sopan. Claude nyusun filenya, kamu cek, revisi, terus simpan dan aktifin di daftar skill kamu.
-Ketiga, skill jadi. Kalau kebutuhan kamu riset akademik, ada ResearchQ, ini punya aku sendiri. Isinya empat puluh empat Claude Skill, dari cari judul sampai olah data SPSS dan SEM-PLS. Bisa dipakai di akun Claude gratis, dan yang dijual cuma file skill-nya, bukan akun Claude.
+Ketiga, skill jadi. Kalau kebutuhan kamu riset akademik, ada ResearchQ, ini punyaku sendiri. Isinya empat puluh empat Claude Skill, dari cari judul sampai olah data SPSS dan SEM-PLS. Bisa dipakai di akun Claude gratis, dan yang dijual cuma file skill-nya, bukan akun Claude.
 Satu peringatan, dan ini serius. Skill itu isinya instruksi, bahkan bisa berisi kode. Anthropic sendiri nyaranin cuma pakai skill dari sumber yang kamu percaya, yaitu buatan sendiri atau dari Anthropic. Kalau dari tempat lain, termasuk dari aku, buka dan baca dulu isinya sebelum dipasang.
 
 ## 8:40-9:30 | Kapan menggunakan apa
