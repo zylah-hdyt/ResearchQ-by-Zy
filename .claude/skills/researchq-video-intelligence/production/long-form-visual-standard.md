@@ -26,7 +26,7 @@ A slideshow = a white or grey card in the middle, a caption below, nothing movin
 | A table or bullet list shown whole | Build it row by row with a stagger (0,4 s down to 0,1 s), or split it into one hero per shot |
 | Bar chart or number shown static | Bars grow from zero, numbers count up to the real value, competitor bars enter one by one |
 | Caption as a block at the bottom for the whole video | Kinetic text IS the caption (1 to 4 words, pull-out); keep SRT sidecar |
-| White background for every section | Alternate warm cream, light and near-black sections; demo chapters may go fully dark |
+| White background for every section | Vary the background colour per chapter and use full-bleed scenes. Colour palette is a user decision per video (last feedback: no navy/brown dark sections, no cream on yt-newfeat); confirm at G2 |
 | Floating icon tiles or particles as background | Nothing (user rejected). Use real footage, grid, or a flat colour field |
 
 Quantities per video [E]:
