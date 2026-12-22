@@ -1,6 +1,6 @@
 #!/bin/bash
-# bash sheet.sh "t1,t2,.." name : stills in 3 parallel browsers -> contact sheet in scratchpad
-export PATH=$HOME/.local/ffmpeg:$HOME/.local/ffmpeg/bin:$PATH; cd "$(dirname "$0")"; O=/tmp/claude-0/s/705235530685/scratchpad/st/$2; mkdir -p $O; find $O -name '*.jpg' -delete
+# bash sheet.sh "t1,t2,.." name : stills in 3 parallel browsers -> contact sheet in $TMPDIR/rqfilm
+export PATH=$HOME/.local/ffmpeg:$HOME/.local/ffmpeg/bin:$PATH; cd "$(dirname "$0")"; O=${TMPDIR:-/tmp}/rqfilm/st/$2; mkdir -p $O; find $O -name '*.jpg' -delete
 IFS=, read -ra T <<< "$1"; for k in 0 1 2; do L=""; for i in "${!T[@]}"; do [ $((i%3)) = $k ] && L="$L,${T[$i]}"; done; [ -n "$L" ] && node render.js stills "${L#,}" $O & done; wait
 python3 -I - $O <<'P'
 import sys,glob,os

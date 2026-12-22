@@ -3,7 +3,7 @@
 import subprocess, sys, json, re, os
 import numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); FF=os.path.expanduser('~/.local/ffmpeg/ffmpeg'); SR=48000
-S=os.path.join(H,'../../sfx/user/'); VO=os.path.join(H,'../vo/vo_full.wav'); W='/tmp/claude-0/s/705235530685/scratchpad/ch/'
+S=os.path.join(H,'../../sfx/user/'); VO=os.path.join(H,'../vo/vo_full.wav'); W=os.path.join(os.environ.get('TMPDIR','/tmp'),'rqfilm/ch/'); os.makedirs(W,exist_ok=True)
 def load(p,af='anull'):
     r=subprocess.run([FF,'-v','error','-i',p,'-af',af,'-ar',str(SR),'-ac','2','-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.float32).reshape(-1,2).copy()

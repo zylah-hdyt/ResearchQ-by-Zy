@@ -11,7 +11,7 @@ if ! command -v yt-dlp >/dev/null 2>&1; then
 fi
 
 T=video/tools
-if [ -f "$T/package.json" ] && [ ! -x "$T/node_modules/.bin/remotion" -o ! -x "$T/node_modules/.bin/hyperframes" ]; then
+if [ -f "$T/package.json" ] && [ ! -x "$T/node_modules/.bin/remotion" -o ! -x "$T/node_modules/.bin/hyperframes" -o ! -d "$T/node_modules/gsap" ]; then
   echo "[video-tools] installing Remotion + HyperFrames (npm, video/tools)..." >&2
   (cd "$T" && npm install --no-audit --no-fund --loglevel=error >&2) || true
 fi
