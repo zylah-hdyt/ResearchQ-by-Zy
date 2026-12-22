@@ -1,0 +1,174 @@
+matched 1736/1873 script words to 1893 ASR words
+  0 b0    0.00-   3.78 | Sekarang, AI bukan lagi sekadar tempat buat nanya atau mencari jawaban.
+  1 b0    4.28-  12.54 | Lo bisa menggunakannya untuk menganalisis dokumen, melakukan riset, membuat pres
+  2 b0   13.50-  16.02 | Salah satu AI yang punya kemampuan seperti itu adalah Claude.
+  3 b0   16.58-  18.60 | Tapi, sebenarnya Claude bisa ngapain aja?
+  4 b0   19.06-  20.18 | Apa bedanya setiap model?
+  5 b0   20.76-  22.08 | Fitur apa yang bisa lo manfaatkan?
+  6 b0   22.50-  26.14 | Dan kenapa ada orang yang baru beberapa kali pakai, tapi limitnya sudah habis?
+  7 b0   26.86-  33.50 | Di video ini, kita bakal kenalan dengan Claude dari dasar, mulai dari cara kerja
+  8 b0   33.66-  38.50 | Jadi, bukan sekadar tahu cara pakainya, tapi juga tahu cara memanfaatkannya deng
+  9 b1   39.18-  40.42 | Pertama, kita kenalan dulu.
+ 10 b1   40.78-  41.88 | Sebenarnya, Claude itu apa?
+ 11 b1   42.64-  46.82 | Claude adalah AI asisten percakapan yang dikembangkan oleh perusahaan bernama An
+ 12 b1   47.36-  57.96 | Sederhananya, lo bisa berinteraksi menggunakan bahasa sehari-hari, lalu meminta 
+ 13 b1   57.96-  60.42 | Nah, ada satu hal yang perlu dibedakan.
+ 14 b1   60.80-  65.24 | Anthropic adalah nama perusahaannya, sedangkan Claude adalah produk AI yang mere
+ 15 b1   65.62-  67.60 | Gampangnya, seperti Toyota dan Avanza.
+ 16 b1   68.02-  70.46 | Toyota adalah perusahaannya, Avanza adalah produknya.
+ 17 b1   71.00-  73.06 | Terus, bagaimana Claude bisa menjawab pertanyaan kita?
+ 18 b1   73.80-  78.52 | Secara sederhana, Claude dilatih menggunakan data dalam jumlah besar, termasuk b
+ 19 b1   79.10-  84.62 | Dari proses pelatihan tersebut, Claude mempelajari pola bahasa dan cara menyusun
+ 20 b1   84.62-  87.84 | Itulah kenapa kita bisa berinteraksi dengannya menggunakan bahasa sehari-hari.
+ 21 b1   88.48-  91.44 | Tapi, ada satu hal yang jangan sampai dilupakan.
+ 22 b1   92.02-  94.48 | Jawaban yang terdengar meyakinkan belum tentu benar.
+ 23 b1   94.94-  99.74 | Claude tetap bisa salah, bahkan terkadang menyampaikan informasi yang keliru den
+ 24 b1   99.84- 106.70 | Jadi, untuk angka, fakta, referensi ilmiah, kutipan, atau informasi penting lain
+ 25 b1  107.24- 111.48 | Anggap Claude sebagai partner kerja yang cerdas, bukan sumber kebenaran mutlak.
+ 26 b2  112.48- 114.82 | Sekarang, bagaimana cara mengakses Claude?
+ 27 b2  115.42- 117.00 | Ada beberapa cara yang bisa lo gunakan.
+ 28 b2  117.44- 118.88 | Pertama, melalui browser.
+ 29 b2  119.40- 122.72 | Cukup buka claude.ai, lalu masuk menggunakan akun lo.
+ 30 b2  123.54- 127.06 | Kedua, melalui aplikasi desktop yang tersedia untuk Mac dan Windows.
+ 31 b2  127.62- 131.78 | Dan ketiga, melalui aplikasi mobile yang tersedia di iOS dan Android.
+ 32 b2  132.58- 135.18 | Lo bisa menggunakan akun yang sama di berbagai perangkat.
+ 33 b2  135.54- 139.28 | Jadi, percakapan yang dimulai dari laptop bisa dilanjutkan melalui HP.
+ 34 b2  139.28- 144.08 | Dengan begitu, lo nggak harus selalu berada di depan komputer untuk melanjutkan 
+ 35 b3  144.58- 148.90 | Setelah masuk ke Claude, lo akan menemukan pilihan model yang bisa digunakan.
+ 36 b3  149.72- 150.84 | Kenapa ada beberapa model?
+ 37 b3  151.56- 155.78 | Karena setiap model dirancang dengan karakteristik dan kemampuan yang berbeda.
+ 38 b3  156.30- 164.70 | Ada yang lebih mengutamakan kecepatan, ada yang seimbang untuk pekerjaan sehari-
+ 39 b3  164.70- 168.68 | Secara umum, ada beberapa keluarga model yang perlu lo kenali.
+ 40 b3  169.36- 170.62 | Pertama, Haiku.
+ 41 b3  171.18- 173.64 | Haiku mengutamakan kecepatan dan efisiensi.
+ 42 b3  174.12- 180.24 | Cocok untuk pekerjaan ringan, seperti merangkum, mengklasifikasikan informasi, a
+ 43 b3  181.00- 182.14 | Kedua, Sonnet.
+ 44 b3  182.62- 185.06 | Nah, Sonnet bisa dibilang pilihan yang seimbang.
+ 45 b3  185.42- 193.78 | Kemampuannya cocok untuk berbagai pekerjaan sehari-hari, mulai dari menulis, ana
+ 46 b3  193.78- 195.74 | Ketiga, Opus.
+ 47 b3  196.18- 198.62 | Opus ditujukan untuk pekerjaan yang lebih kompleks.
+ 48 b3  199.02- 205.48 | Misalnya, analisis mendalam, pemecahan masalah yang rumit, atau pekerjaan yang m
+ 49 b3  206.32- 210.56 | Ketersediaan model-model ini bisa berbeda tergantung paket dan akun yang lo guna
+ 50 b3  211.24- 216.32 | Nah, selain memilih model, ada satu pengaturan lain yang perlu lo pahami, yaitu 
+ 51 b3  216.84- 222.30 | Effort menentukan seberapa banyak upaya penalaran yang digunakan model ketika me
+ 52 b3  222.30- 226.52 | Semakin tinggi pengaturannya, model bisa melakukan penalaran yang lebih mendalam
+ 53 b3  227.04- 231.24 | Tapi, prosesnya juga bisa membutuhkan waktu dan penggunaan sumber daya yang lebi
+ 54 b3  231.88- 235.58 | Jadi, nggak semua pekerjaan harus menggunakan model atau effort tertinggi.
+ 55 b3  236.18- 238.88 | Untuk kebutuhan sehari-hari, gunakan pengaturan standar.
+ 56 b3  239.34- 243.56 | Tingkatkan hanya ketika pekerjaan lo memang membutuhkan analisis yang lebih komp
+ 57 b4  244.34- 247.88 | Sekarang kita masuk ke bagian yang paling menarik: fitur-fitur Claude.
+ 58 b4  248.34- 251.60 | Karena sebenarnya, kemampuan Claude nggak berhenti di sekadar tanya jawab.
+ 59 b4  251.60- 254.32 | Pertama, Chat dan File Upload.
+ 60 b4  254.82- 260.62 | Lo bisa mengunggah berbagai jenis dokumen, seperti PDF, spreadsheet, dokumen tek
+ 61 b4  261.16- 266.24 | Setelah itu, lo bisa meminta Claude membaca, merangkum, atau menganalisis isinya
+ 62 b4  266.84- 270.26 | Misalnya, lo punya laporan penelitian setebal puluhan halaman.
+ 63 b4  270.76- 276.38 | Daripada membaca semuanya dari awal, lo bisa meminta Claude mengidentifikasi poi
+ 64 b4  276.38- 278.56 | Kedua, Web Search.
+ 65 b4  279.22- 285.60 | Fitur ini memungkinkan Claude mencari informasi dari internet untuk membantu men
+ 66 b4  286.06- 290.94 | Misalnya, lo ingin mencari perkembangan teknologi terbaru atau membandingkan beb
+ 67 b4  291.66- 295.02 | Claude bisa melakukan pencarian dan menyertakan sumber yang relevan.
+ 68 b4  295.74- 296.88 | Ketiga, Projects.
+ 69 b4  297.64- 301.10 | Bayangkan Projects sebagai ruang kerja khusus untuk setiap kebutuhan.
+ 70 b4  301.10- 307.24 | Lo bisa membuat satu Project untuk skripsi, satu untuk pekerjaan kantor, dan sat
+ 71 b4  307.94- 315.22 | Di dalamnya, lo bisa menyimpan dokumen referensi dan instruksi khusus yang akan 
+ 72 b4  315.88- 321.20 | Jadi, lo nggak perlu menjelaskan ulang seluruh latar belakang pekerjaan setiap k
+ 73 b4  321.84- 323.24 | Keempat, Artifacts.
+ 74 b4  323.90- 328.42 | Ini adalah fitur yang memungkinkan hasil kerja Claude ditampilkan dalam ruang te
+ 75 b4  328.42- 334.60 | Misalnya, lo meminta Claude membuat dokumen, tabel, halaman web, atau aplikasi s
+ 76 b4  335.22- 341.22 | Hasilnya bisa ditampilkan sebagai Artifact, sehingga lebih mudah untuk dilihat, 
+ 77 b4  341.74- 342.80 | Kelima, Skills.
+ 78 b4  343.64- 347.54 | Nah, fitur ini menarik, terutama kalau lo sering mengerjakan tugas yang sama ber
+ 79 b4  348.22- 355.96 | Skills merupakan paket instruksi yang mengajarkan Claude bagaimana menyelesaikan
+ 80 b4  355.96- 359.90 | Misalnya, lo punya format khusus untuk membuat laporan penelitian.
+ 81 b4  360.38- 366.28 | Daripada menjelaskan format tersebut berulang kali, lo bisa membuat Skill yang b
+ 82 b4  366.80- 372.44 | Jadi, ketika Skill tersebut digunakan, Claude punya panduan yang lebih konsisten
+ 83 b4  372.88- 374.20 | Keenam, Connectors.
+ 84 b4  374.20- 382.78 | Connectors memungkinkan Claude terhubung dengan berbagai aplikasi dan layanan ek
+ 85 b4  383.66- 390.24 | Contohnya, lo bisa meminta Claude mencari dokumen tertentu di Google Drive tanpa
+ 86 b4  390.94- 393.14 | Ketujuh, Memory dan Preferences.
+ 87 b4  393.86- 398.62 | Fitur ini membantu Claude mempertahankan konteks dan preferensi yang relevan dar
+ 88 b4  399.16- 407.42 | Misalnya, lo bisa mengatur agar Claude selalu menggunakan bahasa yang santai, me
+ 89 b4  407.88- 411.76 | Jadi, lo nggak harus mengulang preferensi yang sama setiap kali memulai percakap
+ 90 b4  411.76- 414.02 | Kedelapan, Research.
+ 91 b4  414.64- 420.76 | Kalau Web Search digunakan untuk mencari informasi, Research dirancang untuk mel
+ 92 b4  421.32- 429.62 | Claude bisa menjalankan beberapa pencarian, mengembangkan pencarian berdasarkan 
+ 93 b4  430.24- 437.32 | Misalnya, lo ingin membandingkan beberapa teori penelitian atau mencari informas
+ 94 b4  437.32- 441.72 | Research membantu mengerjakan proses tersebut secara lebih sistematis.
+ 95 b4  442.36- 446.38 | Terakhir, ada beberapa kemampuan lain yang juga perlu lo kenali.
+ 96 b4  446.30- 449.44 | Claude Code, yang membantu proses pemrograman dan pengembangan software.
+ 97 b4  450.08- 454.20 | Claude in Chrome, yang memungkinkan Claude berinteraksi dengan halaman web melal
+ 98 b4  454.70- 462.26 | Dan kemampuan bekerja dengan file, seperti spreadsheet dan presentasi, yang memu
+ 99 b4  462.98- 468.92 | Ketersediaan dan cara kerja beberapa fitur ini bisa berbeda tergantung paket, pl
+100 b5  469.68- 475.64 | Setelah mengenal berbagai fiturnya, sekarang muncul pertanyaan: apakah menggunak
+101 b5  476.10- 477.28 | Jawabannya, nggak harus.
+102 b5  477.98- 482.46 | Claude punya paket gratis yang sudah menyediakan berbagai kemampuan dasar untuk 
+103 b5  482.98- 490.40 | Lo bisa menggunakan chat, mengunggah file, memanfaatkan sejumlah fitur, dan menc
+104 b5  490.84- 497.34 | Jadi, untuk sekadar belajar, mencoba, atau mengerjakan kebutuhan ringan, paket g
+105 b5  497.80- 500.96 | Lalu, apa yang membedakan paket gratis dengan paket berbayar?
+106 b5  501.54- 502.88 | Secara umum, ada tiga hal utama.
+107 b5  503.56- 505.64 | Pertama, batas penggunaan yang lebih besar.
+108 b5  506.28- 509.20 | Kedua, akses ke lebih banyak pilihan model dan kemampuan.
+109 b5  509.82- 514.76 | Ketiga, akses ke fitur atau kapasitas tambahan untuk mendukung pekerjaan yang le
+110 b5  515.02- 519.70 | Untuk pengguna individu, tersedia beberapa pilihan paket berbayar, seperti Pro d
+111 b5  520.16- 525.88 | Semakin tinggi paketnya, semakin besar kapasitas penggunaan dan akses yang diber
+112 b5  526.38- 529.10 | Lalu, siapa yang sebenarnya membutuhkan paket berbayar?
+113 b5  529.68- 536.14 | Kalau lo hanya sesekali menggunakan Claude untuk bertanya atau membantu pekerjaa
+114 b5  536.50- 547.06 | Tapi, kalau lo menggunakannya setiap hari untuk kuliah, pekerjaan, riset, atau p
+115 b5  547.38- 551.08 | Sementara Max lebih ditujukan untuk kebutuhan penggunaan yang jauh lebih intensi
+116 b5  551.08- 554.14 | Saran gue, mulai dari paket gratis terlebih dahulu.
+117 b5  554.50- 560.64 | Pelajari fitur-fiturnya, pahami cara kerjanya, dan lakukan upgrade ketika lo mem
+118 b5  561.12- 563.38 | Jangan berlangganan hanya karena takut ketinggalan.
+119 b6  563.92- 569.02 | Nah, sekarang kita masuk ke salah satu hal yang paling sering bikin pengguna Cla
+120 b6  569.44- 575.14 | Pernah nggak, lo baru beberapa kali mengirim pesan, tiba-tiba muncul notifikasi 
+121 b6  575.54- 577.40 | Padahal rasanya belum banyak melakukan apa-apa.
+122 b6  577.64- 578.90 | Kenapa bisa begitu?
+123 b6  579.44- 587.62 | Karena penggunaan Claude nggak hanya ditentukan oleh berapa kali lo mengirim pes
+124 b6  588.12- 590.20 | Bayangin seperti kuota internet di HP.
+125 b6  590.88- 594.82 | Mengirim pesan teks tentu berbeda dengan streaming video beresolusi tinggi selam
+126 b6  595.36- 598.32 | Sama-sama menggunakan internet, tetapi konsumsi datanya berbeda.
+127 b6  599.02- 601.74 | Di Claude, ada beberapa faktor yang bisa memengaruhi penggunaan limit.
+128 b6  602.42- 603.94 | Pertama, panjang percakapan.
+129 b6  604.42- 606.30 | Ini salah satu hal yang sering nggak disadari.
+130 b6  606.30- 612.66 | Ketika lo melanjutkan percakapan yang sama, Claude perlu mempertimbangkan kontek
+131 b6  613.12- 618.56 | Artinya, semakin panjang dan kompleks sebuah percakapan, semakin besar pula kont
+132 b6  619.20- 624.58 | Karena itu, kalau lo sudah berganti topik, lebih baik mulai percakapan baru dari
+133 b6  625.42- 626.92 | Kedua, file yang diunggah.
+134 b6  627.62- 631.06 | Ketika lo mengirim dokumen, Claude perlu memproses informasi di dalamnya.
+135 b6  631.06- 637.18 | Jumlah halaman, ukuran, struktur, dan kompleksitas dokumen bisa memengaruhi kebu
+136 b6  637.70- 639.52 | Ketiga, model dan Effort.
+137 b6  640.16- 645.22 | Model dengan kemampuan lebih tinggi dan pengaturan penalaran yang lebih intensif
+138 b6  645.76- 648.26 | Jadi, gunakan model sesuai tingkat kesulitan pekerjaan.
+139 b6  648.88- 650.88 | Keempat, penggunaan fitur tambahan.
+140 b6  651.46- 657.60 | Aktivitas seperti Research, Web Search, dan penggunaan tools melalui Connectors 
+141 b6  657.60- 660.84 | Karena itu, gunakan fitur-fitur tersebut ketika memang dibutuhkan.
+142 b6  661.24- 663.26 | Terus, bagaimana sistem reset limit-nya?
+143 b6  664.16- 670.20 | Claude memiliki batas penggunaan berdasarkan sesi dan juga batas penggunaan ming
+144 b6  670.82- 675.26 | Waktu reset dan sisa penggunaan bisa lo pantau melalui menu Settings, kemudian U
+145 b6  676.08- 680.82 | Perlu diingat, batas penggunaan dapat berbeda berdasarkan paket, model, dan kond
+146 b6  681.26- 683.94 | Jadi, jangan menganggap semua pengguna memiliki kuota yang sama.
+147 b6  683.94- 688.16 | Nah, sekarang bagaimana cara menggunakan Claude supaya lebih efisien?
+148 b6  688.56- 689.80 | Ada lima hal yang bisa lo lakukan.
+149 b6  690.52- 693.32 | Pertama, pisahkan percakapan berdasarkan topik.
+150 b6  693.86- 696.26 | Kalau pembahasannya sudah berbeda, mulai chat baru.
+151 b6  696.68- 698.44 | Ini membantu menjaga konteks tetap relevan.
+152 b6  699.28- 701.74 | Kedua, buat instruksi yang jelas sejak awal.
+153 b6  702.12- 708.58 | Daripada mengirim lima pesan pendek untuk menjelaskan satu pekerjaan, susun kebu
+154 b6  709.36- 711.08 | Ketiga, manfaatkan Projects.
+155 b6  711.08- 715.56 | Simpan dokumen referensi dan instruksi yang memang sering digunakan dalam satu r
+156 b6  715.76- 719.42 | Dengan begitu, lo nggak perlu terus-menerus mengatur ulang konteks pekerjaan.
+157 b6  719.78- 723.84 | Namun, ingat, dokumen yang digunakan tetap bisa membutuhkan pemrosesan ketika di
+158 b6  724.64- 727.34 | Keempat, pilih model dan Effort sesuai kebutuhan.
+159 b6  727.84- 730.76 | Nggak perlu menggunakan model paling canggih hanya untuk pekerjaan sederhana.
+160 b6  731.44- 734.90 | Kelima, gunakan Connectors dan fitur tambahan secara selektif.
+161 b6  735.34- 739.00 | Aktifkan dan gunakan integrasi ketika memang membantu menyelesaikan pekerjaan.
+162 b6  739.00- 744.40 | Intinya, bukan sekadar mengurangi jumlah pesan, tetapi membuat setiap interaksi 
+163 b7  744.92- 751.00 | Jadi, setelah mengenal Claude dari dasar sampai berbagai fiturnya, ada tiga hal 
+164 b7  751.48- 755.06 | Pertama, Claude bukan sekadar chatbot untuk menjawab pertanyaan.
+165 b7  755.48- 762.96 | Lo bisa menggunakannya sebagai partner kerja untuk menganalisis, menulis, melaku
+166 b7  762.96- 766.10 | Kedua, pahami fungsi setiap fiturnya.
+167 b7  766.40- 775.16 | Projects untuk mengelola konteks pekerjaan, Skills untuk menjalankan tugas denga
+168 b7  775.92- 778.34 | Ketiga, pahami cara kerja limitnya.
+169 b7  778.80- 787.20 | Karena penggunaan Claude bukan hanya soal berapa banyak pesan yang lo kirim, tet
+170 b7  787.20- 794.00 | Pada akhirnya, semakin lo memahami cara kerja sebuah AI, semakin maksimal juga k
+171 b7  794.40- 804.92 | Kalau lo ingin melihat bagaimana Claude digunakan untuk menyelesaikan pekerjaan 
+172 b7  805.38- 807.04 | Sampai ketemu di video berikutnya.

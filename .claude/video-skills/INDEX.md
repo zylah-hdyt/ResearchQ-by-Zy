@@ -97,3 +97,12 @@ youtube-agent/skills/yt-seo | yt-seo | Write the description, tags and search-fa
 youtube-agent/skills/yt-shorts | yt-shorts | Find the Shorts hiding inside a long video and write them, using the transcript to pick self-contained moments
 youtube-agent/skills/yt-viral | yt-viral | Find what is actually working in the user's niche on YouTube and rank it by how far each video beat its own ch
 researchq-script-intelligence | researchq-script-intelligence | OWN SKILL (user upload). Script/angle/hook/revision for ResearchQ.id; also auto-listed from account.
+claude-video-kit/skills/film-taste | film-taste | The taste baseline for every edit and motion film in this kit, so the work looks made by a person and not by a
+claude-video-kit/skills/footage-sourcing | footage-sourcing | Find, fetch and license real footage that does not look like stock, with a provenance record for every shot. F
+claude-video-kit/skills/motion-craft | motion-craft | Motion design craft for film work (product demos, teasers, launch films, reels, title cards, kinetic type). Ti
+claude-video-kit/skills/ui-motion | ui-motion | Make product UI motion (SaaS launch films, feature reels, app demos, animated interface moments) as HTML scene
+claude-video-kit/skills/video-qa | video-qa | Check a cut before anyone sees it. Contact sheets to read a whole film or a batch of clips in one image, frame
+explainer-video-skills/skills/diagram-animation | diagram-animation | This skill should be used when the user asks to "animate this diagram", "build a flowchart that reveals step b
+explainer-video-skills/skills/explainer-video | explainer-video | This skill should be used when the user asks to "make an explainer video", "a 30-second explainer" (any reques
+explainer-video-skills/skills/isometric-animation | isometric-animation | This skill should be used when the user asks to "make an isometric animation", "build a 2.5D isometric scene",
+explainroo/skills/explainroo | explainroo | Make an explainer video (MP4) with a voice-over using explainroo. The voice is made on this computer and no AP

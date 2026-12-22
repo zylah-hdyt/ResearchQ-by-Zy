@@ -1,0 +1,306 @@
+{
+ "cars": {
+  "pexels_id": "1192118",
+  "page": "https://www.pexels.com/video/1192118/",
+  "frames": 300,
+  "start": 2,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Toyota/Avanza analogy: product on the road"
+ },
+ "factory": {
+  "pexels_id": "6450803",
+  "page": "https://www.pexels.com/video/6450803/",
+  "frames": 240,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Toyota = the company that builds"
+ },
+ "library": {
+  "pexels_id": "6281210",
+  "page": "https://www.pexels.com/video/6281210/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "trained on huge amounts of text"
+ },
+ "laptopnotes": {
+  "pexels_id": "3255268",
+  "page": "https://www.pexels.com/video/3255268/",
+  "frames": 330,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "work continues across devices"
+ },
+ "paperwork": {
+  "pexels_id": "5717000",
+  "page": "https://www.pexels.com/video/5717000/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "long research report"
+ },
+ "bookshelf": {
+  "pexels_id": "6550147",
+  "page": "https://www.pexels.com/video/6550147/",
+  "frames": 329,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "comparing research theories"
+ },
+ "phone": {
+  "pexels_id": "7986744",
+  "page": "https://www.pexels.com/video/7986744/",
+  "frames": 317,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "internet quota on the phone"
+ },
+ "team": {
+  "pexels_id": "4630106",
+  "page": "https://www.pexels.com/video/4630106/",
+  "frames": 360,
+  "start": 2,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Claude as a work partner"
+ },
+ "typing": {
+  "pexels_id": "854182",
+  "page": "https://www.pexels.com/video/854182/",
+  "frames": 360,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "hook: work that took hours"
+ },
+ "code": {
+  "pexels_id": "2278095",
+  "page": "https://www.pexels.com/video/2278095/",
+  "frames": 300,
+  "start": 4,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Claude Code: programming"
+ },
+ "planning": {
+  "pexels_id": "3196061",
+  "page": "https://www.pexels.com/video/3196061/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "tips: one clear structured instruction"
+ },
+ "ui_home": {
+  "url": "https://assets.claude.com/032a2abc20d7be25555ccbfbdf0a6a98082156ad.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 510,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude web app home (browser access)"
+ },
+ "ui_mobile": {
+  "url": "https://assets.claude.com/f1487581532ea674858592bedfad0fc1ab66743f.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 201,
+  "start": 2,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude mobile app"
+ },
+ "ui_dispatch": {
+  "url": "https://assets.claude.com/674d4b7d272e8dfd054d581e2d0ed6be255d6ca4.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 300,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "phone + desktop, same account"
+ },
+ "ui_desktop": {
+  "url": "https://assets.claude.com/1c8ce4a23f431fc959e8b0a8d6b8d1ddcb7dfb33.mp4",
+  "page": "https://claude.com/product/overview",
+  "frames": 166,
+  "start": 8.2,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "desktop app on a laptop"
+ },
+ "ui_effort": {
+  "url": "https://assets.claude.com/2606848edc7f8eace605045078ae377054a33e5d.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 300,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "prompt box with model + Effort picker"
+ },
+ "ui_skills": {
+  "url": "https://assets.claude.com/b1127cc10119805051daadda29d7ff4c3eaeb3e6.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 360,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Skills: create/manage skills, consistent output"
+ },
+ "ui_artifact": {
+  "url": "https://assets.claude.com/f0dd16266306d6e9526aebb58f38a4f46f2c4942.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 201,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Artifact shown beside the chat"
+ },
+ "ui_connect": {
+  "url": "https://assets.claude.com/0d948b3a3dbf8e9669c90f8a669af1be99dd2fa0.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 300,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Connectors: finding tools, searching files"
+ },
+ "ui_slack": {
+  "url": "https://assets.claude.com/ecd1f28c9cda3b9761f9aef5cc1a34907a00f692.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 126,
+  "start": 3,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude in Slack"
+ },
+ "ui_sheets": {
+  "url": "https://assets.claude.com/36cbf7ed8431034d95a61bc6757fa975b26f0daf.webm",
+  "page": "https://anthropic.com/news/claude-fable-and-mythos-5-2",
+  "frames": 234,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude working with a spreadsheet"
+ },
+ "ui_chrome": {
+  "url": "https://assets.claude.com/6387e8689eb97b78cb80bb040fbb0934429eb672.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 359,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude in Chrome acting on web pages"
+ },
+ "ui_deck": {
+  "url": "https://assets.claude.com/1086d0b0767d73a22df4dddeac283922ec307906.mp4",
+  "page": "https://claude.com/product/overview",
+  "frames": 375,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude building a presentation"
+ },
+ "ui_code": {
+  "url": "https://assets.claude.com/b60bc3609d64b8cd55bf266be79273d8c318735e.mp4",
+  "page": "https://claude.com/product/overview",
+  "frames": 449,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "Claude Code in a terminal"
+ },
+ "brand_typing": {
+  "url": "https://assets.claude.com/7cfa20402580fe66917b2bc187fac70e25a92cd6.mp4",
+  "page": "https://claude.com/product/overview",
+  "frames": 414,
+  "start": 0,
+  "licence": "Official Claude product demo by Anthropic (claude.com), used as editorial reference footage",
+  "why": "people at work with Claude"
+ },
+ "d_typing": {
+  "pexels_id": "853989",
+  "page": "https://www.pexels.com/video/853989/",
+  "frames": 300,
+  "start": 1,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "cold open: ECU fingers typing"
+ },
+ "d_sunlapse": {
+  "pexels_id": "5250811",
+  "page": "https://www.pexels.com/video/5250811/",
+  "frames": 360,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "\"berjam-jam\": sunlight moving across a wall, timelapse"
+ },
+ "d_check": {
+  "pexels_id": "7581380",
+  "page": "https://www.pexels.com/video/7581380/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "verify sources: man checking printed documents with a pen"
+ },
+ "d_whiteboard": {
+  "pexels_id": "8632478",
+  "page": "https://www.pexels.com/video/8632478/",
+  "frames": 360,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Opus: woman thinking at a dense whiteboard"
+ },
+ "d_docstack": {
+  "pexels_id": "7054942",
+  "page": "https://www.pexels.com/video/7054942/",
+  "frames": 240,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "file upload / file factor: thick stack of paperwork on a desk"
+ },
+ "d_writing": {
+  "pexels_id": "5583559",
+  "page": "https://www.pexels.com/video/5583559/",
+  "frames": 300,
+  "start": 2,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Sonnet: everyday writing at a desk"
+ },
+ "d_binder": {
+  "pexels_id": "8298007",
+  "page": "https://www.pexels.com/video/8298007/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "Skills: repetitive paperwork, flipping a binder"
+ },
+ "d_students": {
+  "pexels_id": "5200028",
+  "page": "https://www.pexels.com/video/5200028/",
+  "frames": 210,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "free plan: students learning on laptops"
+ },
+ "d_couch": {
+  "pexels_id": "5664458",
+  "page": "https://www.pexels.com/video/5664458/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "occasional user / quota: woman on a couch typing on her phone"
+ },
+ "d_daily": {
+  "pexels_id": "6985337",
+  "page": "https://www.pexels.com/video/6985337/",
+  "frames": 238,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "daily user: man working on a laptop at home"
+ },
+ "d_frustrated": {
+  "pexels_id": "8632780",
+  "page": "https://www.pexels.com/video/8632780/",
+  "frames": 233,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "limit reached: frustrated woman at a laptop"
+ },
+ "d_office": {
+  "pexels_id": "3977804",
+  "page": "https://www.pexels.com/video/3977804/",
+  "frames": 262,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "intensive use: office timelapse"
+ },
+ "d_close": {
+  "pexels_id": "4041801",
+  "page": "https://www.pexels.com/video/4041801/",
+  "frames": 420,
+  "start": 0,
+  "licence": "Pexels License (free, no attribution required)",
+  "why": "outro: woman thinks, then closes her laptop"
+ }
+}

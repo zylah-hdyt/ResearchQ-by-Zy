@@ -1,0 +1,1 @@
+Vendored from https://github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0), reviewed before install: local-only python, no network. Skills read ~/.claude/youtube/voice.md (template: voice.md here).

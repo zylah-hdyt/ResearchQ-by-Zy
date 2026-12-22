@@ -1,0 +1,43 @@
+{
+ "sections": [
+  {
+   "t0": 0,
+   "style": "pulse",
+   "gain": 0.85
+  },
+  {
+   "t0": 39.18,
+   "style": "calm"
+  },
+  {
+   "t0": 112.48,
+   "style": "calm",
+   "gain": 0.9
+  },
+  {
+   "t0": 144.58,
+   "style": "minimal",
+   "gain": 1.0
+  },
+  {
+   "t0": 244.34,
+   "style": "groove",
+   "gain": 0.68
+  },
+  {
+   "t0": 469.68,
+   "style": "piano",
+   "gain": 1.0
+  },
+  {
+   "t0": 563.92,
+   "style": "tense",
+   "gain": 0.36
+  },
+  {
+   "t0": 744.92,
+   "style": "outro",
+   "gain": 0.85
+  }
+ ]
+}

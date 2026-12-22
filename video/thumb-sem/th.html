@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(anton.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;font-family:A}
+.v{position:relative;width:1280px;height:720px;display:none;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1;text-align:center}
+/* A: split + warning band */
+#a .l,#a .r{position:absolute;top:0;bottom:0}
+#a .l{left:0;width:720px;background:#1747d6;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+#a .r{right:0;width:720px;background:#f26a00;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+#a .big{top:40px;font-size:290px;color:#fff;width:580px}
+#a .band{position:absolute;left:-40px;width:1360px;top:400px;height:270px;background:#ffd400;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#a .q{left:0;width:1360px;top:30px;font-size:184px;color:#0c0c0f}
+/* B: yellow, two keys */
+#b{background:#ffd400}
+#b .h{left:0;width:1280px;top:56px;font-size:172px;color:#0c0c0f}
+#b .k{position:absolute;top:340px;width:500px;height:300px;border-radius:36px;color:#fff;font-size:220px;line-height:296px;text-align:center}
+#b .k1{left:80px;background:#1747d6;box-shadow:0 22px 0 #0d2a80;transform:rotate(-4deg)}
+#b .k2{right:80px;background:#f26a00;box-shadow:0 22px 0 #9c4400;transform:rotate(4deg)}
+#b .or{left:590px;width:100px;top:440px;font-size:100px;color:#0c0c0f}
+/* C: dark, path models */
+#c{background:#0b0d12}
+#c .h{left:60px;top:58px;font-size:190px;color:#fff;text-align:left}
+#c .h2{left:60px;top:272px;font-size:190px;color:#ffd400;text-align:left}
+#c svg{position:absolute;right:40px;top:70px}
+#c .tag{position:absolute;bottom:92px;height:156px;width:560px;border-radius:24px;font-size:118px;line-height:152px;color:#fff;text-align:center}
+</style>
+<div class="v" id="a"><div class="l"></div><div class="r"></div>
+ <div class="a big" style="left:30px">CB</div><div class="a big" style="left:670px">PLS</div>
+ <div class="band"><div class="a q">SALAH PILIH?</div></div></div>
+<div class="v" id="b"><div class="a h">PILIH YANG MANA?</div><div class="k k1">CB</div><div class="a or">VS</div><div class="k k2">PLS</div></div>
+<div class="v" id="c"><div class="a h">JANGAN</div><div class="a h2">ASAL PILIH</div>
+ <svg width="440" height="400" viewBox="0 0 440 400">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+  <g stroke="#fff" stroke-width="11" marker-end="url(#m)"><path d="M148 100L278 180"/><path d="M148 300L278 222"/></g>
+  <circle cx="90" cy="80" r="68" fill="#1747d6"/><circle cx="90" cy="320" r="68" fill="#1747d6"/><circle cx="355" cy="200" r="80" fill="#f26a00"/>
+  <text x="355" y="240" font-family="A" font-size="118" fill="#fff" text-anchor="middle">?</text>
+ </svg>
+ <div class="tag" style="left:60px;background:#1747d6">CB-SEM</div><div class="tag" style="right:60px;background:#f26a00">PLS-SEM</div></div>
+<script>document.getElementById(location.hash.slice(1)||'a').style.display='block'</script>

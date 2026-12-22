@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#0a0a0a;position:relative}
+.grid{position:absolute;left:-200px;top:-140px;width:1700px;height:980px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:16px;transform:rotate(-6deg)}
+.grid img{width:100%;height:100%;object-fit:cover;border-radius:24px;filter:saturate(1.05) brightness(.82)}
+.dim{position:absolute;inset:0;background:
+ radial-gradient(ellipse 30% 36% at 100% 100%,rgba(10,10,10,1) 0%,rgba(10,10,10,.75) 55%,rgba(10,10,10,0) 100%),
+ radial-gradient(ellipse 38% 50% at 28% 50%,rgba(10,10,10,.82),rgba(10,10,10,.5) 70%,rgba(10,10,10,0)),linear-gradient(90deg,rgba(10,10,10,.55),rgba(10,10,10,.5) 60%,rgba(10,10,10,.45));}
+.fg{position:absolute;inset:0;width:1280px;height:720px}.base{position:absolute;inset:0;width:1280px;height:720px;mix-blend-mode:lighten}
+</style></head><body>
+<div class="grid"><img src="vF.png"><img src="vA.png"><img src="vB.png"><img src="vC.png"><img src="vH.png"><img src="vD.png"><img src="vE.png"><img src="vG.png"><img src="vI.png"></div>
+<div class="dim"></div>
+<img class="base" src="base2.png"><img class="fg" src="fg.png">
+</body></html>

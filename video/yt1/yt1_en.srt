@@ -1,0 +1,1131 @@
+1
+00:00:00,000 --> 00:00:04,140
+These days, AI is no longer just a place to ask questions or look for answers.
+
+2
+00:00:04,240 --> 00:00:06,640
+You can use it to analyse documents,
+
+3
+00:00:06,740 --> 00:00:10,540
+do research, build presentations, even help finish
+
+4
+00:00:10,640 --> 00:00:13,360
+work that used to take hours.
+
+5
+00:00:13,460 --> 00:00:16,440
+One AI with those abilities is Claude.
+
+6
+00:00:16,540 --> 00:00:18,920
+But what can Claude actually do?
+
+7
+00:00:19,020 --> 00:00:20,620
+What's the difference between each model?
+
+8
+00:00:20,720 --> 00:00:22,360
+Which features can you make use of?
+
+9
+00:00:22,460 --> 00:00:24,840
+And why do some people hit their limit after
+
+10
+00:00:24,940 --> 00:00:26,720
+only a few uses?
+
+11
+00:00:26,820 --> 00:00:29,100
+In this video, we'll get to know Claude from the basics:
+
+12
+00:00:29,200 --> 00:00:32,900
+how it works, its key features, and how its limits
+
+13
+00:00:33,000 --> 00:00:33,520
+work.
+
+14
+00:00:33,620 --> 00:00:37,540
+So you don't just know how to use it, but how to use
+
+15
+00:00:37,640 --> 00:00:39,040
+it more wisely.
+
+16
+00:00:39,140 --> 00:00:40,640
+First, let's get acquainted.
+
+17
+00:00:40,740 --> 00:00:42,500
+So, what exactly is Claude?
+
+18
+00:00:42,600 --> 00:00:45,780
+Claude is a conversational AI assistant developed by a company
+
+19
+00:00:45,880 --> 00:00:47,220
+called Anthropic.
+
+20
+00:00:47,320 --> 00:00:50,460
+Simply put, you can talk to it in
+
+21
+00:00:50,560 --> 00:00:52,700
+everyday language and ask Claude to answer questions,
+
+22
+00:00:52,800 --> 00:00:56,100
+write, summarise documents, analyse data,
+
+23
+00:00:56,200 --> 00:00:57,820
+and even help create all kinds of files.
+
+24
+00:00:57,920 --> 00:01:00,660
+Now, there's one thing to keep apart.
+
+25
+00:01:00,760 --> 00:01:04,300
+Anthropic is the company, while Claude is the AI
+
+26
+00:01:04,400 --> 00:01:05,480
+product they build.
+
+27
+00:01:05,580 --> 00:01:07,880
+Think of it like Toyota and the Avanza.
+
+28
+00:01:07,980 --> 00:01:10,860
+Toyota is the company, the Avanza is the product.
+
+29
+00:01:10,960 --> 00:01:13,660
+So how does Claude answer our questions?
+
+30
+00:01:13,760 --> 00:01:17,160
+Simply put, Claude is trained on large amounts of data,
+
+31
+00:01:17,260 --> 00:01:18,960
+including many kinds of text.
+
+32
+00:01:19,060 --> 00:01:22,240
+From that training, Claude learns language patterns and how to build
+
+33
+00:01:22,340 --> 00:01:24,480
+responses based on the context it's given.
+
+34
+00:01:24,580 --> 00:01:27,460
+That's why we can talk to it in everyday
+
+35
+00:01:27,560 --> 00:01:28,340
+language.
+
+36
+00:01:28,440 --> 00:01:31,880
+But there's one thing you shouldn't forget.
+
+37
+00:01:31,980 --> 00:01:34,800
+An answer that sounds convincing isn't necessarily correct.
+
+38
+00:01:34,900 --> 00:01:37,800
+Claude can still be wrong, and sometimes states
+
+39
+00:01:37,900 --> 00:01:39,700
+incorrect information very confidently.
+
+40
+00:01:39,800 --> 00:01:43,880
+So for numbers, facts, scientific references, quotes,
+
+41
+00:01:43,980 --> 00:01:47,100
+or other important information,
+
+42
+00:01:47,200 --> 00:01:49,740
+Treat Claude as a smart work partner,
+
+43
+00:01:49,840 --> 00:01:52,340
+not an absolute source of truth.
+
+44
+00:01:52,440 --> 00:01:55,280
+Now, how do you access Claude?
+
+45
+00:01:55,380 --> 00:01:57,300
+There are a few ways you can use.
+
+46
+00:01:57,400 --> 00:01:59,260
+First, through the browser.
+
+47
+00:01:59,360 --> 00:02:03,400
+Just open claude.ai and sign in with your account.
+
+48
+00:02:03,500 --> 00:02:07,480
+Second, through the desktop app, available for Mac and Windows.
+
+49
+00:02:07,580 --> 00:02:12,440
+And third, through the mobile app on iOS and Android.
+
+50
+00:02:12,540 --> 00:02:15,400
+You can use the same account across devices.
+
+51
+00:02:15,500 --> 00:02:19,140
+So a conversation started on your laptop can be continued on your phone.
+
+52
+00:02:19,240 --> 00:02:22,900
+That way, you don't always have to be at your computer to
+
+53
+00:02:23,000 --> 00:02:24,440
+keep working.
+
+54
+00:02:24,540 --> 00:02:28,340
+Once you're in Claude, you'll find a choice of models you can
+
+55
+00:02:28,440 --> 00:02:29,580
+use.
+
+56
+00:02:29,680 --> 00:02:31,420
+Why are there several models?
+
+57
+00:02:31,520 --> 00:02:35,240
+Because each model is designed with different characteristics and
+
+58
+00:02:35,340 --> 00:02:36,160
+abilities.
+
+59
+00:02:36,260 --> 00:02:39,320
+Some put speed first, some are balanced for everyday work,
+
+60
+00:02:39,420 --> 00:02:43,440
+and some are designed to handle far
+
+61
+00:02:43,540 --> 00:02:44,560
+more complex tasks.
+
+62
+00:02:44,660 --> 00:02:49,220
+In general, there are a few model families you should know.
+
+63
+00:02:49,320 --> 00:02:51,040
+First,
+
+64
+00:02:51,140 --> 00:02:53,980
+Haiku puts speed and efficiency first.
+
+65
+00:02:54,080 --> 00:02:57,000
+It suits light work, like summarising,
+
+66
+00:02:57,100 --> 00:03:00,860
+classifying information, or repetitive tasks.
+
+67
+00:03:00,960 --> 00:03:02,480
+Second,
+
+68
+00:03:02,580 --> 00:03:05,280
+Sonnet is, you could say, the balanced choice.
+
+69
+00:03:05,380 --> 00:03:08,220
+It suits all kinds of everyday work,
+
+70
+00:03:08,320 --> 00:03:12,580
+from writing and analysis to tasks
+
+71
+00:03:12,680 --> 00:03:13,640
+that need reasoning.
+
+72
+00:03:13,740 --> 00:03:16,040
+Third,
+
+73
+00:03:16,140 --> 00:03:18,880
+Opus is meant for more complex work.
+
+74
+00:03:18,980 --> 00:03:22,600
+For example, in-depth analysis, solving hard problems,
+
+75
+00:03:22,700 --> 00:03:26,180
+or work that needs more intensive reasoning.
+
+76
+00:03:26,280 --> 00:03:29,940
+Which models you can use may differ depending on your plan
+
+77
+00:03:30,040 --> 00:03:31,100
+and account.
+
+78
+00:03:31,200 --> 00:03:35,100
+Besides choosing a model, there's another setting you should understand:
+
+79
+00:03:35,200 --> 00:03:36,700
+Effort.
+
+80
+00:03:36,800 --> 00:03:40,420
+Effort sets how much reasoning the model uses when
+
+81
+00:03:40,520 --> 00:03:42,160
+working on a task.
+
+82
+00:03:42,260 --> 00:03:46,020
+The higher the setting, the deeper the model can
+
+83
+00:03:46,120 --> 00:03:46,900
+reason.
+
+84
+00:03:47,000 --> 00:03:50,300
+But it can also take more time and
+
+85
+00:03:50,400 --> 00:03:51,740
+use more resources.
+
+86
+00:03:51,840 --> 00:03:54,900
+So not every task needs the highest model or
+
+87
+00:03:55,000 --> 00:03:56,040
+effort.
+
+88
+00:03:56,140 --> 00:03:59,200
+For everyday needs, use the standard setting.
+
+89
+00:03:59,300 --> 00:04:02,720
+Raise it only when your work really needs more
+
+90
+00:04:02,820 --> 00:04:04,200
+complex analysis.
+
+91
+00:04:04,300 --> 00:04:06,860
+Now for the most interesting part:
+
+92
+00:04:06,960 --> 00:04:08,200
+Claude's features.
+
+93
+00:04:08,300 --> 00:04:11,460
+Because Claude's abilities don't stop at questions and answers.
+
+94
+00:04:11,560 --> 00:04:14,680
+First, Chat and File Upload.
+
+95
+00:04:14,780 --> 00:04:16,900
+You can upload all kinds of documents,
+
+96
+00:04:17,000 --> 00:04:21,020
+like PDFs, spreadsheets, text documents,
+
+97
+00:04:21,120 --> 00:04:24,060
+Then you can ask Claude to read,
+
+98
+00:04:24,160 --> 00:04:26,700
+summarise, or analyse them.
+
+99
+00:04:26,800 --> 00:04:30,620
+Say you have a research report dozens of pages long.
+
+100
+00:04:30,720 --> 00:04:34,700
+Instead of reading it all from the start, you can ask Claude to find
+
+101
+00:04:34,800 --> 00:04:36,240
+the key points and summarise them.
+
+102
+00:04:36,340 --> 00:04:39,080
+Second,
+
+103
+00:04:39,180 --> 00:04:42,960
+This feature lets Claude search the internet to help
+
+104
+00:04:43,060 --> 00:04:45,920
+answer questions that need up-to-date information.
+
+105
+00:04:46,020 --> 00:04:50,180
+Say you want to look up the latest tech developments or
+
+106
+00:04:50,280 --> 00:04:51,520
+compare several products.
+
+107
+00:04:51,620 --> 00:04:55,600
+Claude can run the search and include relevant sources.
+
+108
+00:04:55,700 --> 00:04:57,500
+Third,
+
+109
+00:04:57,600 --> 00:05:00,960
+Think of Projects as a dedicated workspace for each need.
+
+110
+00:05:01,060 --> 00:05:05,660
+You can make one Project for your thesis, one for office work,
+
+111
+00:05:05,760 --> 00:05:07,800
+and another for your business.
+
+112
+00:05:07,900 --> 00:05:11,620
+Inside, you can keep reference documents and custom instructions that
+
+113
+00:05:11,720 --> 00:05:15,740
+are used as context when you work in that Project.
+
+114
+00:05:15,840 --> 00:05:19,800
+So you don't have to re-explain your whole background every time you
+
+115
+00:05:19,900 --> 00:05:21,700
+start a new conversation.
+
+116
+00:05:21,800 --> 00:05:23,760
+Fourth,
+
+117
+00:05:23,860 --> 00:05:27,220
+This feature shows Claude's output in a space separate
+
+118
+00:05:27,320 --> 00:05:28,280
+from the conversation.
+
+119
+00:05:28,380 --> 00:05:31,880
+Say you ask Claude to make a document, a table,
+
+120
+00:05:31,980 --> 00:05:35,080
+a web page, or a simple app.
+
+121
+00:05:35,180 --> 00:05:38,820
+The result can be shown as an Artifact, so it's easier to view,
+
+122
+00:05:38,920 --> 00:05:41,600
+check,
+
+123
+00:05:41,700 --> 00:05:43,500
+Fifth,
+
+124
+00:05:43,600 --> 00:05:46,840
+This feature is interesting, especially if you often do the same task over
+
+125
+00:05:46,940 --> 00:05:48,080
+and over.
+
+126
+00:05:48,180 --> 00:05:51,560
+Skills are instruction packages that teach Claude how
+
+127
+00:05:51,660 --> 00:05:55,160
+to complete a specific task by following set procedures
+
+128
+00:05:55,260 --> 00:05:55,820
+or standards.
+
+129
+00:05:55,920 --> 00:06:00,240
+Say you have a specific format for research reports.
+
+130
+00:06:00,340 --> 00:06:02,920
+Instead of explaining that format again and again,
+
+131
+00:06:03,020 --> 00:06:06,660
+you can create a Skill with the instructions and workflow.
+
+132
+00:06:06,760 --> 00:06:10,320
+So when that Skill is used, Claude has a more consistent
+
+133
+00:06:10,420 --> 00:06:12,740
+guide for finishing the work.
+
+134
+00:06:12,840 --> 00:06:14,060
+Sixth,
+
+135
+00:06:14,160 --> 00:06:17,800
+Connectors let Claude connect to various external apps and services,
+
+136
+00:06:17,900 --> 00:06:21,320
+like Google Drive or Slack,
+
+137
+00:06:21,420 --> 00:06:23,520
+depending on the connectors available.
+
+138
+00:06:23,620 --> 00:06:27,260
+For example, you can ask Claude to find a document in
+
+139
+00:06:27,360 --> 00:06:30,800
+Google Drive without opening folders one by one.
+
+140
+00:06:30,900 --> 00:06:33,720
+Seventh, Memory and Preferences.
+
+141
+00:06:33,820 --> 00:06:36,740
+This feature helps Claude keep relevant context
+
+142
+00:06:36,840 --> 00:06:39,020
+and preferences from earlier interactions.
+
+143
+00:06:39,120 --> 00:06:43,680
+For example, you can set Claude to always use casual language,
+
+144
+00:06:43,780 --> 00:06:47,740
+give structured explanations, or follow a certain writing style.
+
+145
+00:06:47,840 --> 00:06:51,160
+So you don't have to repeat the same preferences every time you start a
+
+146
+00:06:51,260 --> 00:06:51,620
+conversation.
+
+147
+00:06:51,720 --> 00:06:54,500
+Eighth,
+
+148
+00:06:54,600 --> 00:06:57,200
+While Web Search is for finding information,
+
+149
+00:06:57,300 --> 00:07:01,180
+Research is designed for a deeper research process.
+
+150
+00:07:01,280 --> 00:07:03,540
+Claude can run several searches,
+
+151
+00:07:03,640 --> 00:07:06,400
+build on earlier findings,
+
+152
+00:07:06,500 --> 00:07:10,100
+then turn the results into a report with sources.
+
+153
+00:07:10,200 --> 00:07:14,260
+Say you want to compare several research theories or gather
+
+154
+00:07:14,360 --> 00:07:17,180
+information from many sources before making a decision.
+
+155
+00:07:17,280 --> 00:07:22,220
+Research helps you do that more systematically.
+
+156
+00:07:22,320 --> 00:07:26,160
+Finally, there are a few other abilities worth knowing.
+
+157
+00:07:26,260 --> 00:07:28,920
+Claude Code, which helps with programming and software
+
+158
+00:07:29,020 --> 00:07:29,940
+development.
+
+159
+00:07:30,040 --> 00:07:33,060
+Claude in Chrome, which lets Claude interact with web pages
+
+160
+00:07:33,160 --> 00:07:34,560
+through the browser.
+
+161
+00:07:34,660 --> 00:07:38,400
+And working with files like spreadsheets and presentations,
+
+162
+00:07:38,500 --> 00:07:41,800
+so Claude can help produce more complete work
+
+163
+00:07:41,900 --> 00:07:42,840
+documents.
+
+164
+00:07:42,940 --> 00:07:47,180
+The availability and behaviour of some of these features may differ by plan,
+
+165
+00:07:47,280 --> 00:07:49,540
+platform, and account access.
+
+166
+00:07:49,640 --> 00:07:53,220
+After getting to know the features, a question comes up:
+
+167
+00:07:53,320 --> 00:07:55,960
+do you have to subscribe to use Claude?
+
+168
+00:07:56,060 --> 00:07:57,840
+The answer:
+
+169
+00:07:57,940 --> 00:08:00,800
+Claude has a free plan that already offers the basic
+
+170
+00:08:00,900 --> 00:08:02,840
+abilities to start working.
+
+171
+00:08:02,940 --> 00:08:05,360
+You can chat, upload files,
+
+172
+00:08:05,460 --> 00:08:08,740
+use a number of features, and try Claude's abilities within the
+
+173
+00:08:08,840 --> 00:08:10,700
+free plan's usage limits.
+
+174
+00:08:10,800 --> 00:08:14,880
+So for learning, trying things out, or light tasks,
+
+175
+00:08:14,980 --> 00:08:17,660
+the free plan is a fine starting point.
+
+176
+00:08:17,760 --> 00:08:21,400
+So what sets the free plan apart from the paid plans?
+
+177
+00:08:21,500 --> 00:08:23,420
+In general, there are three main things.
+
+178
+00:08:23,520 --> 00:08:26,140
+First, higher usage limits.
+
+179
+00:08:26,240 --> 00:08:29,680
+Second, access to more models and abilities.
+
+180
+00:08:29,780 --> 00:08:33,780
+Third, access to extra features or capacity for
+
+181
+00:08:33,880 --> 00:08:34,880
+more intensive work.
+
+182
+00:08:34,980 --> 00:08:38,320
+For individual users, there are several paid plans,
+
+183
+00:08:38,420 --> 00:08:40,020
+such as Pro and Max.
+
+184
+00:08:40,120 --> 00:08:43,400
+The higher the plan, the more usage capacity and access you get,
+
+185
+00:08:43,500 --> 00:08:46,240
+according to each plan's terms.
+
+186
+00:08:46,340 --> 00:08:49,540
+So who actually needs a paid plan?
+
+187
+00:08:49,640 --> 00:08:52,780
+If you only use Claude now and then to ask questions or
+
+188
+00:08:52,880 --> 00:08:56,360
+help with simple tasks, the free plan can be enough.
+
+189
+00:08:56,460 --> 00:08:59,460
+But if you use it every day for college,
+
+190
+00:08:59,560 --> 00:09:02,000
+work, research, or software development,
+
+191
+00:09:02,100 --> 00:09:06,340
+and often hit the usage limit, Pro is a sensible place
+
+192
+00:09:06,440 --> 00:09:07,240
+to start.
+
+193
+00:09:07,340 --> 00:09:10,440
+Max, meanwhile, is meant for far more intensive
+
+194
+00:09:10,540 --> 00:09:10,940
+use.
+
+195
+00:09:11,040 --> 00:09:14,360
+My advice: start with the free plan first.
+
+196
+00:09:14,460 --> 00:09:18,840
+Learn the features, understand how it works, and upgrade when you
+
+197
+00:09:18,940 --> 00:09:20,980
+really need more capacity.
+
+198
+00:09:21,080 --> 00:09:23,780
+Don't subscribe just because you're afraid of missing out.
+
+199
+00:09:23,880 --> 00:09:27,420
+Now we get to one of the things that confuses Claude users most:
+
+200
+00:09:27,520 --> 00:09:29,300
+limits.
+
+201
+00:09:29,400 --> 00:09:32,120
+Have you ever sent only a few messages and suddenly
+
+202
+00:09:32,220 --> 00:09:35,400
+got a notice that you've reached your usage limit?
+
+203
+00:09:35,500 --> 00:09:37,500
+Even though it feels like you've barely done anything.
+
+204
+00:09:37,600 --> 00:09:39,300
+Why does that happen?
+
+205
+00:09:39,400 --> 00:09:42,280
+Because Claude usage isn't decided only by how many messages you send,
+
+206
+00:09:42,380 --> 00:09:46,040
+but also by how many resources it takes to
+
+207
+00:09:46,140 --> 00:09:47,980
+process each request.
+
+208
+00:09:48,080 --> 00:09:50,740
+Think of it like the data plan on your phone.
+
+209
+00:09:50,840 --> 00:09:54,000
+Sending a text message is very different from streaming an hour
+
+210
+00:09:54,100 --> 00:09:55,220
+of HD video.
+
+211
+00:09:55,320 --> 00:09:58,880
+Both use the internet, but they consume different amounts of data.
+
+212
+00:09:58,980 --> 00:10:02,280
+In Claude, several factors can affect your limit usage.
+
+213
+00:10:02,380 --> 00:10:04,280
+First,
+
+214
+00:10:04,380 --> 00:10:06,160
+This is something people often don't realise.
+
+215
+00:10:06,260 --> 00:10:10,020
+When you continue the same conversation, Claude has to consider the
+
+216
+00:10:10,120 --> 00:10:12,980
+context of earlier messages that are still relevant.
+
+217
+00:10:13,080 --> 00:10:16,140
+So the longer and more complex a conversation gets,
+
+218
+00:10:16,240 --> 00:10:19,060
+the more context may need to be processed.
+
+219
+00:10:19,160 --> 00:10:22,280
+That's why, once you've changed topics, it's better to start a new conversation
+
+220
+00:10:22,380 --> 00:10:25,280
+than keep piling everything into one chat.
+
+221
+00:10:25,380 --> 00:10:27,480
+Second,
+
+222
+00:10:27,580 --> 00:10:30,920
+When you send a document, Claude has to process the information in it.
+
+223
+00:10:31,020 --> 00:10:35,460
+The number of pages, size, structure, and complexity of a document can affect
+
+224
+00:10:35,560 --> 00:10:37,560
+how much processing it needs.
+
+225
+00:10:37,660 --> 00:10:40,020
+Third, model and Effort.
+
+226
+00:10:40,120 --> 00:10:42,880
+More capable models and more intensive reasoning
+
+227
+00:10:42,980 --> 00:10:45,620
+settings can use more resources.
+
+228
+00:10:45,720 --> 00:10:48,740
+So use a model that fits how hard the work is.
+
+229
+00:10:48,840 --> 00:10:51,320
+Fourth, using extra features.
+
+230
+00:10:51,420 --> 00:10:54,800
+Activities like Research, Web Search, and using tools through Connectors
+
+231
+00:10:54,900 --> 00:10:57,460
+can add to the work Claude has to run.
+
+232
+00:10:57,560 --> 00:11:01,100
+So use those features when you actually need them.
+
+233
+00:11:01,200 --> 00:11:04,020
+Then how do the limits reset?
+
+234
+00:11:04,120 --> 00:11:06,960
+Claude has session-based usage limits and weekly usage limits,
+
+235
+00:11:07,060 --> 00:11:10,680
+depending on your plan and the service you use.
+
+236
+00:11:10,780 --> 00:11:14,360
+You can check reset times and remaining usage in Settings,
+
+237
+00:11:14,460 --> 00:11:15,940
+then Usage.
+
+238
+00:11:16,040 --> 00:11:19,300
+Keep in mind, usage limits can differ by plan,
+
+239
+00:11:19,400 --> 00:11:21,120
+model, and service conditions.
+
+240
+00:11:21,220 --> 00:11:23,800
+So don't assume every user has the same quota.
+
+241
+00:11:23,900 --> 00:11:27,600
+Now, how do you use Claude more
+
+242
+00:11:27,700 --> 00:11:28,420
+efficiently?
+
+243
+00:11:28,520 --> 00:11:30,380
+There are five things you can do.
+
+244
+00:11:30,480 --> 00:11:33,720
+First, separate conversations by topic.
+
+245
+00:11:33,820 --> 00:11:36,540
+If the discussion has moved on, start a new chat.
+
+246
+00:11:36,640 --> 00:11:39,140
+This helps keep the context relevant.
+
+247
+00:11:39,240 --> 00:11:41,980
+Second, give clear instructions from the start.
+
+248
+00:11:42,080 --> 00:11:45,520
+Instead of sending five short messages to explain one task,
+
+249
+00:11:45,620 --> 00:11:49,220
+put what you need into one complete,
+
+250
+00:11:49,320 --> 00:11:50,940
+Third,
+
+251
+00:11:51,040 --> 00:11:54,640
+Keep the reference documents and instructions you use often
+
+252
+00:11:54,740 --> 00:11:55,620
+in one workspace.
+
+253
+00:11:55,720 --> 00:11:58,680
+That way, you don't have to keep setting up the context of your work
+
+254
+00:11:58,780 --> 00:11:59,640
+again.
+
+255
+00:11:59,740 --> 00:12:03,000
+But remember, the documents you use can still need processing when
+
+256
+00:12:03,100 --> 00:12:04,500
+they're accessed.
+
+257
+00:12:04,600 --> 00:12:07,700
+Fourth, choose the model and Effort to fit the need.
+
+258
+00:12:07,800 --> 00:12:10,260
+There's no need to use the most advanced model just for simple
+
+259
+00:12:10,360 --> 00:12:11,300
+work.
+
+260
+00:12:11,400 --> 00:12:15,200
+Fifth, use Connectors and extra features selectively.
+
+261
+00:12:15,300 --> 00:12:18,240
+Turn on and use integrations when they actually help get the work
+
+262
+00:12:18,340 --> 00:12:18,860
+done.
+
+263
+00:12:18,960 --> 00:12:21,820
+The point isn't just to send fewer messages,
+
+264
+00:12:21,920 --> 00:12:24,780
+but to make every interaction more effective.
+
+265
+00:12:24,880 --> 00:12:29,040
+So, after getting to know Claude from the basics to its features,
+
+266
+00:12:29,140 --> 00:12:31,340
+there are three things to remember.
+
+267
+00:12:31,440 --> 00:12:35,340
+First, Claude isn't just a chatbot for answering questions.
+
+268
+00:12:35,440 --> 00:12:39,020
+You can use it as a work partner to analyse,
+
+269
+00:12:39,120 --> 00:12:42,820
+write, do research, and finish all kinds of work.
+
+270
+00:12:42,920 --> 00:12:46,260
+Second, understand what each feature is for.
+
+271
+00:12:46,360 --> 00:12:50,260
+Projects to manage your work context,
+
+272
+00:12:50,360 --> 00:12:53,820
+Skills to run tasks with consistent instructions, and Research to help
+
+273
+00:12:53,920 --> 00:12:55,780
+with in-depth research.
+
+274
+00:12:55,880 --> 00:12:58,660
+Third, understand how the limits work.
+
+275
+00:12:58,760 --> 00:13:02,820
+Because using Claude isn't only about how many messages you send,
+
+276
+00:13:02,920 --> 00:13:05,340
+but also how you use models,
+
+277
+00:13:05,440 --> 00:13:07,060
+context, and its features.
+
+278
+00:13:07,160 --> 00:13:11,160
+In the end, the better you understand how an AI works,
+
+279
+00:13:11,260 --> 00:13:14,260
+the more you can get out of it.
+
+280
+00:13:14,360 --> 00:13:17,460
+If you want to see how Claude is used
+
+281
+00:13:17,560 --> 00:13:21,300
+for real work, from research and data analysis
+
+282
+00:13:21,400 --> 00:13:25,240
+to building tools, watch the follow-up videos on this channel.
+
+283
+00:13:25,340 --> 00:13:28,540
+See you in the next video.

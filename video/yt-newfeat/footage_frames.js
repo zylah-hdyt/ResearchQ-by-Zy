@@ -1,0 +1,1 @@
+window.NF={"sheets": 60, "board": 60, "doclink": 60, "install": 60, "watch": 60, "qwrite": 60, "gmail": 60, "library": 60, "design": 360, "wid_prompt": 150, "wid_wall": 181, "gw_docs": 465, "gw_sheets": 435, "gw_conn": 285, "ui_home": 510, "ui_dispatch": 300, "ui_deck": 375, "ui_sheets": 234, "ui_artifact": 201, "ui_connect": 300, "ui_skills": 360};

@@ -1,0 +1,1 @@
+window.FRAMES={b3a:168,b3b:192,b3c:143,b3d:126,bak:188,bal:125,bug1:150,bug2:129,bug3:132,gar:180,gbl:84,gdawn:214,gday:193,gnight:231,gsun:175,jig1:143,jig2:150,jig3:169,jig55:137,mat:150,milk:135,pcb1:180,pcb2:210,pcb3:108,pcb55:160,pop:150,red1:180,red2:248,syr1:150,syr2:180,syr3:180,title:240,twl:210,wb:210,};

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""python3 -I video/ad-rq/mix.py : VO + SFX cues (sfx.json, video/sfx/user) -> out/ad-rq/mix_vo_sfx.wav (48 kHz mono float).
+Each SFX is peak-normalised to (VO peak - 10 dB) and then offset by its gain, so cues sit 10-17 dB under the voice."""
+import json, os, subprocess, numpy as np
+D = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(D, '../..')); O = os.path.join(R, 'out', 'ad-rq'); os.makedirs(O, exist_ok=True)
+FF = os.path.expanduser('~/.local/ffmpeg/ffmpeg'); SR = 48000
+def load(p): return np.frombuffer(subprocess.run([FF, '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
+vo = load(os.path.join(D, 'assets/vo/vo.wav')); N = int(39.52 * SR); out = np.zeros(N); out[:min(N, len(vo))] = vo[:N]
+ref = np.max(np.abs(vo)) * 10 ** (-10 / 20)
+for t, name, g, why in json.load(open(os.path.join(D, 'sfx.json')))['cues']:
+    s = load(os.path.join(R, 'video/sfx/user', name + '.wav')); s = s / (np.max(np.abs(s)) + 1e-9) * ref * 10 ** (g / 20)
+    a = int(t * SR); k = min(len(s), N - a); out[a:a + k] += s[:k]
+out.astype(np.float32).tofile(os.path.join(O, 'mix.f32'))
+subprocess.run([FF, '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', os.path.join(O, 'mix.f32'), '-c:a', 'pcm_s24le', os.path.join(O, 'mix_vo_sfx.wav')], check=True)
+os.remove(os.path.join(O, 'mix.f32')); print('mix ->', os.path.join(O, 'mix_vo_sfx.wav'))

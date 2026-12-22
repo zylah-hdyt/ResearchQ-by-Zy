@@ -1,0 +1,17 @@
+[
+ {
+  "name": "lib",
+  "pexels": 7054942,
+  "start": 0.5,
+  "dur": 2.3,
+  "why": "stack of research papers on a desk, no people (replaces the person shot, user feedback)",
+  "licence": "Pexels License (free, no attribution required)",
+  "page": "https://www.pexels.com/video/7054942/"
+ },
+ {
+  "name": "site",
+  "url": "https://researchqofficial.netlify.app/",
+  "why": "real screen recording of the ResearchQ website (About section), scripted scroll 2650->3560 px, 1440x900 @1.5x",
+  "licence": "user's own site"
+ }
+]

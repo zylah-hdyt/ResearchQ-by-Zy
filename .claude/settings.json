@@ -35,6 +35,11 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/claude-mem-setup.sh\"",
             "timeout": 300
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/video-tools-setup.sh\"",
+            "timeout": 300
           }
         ]
       },

@@ -7,3 +7,44 @@ graphify-out/GRAPH_TREE.html
 
 # video pipeline renders
 out/
+
+# user phone screen recordings (personal), keep local
+video/ars-skills/assets/rec/
+video/ars-skills/assets/frames/
+video/ars-skills/assets/vo/
+video/yt1/assets/vo/
+video/*/footage/*/
+!video/*/footage/sources.json
+
+# user-supplied SFX (extracted from third-party videos): local only
+video/sfx/user/
+video/promo-yt1/assets/rec/
+video/promo-yt1/assets/frames/
+video/promo-yt1/assets/vo/
+video/promo-yt1/assets/*.jpg
+video/promo-yt1/assets/*.png
+video/promo-yt1-v3/assets/
+
+# Remotion/HyperFrames deps (installed by .claude/hooks/video-tools-setup.sh)
+video/tools/node_modules/
+video/tools/.hyperframes/
+
+# ResearchQ 16:9 ad: user VO and site images stay local
+video/ad-rq/assets/vo/
+video/ad-rq/assets/site/
+video/gh-repos/assets/vo/
+video/gh-repos/assets/cap/*_top.png
+video/gh-repos/assets/cap/*_about.png
+video/gh-repos/assets/cap/*_readme.png
+
+# yt-newfeat (personal VO, third-party footage/images)
+video/yt-newfeat/assets/vo/
+video/yt-newfeat/footage/_src/
+video/yt-newfeat/footage/frames/
+video/yt-newfeat/words_raw.json
+video/yt-newfeat/whisper.log
+video/promo-newfeat/assets/
+
+# opus56 video: VO and official footage stay local
+video/opus56/vo/
+video/opus56/film/footage/

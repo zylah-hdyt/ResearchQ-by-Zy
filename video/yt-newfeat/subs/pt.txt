@@ -1,0 +1,68 @@
+Até agora, a gente conhecia o Claude como uma IA que ajuda a responder perguntas, escrever e analisar documentos.
+Mas agora, as habilidades dele foram muito além disso.
+Imagine pedir ao Claude para criar uma planilha com fórmulas, fazer um widget direto no seu celular, criar seu próprio app e até trabalhar em documentos só por conversa de voz.
+E algumas dessas habilidades já não são só experimentos; algumas já estão prontas para usar agora.
+Nos últimos meses, a Anthropic lançou muitas atualizações que você talvez ainda não conheça.
+Neste vídeo, vamos ver dez dos recursos mais novos do Claude até dezembro de 2026, incluindo como eles podem ajudar no seu dia a dia.
+Antes de continuar, não esqueça de se inscrever e ativar o sininho de notificações para não perder nossos próximos vídeos de tecnologia e IA.
+Beleza, vamos começar.
+Primeiro, o Claude agora pode criar widgets direto na tela inicial do seu celular.
+Por exemplo, uma contagem regressiva para a data da defesa do seu TCC, uma lista de metas do dia ou um lembrete de atividade.
+Você só descreve o widget que quer, e o Claude ajuda a criar.
+Esse recurso está disponível no iPhone, no iPad e no Android.
+Porém, ainda está em beta e só para usuários Pro, Max e Ultra.
+Em seguida, temos o Claude Sheets.
+Agora você pode pedir ao Claude para criar uma planilha com abas, fórmulas e configurações sob medida para o que você precisa.
+Por exemplo, um acompanhamento do progresso do TCC, controle de gastos ou um resumo de dados de pesquisa.
+O interessante é que essas planilhas podem ser editadas junto com o Claude e com a sua equipe.
+Desde 17 de dezembro, esse recurso está disponível para todos, inclusive para usuários gratuitos.
+Se você faz brainstorming com frequência, também tem o Claude Whiteboards.
+Com esse recurso, você pode despejar ideias, fazer anotações e dar forma a conceitos em um quadro colaborativo junto com o Claude.
+Quando terminar, o brainstorming ainda pode virar um documento ou uma apresentação, ótimo para organizar ideias de pesquisa ou montar uma estrutura de raciocínio com sua equipe.
+Esse recurso também está disponível para todos.
+Agora, o Claude está levando a produtividade mais a sério.
+Desde outubro, Docs, Slides e Design saíram do beta e estão disponíveis em todos os planos, inclusive no gratuito.
+Você pode criar documentos, apresentações e designs direto de uma conversa.
+Além disso, o Claude Design agora está integrado ao chat.
+Então não precisa mais abrir um site separado.
+Melhor ainda: a maioria dos Claude Docs compartilhados por link agora pode ser aberta sem uma conta do Claude.
+Você talvez já conheça os Claude Artifacts.
+O lugar onde o Claude cria ferramentas interativas, como calculadoras, quizzes ou apps simples.
+Agora, os artifacts podem ser instalados como apps de desktop no Mac e no Windows, com ícone e janela próprios.
+Você também pode pedir ao Claude para alterar um artifact de dentro da própria tela dele, sem voltar ao chat.
+Porém, essas duas habilidades ainda estão em beta.
+A próxima parte é bem interessante, porque o Claude também recebeu muitas atualizações nas habilidades de voz.
+Agora, pelo modo de voz, você pode pedir ao Claude para criar ou editar documentos, apresentações e planilhas enquanto continua falando.
+O Claude também está no Apple Watch, então você pode interagir direto do pulso.
+Também existe a tradução de conversas ao vivo.
+Então, quando você conversa com alguém que fala outro idioma, o Claude pode ajudar a traduzir a conversa por voz.
+Tem ainda o Quick Write, que permite ditar e transformar fala em texto em outros apps na hora.
+O suporte a idiomas no modo de voz e no ditado também está se ampliando.
+A maioria dessas habilidades ainda está em beta e sendo liberada aos poucos.
+Para quem usa bastante o Google Docs, o Planilhas e o Apresentações, existe a integração Claude for Google Workspace.
+Com essa integração, o Claude pode ajudar no trabalho direto dentro desses apps do Google.
+Assim você não precisa ficar trocando de app ou copiando e colando.
+Essa integração está disponível como beta público para usuários de planos pagos.
+Em seguida, o Claude está mais integrado aos serviços do Google e a apps externos.
+Pelo conector do Gmail, o Claude pode ler e usar anexos de e-mail, como PDFs e documentos do Office. Você também pode conectar mais de uma conta do Gmail, o Google Agenda e o Google Drive em uma única conversa.
+E, desde 18 de dezembro, o Claude pode enviar arquivos para apps conectados e salvar arquivos vindos deles.
+Assim, ler e mover arquivos fica mais prático.
+Agora vamos falar de Plugins e do Claude Marketplace.
+Antes, as configurações de skills, conectores e plugins ficavam em vários lugares diferentes.
+Mas, desde novembro, elas começaram a ser reunidas em uma única página de Plugins.
+Também existe o Claude Marketplace, onde você encontra conectores, plugins e produtos criados com o Claude.
+Isso facilita encontrar e gerenciar habilidades extras.
+Por último, a Library.
+Esse recurso reúne seus chats e artifacts em um só lugar, para você encontrar seu trabalho de novo com mais facilidade.
+Agora você também pode mover conversas antigas para um projeto.
+Por exemplo, todas as suas conversas sobre o TCC podem ficar reunidas em um projeto, para manter tudo organizado.
+A Library está disponível para usuários gratuitos e pagos.
+Mover chats para projetos ainda está em beta para Pro, Max e Ultra.
+Então, essas foram dez atualizações do Claude que você talvez não conhecesse.
+Olhando bem, o Claude não é mais só uma IA para responder perguntas.
+O ecossistema dele continua crescendo para nos ajudar a criar ferramentas, organizar o trabalho e colaborar.
+Lembre-se de que alguns recursos ainda estão em beta e a disponibilidade pode variar de conta para conta.
+Você pode conferir todas essas fontes de atualização direto no changelog oficial da Anthropic, em claude.com/changelog.
+Ah, e eu já falei do Claude Duet em um vídeo anterior.
+O link está na tela.
+Se o vídeo foi útil, curta, se inscreva e conte nos comentários qual recurso mais te interessou.

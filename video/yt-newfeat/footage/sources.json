@@ -1,0 +1,170 @@
+{
+ "sheets": {
+  "url": "https://claude.com/changelog/still_sheets.mp4",
+  "page": "https://claude.com/changelog/claude-sheets-is-generally-available",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for sheets"
+ },
+ "board": {
+  "url": "https://claude.com/changelog/still_board.mp4",
+  "page": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for board"
+ },
+ "doclink": {
+  "url": "https://claude.com/changelog/still_doclink.mp4",
+  "page": "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for doclink"
+ },
+ "install": {
+  "url": "https://claude.com/changelog/still_install.mp4",
+  "page": "https://claude.com/changelog/install-claude-artifacts-as-apps",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for install"
+ },
+ "watch": {
+  "url": "https://claude.com/changelog/still_watch.mp4",
+  "page": "https://claude.com/changelog/claude-comes-to-apple-watch",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for watch"
+ },
+ "qwrite": {
+  "url": "https://claude.com/changelog/still_qwrite.mp4",
+  "page": "https://claude.com/changelog/dictate-with-quick-write",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for qwrite"
+ },
+ "gmail": {
+  "url": "https://claude.com/changelog/still_gmail.mp4",
+  "page": "https://claude.com/changelog/connect-multiple-google-accounts",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for gmail"
+ },
+ "library": {
+  "url": "https://claude.com/changelog/still_library.mp4",
+  "page": "https://claude.com/changelog/your-library",
+  "frames": 60,
+  "start": 0,
+  "licence": "Official Anthropic changelog image (shown as news illustration, credited on screen)",
+  "why": "official changelog image for library"
+ },
+ "design": {
+  "url": "https://assets.claude.com/91c5326c2b3c1a5c8aac7765e41a6758008c31b7.webm",
+  "page": "https://claude.com/product/overview",
+  "frames": 360,
+  "start": 0,
+  "licence": "Official Anthropic product demo",
+  "why": "Claude Design builds a deck in chat"
+ },
+ "wid_prompt": {
+  "url": "https://claude.com/local/widgets_ios.mp4",
+  "page": "user upload",
+  "frames": 150,
+  "start": 1.5,
+  "licence": "Official Claude \"Introducing widgets on iOS\" video, provided by the user (local only)",
+  "why": "typing a widget prompt"
+ },
+ "wid_wall": {
+  "url": "https://claude.com/local/widgets_ios.mp4",
+  "page": "user upload",
+  "frames": 181,
+  "start": 34.3,
+  "licence": "Official Claude \"Introducing widgets on iOS\" video, provided by the user (local only)",
+  "why": "widget wall"
+ },
+ "gw_docs": {
+  "url": "https://assets.claude.com/5391533ebdb8924bc4baab64a0f2d280bee13e37.mp4",
+  "page": "https://claude.com/",
+  "frames": 465,
+  "start": 5,
+  "licence": "Official \"Introducing Claude for Google Workspace\" demo, assets.claude.com",
+  "why": "Extensions > Claude in Docs"
+ },
+ "gw_sheets": {
+  "url": "https://assets.claude.com/5391533ebdb8924bc4baab64a0f2d280bee13e37.mp4",
+  "page": "https://claude.com/",
+  "frames": 435,
+  "start": 20,
+  "licence": "Official \"Introducing Claude for Google Workspace\" demo, assets.claude.com",
+  "why": "spreadsheet with tabs from a prompt"
+ },
+ "gw_conn": {
+  "url": "https://assets.claude.com/5391533ebdb8924bc4baab64a0f2d280bee13e37.mp4",
+  "page": "https://claude.com/",
+  "frames": 285,
+  "start": 34.5,
+  "licence": "Official \"Introducing Claude for Google Workspace\" demo, assets.claude.com",
+  "why": "connectors toggles"
+ },
+ "ui_home": {
+  "url": "https://assets.claude.com/032a2abc20d7be25555ccbfbdf0a6a98082156ad.webm",
+  "page": "https://claude.com/",
+  "frames": 510,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_dispatch": {
+  "url": "https://assets.claude.com/674d4b7d272e8dfd054d581e2d0ed6be255d6ca4.webm",
+  "page": "https://claude.com/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_deck": {
+  "url": "https://assets.claude.com/1086d0b0767d73a22df4dddeac283922ec307906.mp4",
+  "page": "https://claude.com/",
+  "frames": 375,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_sheets": {
+  "url": "https://assets.claude.com/36cbf7ed8431034d95a61bc6757fa975b26f0daf.webm",
+  "page": "https://claude.com/",
+  "frames": 234,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_artifact": {
+  "url": "https://assets.claude.com/f0dd16266306d6e9526aebb58f38a4f46f2c4942.webm",
+  "page": "https://claude.com/",
+  "frames": 201,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_connect": {
+  "url": "https://assets.claude.com/0d948b3a3dbf8e9669c90f8a669af1be99dd2fa0.webm",
+  "page": "https://claude.com/",
+  "frames": 300,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ },
+ "ui_skills": {
+  "url": "https://assets.claude.com/b1127cc10119805051daadda29d7ff4c3eaeb3e6.webm",
+  "page": "https://claude.com/",
+  "frames": 360,
+  "start": 0,
+  "licence": "Official Claude product demo (assets.claude.com)",
+  "why": "real Claude UI"
+ }
+}

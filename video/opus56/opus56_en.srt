@@ -1,0 +1,566 @@
+1
+00:00:00,000 --> 00:00:03,800
+If you use Claude a lot, you probably
+know that Anthropic offers several
+
+2
+00:00:03,820 --> 00:00:05,270
+models with different strengths.
+
+3
+00:00:05,680 --> 00:00:11,070
+Recently they released two at once:
+Claude Opus 5.6 and Sonnet 5.6.
+
+4
+00:00:11,600 --> 00:00:13,850
+At a glance, both promise a step up.
+
+5
+00:00:13,960 --> 00:00:15,550
+But there is an interesting difference.
+
+6
+00:00:16,160 --> 00:00:20,010
+Opus is aimed at more complex
+work, while Sonnet is the lighter,
+
+7
+00:00:20,060 --> 00:00:21,990
+more efficient choice for everyday tasks.
+
+8
+00:00:22,680 --> 00:00:26,450
+So is Opus always better just
+because it costs twice as much?
+
+9
+00:00:26,700 --> 00:00:29,750
+And is Sonnet already enough
+for most of what we do?
+
+10
+00:00:30,380 --> 00:00:33,150
+In this video, I'll compare
+the two: the benchmarks,
+
+11
+00:00:33,340 --> 00:00:36,930
+what Anthropic showed them doing, and a few
+things to think about before you choose.
+
+12
+00:00:37,560 --> 00:00:38,890
+Here's the short version.
+
+13
+00:00:39,420 --> 00:00:43,010
+Opus 5.6 is the top-tier
+model for more complex work.
+
+14
+00:00:43,320 --> 00:00:47,230
+Sonnet 5.6 is built for daily work
+that needs a balance of capability,
+
+15
+00:00:47,520 --> 00:00:48,590
+speed and cost.
+
+16
+00:00:49,040 --> 00:00:55,280
+Through the API, Opus 5.6 costs $4
+per million input tokens and $20 per
+
+17
+00:00:55,300 --> 00:00:56,650
+million output tokens.
+
+18
+00:00:56,980 --> 00:01:01,950
+Sonnet 5.6 is half of that: $2
+for input and $10 for output.
+
+19
+00:01:02,460 --> 00:01:05,410
+These are API prices, not the
+price of a Claude subscription.
+
+20
+00:01:06,200 --> 00:01:09,800
+Both support a context window of up
+to one million tokens and a maximum
+
+21
+00:01:09,820 --> 00:01:12,020
+output of 128,000 tokens.
+
+22
+00:01:12,040 --> 00:01:17,810
+If you use Claude for free, Sonnet 5.6
+is the default model on the Free plan.
+
+23
+00:01:18,120 --> 00:01:20,510
+Opus 5.6 is available on paid plans.
+
+24
+00:01:20,960 --> 00:01:22,030
+Now the benchmarks.
+
+25
+00:01:22,380 --> 00:01:26,550
+One note first: these numbers come
+from tables published by Anthropic,
+
+26
+00:01:26,740 --> 00:01:29,950
+and some of the tests were
+run by Anthropic itself.
+
+27
+00:01:30,180 --> 00:01:34,390
+So treat them as one indicator, not the
+full picture for every kind of work.
+
+28
+00:01:35,060 --> 00:01:36,230
+First, coding.
+
+29
+00:01:36,500 --> 00:01:42,410
+On FrontierCode 2.0,
+Opus 5.6 scores 57.6%,
+
+30
+00:01:42,700 --> 00:01:51,050
+Sonnet 5.6 scores 52.1%, and
+GPT-6.3 Astra scores 44.1%.
+
+31
+00:01:51,420 --> 00:01:54,110
+Opus was tested at the
+highest effort level.
+
+32
+00:01:54,680 --> 00:01:57,390
+Second, the AA Intelligence Index.
+
+33
+00:01:57,960 --> 00:02:03,100
+Opus 5.6 scores 65 and
+Sonnet 5.6 scores 59.
+
+34
+00:02:03,120 --> 00:02:07,550
+For comparison, Fable 5.2 scores 62.
+
+35
+00:02:08,520 --> 00:02:10,310
+Third, AutomationBench.
+
+36
+00:02:10,900 --> 00:02:17,010
+Opus 5.6 scores 63%, up
+from 27% for Opus 5.5.
+
+37
+00:02:17,480 --> 00:02:19,860
+Sonnet 5.6 scores 50%.
+
+38
+00:02:19,880 --> 00:02:25,000
+But on this benchmark, Gemini 4
+Neon comes out ahead with 71%.
+
+39
+00:02:25,020 --> 00:02:29,620
+So Opus leads on several tests, but
+that doesn't mean it wins all of them.
+
+40
+00:02:29,640 --> 00:02:33,310
+So what can Opus 5.6 actually do?
+
+41
+00:02:33,700 --> 00:02:36,550
+Anthropic showed several demos
+in its official announcement.
+
+42
+00:02:36,820 --> 00:02:39,830
+These are Anthropic's
+demonstrations, not my own tests.
+
+43
+00:02:40,400 --> 00:02:44,220
+First, building a Linux computer that
+runs inside a single browser tab,
+
+44
+00:02:44,240 --> 00:02:45,690
+with a ten-minute limit.
+
+45
+00:02:46,080 --> 00:02:49,230
+Opus 5.6 succeeded in three
+out of five attempts,
+
+46
+00:02:49,320 --> 00:02:51,370
+while Opus 5.5 failed.
+
+47
+00:02:51,880 --> 00:02:55,810
+Second, designing a circuit board
+that works as an electric motor.
+
+48
+00:02:56,020 --> 00:02:59,630
+Opus 5.6 passed every check in
+three out of five attempts.
+
+49
+00:02:59,760 --> 00:03:01,910
+Opus 5.5 did not pass.
+
+50
+00:03:02,480 --> 00:03:04,810
+Note that this design was
+tested in simulation,
+
+51
+00:03:04,880 --> 00:03:06,470
+not built as a physical device.
+
+52
+00:03:07,140 --> 00:03:10,410
+Third, solving a jigsaw
+puzzle using computer use.
+
+53
+00:03:10,660 --> 00:03:14,080
+That means Claude controls the mouse
+and keyboard to pick and place the
+
+54
+00:03:14,100 --> 00:03:15,100
+puzzle pieces.
+
+55
+00:03:15,180 --> 00:03:18,240
+Opus 5.6 succeeded in five
+out of five attempts,
+
+56
+00:03:18,260 --> 00:03:20,410
+taking about 13 to 17 minutes.
+
+57
+00:03:20,640 --> 00:03:22,850
+Opus 5.5 failed all five.
+
+58
+00:03:23,340 --> 00:03:27,580
+Fourth, making an animation of the
+Golden Gate Bridge from dawn to night in
+
+59
+00:03:27,600 --> 00:03:30,130
+Blender, by operating
+the mouse and keyboard.
+
+60
+00:03:30,660 --> 00:03:33,210
+Anthropic also showed
+Opus producing visuals,
+
+61
+00:03:33,400 --> 00:03:34,510
+images and video.
+
+62
+00:03:34,800 --> 00:03:37,850
+In several demos, the visuals were
+made through code and rendering.
+
+63
+00:03:37,880 --> 00:03:41,240
+So don't assume all of those demos are
+one kind of image-generation feature
+
+64
+00:03:41,260 --> 00:03:42,550
+that works the same way.
+
+65
+00:03:42,860 --> 00:03:44,730
+Now Sonnet 5.6.
+
+66
+00:03:44,920 --> 00:03:48,470
+Its abilities may not be as
+dramatic as the Opus demos,
+
+67
+00:03:48,540 --> 00:03:51,550
+but they're close to the work
+many people do every day.
+
+68
+00:03:51,960 --> 00:03:56,810
+According to Anthropic's testing,
+in a 540-page document audit,
+
+69
+00:03:57,080 --> 00:04:01,770
+Sonnet 5.6 found 94% of the errors
+that were deliberately planted.
+
+70
+00:04:02,120 --> 00:04:05,410
+Sonnet 5.5 found 65%.
+
+71
+00:04:05,640 --> 00:04:11,940
+In another test, Sonnet 5.6 completed
+1,048 slide changes based on
+
+72
+00:04:11,960 --> 00:04:16,470
+hand-drawn marks and annotations,
+with every change judged correct.
+
+73
+00:04:16,900 --> 00:04:19,850
+Sonnet 5.5 made 44 mistakes.
+
+74
+00:04:20,320 --> 00:04:26,380
+When matching an app to a given design,
+Sonnet 5.6 also fixed 34% more bugs
+
+75
+00:04:26,400 --> 00:04:28,250
+than Sonnet 5.5.
+
+76
+00:04:28,560 --> 00:04:32,010
+The point is that the improvement
+isn't only about coding.
+
+77
+00:04:32,200 --> 00:04:35,950
+Sonnet is also aimed at professional
+work that needs care with documents,
+
+78
+00:04:36,060 --> 00:04:37,690
+presentations and apps.
+
+79
+00:04:38,120 --> 00:04:41,700
+There's one interesting new
+feature: Claude 3D Builds,
+
+80
+00:04:41,720 --> 00:04:42,730
+released in beta.
+
+81
+00:04:43,140 --> 00:04:45,410
+You can describe the
+object you want to make,
+
+82
+00:04:45,440 --> 00:04:47,990
+or give it a photo, a
+sketch or a CAD file.
+
+83
+00:04:48,460 --> 00:04:51,470
+Claude then helps build a 3D
+model that you can refine,
+
+84
+00:04:51,740 --> 00:04:53,190
+test and prepare for making.
+
+85
+00:04:53,700 --> 00:04:56,630
+It's more than just generating
+a three-dimensional shape.
+
+86
+00:04:56,680 --> 00:04:59,680
+You can refine the design,
+test or simulate the model,
+
+87
+00:04:59,700 --> 00:05:01,950
+and then prepare the
+result for manufacturing,
+
+88
+00:05:02,000 --> 00:05:03,290
+including 3D printing.
+
+89
+00:05:03,800 --> 00:05:05,690
+Now the part you should pay attention to.
+
+90
+00:05:06,000 --> 00:05:10,520
+Opus 5.6 has extra safeguards
+for several high-risk areas,
+
+91
+00:05:10,540 --> 00:05:13,850
+including cybersecurity,
+biology, cryptography,
+
+92
+00:05:13,940 --> 00:05:16,930
+and some research related
+to training AI models.
+
+93
+00:05:17,400 --> 00:05:21,340
+For certain requests in those areas,
+the system can redirect the work to an
+
+94
+00:05:21,360 --> 00:05:22,360
+older model.
+
+95
+00:05:22,720 --> 00:05:26,110
+The goal is to reduce the risk of
+the model's abilities being misused.
+
+96
+00:05:26,460 --> 00:05:27,830
+But there's a trade-off.
+
+97
+00:05:28,180 --> 00:05:32,080
+Anthropic also acknowledges that
+conservative safeguards can block some work
+
+98
+00:05:32,100 --> 00:05:33,550
+that is actually legitimate.
+
+99
+00:05:33,900 --> 00:05:37,020
+In the system card, they discuss
+the risk of false positives,
+
+100
+00:05:37,040 --> 00:05:39,840
+and say the safeguards may
+block some benign use,
+
+101
+00:05:39,860 --> 00:05:41,670
+including some cryptography research.
+
+102
+00:05:42,060 --> 00:05:44,710
+So if your work involves
+security research,
+
+103
+00:05:45,100 --> 00:05:47,470
+cryptography, or other
+sensitive technical fields,
+
+104
+00:05:47,740 --> 00:05:49,790
+these safeguards may affect your workflow.
+
+105
+00:05:50,280 --> 00:05:53,590
+That doesn't mean every request in
+those fields is automatically refused,
+
+106
+00:05:53,680 --> 00:05:55,450
+but you should understand the limits.
+
+107
+00:05:56,080 --> 00:05:57,230
+So, which one?
+
+108
+00:05:57,660 --> 00:06:01,590
+This is my recommendation, based on the
+character and price of the two models.
+
+109
+00:06:02,140 --> 00:06:05,450
+Start with Sonnet 5.6 if
+your needs are daily work:
+
+110
+00:06:05,580 --> 00:06:08,890
+writing, summarizing documents,
+processing information,
+
+111
+00:06:09,180 --> 00:06:11,730
+making presentations, or routine coding.
+
+112
+00:06:12,000 --> 00:06:15,030
+It costs half as much as
+Opus, and it responds faster.
+
+113
+00:06:15,780 --> 00:06:19,330
+Move up to Opus 5.6 if you
+face more complex work:
+
+114
+00:06:19,580 --> 00:06:23,250
+long coding sessions, deep
+analysis, technical design,
+
+115
+00:06:23,400 --> 00:06:26,030
+or tasks that need stronger
+reasoning and care.
+
+116
+00:06:26,580 --> 00:06:30,510
+And if your work touches cybersecurity,
+biology or cryptography,
+
+117
+00:06:30,740 --> 00:06:33,810
+also consider that the safeguards
+might limit what you can do.
+
+118
+00:06:34,240 --> 00:06:38,540
+One last piece of information: Anthropic
+is raising usage limits by up to
+
+119
+00:06:38,560 --> 00:06:43,990
+double for eligible paid subscribers, during
+a promotion that runs until January 3.
+
+120
+00:06:44,520 --> 00:06:47,990
+If this video helped, don't forget
+to subscribe to NotYourLecture.
+
+121
+00:06:48,400 --> 00:06:52,510
+Here we learn AI, research and
+statistics in plain language.
+
+122
+00:06:52,840 --> 00:06:53,930
+See you in the next video.

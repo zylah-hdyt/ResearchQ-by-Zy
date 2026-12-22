@@ -1,0 +1,122 @@
+Kalau kamu sering pakai Claude, mungkin kamu tahu Anthropic punya beberapa
+model dengan kelebihan yang berbeda.
+Baru-baru ini mereka merilis dua sekaligus: Claude Opus 5.6 dan Sonnet 5.6.
+Sekilas, keduanya menjanjikan peningkatan.
+Tapi ada perbedaan yang menarik.
+Opus ditujukan untuk pekerjaan yang lebih kompleks, sedangkan Sonnet pilihan yang lebih ringan
+dan lebih efisien untuk tugas sehari-hari.
+Jadi, apa Opus selalu lebih bagus cuma karena harganya dua kali lipat?
+Dan apa Sonnet sudah cukup untuk sebagian besar yang kita kerjakan?
+Di video ini, gue akan membandingkan keduanya: benchmark-nya,
+apa yang ditunjukkan Anthropic, dan beberapa hal yang perlu dipikirkan sebelum memilih.
+Ini versi singkatnya.
+Opus 5.6 adalah model tingkat teratas untuk pekerjaan yang lebih kompleks.
+Sonnet 5.6 dibuat untuk kerjaan harian yang butuh keseimbangan antara kemampuan,
+kecepatan, dan biaya.
+Lewat API, Opus 5.6 harganya $4 per satu juta token input dan $20 per
+satu juta token output.
+Sonnet 5.6 setengahnya: $2 untuk input dan $10 untuk output.
+Ini harga API, bukan harga langganan Claude.
+Keduanya mendukung context window sampai satu juta token dan output
+maksimal 128.000 token.
+Kalau kamu pakai Claude gratis, Sonnet 5.6 jadi model default di paket Free.
+Opus 5.6 tersedia di paket berbayar.
+Sekarang benchmark-nya.
+Catatan dulu: angka-angka ini dari tabel yang diterbitkan Anthropic,
+dan sebagian tesnya dijalankan oleh Anthropic sendiri.
+Jadi anggap sebagai satu indikator, bukan gambaran utuh untuk semua jenis pekerjaan.
+Pertama, coding.
+Di FrontierCode 2.0, Opus 5.6 mendapat 57,6%,
+Sonnet 5.6 mendapat 52,1%, dan GPT-6.3 Astra 44,1%.
+Opus diuji pada tingkat effort tertinggi.
+Kedua, AA Intelligence Index.
+Opus 5.6 mendapat 65 dan Sonnet 5.6 mendapat 59.
+Sebagai perbandingan, Fable 5.2 mendapat 62.
+Ketiga, AutomationBench.
+Opus 5.6 mendapat 63%, naik dari 27% milik Opus 5.5.
+Sonnet 5.6 mendapat 50%.
+Tapi di benchmark ini, Gemini 4 Neon unggul dengan 71%.
+Jadi Opus unggul di beberapa tes, tapi bukan berarti menang di semuanya.
+Jadi, sebenarnya Opus 5.6 bisa apa?
+Anthropic menunjukkan beberapa demo di pengumuman resminya.
+Ini demo dari Anthropic, bukan tes gue sendiri.
+Pertama, membuat komputer Linux yang berjalan di dalam satu tab browser,
+dengan batas waktu sepuluh menit.
+Opus 5.6 berhasil di tiga dari lima percobaan,
+sementara Opus 5.5 gagal.
+Kedua, merancang papan sirkuit yang berfungsi sebagai motor listrik.
+Opus 5.6 lolos semua pengecekan di tiga dari lima percobaan.
+Opus 5.5 tidak lolos.
+Perlu dicatat, desain ini diuji lewat simulasi,
+belum dibuat jadi perangkat fisik.
+Ketiga, menyusun puzzle jigsaw lewat computer use.
+Artinya Claude mengendalikan mouse dan keyboard untuk mengambil dan memasang
+potongan puzzle.
+Opus 5.6 berhasil di lima dari lima percobaan,
+dalam waktu sekitar 13 sampai 17 menit.
+Opus 5.5 gagal di kelimanya.
+Keempat, membuat animasi Jembatan Golden Gate dari fajar sampai malam di
+Blender, dengan mengendalikan mouse dan keyboard.
+Anthropic juga menunjukkan Opus menghasilkan visual,
+gambar, dan video.
+Di beberapa demo, visualnya dibuat lewat kode dan rendering.
+Jadi jangan anggap semua demo itu satu jenis fitur pembuat gambar
+yang cara kerjanya sama.
+Sekarang Sonnet 5.6.
+Kemampuannya mungkin tidak sedramatis demo Opus,
+tapi dekat dengan pekerjaan banyak orang sehari-hari.
+Menurut pengujian Anthropic, dalam audit dokumen 540 halaman,
+Sonnet 5.6 menemukan 94% kesalahan yang sengaja ditanam.
+Sonnet 5.5 menemukan 65%.
+Di tes lain, Sonnet 5.6 menyelesaikan 1.048 perubahan slide berdasarkan
+coretan dan catatan tangan, dan semua perubahannya dinilai benar.
+Sonnet 5.5 membuat 44 kesalahan.
+Saat menyamakan aplikasi dengan desain yang diberikan, Sonnet 5.6 juga memperbaiki 34% lebih banyak bug
+daripada Sonnet 5.5.
+Intinya, peningkatannya bukan cuma soal coding.
+Sonnet juga ditujukan untuk kerja profesional yang butuh ketelitian dengan dokumen,
+presentasi, dan aplikasi.
+Ada satu fitur baru yang menarik: Claude 3D Builds,
+dirilis dalam versi beta.
+Kamu bisa mendeskripsikan objek yang mau dibuat,
+atau kasih foto, sketsa, atau file CAD.
+Claude lalu membantu membuat model 3D yang bisa kamu sempurnakan,
+uji, dan siapkan untuk dibuat.
+Ini lebih dari sekadar membuat bentuk tiga dimensi.
+Kamu bisa menyempurnakan desain, menguji atau mensimulasikan modelnya,
+lalu menyiapkan hasilnya untuk produksi,
+termasuk cetak 3D.
+Sekarang bagian yang perlu kamu perhatikan.
+Opus 5.6 punya pengaman tambahan untuk beberapa bidang berisiko tinggi,
+termasuk keamanan siber, biologi, kriptografi,
+dan sebagian riset terkait pelatihan model AI.
+Untuk permintaan tertentu di bidang itu, sistem bisa mengalihkan pekerjaannya ke
+model yang lebih lama.
+Tujuannya mengurangi risiko kemampuan model disalahgunakan.
+Tapi ada konsekuensinya.
+Anthropic juga mengakui pengaman yang ketat bisa memblokir pekerjaan
+yang sebenarnya sah.
+Di system card, mereka membahas risiko false positive,
+dan menyebut pengaman ini bisa memblokir sebagian penggunaan yang tidak berbahaya,
+termasuk sebagian riset kriptografi.
+Jadi kalau pekerjaanmu melibatkan riset keamanan,
+kriptografi, atau bidang teknis sensitif lainnya,
+pengaman ini bisa memengaruhi alur kerjamu.
+Bukan berarti semua permintaan di bidang itu otomatis ditolak,
+tapi kamu perlu paham batasannya.
+Jadi, pilih yang mana?
+Ini rekomendasi gue, berdasarkan karakter dan harga kedua model.
+Mulai dengan Sonnet 5.6 kalau kebutuhanmu kerjaan harian:
+menulis, merangkum dokumen, mengolah informasi,
+membuat presentasi, atau coding rutin.
+Harganya setengah dari Opus, dan responsnya lebih cepat.
+Naik ke Opus 5.6 kalau kerjaanmu lebih kompleks:
+sesi coding panjang, analisis mendalam, desain teknis,
+atau tugas yang butuh penalaran lebih kuat dan ketelitian.
+Dan kalau kerjaanmu menyentuh keamanan siber, biologi, atau kriptografi,
+pertimbangkan juga bahwa pengamannya bisa membatasi yang bisa kamu lakukan.
+Satu info terakhir: Anthropic menaikkan batas pemakaian sampai
+dua kali lipat untuk pelanggan berbayar yang memenuhi syarat, selama promo sampai 3 Januari.
+Kalau video ini membantu, jangan lupa subscribe NotYourLecture.
+Di sini kita belajar AI, riset, dan statistik dengan bahasa yang simpel.
+Sampai jumpa di video berikutnya.

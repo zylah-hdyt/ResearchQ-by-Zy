@@ -1,0 +1,18 @@
+Buat thumbnail YouTube 16:9 (1280x720), gaya foto produk yang bersih dan rapi. Bukan kartun, bukan ilustrasi 3D.
+
+Saya lampirkan 3 gambar:
+1. Contoh susunan (ikuti posisi dan ukurannya).
+2. Logo SPSS AMOS.
+3. Logo SmartPLS.
+
+Aturan logo: pakai logo dari gambar 2 dan 3 apa adanya. Jangan digambar ulang, jangan diubah warna, bentuk, atau tulisannya.
+
+Susunan:
+- Kiri atas: kotak sudut membulat berisi logo AMOS, di bawahnya label "CB-SEM".
+- Kiri bawah: kotak sudut membulat putih berisi logo SmartPLS, di bawahnya label "PLS-SEM".
+- Di antara keduanya: lingkaran hitam bergaris tepi putih bertuliskan "VS".
+- Kanan: judul besar dua baris, "Bedanya" warna hitam, lalu "Apa?" warna oranye dan miring. Font sans serif tebal seperti Inter.
+
+Latar: krem terang, berisi tampilan software analisis SEM (diagram jalur) yang dipudarkan dan sedikit blur, supaya judul dan logo tetap paling menonjol.
+
+Bayangan halus di bawah kotak logo. Tanpa teks lain, tanpa orang, tanpa maskot, tanpa watermark. Sisakan pojok kanan bawah kosong untuk durasi video.
