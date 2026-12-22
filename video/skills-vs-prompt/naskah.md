@@ -59,13 +59,13 @@ Kamu nggak perlu pasang atau manggil apa pun. Selama fitur pembuatan file nyala,
 Tetap cek hasilnya. Angka dan rumus di file itu tanggung jawab kamu juga.
 
 ## 7:10-8:40 | Mendapatkan Skills
-VISUAL: 1) Halaman GitHub anthropics/skills asli. 2) Chat meminta Claude membuat skill, lalu unggah. 3) Halaman Claude Skill ResearchQ. Kartu peringatan "Baca isinya dulu". Iklan tengah kedua tepat sebelum segmen ini.
+VISUAL: 1) Halaman GitHub anthropics/skills asli. 2) Chat meminta Claude membuat skill, lalu alur berputar: bikin, tes, perbaiki, tes lagi, dengan penanda "makan token". 3) Halaman Claude Skill ResearchQ: tinggal pasang, pakai. Iklan tengah kedua tepat sebelum segmen ini.
 VO:
-Terus kalau butuh skill di luar itu, dapetnya dari mana? Ada tiga jalan.
-Pertama, GitHub. Anthropic punya repositori resmi, alamatnya github dot com, garis miring anthropics, garis miring skills. Isinya contoh skill yang bisa kamu pelajari. Unduh, ambil satu folder skill, jadiin file ZIP, lalu unggah ke Claude.
-Kedua, bikin sendiri, dan kamu nggak harus bisa coding. Buka chat, ceritain kerjaan yang sering kamu ulang. Misalnya: bikinin aku skill buat balas komplain pelanggan dengan bahasa yang sopan. Claude nyusun filenya, kamu cek, revisi, terus simpan dan aktifin di daftar skill kamu.
-Ketiga, skill jadi. Kalau kebutuhan kamu riset akademik, ada ResearchQ, ini punyaku sendiri. Isinya empat puluh empat Claude Skill, dari cari judul sampai olah data SPSS dan SEM-PLS. Bisa dipakai di akun Claude gratis, dan yang dijual cuma file skill-nya, bukan akun Claude.
-Satu peringatan, dan ini serius. Skill itu isinya instruksi, bahkan bisa berisi kode. Anthropic sendiri nyaranin cuma pakai skill dari sumber yang kamu percaya, yaitu buatan sendiri atau dari Anthropic. Kalau dari tempat lain, termasuk dari aku, buka dan baca dulu isinya sebelum dipasang.
+Terus kalau butuh skill di luar itu, dapetnya dari mana? Ada tiga jalan. Yang penting, ambil dari sumber yang jelas.
+Pertama, GitHub. Anthropic punya repositori resmi, alamatnya github dot com, garis miring anthropics, garis miring skills. Gratis, dan isinya bisa kamu pelajari. Unduh, ambil satu folder skill, jadiin file ZIP, lalu unggah ke Claude. Tapi nggak semua bidang ada. Skill khusus SPSS, SmartPLS, atau cari judul penelitian, nggak ada di sana.
+Kedua, bikin sendiri, dan kamu nggak harus bisa coding. Buka chat, ceritain kerjaan yang sering kamu ulang. Misalnya: bikinin aku skill buat balas komplain pelanggan dengan bahasa yang sopan. Claude nyusun filenya, kamu cek, lalu simpan dan aktifin.
+Tapi perlu kamu tahu, versi pertama belum tentu langsung berhasil. Kamu harus tes berkali-kali, perbaiki yang kurang, tes lagi. Tiap putaran itu makan token, dan di akun gratis kamu bisa cepet kena limit.
+Ketiga, skill siap pakai. Kalau kebutuhan kamu riset akademik, ada ResearchQ, ini punyaku sendiri. Isinya empat puluh empat Claude Skill, dari cari judul sampai olah data SPSS dan SEM-PLS. Udah aku tes, jadi kamu tinggal pasang dan pakai, nggak perlu uji coba dari nol. Jatah akun gratismu dipakai buat ngerjain tugas, bukan buat ngetes skill. Kalau ada yang kurang, bisa aku update atau sesuaikan. Yang dijual cuma file skill-nya, bukan akun Claude.
 
 ## 8:40-9:30 | Kapan menggunakan apa
 VISUAL: Dua kolom Prompt dan Skills, contoh muncul satu per satu. Penghitung "1, 2, 3 kali".
@@ -98,5 +98,5 @@ Kamu akan meringkas dokumen yang aku unggah. Baca seluruh dokumen dulu. Tulis de
 - support.claude.com/en/articles/12512180-use-skills-in-claude
 - platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 - claude.com/resources/articles/skills-explained
-- github.com/anthropics/skills
+- github.com/anthropics/skills (daftar skill dicek 22 Desember 2026)
 - researchqofficial.netlify.app
