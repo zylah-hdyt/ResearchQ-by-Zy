@@ -1,4 +1,4 @@
-# Claude Skills vs Prompt: style (gate G2, waiting for approval)
+# Claude Skills vs Prompt: style (gate G2, preview approved by the user 2026-12-22)
 
 Look: NotYourLecture Style DNA (`.claude/skills/nyl-style-dna`), the approved opus56 build. One language: hard-cut kinetic UI.
 
