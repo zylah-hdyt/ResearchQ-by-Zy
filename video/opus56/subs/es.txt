@@ -1,0 +1,122 @@
+Si usas mucho Claude, seguramente sabes que Anthropic ofrece varios
+modelos con distintas fortalezas.
+Hace poco lanzaron dos a la vez: Claude Opus 5.6 y Sonnet 5.6.
+A primera vista, ambos prometen una mejora.
+Pero hay una diferencia interesante.
+Opus apunta a trabajos más complejos, mientras que Sonnet es la opción más ligera
+y eficiente para tareas cotidianas.
+¿Opus siempre es mejor solo porque cuesta el doble?
+¿Y Sonnet ya basta para casi todo lo que hacemos?
+En este video compararé los dos: los benchmarks,
+lo que Anthropic mostró y algunas cosas a considerar antes de elegir.
+Aquí va la versión corta.
+Opus 5.6 es el modelo tope de gama para trabajos más complejos.
+Sonnet 5.6 está pensado para el trabajo diario que pide equilibrio entre capacidad,
+velocidad y costo.
+Por la API, Opus 5.6 cuesta $4 por millón de tokens de entrada y $20 por
+millón de tokens de salida.
+Sonnet 5.6 cuesta la mitad: $2 de entrada y $10 de salida.
+Son precios de API, no el de una suscripción a Claude.
+Ambos admiten una ventana de contexto de hasta un millón de tokens y un máximo
+de 128.000 tokens de salida.
+Si usas Claude gratis, Sonnet 5.6 es el modelo por defecto del plan Free.
+Opus 5.6 está en los planes de pago.
+Ahora los benchmarks.
+Una nota: estas cifras vienen de tablas publicadas por Anthropic,
+y algunas pruebas las hizo la propia Anthropic.
+Tómalas como un indicador, no como el panorama completo de todo tipo de trabajo.
+Primero, programación.
+En FrontierCode 2.0, Opus 5.6 obtiene 57,6%,
+Sonnet 5.6 52,1% y GPT-6.3 Astra 44,1%.
+Opus se probó con el nivel de esfuerzo más alto.
+Segundo, el AA Intelligence Index.
+Opus 5.6 obtiene 65 y Sonnet 5.6, 59.
+Como referencia, Fable 5.2 obtiene 62.
+Tercero, AutomationBench.
+Opus 5.6 obtiene 63%, frente al 27% de Opus 5.5.
+Sonnet 5.6 obtiene 50%.
+Pero en este benchmark, Gemini 4 Neon va adelante con 71%.
+Así que Opus lidera varias pruebas, pero eso no significa que gane todas.
+¿Y qué puede hacer realmente Opus 5.6?
+Anthropic mostró varias demos en su anuncio oficial.
+Son demostraciones de Anthropic, no pruebas mías.
+Primero, crear una computadora Linux que funciona en una sola pestaña del navegador,
+con un límite de diez minutos.
+Opus 5.6 lo logró en tres de cinco intentos,
+mientras que Opus 5.5 falló.
+Segundo, diseñar una placa de circuito que funciona como motor eléctrico.
+Opus 5.6 pasó todas las verificaciones en tres de cinco intentos.
+Opus 5.5 no pasó.
+Ojo: este diseño se probó en simulación,
+no se construyó como dispositivo físico.
+Tercero, armar un rompecabezas usando la computadora.
+Es decir, Claude controla el ratón y el teclado para tomar y colocar las
+piezas.
+Opus 5.6 lo logró en cinco de cinco intentos,
+en unos 13 a 17 minutos.
+Opus 5.5 falló los cinco.
+Cuarto, animar el puente Golden Gate del amanecer a la noche en
+Blender, manejando el ratón y el teclado.
+Anthropic también mostró a Opus produciendo visuales,
+imágenes y video.
+En varias demos, los visuales se hicieron con código y renderizado.
+No asumas que todas son una sola función de generación de imágenes
+que funciona igual.
+Ahora, Sonnet 5.6.
+Quizá no sea tan espectacular como las demos de Opus,
+pero se acerca al trabajo que mucha gente hace a diario.
+Según las pruebas de Anthropic, al auditar un documento de 540 páginas,
+Sonnet 5.6 halló el 94% de los errores puestos a propósito.
+Sonnet 5.5 halló el 65%.
+En otra prueba, Sonnet 5.6 hizo 1.048 cambios en diapositivas a partir de
+marcas y notas a mano, todos calificados como correctos.
+Sonnet 5.5 cometió 44 errores.
+Al ajustar una app a un diseño dado, Sonnet 5.6 además corrigió 34% más errores
+que Sonnet 5.5.
+La mejora no es solo en programación.
+Sonnet también apunta al trabajo profesional que requiere cuidado con documentos,
+presentaciones y aplicaciones.
+Hay una función nueva interesante: Claude 3D Builds,
+lanzada en beta.
+Puedes describir el objeto que quieres crear,
+o darle una foto, un boceto o un archivo CAD.
+Claude te ayuda a crear un modelo 3D que puedes refinar,
+probar y preparar para fabricar.
+Es más que generar una forma tridimensional.
+Puedes refinar el diseño, probar o simular el modelo,
+y preparar el resultado para fabricarlo,
+incluso con impresión 3D.
+Ahora, la parte que debes tener en cuenta.
+Opus 5.6 tiene protecciones extra en varias áreas de alto riesgo,
+como ciberseguridad, biología, criptografía
+y algunas investigaciones sobre entrenamiento de modelos de IA.
+En ciertas solicitudes de esas áreas, el sistema puede derivar el trabajo a un
+modelo anterior.
+El objetivo es reducir el riesgo de que se abuse de sus capacidades.
+Pero hay un costo.
+Anthropic reconoce que las protecciones estrictas pueden bloquear trabajos
+que en realidad son legítimos.
+En la system card hablan del riesgo de falsos positivos,
+y dicen que las protecciones pueden bloquear algunos usos inofensivos,
+incluida cierta investigación en criptografía.
+Si tu trabajo incluye investigación de seguridad,
+criptografía u otros campos técnicos sensibles,
+estas protecciones pueden afectar tu flujo de trabajo.
+No significa que todo en esos campos se rechace automáticamente,
+pero conviene conocer los límites.
+Entonces, ¿cuál elegir?
+Esta es mi recomendación, según el carácter y el precio de cada modelo.
+Empieza con Sonnet 5.6 si lo tuyo es trabajo diario:
+escribir, resumir documentos, procesar información,
+hacer presentaciones o programación rutinaria.
+Cuesta la mitad que Opus y responde más rápido.
+Pasa a Opus 5.6 si tu trabajo es más complejo:
+sesiones largas de código, análisis profundo, diseño técnico
+o tareas que piden más razonamiento y cuidado.
+Y si tu trabajo toca ciberseguridad, biología o criptografía,
+ten en cuenta que las protecciones pueden limitar lo que puedas hacer.
+Un último dato: Anthropic sube los límites de uso hasta
+el doble para suscriptores de pago elegibles, en una promoción hasta el 3 de enero.
+Si te sirvió el video, suscríbete a NotYourLecture.
+Aquí aprendemos IA, investigación y estadística en lenguaje sencillo.
+Nos vemos en el próximo video.
