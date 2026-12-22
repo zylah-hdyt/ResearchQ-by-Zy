@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:IN;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:IN;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:IN;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:JB;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:SS;font-weight:400;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:IN,sans-serif}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.bg,.ov{position:absolute;inset:0}
+.ct{position:absolute;inset:0;transform-origin:50% 50%}
+.wm{position:absolute;right:44px;top:34px;display:flex;align-items:center;gap:12px;font:500 26px IN;color:var(--ink);opacity:.8}
+.wm img{width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.28)}
+.wm{gap:16px;font:600 28px IN}
+.hl{position:absolute;left:0;right:0;text-align:center;font:700 300px/1 SG;letter-spacing:-0.055em}
+.w{display:inline-block;will-change:transform}
+.g{background:linear-gradient(90deg,#8DFFD0,#19E39A 45%,#2BB8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:JB,monospace}
+.card{position:absolute;width:660px;height:540px;border-radius:40px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(26px);padding:54px 56px;color:#fff;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.chip{position:absolute;height:96px;border-radius:30px;padding:0 38px;display:flex;align-items:center;font:600 40px IN;white-space:nowrap}
+</style></head><body><div id="st">
+
+<!-- S1 black aurora hero -->
+<div class="sc" id="s1" style="--ink:#fff"><div class="bg" id="b1"></div><div class="ov" id="g1"></div>
+ <div class="ct" id="c1">
+  <div class="hl" id="h1" style="top:300px;color:#fff"><span class="w">Same</span> <span class="w g">price.</span></div>
+  <div id="u1" class="mono" style="position:absolute;left:0;right:0;top:700px;text-align:center;font-size:40px;color:#9FB0AA;font-weight:500">Opus 5.6 &nbsp;$4 / $20 &nbsp;&nbsp;&nbsp; Sonnet 5.6 &nbsp;$2 / $10</div>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S2 green glass cards -->
+<div class="sc" id="s2" style="--ink:#fff"><div class="bg" id="b2"></div>
+ <div class="ct" id="c2">
+  <div class="mono" id="t2" style="position:absolute;left:140px;top:130px;font-size:38px;color:#B6F5DA;font-weight:500">price per million tokens, input / output</div>
+  <div class="card" id="k1" style="left:170px;top:270px"><div style="font:500 46px IN;opacity:.8">Opus 5.6</div>
+    <div style="font:700 210px/1 SG;letter-spacing:-0.05em;margin-top:34px;white-space:nowrap"><span id="n1a">$4</span><span style="font-size:104px;opacity:.75"> / $<span id="n1b">20</span></span></div>
+    <div style="font:400 34px IN;opacity:.8;margin-top:40px">Hard problems and long coding runs</div></div>
+  <div class="card" id="k2" style="left:1090px;top:270px"><div style="font:500 46px IN;opacity:.8">Sonnet 5.6</div>
+    <div style="font:700 210px/1 SG;letter-spacing:-0.05em;margin-top:34px;white-space:nowrap"><span id="n2a">$2</span><span style="font-size:104px;opacity:.75"> / $<span id="n2b">10</span></span></div>
+    <div style="font:400 34px IN;opacity:.8;margin-top:40px">Everyday work, default on Free</div></div>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S3 white bars -->
+<div class="sc" id="s3" style="--ink:#111"><div class="bg" id="b3"></div>
+ <div class="ct" id="c3">
+  <div id="t3" style="position:absolute;left:120px;top:100px;font:700 96px/1 SG;letter-spacing:-0.04em;color:#0E1211">Agentic coding</div>
+  <div id="t3b" class="mono" style="position:absolute;left:124px;top:216px;font-size:32px;color:#6A7672">FrontierCode 2.0, Anthropic's own chart</div>
+  <div id="r1" style="position:absolute;left:120px;top:360px;width:1700px;height:130px"><div class="lab">Opus 5.6</div><div class="bar" style="background:linear-gradient(90deg,#D97757,#FF9D75)"></div><div class="val">57.6%</div></div>
+  <div id="r2" style="position:absolute;left:120px;top:560px;width:1700px;height:130px"><div class="lab">Sonnet 5.6</div><div class="bar" style="background:linear-gradient(90deg,#E8A58C,#F6CDBB)"></div><div class="val">52.1%</div></div>
+  <div id="r3" style="position:absolute;left:120px;top:760px;width:1700px;height:130px"><div class="lab">GPT-6.3 Astra</div><div class="bar" style="background:linear-gradient(90deg,#B8BEC4,#D8DCE0)"></div><div class="val">44.1%</div></div>
+ </div>
+ <style>.lab{position:absolute;left:0;top:34px;font:600 50px SG;color:#0E1211;width:430px}.bar{position:absolute;left:450px;top:0;height:130px;border-radius:26px;width:10px}.val{position:absolute;top:18px;font:700 84px/1 SG;letter-spacing:-0.04em;color:#0E1211}</style>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S4 floor grid + Claude UI recreation -->
+<div class="sc" id="s4" style="--ink:#fff"><div class="bg" id="b4"></div>
+ <div id="fl" style="position:absolute;left:-60%;width:220%;bottom:-120px;height:900px;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;
+   background-image:linear-gradient(rgba(25,227,154,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(25,227,154,.55) 2px,transparent 2px);background-size:110px 110px;
+   -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 92%);mask-image:linear-gradient(to top,#000 20%,transparent 92%)"></div>
+ <div class="ct" id="c4" style="perspective:2200px">
+  <div id="win" style="position:absolute;left:300px;top:120px;width:1320px;height:800px;border-radius:30px;background:#FAF9F5;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.2)">
+   <div style="position:absolute;left:0;top:0;bottom:0;width:260px;background:#F0EEE6;padding:34px 26px">
+     <div style="display:flex;align-items:center;gap:12px;font:400 40px SS;color:#1B1A17"><img src="claude-icon.svg" width="40" height="40">Claude</div>
+     <div style="margin-top:36px;font:500 24px IN;background:#E6E3D8;border-radius:12px;padding:12px 16px;color:#1B1A17">New chat</div>
+     <div style="margin-top:18px;font:400 24px IN;color:#6B665C;line-height:2.1">Weekly budget<br>Compare models<br>Trip plan</div></div>
+   <div style="position:absolute;left:260px;right:0;top:0;height:76px;display:flex;justify-content:flex-end;align-items:center;padding-right:36px;font:500 25px IN;color:#4C483F">Opus 5.6 &#8964;</div>
+   <div id="ub" style="position:absolute;right:70px;top:120px;max-width:620px;background:#EDEAE0;border-radius:24px;padding:20px 28px;font:400 33px/1.3 IN;color:#1B1A17">Plan my garden week by week</div>
+   <div id="ar" style="position:absolute;left:330px;top:270px;width:860px;font:400 36px/1.5 SS;color:#1B1A17">Here is a week-by-week plan. Enter a week and the sheet shows how far each plant has grown.</div>
+   <div style="position:absolute;left:310px;right:50px;bottom:44px;height:178px;background:#fff;border-radius:30px;box-shadow:0 6px 26px rgba(60,50,30,.14);border:1px solid #E7E3D6">
+     <div id="tp" style="position:absolute;left:34px;top:30px;font:400 35px IN;color:#1B1A17;white-space:nowrap"></div>
+     <div style="position:absolute;left:26px;bottom:22px;width:46px;height:46px;border:1.5px solid #D9D5C7;border-radius:13px;text-align:center;line-height:42px;font:400 30px IN;color:#6B665C">+</div>
+     <div id="sb" style="position:absolute;right:24px;bottom:20px;width:54px;height:54px;background:#D97757;border-radius:15px;color:#fff;text-align:center;line-height:50px;font:500 32px IN">&#8593;</div></div>
+  </div>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S5 terracotta chips -->
+<div class="sc" id="s5" style="--ink:#fff"><div class="bg" id="b5"></div>
+ <div class="ct" id="c5">
+  <div class="hl" id="h5" style="top:90px;font-size:190px;color:#fff"><span class="w">Which</span> <span class="w">one?</span></div>
+  <div id="d1" style="position:absolute;left:170px;top:370px;font:700 70px SG;color:#fff;letter-spacing:-0.03em">Sonnet 5.6</div>
+  <div id="d2" style="position:absolute;left:1030px;top:370px;font:700 70px SG;color:#1A0F0B;letter-spacing:-0.03em">Opus 5.6</div>
+  <div class="chip" id="p1" style="left:170px;top:490px;background:#fff;color:#1A0F0B">Email and documents</div>
+  <div class="chip" id="p2" style="left:170px;top:620px;background:#fff;color:#1A0F0B">Spreadsheets and slides</div>
+  <div class="chip" id="p3" style="left:170px;top:750px;background:#fff;color:#1A0F0B">Free plan default</div>
+  <div class="chip" id="q1" style="left:1030px;top:490px;background:#14100E;color:#fff">Hard problems</div>
+  <div class="chip" id="q2" style="left:1030px;top:620px;background:#14100E;color:#fff">Long coding runs</div>
+  <div class="chip" id="q3" style="left:1030px;top:750px;background:#14100E;color:#fff">Design and engineering</div>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+
+<!-- S7 warm cream, real logos -->
+<div class="sc" id="s7" style="--ink:#1B1814"><div class="bg" id="b7"></div>
+ <div class="ct" id="c7">
+  <div id="t7" style="position:absolute;left:0;right:0;top:110px;text-align:center;font:700 120px/1 SG;letter-spacing:-0.045em;color:#1B1814">Real logos. <span style="color:#D97757">Sharp.</span></div>
+  <div id="g7"></div>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S8 white, subscribe + bell -->
+<div class="sc" id="s8" style="--ink:#1B1814"><div class="bg" id="b8"></div>
+ <div class="ct" id="c8">
+  <div id="sub" style="position:absolute;left:300px;top:330px;width:1320px;height:300px;background:#fff;border-radius:44px;box-shadow:0 30px 80px rgba(20,20,30,.16),0 0 0 1.5px rgba(0,0,0,.05);display:flex;align-items:center;padding:0 56px;gap:36px">
+    <img src="avatar.png" width="150" height="150" style="border-radius:50%">
+    <div style="flex:1"><div style="font:700 62px/1.05 SG;letter-spacing:-0.035em;color:#111">NotYourLecture</div><div style="font:400 30px IN;color:#6A7280;margin-top:10px;white-space:nowrap">Claude, explained simply</div></div>
+    <div id="sbtn" style="flex:none;position:relative;height:104px;min-width:300px;border-radius:52px;background:#FF0033;color:#fff;font:600 44px IN;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 44px;white-space:nowrap"><span id="sbt">Subscribe</span></div>
+    <div id="bellw" style="flex:none;position:relative;width:104px;height:104px;border-radius:52px;background:#EEF0F3;display:flex;align-items:center;justify-content:center">
+      <div id="rp1" style="position:absolute;inset:0;border-radius:50%;border:4px solid #FF0033;opacity:0"></div><div id="rp2" style="position:absolute;inset:0;border-radius:50%;border:4px solid #FF0033;opacity:0"></div>
+      <svg id="bell" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:50% 8%"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+  </div>
+  <svg id="cur" width="64" height="64" viewBox="0 0 24 24" style="position:absolute;left:0;top:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path d="M5 3l14 8-6.2 1.6L9.8 19z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+ </div>
+ <div class="wm"><img src="avatar.png">NotYourLecture</div></div>
+
+<!-- S6 end -->
+<div class="sc" id="s6" style="--ink:#fff"><div class="bg" id="b6"></div><div class="ov" id="g6"></div>
+ <div class="ct" id="c6">
+  <div class="hl" id="h6" style="top:250px;font-size:150px;line-height:1.05"><span class="w" style="color:#fff">Opus 5.6 and Sonnet 5.6</span><br><span class="w g">in 7 minutes</span></div>
+  <div id="u6" style="position:absolute;left:0;right:0;top:720px;display:flex;justify-content:center"><div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:60px;padding:22px 52px 22px 36px;font:600 46px IN;color:#111"><img src="avatar.png" width="72" height="72" style="border-radius:50%">NotYourLecture</div></div>
+ </div></div>
+
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const o3=x=>1-Math.pow(1-cl(x),3),o4=x=>1-Math.pow(1-cl(x),4),io3=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const L=(a,b,x)=>a+(b-a)*x;
+const SCN=[['s1',0,3.4],['s2',3.4,7.0],['s3',7.0,10.6],['s4',10.6,15.0],['s5',15.0,18.6],['s7',18.6,22.6],['s8',22.6,27.2],['s6',27.2,29.6]];
+function rise(el,lt,t0,dur=.55,dy=70,bl=14){const p=o4((lt-t0)/dur);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;el.style.filter=bl?`blur(${(1-p)*bl}px)`:'none'}
+function build(sel,lt,t0,dur=.5,dy=46){rise($(sel),lt,t0,dur,dy,10)}
+function exit(c,lt,dur){const e=o3((lt-(dur-.22))/.22);c.style.transform=`scale(${1+.1*e})`;c.style.filter=e>0?`blur(${12*e}px)`:'none';c.style.opacity=1-.15*e}
+function count(v,p,dec){return p>=1?String(v):(v*p).toFixed(dec)}
+function render(t){
+ for(const [id,a,b] of SCN){const el=$('#'+id);const on=t>=a&&t<b;el.style.display=on?'block':'none';if(!on)continue;const lt=t-a,dur=b-a;
+  if(id=='s1'){const A=t*.45;
+   $('#b1').style.background=`radial-gradient(1000px 760px at ${28+16*Math.sin(A)}% ${38+14*Math.cos(A*1.3)}%,rgba(25,227,154,.42),transparent 62%),radial-gradient(1100px 820px at ${74+14*Math.cos(A*.8)}% ${66+12*Math.sin(A*1.1)}%,rgba(30,140,255,.34),transparent 64%),radial-gradient(800px 600px at ${55+22*Math.sin(A*.6)}% 12%,rgba(217,119,87,.26),transparent 62%),#04070A`;
+   $('#g1').style.cssText=`position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:96px 96px;background-position:${t*18}px ${t*18}px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 72%)`;
+   const ws=document.querySelectorAll('#h1 .w');ws.forEach((w,i)=>{rise(w,lt,.15+i*.16,.6,90,18)});
+   $('#h1').style.transform=`scale(${L(1.16,1,o4(lt/1.1))})`;rise($('#u1'),lt,1.5,.6,30,8);exit($('#c1'),lt,dur)}
+  if(id=='s2'){const A=t*.4;
+   $('#b2').style.background=`radial-gradient(900px 700px at ${25+20*Math.sin(A)}% ${30+10*Math.cos(A)}%,rgba(120,255,200,.30),transparent 60%),radial-gradient(900px 800px at ${80+10*Math.cos(A*.9)}% 80%,rgba(0,0,0,.45),transparent 65%),linear-gradient(135deg,#02261C,#065F46 50%,#0E9F6E)`;
+   rise($('#t2'),lt,.05,.5,30,8);
+   [['#k1',.2,'L'],['#k2',.45,'R']].forEach(([s,d,sd])=>{const p=o4((lt-d)/.85);const ry=(sd=='L'?1:-1)*L(44,15,p);const bob=Math.sin(t*1.6+(sd=='L'?0:1.4))*9;
+     const e=$(s);e.style.opacity=cl((lt-d)/.3);e.style.transform=`perspective(2000px) translateY(${(1-p)*140+bob}px) rotateY(${ry}deg) rotateX(${L(14,3,p)}deg)`});
+   const c1=o3((lt-.7)/1.1),c2=o3((lt-.95)/1.1);
+   $('#n1a').textContent='$'+count(4,c1,0);$('#n1b').textContent=count(20,c1,0);$('#n2a').textContent='$'+count(2,c2,0);$('#n2b').textContent=count(10,c2,0);
+   exit($('#c2'),lt,dur)}
+  if(id=='s3'){const A=t*.5;
+   $('#b3').style.background=`radial-gradient(800px 600px at ${20+14*Math.sin(A)}% ${20+10*Math.cos(A)}%,rgba(217,119,87,.14),transparent 62%),radial-gradient(900px 700px at ${82+10*Math.cos(A*.7)}% ${85+8*Math.sin(A)}%,rgba(60,200,160,.14),transparent 62%),radial-gradient(rgba(0,0,0,.09) 1.6px,transparent 1.8px) 0 0/44px 44px,#fff`;
+   $('#b3').style.backgroundPosition=`0 0,0 0,${t*10}px ${t*10}px,0 0`;
+   rise($('#t3'),lt,.05,.55,50,12);rise($('#t3b'),lt,.3,.5,24,6);
+   [['#r1',.45,57.6],['#r2',.85,52.1],['#r3',1.25,44.1]].forEach(([s,d,v])=>{const r=$(s);const p=o4((lt-d)/1.05);r.style.opacity=cl((lt-d)/.2);
+     const w=p*v/60*1000;r.querySelector('.bar').style.width=Math.max(10,w)+'px';
+     const val=r.querySelector('.val');val.style.left=(450+Math.max(10,w)+30)+'px';val.textContent=(v*p).toFixed(1)+'%'});
+   exit($('#c3'),lt,dur)}
+  if(id=='s4'){const A=t*.4;
+   $('#b4').style.background=`radial-gradient(1200px 520px at 50% 62%,rgba(25,227,154,.30),transparent 70%),radial-gradient(800px 500px at ${30+15*Math.sin(A)}% 15%,rgba(60,120,255,.22),transparent 65%),#05080B`;
+   $('#fl').style.backgroundPosition=`0 ${t*130}px`;
+   const w=$('#win');const p=io3(lt/dur);const ent=o4(lt/.8);
+   w.style.opacity=cl(lt/.3);w.style.transform=`translateY(${(1-ent)*80}px) scale(${L(.86,1.0,p)}) rotateY(${L(-14,-2,p)}deg) rotateX(${L(6,0,p)}deg)`;
+   const str='Plan my garden week by week';const n=cl(Math.floor((lt-.9)/.055),0,str.length);const sent=lt>2.65;
+   $('#tp').innerHTML=sent?'':(str.slice(0,n)+((Math.floor(lt*2.2)%2==0||n<str.length)&&lt>.8?'<span style="display:inline-block;width:3px;height:36px;background:#D97757;vertical-align:-6px;margin-left:3px"></span>':''));
+   $('#sb').style.transform=(lt>2.55&&lt<2.7)?'scale(.88)':'scale(1)';$('#sb').style.opacity=n>0?1:.45;
+   const ub=$('#ub');const up=o4((lt-2.75)/.5);ub.style.opacity=up;ub.style.transform=`translateY(${(1-up)*60}px)`;
+   const ar=$('#ar');const ap=o4((lt-3.2)/.6);ar.style.opacity=ap;ar.style.transform=`translateY(${(1-ap)*30}px)`;
+   exit($('#c4'),lt,dur)}
+  if(id=='s5'){const A=t*.5;
+   $('#b5').style.background=`radial-gradient(900px 700px at ${70+16*Math.sin(A)}% ${20+12*Math.cos(A*1.2)}%,rgba(255,255,255,.28),transparent 62%),radial-gradient(1000px 800px at ${20+10*Math.cos(A)}% 95%,rgba(60,15,5,.5),transparent 65%),linear-gradient(120deg,#C24E32,#E6794F 55%,#F6A27F)`;
+   $('#h5').style.transform=`scale(${L(1.22,1,o4(lt/.9))})`;document.querySelectorAll('#h5 .w').forEach((w,i)=>rise(w,lt,.1+i*.14,.55,80,16));
+   rise($('#d1'),lt,.75,.5,34,8);rise($('#d2'),lt,.95,.5,34,8);
+   [['#p1',1.0],['#q1',1.2],['#p2',1.4],['#q2',1.55],['#p3',1.8],['#q3',1.9]].forEach(([s,d])=>build(s,lt,d,.5,50));
+   exit($('#c5'),lt,dur)}
+
+  if(id=='s7'){const A=t*.5;
+   $('#b7').style.background=`radial-gradient(900px 700px at ${22+14*Math.sin(A)}% ${28+10*Math.cos(A)}%,rgba(217,119,87,.20),transparent 62%),radial-gradient(900px 700px at ${80+8*Math.cos(A*.8)}% ${80+8*Math.sin(A)}%,rgba(255,200,150,.40),transparent 64%),#F8F2E9`;
+   rise($('#t7'),lt,.05,.55,40,10);
+   const L7=['github-icon','claude-icon','google-gmail','google-drive','slack-icon','notion-icon','figma','visual-studio-code'];
+   const g=$('#g7');if(!g.children.length){L7.forEach((n,i)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;width:300px;height:300px;border-radius:64px;background:#fff;box-shadow:0 24px 50px rgba(60,40,20,.14),0 0 0 1.5px rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;left:${135+(i%4)*430}px;top:${(i<4?330:680)}px`;d.innerHTML=`<img src="logo_${n}.svg" style="width:170px;height:170px;object-fit:contain">`;g.appendChild(d)})}
+   [...g.children].forEach((d,i)=>{const p=cl((lt-.35-i*.12)/.5);const e=1+1.7*Math.pow(p-1,3)+.7*Math.pow(p-1,2);const sc=p>=1?1:Math.max(0,e*p>0?e:0);d.style.opacity=cl(p*3);d.style.transform=`translateY(${(1-o4(p))*60+Math.sin(t*1.5+i)*6}px) scale(${p>=1?1:L(.55,1,o4(p))*(1+.06*Math.sin(p*Math.PI))})`});
+   exit($('#c7'),lt,dur)}
+  if(id=='s8'){const A=t*.5;
+   $('#b8').style.background=`radial-gradient(900px 700px at ${25+14*Math.sin(A)}% ${30+10*Math.cos(A)}%,rgba(255,0,51,.10),transparent 62%),radial-gradient(900px 700px at ${78+8*Math.cos(A*.8)}% ${78+8*Math.sin(A)}%,rgba(80,140,255,.12),transparent 64%),#FFFFFF`;
+   const card=$('#sub');const ce=o4(lt/.6);card.style.opacity=cl(lt/.25);card.style.transform=`translateY(${(1-ce)*70}px) scale(${L(.94,1,ce)})`;
+   // cursor path: enter, to subscribe (click 1.7), to bell (click 2.9)
+   const P=[[0,1700,900],[.5,1700,900],[1.5,1245,482],[1.7,1245,482],[2.0,1245,482],[2.7,1499,487],[2.9,1499,487],[4.6,1499,487]];
+   let cx=P[0][1],cy=P[0][2];for(let i=0;i<P.length-1;i++){if(lt>=P[i][0]&&lt<=P[i+1][0]){const q=io3((lt-P[i][0])/(P[i+1][0]-P[i][0]));cx=L(P[i][1],P[i+1][1],q);cy=L(P[i][2],P[i+1][2],q)}}if(lt>P[P.length-1][0]){cx=P[P.length-1][1];cy=P[P.length-1][2]}
+   const press1=lt>1.62&&lt<1.78,press2=lt>2.82&&lt<2.98;
+   $('#cur').style.transform=`translate(${cx}px,${cy}px) scale(${(press1||press2)?.84:1})`;$('#cur').style.opacity=cl(lt/.4);
+   const sb=$('#sbtn');const subd=lt>=1.7;sb.style.background=subd?'#EDEEF1':'#FF0033';sb.style.color=subd?'#111':'#fff';
+   $('#sbt').textContent=subd?'Subscribed':'Subscribe';
+   sb.style.transform=`scale(${press1?.93:(lt>1.78&&lt<2.0?1+.05*Math.sin((lt-1.78)/.22*Math.PI):1)})`;
+   const rung=lt>=2.9;const bw=$('#bellw');bw.style.background=rung?'#fff':'#EEF0F3';bw.style.boxShadow=rung?'0 0 0 3px #FF0033':'none';
+   const bt=lt-2.9;const rot=rung?Math.sin(bt*26)*Math.exp(-bt*2.6)*28:0;$('#bell').style.transform=`rotate(${rot}deg)`;$('#bell').setAttribute('stroke',rung?'#FF0033':'#111');$('#bell').setAttribute('fill',rung?'#FF0033':'none');
+   [['#rp1',0],['#rp2',.25]].forEach(([s2,d])=>{const q=cl((bt-d)/.9);const e=$(s2);e.style.opacity=rung&&q<1?(1-q)*.8:0;e.style.transform=`scale(${1+q*1.1})`});
+   exit($('#c8'),lt,dur)}
+  if(id=='s6'){const A=t*.4;
+   $('#b6').style.background=`radial-gradient(1000px 700px at ${40+16*Math.sin(A)}% ${40+10*Math.cos(A)}%,rgba(25,227,154,.30),transparent 62%),radial-gradient(900px 700px at ${75}% ${75}%,rgba(30,140,255,.24),transparent 64%),#04070A`;
+   $('#g6').style.cssText=`position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:96px 96px;background-position:${t*18}px ${t*18}px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 70%)`;
+   document.querySelectorAll('#h6 .w').forEach((w,i)=>rise(w,lt,.1+i*.25,.6,70,14));rise($('#u6'),lt,1.0,.6,40,8)}
+ }}
+window.render=render;
+</script></body></html>
