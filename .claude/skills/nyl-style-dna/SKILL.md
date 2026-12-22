@@ -47,7 +47,9 @@ No icons or tiles inside a kinetic scene. Invent new moves from the new script; 
 Mascot (static mouth, floats). Isometric tiles. Grid or dot backgrounds. Floating background icons. Glass cards. Coloured accent words. Burned-in subtitles. Stock people. Em dashes in on-screen copy. Long static holds.
 
 ## Audio
-User's VO, master -14 LUFS, true peak at or below -1 dB. SFX from `video/sfx/user/` (local, not in git), about 0.5 cues a second at most, bound to builds and cuts (`mix.py`). Report audio as measured, not heard.
+User's VO, master -14 LUFS, true peak at or below -1 dB. Report audio as measured, not heard.
+
+**SFX must vary** (user feedback: the same few sounds every time). Search the whole of `video/sfx/user/` (local, not in git, about 280 files incl. `pack2/`), not only the top-level picks. One sample per moment, chosen for what is on screen (paper for documents, shutter for photos, electric for circuits, typing for terminals), no sample twice in a short and no more than twice in a long video. Level each sample against the voice; skip memes, voices and music unless asked. Under 1 cue a second. Model: `video/opus56-short/film/mix.py` (writes `sfx_used.txt`).
 
 ## Thumbnail DNA (approved)
 1280x720, light cream #f6f1ec, faded and slightly blurred wall of real UI screenshots, two rounded-square tiles with the real logos on the left (black pill label under each, "VS" disc between), two-line headline on the right: line 1 black #1c1917, line 2 orange #f26419 italic, Inter 800. Two words. The headline must not repeat the title. Bottom right stays clear for the duration badge. Template: `video/thumb-sem/logos.js`.
