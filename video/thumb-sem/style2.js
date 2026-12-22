@@ -18,13 +18,13 @@ const css=`@font-face{font-family:I;src:url(inter800.woff2);font-weight:800}@fon
 .icon{position:absolute;width:312px;height:312px;border-radius:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 30px 50px rgba(60,30,10,.30),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -8px 18px rgba(0,0,0,.12)}
 .icon b{font-size:66px;line-height:1;font-weight:800;letter-spacing:-.02em;margin-top:-6px}
 .cb{background:linear-gradient(160deg,#3d6bf0,#1539b8)}.pls{background:linear-gradient(160deg,#ff8438,#ee5a10)}
-.vs{position:absolute;left:386px;top:206px;width:160px;height:160px;border-radius:50%;background:#14110f;border:11px solid #fff;color:#fff;font-size:66px;font-weight:800;line-height:134px;text-align:center;box-shadow:0 16px 30px rgba(0,0,0,.28)}
-.h{position:absolute;left:628px;font-weight:800;line-height:1;letter-spacing:-.055em;white-space:nowrap}`;
-const V={h_gaya_salah_pilih:['Salah','Pilih?',214],i_gaya_pilih_mana:['Pilih','Mana?',214]};
+.vs{position:absolute;left:370px;top:206px;width:160px;height:160px;border-radius:50%;background:#14110f;border:11px solid #fff;color:#fff;font-size:66px;font-weight:800;line-height:134px;text-align:center;box-shadow:0 16px 30px rgba(0,0,0,.28)}
+.h{position:absolute;left:592px;font-weight:800;line-height:1;letter-spacing:-.055em;white-space:nowrap}`;
+const V={j_bedanya_apa:['Bedanya','Apa?',160],k_pakai_mana:['Pakai','Mana?',190],l_jangan_ketukar:['Jangan','Ketukar!',160]};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}}),tmp=path.join(__dirname,'_s2.html');
  for(const [n,[a,c,s]] of Object.entries(V)){fs.writeFileSync(tmp,`<!doctype html><meta charset="utf-8"><style>${css}</style>${wall}<div class="veil"></div>
-  ${icon('CB-SEM','cb',66,48,-5)}${icon('PLS-SEM','pls',250,364,5)}<div class="vs">VS</div>
-  <div class="h" style="top:150px;font-size:${s}px;color:#1c1917">${a}</div><div class="h" style="top:${150+s*1.02}px;font-size:${s}px;font-style:italic;color:#f26419">${c}</div>`);
+  ${icon('CB-SEM','cb',54,48,-5)}${icon('PLS-SEM','pls',236,364,5)}<div class="vs">VS</div>
+  <div class="h" style="top:${360-s*1.02}px;font-size:${s}px;color:#1c1917">${a}</div><div class="h" style="top:360px;font-size:${s}px;font-style:italic;color:#f26419">${c}</div>`);
   await p.goto('file://'+tmp);await p.evaluate(()=>document.fonts.ready);await p.waitForLoadState('networkidle');
   await p.screenshot({path:path.join(__dirname,'../../out/sem/thumb_'+n+'.jpg'),quality:93});}
  fs.unlinkSync(tmp);await b.close();})();
