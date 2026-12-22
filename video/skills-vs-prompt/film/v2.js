@@ -153,9 +153,9 @@ redo('Membalas komplain pelanggan',c=>vd(c,'black','balas komplain<br>tiap hari'
 redo('Skill mengatur bagaimana',c=>duo(c,{bg:'green',word:'Skill',size:240,line:'cara kerjanya: format, aturan, urutan',wy:300,ly:620},{bg:'warm',word:'Prompt',size:240,line:'tugasnya hari ini',wy:300,ly:620,at:c.a('prompt',1.6)}));
 redo('Tes paling gampang',c=>scene('ink',head(c,'ink','Tes paling gampang')+[1,2,3].map((n,i)=>word(200+i*540,260,440,String(n),{size:460,al:'center',at:c.a('mengetik',1)+i*.55,k:'pop',st:i===2?'color:#E6794F':''})).join('')+
  note(0,820,1920,'kali ngetik instruksi yang sama',{size:64,col:'#F5F5F7',al:'center',at:c.a('sama',2)}),{live:'beams'}));
-// big numbers count when the voice says them; their label is already up before that
+// token figures: number and label are up from the start of the shot, so it never waits half empty
 for(const p of['Menurut dokumentasi Anthropic','Instruksi lengkapnya yang','Kalau semuanya ditempel']){const f=orig(p);redo(p,c=>{const sc=f(c);
- sc.html=sc.html.replace(/a="up [\d.]+ \.45 40"/,`a="up ${(c.t0+.1).toFixed(2)} .45 40"`);return Object.assign(sc,{live:liveFor(sc.bg)})})}
+ const at=(c.t0+.1).toFixed(2);sc.html=sc.html.replace(/a="up [\d.]+ \.45 (40|60)"/g,(m,y)=>`a="up ${at} .45 ${y}"`).replace(/(data-c="[\d.]+,[\d.]+,)[\d.]+/,(m,x)=>x+at).replace(/a="fade [\d.]+ \.5"/,`a="fade ${(c.t0+.4).toFixed(2)} .5"`);return Object.assign(sc,{live:liveFor(sc.bg)})})}
 build();
 // soft sounds only where the picture changes hands
 SC.forEach(s=>{if(s.tr&&s.tr[0]!=='slab')s.sfx=[...(s.sfx||[]),[s.t0,'move',0]]});
