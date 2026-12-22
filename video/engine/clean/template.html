@@ -69,12 +69,12 @@ const R={
    <div style="border:2px solid #ECEAE6;border-radius:28px;padding:26px 28px;min-height:${sent?70:110}px;font-size:38px;font-weight:500;color:${typed?'#141414':'#A2A2A8'}">${sent?'<span style="color:#A2A2A8">Reply to Claude...</span>':(typed?typed.replace(/^(\/\S+)/,'<span class="blue">$1</span>')+cur:'How can I help you today?')}</div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px"><div style="display:flex;gap:14px"><div style="width:60px;height:60px;border-radius:50%;border:2px solid #ECEAE6;display:flex;align-items:center;justify-content:center;font-size:36px">+</div></div>
    <div style="display:flex;gap:18px;align-items:center;font-size:30px;font-weight:600;color:#55555C">${e.model??'Sonnet 5.5'} <div style="width:64px;height:64px;border-radius:50%;background:${n0>0&&!sent?'#D97757':'#E9C3B4'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px">&#8593;</div></div></div></div>`,
-   `left:${e.x-(e.w??860)/2}px;top:${e.y}px;width:${e.w??860}px`,k,0.6,e.tilt?`perspective(1400px) rotateX(${e.tilt}deg)`:'');SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent='Ilustrasi';},
+   `left:${e.x-(e.w??860)/2}px;top:${e.y}px;width:${e.w??860}px`,k,0.6,e.tilt?`perspective(1400px) rotateX(${e.tilt}deg)`:'');SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent=S.noIll?'':'Ilustrasi';},
  // model picker card (illustration); sel: [[t,index],...]
  picker(e,t){const k=t-e.at;if(k<0)return;let si=e.sel[0][1],st=e.sel[0][0];e.sel.forEach(([tt,i])=>{if(t>=tt){si=i;st=tt;}});
   const rows=e.models.map((m,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:${e.models.length>3?'16px 26px':'24px 28px'};border-radius:22px;${i===si?`background:rgba(47,107,239,${0.08+0.06*Math.exp(-(t-st)/0.25)})`:''}">
    <div><div style="font-size:44px;font-weight:700">${m[0]}</div><div style="font-size:28px;color:#8A8A92;font-weight:500;margin-top:6px">${m[1]}</div></div>${i===si?`<svg width="40" viewBox="0 0 24 24" fill="none" stroke="${BL}" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:''}</div>`).join('');
-  add(`<div style="padding:22px">${rows}</div>`,`left:${e.x-(e.w??760)/2}px;top:${e.y}px;width:${e.w??760}px`,k,0.6);SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent='Ilustrasi';},
+  add(`<div style="padding:22px">${rows}</div>`,`left:${e.x-(e.w??760)/2}px;top:${e.y}px;width:${e.w??760}px`,k,0.6);SC.lastChild&&(SC.lastChild.className='a card');$('ill').textContent=S.noIll?'':'Ilustrasi';},
  // video card: thumbnail + title row (YouTube style), optional cursor click
  video(e,t){const k=t-e.at;if(k<0)return;const w=e.w??900;
   add(`<div style="padding:22px 22px 30px"><img src="${e.src}" style="width:100%;border-radius:20px;display:block">

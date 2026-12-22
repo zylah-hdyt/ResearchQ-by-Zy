@@ -85,5 +85,7 @@ const S=[
    { type:'cursor', x0:980, y0:1350, x:620, y:850, at:45.5, dur:0.6, click:wt('bio')-0.1, until:46.7 },
    { type:'mascot', pose:'n_wink', at:43.9 } ] }
 ];
-window.SPEC={ fps:30, total:47.4, watermark:'@researchq.id', capY:1380, scenes:S };
+window.SPEC={ fps:30, total:47.4, watermark:'@researchq.id', capY:1380, noIll:true,
+  // English line under each caption chunk (same order as the chunks of vo_phr.js)
+  en:["Until now,", "you've probably only", "known Claude", "as an AI", "for chatting,", "writing,", "or helping with", "work.", "But,", "what if", "Claude can now", "also", "make a spreadsheet", "complete", "with formulas,", "build", "your own app,", "even help you", "work", "just by voice?", "And that's", "only a small part", "of the updates!", "Over the last few months,", "Anthropic released", "lots of new features", "you may", "not have tried yet.", "Starting with Claude Sheets,", "Whiteboards,", "Artifacts,", "through to integrations", "with all kinds of other apps.", "I've summed up", "the 10 newest", "Claude features", "up to December 2026", "in one video.", "Curious", "what other features there are", "and how", "to use them?", "Watch the full video", "on YouTube now!", "It's easy!", "Just tap the link", "in the bio."], scenes:S };
 })();
