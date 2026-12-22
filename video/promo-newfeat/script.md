@@ -1,32 +1,45 @@
 # Naskah promo 30 detik (copy langsung ke TTS / rekaman, tanpa timestamp)
 
-Claude sekarang bisa bikin widget langsung di home screen HP kamu.
-Mau bikin spreadsheet lengkap sama rumusnya? Bisa.
-Mau brainstorming bareng tim di papan kolaborasi? Bisa juga.
-Bahkan kamu bisa bikin dan edit dokumen cuma pakai suara, sambil ngomong terus.
-Dan itu baru sebagian dari update terbaru Claude yang mungkin belum kamu tahu.
-Aku rangkum semuanya, lengkap sama cara pakainya, di YouTube NotYourLecture.
-Biar kamu nggak ketinggalan.
+Kamu masih pakai Claude cuma buat nanya?
+Sekarang dia bisa bikin widget langsung di layar HP kamu.
+Bikin spreadsheet lengkap sama rumusnya.
+Bikin papan brainstorming bareng tim.
+Bikin aplikasi kecil yang bisa kamu pasang di Mac dan Windows.
+Kirim dan simpan file ke aplikasi lain langsung dari chat.
+Dan yang terakhir, bikin dokumen cuma pakai suara. Tunggu sampai akhir.
+Masih banyak update lain yang mungkin belum kamu tahu.
+Aku rangkum semuanya di YouTube NotYourLecture.
 Klik link di bio, pilih YouTube ya.
 
-(74 kata. Perkiraan durasi 28-32 detik di tempo bicara cepat, sekitar 2,5 kata per detik. Ini perkiraan, belum diukur dari rekaman.)
+(81 kata. Perkiraan durasi 30-33 detik di tempo cepat, 2,5 kata per detik. Belum diukur dari rekaman. Kalau lewat 30 detik, buang baris "Kirim dan simpan file ...".)
+
+## Hook (3 detik pertama): pilihan lain
+1. Tantangan (dipakai): "Kamu masih pakai Claude cuma buat nanya?" Visual: layar chat Claude biasa, lalu tile widget "hari lagi" muncul di kalimat berikutnya.
+2. Open loop visual: "Claude bisa bikin ini di layar HP kamu." Visual: tile widget countdown langsung muncul di kata "ini".
+3. Kaget: "Aku baru tahu Claude bisa begini cuma lewat suara." Visual: voice card + waveform.
+4. Validasi: "Kalau Claude cuma kamu pakai buat nanya, kamu kelewatan banyak." Visual: kolase fitur lewat cepat.
+5. Pertanyaan penasaran: "Kamu tahu nggak, Claude sekarang bisa masuk ke home screen HP?" Visual: ikon Claude lalu widget.
 
 ## Beat table
 | # | VO | Scene | Aset asli |
 |---|----|-------|-----------|
-| 1 | Claude sekarang bisa bikin widget ... HP kamu. | hook: tile widget "hari lagi" besar + caption kata kunci | frame widget yt-newfeat |
-| 2 | Mau bikin spreadsheet ... Bisa. | Claude Sheets (tab, formula) | frame Sheets |
-| 3 | Mau brainstorming ... Bisa juga. | Whiteboards (sticky notes) | frame Whiteboards |
-| 4 | Bahkan kamu bisa bikin dan edit dokumen ... suara | voice mode card + waveform, kartu Dokumen/Presentasi/Spreadsheet | frame voice mode |
-| 5 | Dan itu baru sebagian ... belum kamu tahu. | kolase cepat fitur (Artifacts, Gmail/Drive, Library, Apple Watch) | frame yt-newfeat |
-| 6 | Aku rangkum semuanya ... NotYourLecture. | thumbnail baru + logo YouTube + nama channel | thumb_dark_collage_no_swoosh.jpg |
-| 7 | Biar kamu nggak ketinggalan. | thumbnail tetap, ikon Claude + badge | thumbnail |
-| 8 | Klik link di bio, pilih YouTube ya. | CTA: tombol "Link di bio" -> YouTube | logo YouTube |
+| 1 | Kamu masih pakai Claude cuma buat nanya? | hook: layar chat Claude biasa, caption "cuma buat nanya?" | frame chat / ikon Claude |
+| 2 | Sekarang dia bisa bikin widget ... HP kamu. | tile widget "hari lagi" muncul besar | frame widget yt-newfeat |
+| 3 | Bikin spreadsheet ... rumusnya. | Claude Sheets (tab, formula) | frame Sheets |
+| 4 | Bikin papan brainstorming bareng tim. | Whiteboards (sticky notes) | frame Whiteboards |
+| 5 | Bikin aplikasi kecil ... Mac dan Windows. | Artifacts "Install as app" | frame Artifacts |
+| 6 | Kirim dan simpan file ... dari chat. | konektor Drive, Gmail, Slack, Notion | frame konektor |
+| 7 | Dan yang terakhir ... suara. Tunggu sampai akhir. | voice mode card + waveform + kartu Dokumen/Presentasi/Spreadsheet | frame voice mode |
+| 8 | Masih banyak update lain ... belum kamu tahu. | kolase cepat fitur | frame yt-newfeat |
+| 9 | Aku rangkum semuanya di YouTube NotYourLecture. | thumbnail baru + logo YouTube + nama channel | thumb_dark_collage_no_swoosh.jpg |
+| 10 | Klik link di bio, pilih YouTube ya. | CTA: tombol "Link di bio" -> YouTube | logo YouTube |
 
 ## Klaim yang perlu dicek (dari VO video, belum gue cek ulang ke claude.com/changelog)
 - Widget home screen: masih beta, hanya Pro/Max/Ultra. Layar tidak boleh bilang "untuk semua".
 - Claude Sheets: spreadsheet dengan tab dan rumus, bisa diedit bareng tim.
 - Whiteboards: papan kolaboratif bareng Claude dan tim.
+- Artifacts bisa dipasang sebagai aplikasi desktop di Mac dan Windows (masih beta).
+- Claude bisa mengirim file ke aplikasi terhubung dan menyimpan file dari sana (sejak 18 Desember, menurut VO).
 - Voice mode bisa membuat atau mengedit dokumen sambil bicara (masih beta).
 - Tidak ada angka "10 fitur" dan tidak ada klaim "semua update".
 
