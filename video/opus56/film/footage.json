@@ -1,0 +1,233 @@
+[
+{
+"name": "title",
+"url": "assets.claude.com/e7298ac2",
+"start": 0.0,
+"dur": 8.0,
+"shots": 1
+},
+{
+"name": "red1",
+"url": "assets.claude.com/41839f58",
+"start": 0.0,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "red2",
+"url": "assets.claude.com/41839f58",
+"start": 12.0,
+"dur": 66.0,
+"shots": 1
+},
+{
+"name": "syr1",
+"url": "assets.claude.com/fd81d5a3",
+"start": 0.0,
+"dur": 5.0,
+"shots": 1
+},
+{
+"name": "syr2",
+"url": "assets.claude.com/fd81d5a3",
+"start": 5.2,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "syr3",
+"url": "assets.claude.com/fd81d5a3",
+"start": 13.0,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "bal",
+"url": "assets.claude.com/56f152ed",
+"start": 0.4,
+"dur": 5.0,
+"shots": 1
+},
+{
+"name": "milk",
+"url": "assets.claude.com/56f152ed",
+"start": 10.0,
+"dur": 4.5,
+"shots": 1
+},
+{
+"name": "mat",
+"url": "assets.claude.com/56f152ed",
+"start": 17.8,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "pop",
+"url": "assets.claude.com/56f152ed",
+"start": 28.0,
+"dur": 6.0,
+"shots": 69
+},
+{
+"name": "bak",
+"url": "assets.claude.com/b0e57d4b",
+"start": 15.0,
+"dur": 10.0,
+"shots": 1
+},
+{
+"name": "gar",
+"url": "assets.claude.com/bdd92826",
+"start": 7.0,
+"dur": 12.0,
+"shots": 1
+},
+{
+"name": "twl",
+"url": "assets.claude.com/813913c8",
+"start": 6.0,
+"dur": 14.0,
+"shots": 1
+},
+{
+"name": "wb",
+"url": "assets.claude.com/0bc22744",
+"start": 2.0,
+"dur": 14.0,
+"shots": 1
+},
+{
+"name": "pcb1",
+"url": "assets.claude.com/de9bb588",
+"start": 6.6,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "pcb2",
+"url": "assets.claude.com/de9bb588",
+"start": 19.6,
+"dur": 7.0,
+"shots": 1
+},
+{
+"name": "pcb3",
+"url": "assets.claude.com/de9bb588",
+"start": 13.0,
+"dur": 3.6,
+"shots": 1
+},
+{
+"name": "pcb55",
+"url": "assets.claude.com/ea883d16",
+"start": 20.4,
+"dur": 8.0,
+"shots": 1
+},
+{
+"name": "jig1",
+"url": "assets.claude.com/8da90e93",
+"start": 13.0,
+"dur": 31.0,
+"shots": 1
+},
+{
+"name": "jig2",
+"url": "assets.claude.com/8da90e93",
+"start": 5.0,
+"dur": 7.5,
+"shots": 1
+},
+{
+"name": "jig3",
+"url": "assets.claude.com/8da90e93",
+"start": 44.0,
+"dur": 9.0,
+"shots": 1
+},
+{
+"name": "jig55",
+"url": "assets.claude.com/8bc8352d",
+"start": 26.0,
+"dur": 32.0,
+"shots": 1
+},
+{
+"name": "gbl",
+"url": "assets.claude.com/886fae76",
+"start": 3.5,
+"dur": 9.0,
+"shots": 1
+},
+{
+"name": "gdawn",
+"url": "assets.claude.com/886fae76",
+"start": 13.8,
+"dur": 10.0,
+"shots": 1
+},
+{
+"name": "gday",
+"url": "assets.claude.com/886fae76",
+"start": 25.4,
+"dur": 9.0,
+"shots": 1
+},
+{
+"name": "gsun",
+"url": "assets.claude.com/886fae76",
+"start": 35.2,
+"dur": 7.0,
+"shots": 1
+},
+{
+"name": "gnight",
+"url": "assets.claude.com/886fae76",
+"start": 44.0,
+"dur": 10.0,
+"shots": 1
+},
+{
+"name": "bug1",
+"url": "assets.claude.com/638ef4ec",
+"start": 3.4,
+"dur": 7.0,
+"shots": 1
+},
+{
+"name": "bug2",
+"url": "assets.claude.com/638ef4ec",
+"start": 20.0,
+"dur": 6.0,
+"shots": 1
+},
+{
+"name": "b3a",
+"url": "assets.claude.com/1c470a6a",
+"start": 0.0,
+"dur": 5.6,
+"shots": 1
+},
+{
+"name": "b3b",
+"url": "assets.claude.com/1c470a6a",
+"start": 5.6,
+"dur": 6.4,
+"shots": 1
+},
+{
+"name": "b3c",
+"url": "assets.claude.com/1c470a6a",
+"start": 13.0,
+"dur": 9.5,
+"shots": 1
+},
+{
+"name": "b3d",
+"url": "assets.claude.com/1c470a6a",
+"start": 23.4,
+"dur": 4.2,
+"shots": 1
+}
+]

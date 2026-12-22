@@ -44,3 +44,7 @@ video/yt-newfeat/footage/frames/
 video/yt-newfeat/words_raw.json
 video/yt-newfeat/whisper.log
 video/promo-newfeat/assets/
+
+# opus56 video: VO and official footage stay local
+video/opus56/vo/
+video/opus56/film/footage/
