@@ -244,4 +244,4 @@ cue('Bisa jadi itu',c=>say(c,'amber','bisa jadi skill di|video berikutnya',{size
 cue('Jangan lupa subscribe',c=>{const k=c.t0+.5;return scene('paper',box(810,150,300,300,'',`a="pop ${c.t0+.05} .6 .4"`,`<img src="avatar.png" style="width:300px;height:300px;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.25)">`)+box(80,500,1760,0,`font:700 110px SG;letter-spacing:-.045em;text-align:center;color:${C.ink}`,`a="up ${c.t0+.2} .45"`,'NotYourLecture')+
  box(660,700,460,150,'background:#FF0000;border-radius:75px;color:#fff;font:700 58px/150px IN;text-align:center',`a="pop ${c.t0+.35} .5 .5;punch ${k+.5} .4"`,'Subscribe')+box(1150,700,150,150,`background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.18)`,`a="pop ${c.t0+.5} .5 .5;shake ${k+1.2} .8 22"`,sv('<path d="M6 17h12l-2-2v-5a4 4 0 00-8 0v5zM10 20h4"/>',84,C.ink,1.9))+
  cur([[c.t0+.3,1500,950],[k+.5,930,790],[k+1.2,1230,780]],[k+.5,k+1.2],80),{wm:'off',sfx:[[k+.5,'click',-3],[k+1.2,'ding',-4]]})});
-build();
+if(!window.V2)build();

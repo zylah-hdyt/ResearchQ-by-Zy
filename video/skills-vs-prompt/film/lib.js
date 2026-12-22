@@ -8,18 +8,18 @@ function build(){let cur=0,n=0;const bad=[],T=Q.map(([p])=>{const t=find(p,cur);
  if(bad.length)throw new Error('cues not found: '+bad.join(' | '));
  Q.forEach(([p,fn],i)=>{const t0=i?T[i]-.12:0,t1=i+1<Q.length?T[i+1]-.12:WD[WD.length-1][2]+5;
   const a=(q,off=.6)=>{const t=find(q,t0);if(t===null||t>t1){(window.MISS=window.MISS||[]).push(p+' > '+q);return Math.min(t0+off,t1-.3)}return t};
-  const o=fn({t0,t1,a,d:t1-t0});if(!('cam'in o))o.cam=i%2?[1,1.045]:[1.045,1];if(!('tr'in o)&&i%3===2)o.tr=[TR[n++%TR.length],.42];S(t0,t1,o)})}
+  const o=fn({t0,t1,a,d:t1-t0});if(!('cam'in o))o.cam=i%2?[1,1.045]:[1.045,1];if(!('tr'in o)&&i%3===2)o.tr=[(window.TRS||TR)[n++%(window.TRS||TR).length],.44];S(t0,t1,o)})}
 
 const ser=(x,y,w_,body,size=29,at='')=>box(x,y,w_,0,`font:400 ${size}px/1.5 SS;color:${C.ink}`,at,body);
 const INK={paper:C.ink,white:C.ink,warm:C.ink,'#E3DACC':C.ink};
 const ink=bg=>INK[bg]||'#F5F5F7',soft=bg=>INK[bg]?'#6E6D68':'rgba(255,255,255,.72)',accent=bg=>INK[bg]?C.send:'#FFC4A8';
 const scene=(bg,html,o={})=>Object.assign({bg,html},INK[bg]?{ink:'dk'}:{ink:'lt'},o);
 // kinetic statement, centred. '|' breaks lines, words land on the VO
-const say=(c,bg,text,{size=170,y,sub='',subAt,al='center',x=80,w=1760,o={}}={})=>{const n=text.split('|').length,top=y??Math.round(540-n*size*1.04/2-(sub?50:0));
+let say=(c,bg,text,{size=170,y,sub='',subAt,al='center',x=80,w=1760,o={}}={})=>{const n=text.split('|').length,top=y??Math.round(540-n*size*1.04/2-(sub?50:0));
  return scene(bg,kt(text,{x,y:top,w_:w,size,al,after:c.t0})+(sub?box(x,top+n*size*1.04+46,w,0,`font:500 46px/1.35 IN;color:${soft(bg)};text-align:${al}`,`a="up ${(subAt??c.t0+.8).toFixed(2)} .5 36"`,sub):''),o)};
 const head=(c,bg,t,size=64)=>kt(t,{x:90,y:42,w_:1420,size,al:'left',at:c.t0+.1,col:ink(bg)});
 // numbered chapter opener with the Claude spark turning
-const opener=(c,n,label,sub='')=>scene('black',box(150,250,0,0,`font:700 190px/1 SG;letter-spacing:-.05em;color:${C.send}`,`a="mask ${c.t0+.05} .5"`,n)+
+let opener=(c,n,label,sub='')=>scene('black',box(150,250,0,0,`font:700 190px/1 SG;letter-spacing:-.05em;color:${C.send}`,`a="mask ${c.t0+.05} .5"`,n)+
  kt(label,{x:150,y:470,w_:1500,size:190,al:'left',at:c.t0+.2,col:'#F5F5F7'})+(sub?box(160,720,1400,0,'font:500 48px IN;color:#B5B3AC',`a="up ${c.t0+.7} .5"`,sub):'')+
  box(1390,330,330,330,'',`a="pop ${c.t0+.15} .7 .3;spin ${c.t0} 1 14"`,spark(330)),{tr:['iris',.45],sfx:[[c.t0,'whoosh',-6]]});
 const chip=(x,y,text,at,{bg='#fff',col=C.ink,size=40,w=0,st=''}={})=>box(x,y,w,0,`background:${bg};color:${col};border-radius:18px;padding:22px 34px;font:600 ${size}px/1.3 IN;white-space:${w?'normal':'nowrap'};box-shadow:0 18px 44px rgba(20,12,6,.18);${st}`,`a="pop ${(+at).toFixed(2)} .45 .7"`,text);

@@ -24,6 +24,9 @@ FIX = {
 }
 
 
+INSERT = [('slash', 451.54, 451.9), ('anthropics', 451.9, 452.74), ('slash', 452.74, 453.06), ('skills.', 453.06, 453.54)]
+
+
 def load():
     heard = json.load(open(here / 'vo' / 'words.json'))
     heard = heard.get('words', heard) if isinstance(heard, dict) else heard
@@ -34,6 +37,9 @@ def load():
             out[-1] = [out[-1][0] + w, out[-1][1], e]
         else:
             out.append([w, s, e])
+    for w, s, e in INSERT:   # said in the VO, skipped by the recogniser
+        k = next(i for i, x in enumerate(out) if x[1] > s)
+        out.insert(k, [w, s, e])
     return out
 
 
@@ -56,6 +62,9 @@ def fixed():
         else:
             out.append(words[i])
             i += 1
+    for i in range(len(out) - 1):   # "github.com." followed by "slash ..." is one address
+        if out[i][0] == 'github.com.' and out[i + 1][0] == 'slash':
+            out[i][0] = 'github.com'
     return [[w, round(s, 2), round(e, 2)] for w, s, e in out]
 
 

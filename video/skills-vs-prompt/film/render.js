@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const {spawn}=require('child_process');const path=require('path');const fs=require('fs');
 (async()=>{const [,,mode,a,b_,c]=process.argv;const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
  p.on('pageerror',e=>{console.error('PAGE',e.message);process.exitCode=1});p.on('requestfailed',r=>console.error('MISSING',r.url().split('/').slice(-3).join('/')));
- await p.goto('file://'+path.join(__dirname,'index.html'));await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>Promise.all([...document.images].filter(i=>i.src&&!i.classList.contains('ft')).map(i=>i.decode().catch(()=>console.error(i.src)))));
+ await p.goto('file://'+path.join(__dirname,process.env.FILM||'index.html'));await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>Promise.all([...document.images].filter(i=>i.src&&!i.classList.contains('ft')).map(i=>i.decode().catch(()=>console.error(i.src)))));
  if(mode=='info'){const r=await p.evaluate(()=>({total:TOTAL,sfx:SFX,sc:SC.map(s=>[s.t0,s.t1,s.bg,s.tr||null])}));fs.writeFileSync('info.json',JSON.stringify(r));let q=0;for(const s of r.sc){if(Math.abs(s[0]-q)>.001)console.log('GAP',q,s[0]);if(s[1]-s[0]>9)console.log('LONG',s);q=s[1]}console.log(r.sc.length,'scenes',r.total,'s',r.sfx.length,'sfx');await b.close();return}
  if(mode=='stills'){fs.mkdirSync(b_,{recursive:true});for(const t of a.split(',').map(Number)){try{await p.evaluate(t=>render(t),t)}catch(e){console.error(t,e.message.slice(0,200))}await p.screenshot({path:`${b_}/${t.toFixed(2).padStart(6,'0')}.jpg`,type:'jpeg',quality:88})}await b.close();return}
  const fps=30,N=Math.round(await p.evaluate(()=>TOTAL)*fps),i=+a,n=+b_,f0=Math.floor(N*i/n),f1=Math.floor(N*(i+1)/n);
