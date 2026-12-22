@@ -81,6 +81,15 @@ const R={
    <div style="display:flex;gap:20px;align-items:center;margin-top:26px;padding:0 10px"><img src="../assets/icons/color/youtube-icon.svg" style="width:62px">
    <div><div style="font-size:40px;font-weight:800;letter-spacing:-0.02em">${e.title}</div><div style="font-size:30px;color:#8A8A92;font-weight:600;margin-top:6px">${e.sub??''}</div></div></div></div>`,
    `left:${540-w/2}px;top:${e.y}px;width:${w}px`,k,0.6,`perspective(1600px) rotateY(${(e.ry??0)*(1-eo(k/1.2)*0.5)}deg) rotateX(${(e.rx??0)*(1-eo(k/1.2)*0.5)}deg)`);SC.lastChild&&(SC.lastChild.className='a card');},
+ // still card: a crop of a designed scene (src) in a white rounded card, optional label under it, tilt and drift
+ shot(e,t){const k=t-e.at;if(k<0)return;const w=e.w??860,pad=e.pad??14,dr=e.drift?(e.drift[0]*k)+'px,'+(e.drift[1]*k)+'px':'0,0';
+  add(`<div style="padding:${pad}px"><img src="${e.src}" style="width:100%;border-radius:${e.r??20}px;display:block"></div>`+(e.label?`<div style="padding:4px 22px 22px;font-size:${e.lsize??40}px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:14px">${rich(e.label)}</div>`:''),
+   `left:${(e.x??540)-w/2}px;top:${e.y}px;width:${w}px`,k,0.6,`translate(${dr}) rotate(${e.rot??0}deg) perspective(1600px) rotateY(${(e.ry??0)*(1-eo(k/1.2)*0.5)}deg)`);SC.lastChild&&(SC.lastChild.className='a card');},
+ // app icon tile with a red notification badge that pops and grows (count optional)
+ badge(e,t){const k=t-e.at;if(k<0)return;const s=e.size??300,b=sp((k-0.25)/0.6),g=1+0.5*eo((k-0.9)/(e.grow??1.4)),n=e.count!=null?Math.round(e.count*eo((k-0.5)/(e.grow??1.4))):'';
+  add(`<div style="position:relative;width:${s}px;height:${s}px;background:#fff;border-radius:${s*.24}px;box-shadow:0 40px 80px rgba(20,24,40,.14),0 8px 20px rgba(20,24,40,.06);display:flex;align-items:center;justify-content:center"><img src="${CL}" style="width:${s*.58}px">
+   <div style="position:absolute;right:${-s*.16}px;top:${-s*.16}px;min-width:${s*.4}px;height:${s*.4}px;padding:0 ${s*.07}px;box-sizing:border-box;border-radius:999px;background:#E5484D;color:#fff;font-size:${s*.24}px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(229,72,77,.4);transform:scale(${b*g});transform-origin:70% 30%">${n}</div></div>`,
+   `left:${(e.x??540)-s/2}px;top:${e.y}px;width:${s}px;height:${s}px`,k,0.55);},
  // big orange Claude starburst that spins in behind a headline
  burst(e,t){const k=t-e.at;if(k<0)return;const s=e.size??220,p=sp(k/0.7);
   const n=document.createElement('div');n.className='a';n.style.cssText=`left:${e.x-s/2}px;top:${e.y-s/2}px;width:${s}px;height:${s}px;opacity:${cl(k/0.2)};transform:rotate(${(1-p)*-120+t*8}deg) scale(${p})`;
@@ -131,7 +140,7 @@ window.render=t=>{document.querySelectorAll('[data-cap]').forEach(n=>n.remove())
 // SFX cues from the spec (user's pack video/sfx/user): node render.js <dir> sfx
 window.sfxCues=()=>{const ev=[],add=(t,n,g)=>ev.push({t:+t.toFixed(3),n,g});
   S.scenes.forEach((sc,i)=>{if(i&&sc.tr!=='cut')add(sc.start-0.06,sc.tr==='zoom'?'swoosh':'whoosh',-13);sc.els.forEach(e=>{if(e.sfx===false)return;if(e.sfx){add(e.sfxAt??e.at,e.sfx,e.sfxGain??-12);return;}
-   if(e.type==='tag'||e.type==='num')add(e.at,'pop',-13);if(e.type==='card'||e.type==='chat'||e.type==='picker'||e.type==='video')add(e.at,'swoosh',-16);
+   if(e.type==='tag'||e.type==='num')add(e.at,'pop',-13);if(e.type==='card'||e.type==='shot'||e.type==='chat'||e.type==='picker'||e.type==='video')add(e.at,'swoosh',-16);if(e.type==='badge')add(e.at+0.25,'pop',-11);
    if(e.type==='checks'){add(e.at,'streak',-17);e.items.forEach(it=>it.on!=null&&add(it.on,'tick',-11));}
    if(e.type==='picker')e.sel.slice(1).forEach(([tt])=>add(tt,'click',-10));if(e.type==='chat'&&e.say)add(e.t0??e.at+0.3,'keys',-15);
    if(e.type==='chat'&&e.sendAt!=null)add(e.sendAt,'click',-10);if(e.type==='cursor'&&e.click!=null)add(e.click,'click',-8);

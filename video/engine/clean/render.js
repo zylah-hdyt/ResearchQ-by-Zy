@@ -3,6 +3,10 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');con
 const url='file://'+path.join(__dirname,'template.html')+'?slug='+encodeURIComponent(slug);
 const page=async b=>{const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('pageerror',e=>{console.error('PAGEERR',e.message);process.exitCode=1;});await p.goto(url);
+  // preload every image the spec / template can show (first frame of a worker otherwise screenshots before they decode)
+  const urls=[...new Set((JSON.stringify(S).match(/[\w.\/-]+\.(?:png|jpe?g|svg)/g)||[]).concat(['../assets/icons/color/claude-icon.svg','../assets/icons/color/youtube-icon.svg'],
+    ['n_present','n_idea','n_wink','n_shrug','m_open','m_point','m_think','m_thumb','m_warn'].flatMap(n=>['../assets/mascot/poses/b_'+n+'.png','../assets/mascot/mouths/mo_'+n+'.png'])))];
+  await p.evaluate(us=>Promise.all(us.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=u;}))),urls);
   await p.evaluate(()=>Promise.all(['500','600','700','800'].map(x=>document.fonts.load(x+' 64px Inter')).concat([document.fonts.load('italic 64px Serif')])));return p;};
 (async()=>{const b=await chromium.launch();
   if(process.argv[3]==='sfx'){const p=await page(b);const ev=await p.evaluate(()=>window.sfxCues());fs.writeFileSync(path.join(dir,'sfx_events.json'),JSON.stringify(ev));console.log(ev.length,'sfx cues');await b.close();return;}
