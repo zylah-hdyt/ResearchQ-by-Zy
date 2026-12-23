@@ -36,7 +36,7 @@ def stamp(t):
 
 
 # numbers as digits in the subtitles
-DIG = [(r'\btwenty four hours\b', '24 hours'), (r'\btwenty twenty six\b', '2026'), (r'\btwenty x\b', '20x'), (r'\btwo to one hundred fifty people\b', '2 to 150 people')]
+DIG = [(r'\bthirty days\b', '30 days'), (r'\btwenty four hours\b', '24 hours'), (r'\btwenty twenty six\b', '2026'), (r'\btwenty x\b', '20x'), (r'\btwo to one hundred fifty people\b', '2 to 150 people')]
 cues, cur = [], []
 for i, w in enumerate(res):
     cur.append(w)

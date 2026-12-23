@@ -26,7 +26,9 @@ Official pricing: https://claude.com/pricing
 06:06 Four quick examples
 06:36 Tips to make your plan last longer
 07:04 Cancelling, refunds and app stores
-07:32 Before you go
+07:32 Privacy: one setting to check
+08:15 Watch your usage before you upgrade
+08:27 Before you go
 
 Prices in rupiah (approximate, before tax):
 Pro $20 ≈ Rp369,000 | Max $100 ≈ Rp1,844,000 | Ultra $200 ≈ Rp3,688,000
@@ -37,6 +39,8 @@ This channel does not sell Claude accounts or subscriptions and is not affiliate
 Sources:
 - Pricing: https://claude.com/pricing
 - Help Center: https://support.claude.com
+- Privacy settings: https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings
+- Incognito chats: https://support.claude.com/en/articles/12260368-use-incognito-chats
 - Exchange rate: https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx
 
 Notes: checked in December 2026; prices and features change. Claude screens in this video are recreated. The four example people are made up. "Price per unit of usage" is our own calculation from the official monthly prices.
