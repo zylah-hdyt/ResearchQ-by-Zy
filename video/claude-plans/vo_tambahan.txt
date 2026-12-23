@@ -1,0 +1,11 @@
+One more thing before you choose, and it is not about price. It is about your privacy.
+
+On Free, Pro, Max and Ultra, model training is opt out. That means your chats may be used to improve Claude unless you turn it off. So open your privacy settings, read the option, and decide for yourself. Paying for a bigger plan does not change this choice for you.
+
+The Team plan is different. There, training is off by default.
+
+There are also incognito chats, on every plan, for conversations you do not want saved in your history. Check the details before you rely on them for anything sensitive.
+
+And a simple habit, whatever plan you pick. Do not paste passwords, card numbers or other people's private data into any chat.
+
+Last tip. Before you upgrade, watch your usage page for one normal week. If you never get close to the limit, you do not need more room. If you hit it again and again, now you know which plan to look at.
