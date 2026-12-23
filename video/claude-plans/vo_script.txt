@@ -1,0 +1,97 @@
+$0, $20, $100, $200. Same Claude, so what are you actually paying for?
+
+In this video I will walk you through the Free, Pro, Max and Ultra plans: what each one unlocks, where it stops you, and which one fits the way you work.
+
+Before the plans, you need one idea, because it explains almost every price: usage limits.
+
+A usage limit is how much you can use Claude in a period of time. There are two you should know. The first is a session limit. It starts with your first message and resets five hours later. The second is a weekly limit. It resets on the same day and time every week.
+
+The website, the desktop app, and Claude Code, on plans that include it, all count toward the same limits.
+
+And not every message costs the same. A long chat, a big file, a stronger model or a higher effort level all use more.
+
+So when you move up a plan, the main thing you buy is more room. Keep that in mind.
+
+Let's start at zero. The Free plan costs nothing, and you can do real work with it.
+
+You can chat on the web, desktop and mobile. Claude can search the web, create files and run code. It can remember things across conversations and connect to apps you already use.
+
+You also get Artifacts, Skills, voice mode, and the creative tools: Design, Slides, Docs, Sheets and Whiteboards. Projects are included too, up to five of them.
+
+The models on Free are Sonnet and Haiku.
+
+Here is what you do not get. No Opus. No Research. No Claude Code. And your usage is limited, both every five hours and every week.
+
+Free fits you if you ask a few questions a day, rewrite an email now and then, or just want to see whether Claude is useful to you at all.
+
+The next step is Pro. It is twenty dollars a month. If you pay for a full year up front, that is two hundred dollars, which works out to about seventeen a month. These prices are in US dollars, before tax.
+
+Pro gives you more usage than Free, and it opens the tools many people upgrade for.
+
+You get Opus, a model made for complex coding and professional work. You get Research, which looks through many sources for one question. You get Claude Code, for writing and fixing software. You can hand off tasks and schedule them. Claude can work with Chrome, Microsoft 365 and, in beta, Google Workspace. And Projects are no longer limited to five.
+
+There are also newer things like Claude Duet, although that one depends on your billing country.
+
+Fable, Anthropic's top model, is a special case. On Pro it is not part of your plan. You can use it, but you pay for it with usage credits, which is money on top of the subscription.
+
+Usage credits also work as a safety net. If you turn them on and hit a limit, Claude keeps going and you pay for the extra as you use it. Set a spending limit, so there are no surprises.
+
+Pro fits you if Claude is part of most of your working days. Think reports, spreadsheets, study notes, some coding, and research you would otherwise do one browser tab at a time.
+
+Then there is Max. It is one hundred dollars a month, billed monthly only.
+
+The headline is simple: five times the usage of Pro, every five hours and every week.
+
+Fable is included, for up to half of your weekly limit.
+
+You also get early access to new features, and priority when Claude is busy.
+
+And you get one hundred dollars of API credit every month. This one is easy to misread. API credit is for building your own apps and agents with Claude. It does not raise your chat limits, it does not cover your normal Claude Code sessions, and whatever you do not use expires at the end of the billing cycle. You can claim it after seven days on the plan.
+
+If you build with the API, that is real value. If you don't, it does nothing for you.
+
+Max fits you if you keep hitting the Pro limit in the middle of your work.
+
+At the top is Ultra, at two hundred dollars a month, also billed monthly.
+
+If that name is new to you, here is why. The plan that used to be called Max twenty x is now called Ultra. Same price, and existing subscribers were moved over automatically.
+
+Ultra gives you ten times the usage of Pro every week. The other big difference is that there is no five hour limit for verified accounts. Verification happens automatically, based on things like your account and payment history. To check yours, open Settings, then Usage. If you do not see a current session bar, you are verified.
+
+So you can stay on one long job all day without the five hour window stopping you. The weekly limit still applies.
+
+Everything in Max comes with it, and the API credit goes up to two hundred dollars a month.
+
+Ultra fits you if you run heavy tasks for hours, like large coding jobs or work across many files.
+
+Now a quick calculation from the official numbers. Pro, billed monthly, is twenty dollars for one unit of weekly usage. Max is one hundred dollars for five units. Ultra is two hundred dollars for ten units. So each unit of weekly usage costs twenty dollars on all three.
+
+In other words, the bigger plans are not a bulk discount. You are paying for more room, fewer interruptions, and the extras.
+
+One quick note. If you are buying for a group, look at the Team plan. It is for two to one hundred fifty people, and a standard seat is twenty dollars per person per month when billed yearly. Larger companies that need more control have Enterprise.
+
+So which one should you pick? Ask one question: what is actually stopping you?
+
+If nothing is stopping you, stay on Free.
+
+If you keep running into the limit, or you need Opus, Research or Claude Code, take Pro.
+
+If you still hit the Pro limit in the middle of your week, look at Max.
+
+If the five hour window is what breaks your work, or five times Pro is still not enough, that is Ultra.
+
+You can upgrade whenever you need to, and the new limits apply right away. So there is no reason to start at the top.
+
+Before you upgrade, try to make your current plan last longer. These tips come from Anthropic's own advice.
+
+Put related questions into one message, instead of sending five small ones.
+
+Be specific the first time, so you need fewer corrections.
+
+If you use the same documents again and again, put them in a Project. Reused content is cached, and it counts less against your limit.
+
+And watch how long your chats get and which model you choose, because both change how fast you reach the limit.
+
+Prices and features change, so check the pricing page before you pay. What you heard here comes from Anthropic's own pages in December twenty twenty six.
+
+Which plan are you on right now, and what made you choose it? Tell me in the comments, and subscribe for the next one.
