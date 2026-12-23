@@ -42,7 +42,9 @@ for i, w in enumerate(res):
     cur.append(w)
     gap = res[i + 1][1] - w[2] if i + 1 < len(res) else 9
     size = len(' '.join(x[0] for x in cur))
-    if w[0][-1] in '.?!' or size > 66 or (gap > .6 and size > 14) or (w[0][-1] == ',' and size > 40):
+    rest = next(k for k in range(i, len(res)) if res[k][0][-1] in '.?!')
+    tail = len(' '.join(x[0] for x in res[i + 1:rest + 1]))   # do not leave one or two words alone in a cue
+    if w[0][-1] in '.?!' or (size > 66 and not (0 < tail <= 18 and size + tail < 90)) or (gap > .6 and size > 14) or (w[0][-1] == ',' and size > 40):
         cues.append(cur)
         cur = []
 text = []
