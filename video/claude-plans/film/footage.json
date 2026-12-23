@@ -1,0 +1,10 @@
+[
+ {"name":"bills","file":"856668.mp4","start":0.6,"dur":5,"source":"https://www.pexels.com/video/856668/","why":"what are you paying for"},
+ {"name":"padlock","file":"3999371.mp4","start":0.3,"dur":8,"source":"https://www.pexels.com/video/3999371/","why":"be careful with cheap accounts"},
+ {"name":"clock","file":"3580077.mp4","start":1,"dur":6,"source":"https://www.pexels.com/video/3580077/","why":"five-hour session"},
+ {"name":"code","file":"11274330.mp4","start":0.5,"dur":5,"source":"https://www.pexels.com/video/11274330/","why":"Claude Code"},
+ {"name":"desk","file":"4464846.mp4","start":0.3,"dur":8.2,"source":"https://www.pexels.com/video/4464846/","why":"everyday work on Pro"},
+ {"name":"traffic","file":"854127.mp4","start":3.6,"dur":6,"source":"https://www.pexels.com/video/854127/","why":"priority at busy times"},
+ {"name":"walkway","file":"854836.mp4","start":0.5,"dur":6,"source":"https://www.pexels.com/video/854836/","why":"one long job without stops"},
+ {"name":"elevator","file":"978049.mp4","start":0.3,"dur":7,"crop":"crop=1360:765:0:315","source":"https://www.pexels.com/video/978049/","why":"start low, move up later"}
+]

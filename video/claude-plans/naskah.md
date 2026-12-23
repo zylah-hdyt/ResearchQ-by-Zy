@@ -1,6 +1,6 @@
 # Claude plans explained: Free, Pro, Max, Ultra (NotYourLecture, English)
 
-Status: script revised on 2026-12-23 (disclaimer, examples, billing) and sent again. VO prompt with script: `manus_vo_prompt.txt`. A first VO (6:38) matches the old script. Nothing built yet.
+Status: built on 2026-12-23 on the user's second VO (7:51). Prices on screen carry the rupiah amount (JISDOR 23 Dec 2026, Rp18,442). Upload text: `publish.md`.
 
 ## Title options
 1. Claude Free vs Pro vs Max vs Ultra: Which Plan Do You Need?
