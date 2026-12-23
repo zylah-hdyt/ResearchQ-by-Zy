@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """words.py : film/words.js and out/skills-vs-prompt/skills_vs_prompt_id.srt from vo/words.json
 (whisper_words.py --format objects or plain). The VO is the source of truth; FIX repairs mishearings."""
-import json, pathlib, re
+import json, os, pathlib, re, subprocess, sys
 
 here = pathlib.Path(__file__).parent
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
@@ -25,6 +25,28 @@ FIX = {
 
 
 INSERT = [('slash', 451.54, 451.9), ('anthropics', 451.9, 452.74), ('slash', 452.74, 453.06), ('skills.', 453.06, 453.54)]
+
+# Times below are on the user's recording (vo_full.wav). HEARD corrects where the recogniser put a word;
+# CUTS are dead pauses taken out of the VO, so picture, subtitles and sound move up together (-> vo_cut.wav).
+HEARD = {('Sekarang,', 182.32): (181.42, 181.92), ('tugasnya', 182.96): (183.26, 183.64), ('sama.', 183.6): (183.64, 183.86)}
+CUTS = [(182.22, 183.18)]   # "Sekarang, ... tugasnya sama" at 3:01
+FADE = .03
+moved = lambda t: t - sum(max(0, min(t, b) - a) for a, b in CUTS)
+
+
+def cut_vo():
+    keep = list(zip([0] + [b for _, b in CUTS], [a for a, _ in CUTS] + [None]))
+    f = []
+    for n, (s, e) in enumerate(keep):
+        s = s - FADE / 2 if n else s
+        f.append(f'[0]atrim=start={s:.3f}' + (f':end={e + FADE / 2:.3f}' if e is not None else '') + f',asetpts=PTS-STARTPTS[p{n}]')
+    last = '[p0]'
+    for n in range(1, len(keep)):
+        f.append(f'{last}[p{n}]acrossfade=d={FADE}[x{n}]')
+        last = f'[x{n}]'
+    ff = os.path.expanduser('~/.local/ffmpeg/ffmpeg')
+    subprocess.run([ff, '-v', 'error', '-y', '-i', str(here / 'vo' / 'vo_full.wav'), '-filter_complex', ';'.join(f),
+                    '-map', last, str(here / 'vo' / 'vo_cut.wav')], check=True)
 
 
 def load():
@@ -65,6 +87,9 @@ def fixed():
     for i in range(len(out) - 1):   # "github.com." followed by "slash ..." is one address
         if out[i][0] == 'github.com.' and out[i + 1][0] == 'slash':
             out[i][0] = 'github.com'
+    for k, (w, s, e) in enumerate(out):
+        s, e = HEARD.get((w, round(s, 2)), (s, e))
+        out[k] = [w, moved(s), moved(e)]
     return [[w, round(s, 2), round(e, 2)] for w, s, e in out]
 
 
@@ -93,6 +118,7 @@ def srt(words, path):
 
 if __name__ == '__main__':
     res = fixed()
+    cut_vo()
     (here / 'film' / 'words.js').write_text('window.WD=' + json.dumps(res, ensure_ascii=False) + ';\n')
     n = srt(res, here.parent.parent / 'out' / 'skills-vs-prompt' / 'skills_vs_prompt_id.srt')
     print(len(res), 'words,', res[-1][2], 's,', n, 'subtitle cues')

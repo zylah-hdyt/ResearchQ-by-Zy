@@ -4,7 +4,7 @@ import sys, os, json, re, subprocess
 import numpy as np
 
 H = os.path.dirname(os.path.abspath(__file__)); FF = os.path.expanduser('~/.local/ffmpeg/ffmpeg'); SR = 48000
-S = os.path.join(H, '../../sfx/user/'); VO = os.path.join(H, '../vo/vo_full.wav')
+S = os.path.join(H, '../../sfx/user/'); VO = os.path.join(H, '../vo/vo_cut.wav')
 W = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'rqskills/'); os.makedirs(W, exist_ok=True)
 
 M = 'pack2/MY PACK/'; D = 'pack2/drive-download-20250624T042404Z-1-001/'; E = 'pack2/SFX/Essential Sound Pack/'
