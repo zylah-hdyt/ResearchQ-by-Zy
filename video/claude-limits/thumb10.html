@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="film/"><style>
+@font-face{font-family:IN;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+@font-face{font-family:SS;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:IN;font-optical-sizing:auto;background:#141414;color:#fff}
+div,img,svg{position:absolute}div{white-space:nowrap}b{font-weight:800}</style></head><body><div id="r" style="position:static"></div>
+<script src="words.js"></script><script src="footage/frames.js"></script><script src="engine.js"></script><script src="mac.js"></script><script src="apps.js"></script><script>
+const v=+location.hash.slice(1)||1,R=document.querySelector('#r'),RED='#CB4B46',BLUE='#4079DB',OR='#D97757',MONO="'DejaVu Sans Mono',monospace";
+const bx=(x,y,w,h,st,inner='')=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${inner}</div>`;
+const t=(x,y,s,h,c='#fff',st='')=>`<div style="left:${x}px;top:${y}px;font:800 ${s}px/1 IN;letter-spacing:-.05em;color:${c};${st}">${h}</div>`;
+const bar=(x,y,w,h,p,c,tr='#363636')=>bx(x,y,w,h,`border-radius:99px;background:${tr};overflow:hidden`,bx(0,0,w*p/100,h,`border-radius:99px;background:${c}`));
+const card=(x,y,w,s,label,p,c,reset,light,st='')=>bx(x,y,w,212*s,`border-radius:${52*s}px;background:${light?'#fff':'#222'};color:${light?'#1c1917':'#f4f4f4'};${st}`,
+ t(42*s,40*s,46*s,label,'inherit','font-weight:500;letter-spacing:-.02em')+`<div style="right:${42*s}px;top:${40*s}px;font:400 ${42*s}px/1.1 IN;color:#8f8b87"><b style="color:${light?'#1c1917':'#fff'}">${p}%</b> used</div>`
+ +bar(42*s,116*s,w-84*s,24*s,p,c,light?'#e8e5df':'#363636')+t(42*s,160*s,32*s,reset,'#8f8b87','font-weight:400;letter-spacing:0'));
+const wall=(n,f='')=>bx(0,0,1280,720,`background:url(footage/f/${n}/FR) center/cover;${f}`);
+const D={
+1:()=>bx(0,0,1280,720,'background:#F5F1EA')+t(70,70,170,'Already?','#1c1917','font-family:SS;font-weight:400;letter-spacing:-.03em')+`<div style="left:930px;top:64px">${appIcon('claude',190)}</div>`
+ +card(70,310,1140,1.5,'Current session',97,RED,'Resets at 21.10',1,'box-shadow:0 30px 70px rgba(60,40,20,.18)'),
+2:()=>bx(0,0,1280,720,'background:linear-gradient(135deg,#e8825f,#b4472c)')+t(70,170,190,'Out.')+t(76,380,92,'Before Friday.','#2a0e06','font-weight:700')
+ +bx(720,50,480,900,'border-radius:80px;background:#141414;border:14px solid #050505;transform:rotate(6deg);box-shadow:0 40px 90px rgba(40,10,0,.55)',
+ t(0,50,38,'Usage','#fff','width:452px;text-align:center;letter-spacing:0')+card(22,130,408,.62,'Current session',97,RED,'Resets at 21.10')+card(22,290,408,.62,'All models',90,RED,'Resets Fri 01.00')+card(22,450,408,.62,'Claude Code',79,BLUE,'This week')),
+3:()=>bx(0,0,1280,720,'background:#000')+`<img src="shots/th_fuel.jpg" style="left:-120px;top:-20px;width:1420px;filter:brightness(1.2)">`+bx(0,0,1280,720,'background:linear-gradient(90deg,transparent 40%,rgba(0,0,0,.9) 70%)')
+ +t(700,90,170,'Empty')+t(700,262,170,'again?','#ff6b63')+card(690,470,540,.82,'Current session',97,RED,'Resets at 21.10',0,'border:2px solid #444'),
+4:()=>bx(0,0,1280,720,'background:#C8372D')+t(50,30,470,'97%','#fff','letter-spacing:-.07em')+bar(70,500,1140,56,97,'#fff','rgba(0,0,0,.3)')+t(70,590,84,'and you just started?','#ffd9d4','font-weight:700'),
+5:()=>wall('dune','filter:brightness(.8)')+t(0,56,150,'9:41','#fff','width:1280px;text-align:center;font-weight:700')
+ +[['Heads up','You’ll run out tomorrow morning.',270,1],['Usage','Current session: 97% used',430,.94],['Usage','Weekly limit: 90% used',570,.88]].map(([a,b,y,s])=>bx(640-520*s,y,1040*s,140*s,'border-radius:44px;background:rgba(250,250,250,.94);color:#1c1917;box-shadow:0 20px 50px rgba(0,0,0,.35)',
+ `<div style="left:26px;top:${24*s}px">${appIcon('claude',92*s)}</div>`+t(146*s,22*s,34*s,a,'#77716b','font-weight:600;letter-spacing:0')+t(146*s,68*s,48*s,b,'#1c1917','font-weight:700;letter-spacing:-.03em'))).join(''),
+6:()=>bx(0,0,640,720,'background:#2f66c9')+bx(640,0,640,720,'background:#b8332b')+t(0,140,250,'5%','#fff','width:640px;text-align:center')+t(640,140,250,'97%','#fff','width:640px;text-align:center')
+ +bar(90,460,460,44,5,'#fff','rgba(0,0,0,.28)')+bar(730,460,460,44,97,'#fff','rgba(0,0,0,.28)')+t(0,550,96,'Before','#dbe7ff','width:640px;text-align:center')+t(640,550,96,'After','#ffdcd8','width:640px;text-align:center')
+ +bx(582,400,116,116,'border-radius:58px;background:#111;border:8px solid #fff',t(0,14,64,'→','#fff','width:100px;text-align:center')),
+7:()=>bx(0,0,1280,720,'background:#EDE9E1')+card(60,230,900,1.35,'Current session',97,RED,'Resets at 21.10',0,'transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.3)')
+ +`<svg style="left:0;top:0" width="1280" height="720" fill="none" stroke="#E0301E" stroke-width="13" stroke-linecap="round"><path d="M620 262C800 214 960 250 930 312S650 374 620 320S680 240 850 244"/><path d="M1060 225C1080 300 1040 330 975 316M975 316l44-16M975 316l32 34"/></svg>`
+ +t(70,50,130,'Look at this.','#1c1917','font-style:italic')+t(890,70,130,'WHY?','#E0301E','transform:rotate(7deg)'),
+8:()=>bx(0,0,1280,720,'background:#F26B38')+t(56,6,385,'LIMIT.','#111','letter-spacing:-.03em;font-weight:900')+bar(56,450,1168,110,97,'#111','#ffd2bd')+t(60,600,66,'Current session: 97% used','#111','font-weight:700;letter-spacing:-.02em'),
+9:()=>wall('fjord','filter:saturate(1.15) brightness(.85)')+t(70,70,160,'Wait till','#fff','text-shadow:0 8px 40px rgba(0,0,0,.6)')+t(70,235,200,'9:10?','#ffc08a','text-shadow:0 8px 40px rgba(0,0,0,.6)')
+ +card(70,470,780,1,'Current session',97,'#ff6b63','Resets at 21.10',0,'background:rgba(20,20,22,.72);backdrop-filter:blur(24px);border:2px solid rgba(255,255,255,.22)'),
+10:()=>bx(0,0,1280,720,'background:#0d0e10')+bx(50,50,1180,620,'border-radius:28px;background:#17181c;border:2px solid #31333a',
+ [0,1,2].map(i=>bx(30+i*40,26,22,22,`border-radius:11px;background:${['#ff5f57','#febc2e','#28c840'][i]}`)).join('')
+ +t(50,90,52,'&gt; fix the last bug','#cfd3da',`font:400 52px/1 ${MONO};letter-spacing:0`)+t(50,190,108,'Limit reached','#ff6b63',`font:700 108px/1 ${MONO};letter-spacing:-.04em`)
+ +t(50,340,48,'resets 9:10pm','#8b909a',`font:400 48px/1 ${MONO};letter-spacing:0`)+t(50,450,100,'Mid-task?','#fff'))};
+const fr={5:'dune',9:'fjord'}[v];R.innerHTML=D[v]().replaceAll('FR)',(window.FRS||'0040.jpg')+')');
+</script></body></html>
