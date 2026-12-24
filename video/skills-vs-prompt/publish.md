@@ -6,8 +6,10 @@
 3. Claude Skills: Beneran Lebih Hemat Token?
 
 ## Thumbnail (2026-12-24, pilihan user: "Prompt vs Skill")
-- 1 (thumbnail_vs_1.jpg): prompt panjang lawan satu kalimat, dua wallpaper. Pasangkan dengan judul 3 (judul 1 dan 2 mengulang kata yang sama)
-- 2 (thumbnail_vs_2.jpg): kertas prompt lawan folder skill, latar terang
+- 3 (thumbnail_vs_3.jpg): hasil audit desain, latar coral, rekomendasi. Pasangkan dengan judul 3
+- 4 (thumbnail_vs_4.jpg): sama, latar terang, untuk tes A/B
+- 1 (thumbnail_vs_1.jpg, versi lama): prompt panjang lawan satu kalimat, dua wallpaper. Pasangkan dengan judul 3 (judul 1 dan 2 mengulang kata yang sama)
+- 2 (thumbnail_vs_2.jpg, jangan dipakai: badge durasi menutupi "Skill"): kertas prompt lawan folder skill, latar terang
 
 ## Deskripsi
 ```

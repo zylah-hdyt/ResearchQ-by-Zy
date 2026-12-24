@@ -33,5 +33,15 @@ T.b=()=>`<div class="bg" style="background:#F6F1EC"></div><div class="a" style="
  <div class="w" style="left:84px;top:92px;width:440px;height:360px;border-radius:64px;padding:36px 38px 0;font:400 30px/1.34 IN;color:#3b3833;box-shadow:0 26px 70px rgba(40,20,5,.28)"><div style="height:324px;overflow:hidden;${FADE}">${PR}</div></div>
  <div class="a" style="left:756px;top:92px;width:440px;height:360px"><img src="mac/folder.png" style="position:absolute;left:0;top:-18px;width:440px;height:385px;filter:drop-shadow(0 26px 40px rgba(40,20,5,.3))"><img src="ico/claude-icon.svg" style="position:absolute;left:148px;top:122px;width:144px;filter:brightness(0) invert(1)"></div>
  <div class="h" style="left:0;width:608px;text-align:center;top:500px;font-size:150px">Prompt</div><div class="h" style="left:672px;width:608px;text-align:center;top:500px;font-size:150px;color:#f26419;font-style:italic">Skill</div>`+vs(640,280,140,'#1c1917','#fff');
+
+// c / d: after the design audit. One winner, one idea per side, nothing near the duration badge.
+const fin=(rb,ink,wall)=>`<div class="a" style="inset:0;background:${rb}"></div>
+ <div class="a" style="left:0;top:0;width:560px;height:720px;background:#1B1A19;overflow:hidden"><div class="a" style="left:34px;top:-26px;width:600px;font:500 37px/1.34 IN;letter-spacing:-.02em;color:#8B867F">${PR} ${PR}</div><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(27,26,25,0) 0 26%,#1B1A19 37% 61%,rgba(27,26,25,0) 73%)"></div></div>
+ <div class="h" style="left:44px;top:298px;font-size:122px;color:#fff;letter-spacing:-.045em">Prompt</div>
+ <div class="h" style="left:654px;top:62px;font-size:214px;color:${ink};letter-spacing:-.045em">Skill</div>
+ <img src="mac/folder.png" class="a" style="left:1062px;top:232px;width:170px;height:150px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.28))"><img src="ico/claude-icon.svg" class="a" style="left:1119px;top:276px;width:56px;filter:brightness(0) invert(1)">
+ <div class="w" style="left:660px;top:362px;width:572px;height:180px;border-radius:46px;box-shadow:0 26px 60px rgba(60,20,5,.34);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 44px"><span style="font:700 60px/1.04 IN;letter-spacing:-.04em;color:#1c1917">Rangkum<br>laporan ini</span>${send(108)}</div>`+vs(560,360,112);
+T.c=()=>fin('linear-gradient(160deg,#CF6842,#B44C2B)','#fff');
+T.d=()=>fin('linear-gradient(160deg,#FFFFFF,#F3E6DA)','#C6532B');
 R.innerHTML=T[v]();
 </script></body></html>
