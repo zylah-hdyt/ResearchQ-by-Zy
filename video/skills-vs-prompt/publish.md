@@ -6,7 +6,8 @@
 3. Claude Skills: Beneran Lebih Hemat Token?
 
 ## Thumbnail (2026-12-24, pilihan user: "Prompt vs Skill")
-- FINAL (thumbnail_final.jpg): gambar buatan user (folder oranye, latar hitam), digeser supaya bebas dari badge durasi. Pasangkan dengan judul 3
+- DIPAKAI (thumbnail_pakai.jpg): pilihan akhir user, gambar buatan user berlatar gelap bertekstur. Pasangkan dengan judul 3
+- (thumbnail_final.jpg): gambar buatan user (folder oranye, latar hitam), digeser supaya bebas dari badge durasi. Pasangkan dengan judul 3
 - 3 (thumbnail_vs_3.jpg): hasil audit desain, latar coral, rekomendasi. Pasangkan dengan judul 3
 - 4 (thumbnail_vs_4.jpg): sama, latar terang, untuk tes A/B
 - 1 (thumbnail_vs_1.jpg, versi lama): prompt panjang lawan satu kalimat, dua wallpaper. Pasangkan dengan judul 3 (judul 1 dan 2 mengulang kata yang sama)
