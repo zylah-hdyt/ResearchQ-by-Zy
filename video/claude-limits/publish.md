@@ -24,11 +24,11 @@ How limits work (official): https://support.claude.com/en/articles/11647753
 02:01 A quick self check
 02:17 8 habits that save usage
 04:04 Custom instructions you can copy
-04:51 Claude Code: /usage, /context, /clear, /compact
+04:52 Claude Code: /usage, /context, /clear, /compact
 06:02 A simple way to start a session
 06:14 Why long sessions use more
 07:11 Caveman, RTK and Ponytail, tested
-08:27 Why the gap is so big
+08:28 Why the gap is so big
 08:52 Test a tool yourself
 09:15 Three things to remember
 
