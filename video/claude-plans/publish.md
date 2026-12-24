@@ -11,7 +11,7 @@
 
 ## Description
 ```
-Claude Free, Pro, Max or Ultra? This video explains what each Claude plan unlocks, where it stops you, and which one fits the way you work.
+Claude Free vs Pro vs Max vs Ultra: which Claude plan do you need? See the price, the usage limits and who each plan is for.
 
 Official pricing: https://claude.com/pricing
 
@@ -29,6 +29,10 @@ Official pricing: https://claude.com/pricing
 07:32 Privacy: one setting to check
 08:15 Watch your usage before you upgrade
 08:27 Before you go
+
+This is for anyone deciding whether to pay for Claude, or whether to move to a bigger plan. No technical background needed.
+
+In this video: how usage limits work, what Free, Pro, Max and Ultra unlock, a price per unit of usage comparison, four example users, tips to make your plan last, cancelling and refunds, and one privacy setting to check.
 
 Prices in rupiah (approximate, before tax):
 Pro $20 ≈ Rp369,000 | Max $100 ≈ Rp1,844,000 | Ultra $200 ≈ Rp3,688,000
@@ -49,7 +53,12 @@ Notes: checked in December 2026; prices and features change. Claude screens in t
 ```
 
 ## Tags
-claude plans, claude pricing, claude free vs pro, claude pro vs max, claude max, claude ultra, claude pro worth it, claude usage limits, claude 5 hour limit, claude code pricing, anthropic claude, claude ai, harga claude pro, notyourlecture
+claude free vs pro, claude pro vs max, claude plans, claude pricing, claude pro, claude max, claude ultra, claude pro worth it, claude usage limits, claude 5 hour limit, claude code pricing, claude ai, anthropic, harga claude pro, notyourlecture
+
+## Searches this should win
+- claude free vs pro
+- which claude plan do i need
+- claude pricing
 
 ## Before you upload
 - Read the pricing page once more. If a price changed, tell me before publishing.
