@@ -1247,6 +1247,12 @@
     "ast_hash": "08a14e4ee36a00c72926b83b49874a07",
     "semantic_hash": ""
   },
+  "HANDOFF.md": {
+    "mtime": 1798111878.1814485,
+    "seen": 1798114808.9810374,
+    "ast_hash": "11b232e5d14bf345ed2d415cb8354050",
+    "semantic_hash": ""
+  },
   "app/package-lock.json": {
     "mtime": 1797581349.7915528,
     "seen": 1797593603.6171181,

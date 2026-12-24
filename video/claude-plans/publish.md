@@ -6,6 +6,7 @@
 3. Do You Need Claude Ultra? Every Plan Compared
 
 ## Thumbnail
+- FINAL (thumbnail_final.jpg): "Worth $200?" price bars, with title 1
 - A "Worth it?" (thumbnail_a.jpg): recommended, with title 1
 - B "$0 / $200, same Claude?" (thumbnail_b.jpg): with title 2 or 3
 
