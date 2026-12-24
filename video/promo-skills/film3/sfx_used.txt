@@ -1,5 +1,6 @@
   0.14  move  pack2/SFX 2/Transisi - Whoosh Lembut Singkat.mp3
-  2.62  move  pack2/drive-download-20250624T042404Z-1-001/Side Swoosh Sound Effect By Techno.mp3
+  0.55  ui    keys.wav
+  2.50  move  pack2/drive-download-20250624T042404Z-1-001/Side Swoosh Sound Effect By Techno.mp3
   3.60  hit   thump.wav
   4.40  ui    pack2/SFX 2/Kertas - Spidol Mencoret Kardus Singkat.mp3
   5.12  ui    pack2/SFX/Liquid/SFX- Liquid5.mp3
