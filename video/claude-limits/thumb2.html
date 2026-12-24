@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="film/"><style>
+@font-face{font-family:IN;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:IN;font-optical-sizing:auto;color:#fff;
+background:radial-gradient(ellipse 420px 190px at 100% -2%,rgba(214,139,82,.85),transparent 70%),radial-gradient(ellipse 900px 620px at 50% 42%,#2c2b2e,#111113)}
+div{position:absolute;white-space:nowrap}</style></head><body><div id="r" style="position:static"></div>
+<script src="words.js"></script><script src="footage/frames.js"></script><script src="engine.js"></script><script src="mac.js"></script><script src="apps.js"></script><script>
+const v=location.hash.slice(1)||'c',R=document.querySelector('#r');
+const word=(cx,y,s,t,c='#fff',st='')=>`<div style="left:${cx-320}px;width:640px;text-align:center;top:${y}px;font:800 ${s}px/1 IN;letter-spacing:-.05em;color:${c};${st}">${t}</div>`;
+const peach='line-height:1.25;margin-top:-18px;background:linear-gradient(#ffe0c4,#ffb877);-webkit-background-clip:text;color:transparent;font-style:italic;padding:0 14px';
+const bat=(x,y,w,fill,col)=>`<svg style="position:absolute;left:${x}px;top:${y}px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))" width="${w}" height="${w*.52}" viewBox="0 0 400 208"><rect x="4" y="4" width="356" height="200" rx="52" fill="#FBFBFD"/><path d="M372 70q26 6 26 34t-26 34z" fill="#FBFBFD"/><rect x="28" y="28" width="308" height="152" rx="32" fill="#e6e4e1"/><rect x="28" y="28" width="${fill}" height="152" rx="${Math.min(32,fill/2)}" fill="${col}"/></svg>`;
+const at=(x,y,h)=>`<div style="left:${x}px;top:${y}px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))">${h}</div>`;
+if(v=='c')R.innerHTML=bat(100,170,450,46,'#FF3B30')+bat(734,170,450,308,'#30C25A')
+ +`<div style="left:580px;top:227px;width:120px;height:120px;border-radius:60px;background:#111;border:6px solid #fff;font:800 50px/108px IN;text-align:center">VS</div>`
+ +at(269,102,appIcon('claude',112))+at(903,102,appIcon('claude',112))
+ +word(314,450,150,'Drained')+word(946,450,150,'Lasting','#fff',peach);
+if(v=='d')R.innerHTML=at(105,88,appIcon('claude',390))+bat(560,128,610,64,'#FF3B30')
+ +`<div style="left:100px;width:1080px;text-align:center;top:505px;font:800 140px/1 IN;letter-spacing:-.05em">Gone <span style="font-style:italic;color:#ffc08a;padding-right:14px">already?</span></div>`;
+</script></body></html>
