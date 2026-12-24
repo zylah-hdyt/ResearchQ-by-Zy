@@ -36,7 +36,7 @@ desk(E3,E4,{wp:'fjord',app:[[0,'Claude']],run:['finder','claude'],
   big(X0+20,Y0+HH+34,88,vw('Your budget',bud-.05)),
  wins:[Object.assign({id:'q',app:'claude',tl:0,x:120,y:190,w:700,h:120,open:sh-.05},{html:composer(0,0,700,typ('What time is it in Tokyo?',sh,30),{h:120})}),
   Object.assign({id:'q2',app:'claude',x:90,y:350,w:800,h:540,open:lo-.05},{html:`<div style="position:absolute;inset:0;background:${K.bg}"><div style="position:absolute;left:34px;right:34px;top:64px"><div style="display:flex;gap:14px;margin-bottom:20px">${[['file-type-pdf2','Contract.pdf'],['file-type-excel','Budget 2026.xlsx'],['file-type-word','Notes.docx']].map(([i,n],k)=>`<div style="flex:1;height:128px;border:1px solid ${K.line};border-radius:16px;background:#fff;padding:16px;font:500 18px IN" a="pop ${(lo+.35+k*.18).toFixed(2)} .4 .6">${ic(i,50)}<div style="margin-top:12px">${n}</div></div>`).join('')}</div>${me('Read all three and compare them with last week.',lo+.8)}${me('Also check the older version we talked about.',lo+1.2)}${me('And the one before that.',lo+1.6)}</div></div>`})],
- top:`<div class="rec">Battery is an illustration, not a measurement.</div>`,s:{tr:['space',.7]}})}
+ top:``,s:{tr:['space',.7]}})}
 // 5. the five hour session ----------------------------------------------------------
 {const first=at('first',E4),five=at('five',first),st=at('starts',five),msg=at('message',st),res=at('resets',msg),full=at('full',res),exc=at('exception',res),no=at('no',exc);
 const clk=t=>t<msg?9*60:Math.min(14*60,9*60+300*io((t-msg-.1)/(full+1.2-msg)));
@@ -50,7 +50,7 @@ desk(E4,E5,{wp:'gold',app:[[0,'Finder']],run:['finder','claude'],clock:clk,dockO
   [9,10,11,12,1,2].map((h,i)=>`<div class="big" style="left:${BX+i*BW/5-100}px;width:200px;text-align:center;top:620px;font-size:34px;font-weight:500;letter-spacing:-.01em" a="up ${(five-.1+i*.09).toFixed(2)} .4 24">${h} ${i<3?'AM':'PM'}</div>`).join(''),
  wins:[Object.assign({id:'m',app:'claude',tl:0,x:510,y:760,w:900,h:124,open:st-.1},{html:composer(0,0,900,typ('Good morning. Help me plan today.',st,34),{h:124})})],
  over:`<div style="position:absolute;left:${BX+BW-210}px;top:700px;height:60px;border-radius:30px;background:#fff;color:#1D1D1F;font:600 28px/60px IN;padding:0 28px;box-shadow:0 14px 40px rgba(0,0,0,.3)" a="pop ${full.toFixed(2)} .45 .5">Full reset</div>`+banner('claude','Verified Ultra accounts','No five-hour limit.',no-.7,{x:1326,y:150,when:'exception'}),
- top:`<div class="rec">Times are an example.</div>`,
+ top:``,
  s:{tr:['mission',1.1]}});
  const s=SC[SC.length-1],tk=s.tick;s.tick=function(t,el,lt){tk.call(this,t,el,lt);const m=clk(t);$('#lk',el).textContent=hhmm(m).replace(/ .M/,'');$('#pr',el).style.width=(m-540)/300*100+'%'}}
 // 6. the weekly limit ------------------------------------------------------------------
@@ -64,7 +64,7 @@ desk(E5,E6,{wp:'cove',app:[[0,'Calendar']],run:['finder','claude','calendar'],
   <div style="position:absolute;left:${X+4}px;top:${149+88}px;width:${CW-10}px;height:84px;border-radius:9px;background:#F9DDD1;border-left:5px solid ${K.send};padding:9px 11px;color:#7A3216" a="pop ${(wk+.05).toFixed(2)} .45 .6"><div style="font:600 19px IN">Weekly reset</div><div style="font:400 17px IN;margin-top:3px">9:00 AM</div></div>
   <div style="position:absolute;left:${X+3*CW+4}px;top:${149+2*88}px;width:${CW-10}px;height:172px;border-radius:9px;background:#D9E8FB;border-left:5px solid #2F7FE6;padding:9px 11px;color:#1D4E94;transform-origin:0 0" a="pop ${(mat+.1).toFixed(2)} .45 .6"><div style="font:600 19px IN">You start using Claude</div></div>
   <div style="position:absolute;left:${X+5*CW+4}px;top:${149+4*88}px;width:${CW-10}px;height:128px;border-radius:9px;background:#D9E8FB;border-left:5px solid #2F7FE6;padding:9px 11px;color:#1D4E94" a="pop ${(mat+.55).toFixed(2)} .45 .6"><div style="font:600 19px IN">or here</div></div>`}],
- top:`<div class="rec">Example day and time. Yours is on your Usage page.</div>`,s:{tr:['space',.7]}})}
+ top:``,s:{tr:['space',.7]}})}
 // 7. one limit, three places --------------------------------------------------------------
 {const web=at('web',E6),app=at('desktop',web),cc=at('Code',app),same=at('same',cc),burn=at('burns',same),feel=at('feels',burn);
 const pg=t=>L(.18,.30,io((t-same)/1.2))+ .7*io((t-burn+.2)/2.2)*.96;
@@ -74,6 +74,6 @@ desk(E6,E7,{wp:'pink',app:[[0,'Safari'],[app-.2,'Claude'],[cc-.4,'Terminal'],[fe
   {id:'d',app:'claude',how:'dock',x:665,y:84,w:590,h:640,open:app-.3,front:[feel-.4],html:`<div style="position:absolute;inset:0;background:${K.bg};padding:74px 34px 0">${me('Can you check this paragraph?',app)}${ai('Sure. The second sentence repeats the first. I would cut it.',app+.2)}</div>${limitBar(24,440,542,'You have reached your limit.',feel)}${composer(24,508,542,'<span style="color:#9A988F">Reply to Claude</span>',{h:112})}`},
   term({id:'t',how:'dock',x:1284,y:120,w:600,h:570,open:cc-.55,fs:19},codeBox()+`<div style="overflow:hidden;height:360px;position:relative"><div a="my ${(burn-.2).toFixed(2)} 2.4 -560">${['> refactor the whole app','● Reading 48 files','  src/app.ts','  src/routes.ts','  src/db/schema.ts','● Running tests','  212 passed, 3 failed','● Editing src/routes.ts','● Reading 31 files','  src/pages/home.tsx','  src/pages/cart.tsx','● Running tests','  214 passed, 1 failed','● Editing src/cart.ts','● Running tests','  215 passed','● Reading 22 files','● Updating docs','● Running build','● Done in 3h 40m'].map(q=>`<div style="color:${q[0]==='●'?'#8FD6A0':q[0]==='>'?'#fff':'#9A9CAD'}">${q}</div>`).join('')}</div></div>`)],
  over:`<div style="position:absolute;left:260px;top:770px;width:1400px;height:150px;border-radius:44px;background:rgba(250,250,252,.94);box-shadow:0 24px 70px rgba(0,0,0,.35);color:#1D1D1F;padding:26px 40px" a="up ${(same-.5).toFixed(2)} .55 200"><div style="display:flex;justify-content:space-between;font:600 30px IN;letter-spacing:-.02em"><span>One shared limit</span><span style="font-weight:500;color:#6E6E73" id="pt"></span></div><div style="height:30px;border-radius:15px;background:#E3E1DA;margin-top:18px;overflow:hidden"><div id="pb" style="height:100%;border-radius:15px;background:${K.send}"></div></div></div>`,
- top:`<div class="rec">Recreated screens. Usage bar is an example.</div>`,s:{tr:['spaceL',.7]}});
+ top:``,s:{tr:['spaceL',.7]}});
  const s=SC[SC.length-1],tk=s.tick;s.tick=function(t,el,lt){tk.call(this,t,el,lt);const p=Math.min(1,pg(t));$('#pb',el).style.width=p*100+'%';$('#pt',el).textContent=Math.round(p*100)+'% used'}}
 

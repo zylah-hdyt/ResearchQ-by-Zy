@@ -53,7 +53,7 @@ The projects have changed since those tests, so read the numbers as a snapshot.
 
 This channel does not sell Claude accounts and is not affiliated with Anthropic.
 
-Notes: checked in December 2026; limits and features change. App screens in this video are recreated, and usage percentages on them are examples. GitHub, JetBrains and Claude help pages are real captures. Wallpaper footage: Pexels.
+Notes: checked in December 2026; limits and features change. App screens in this video are recreated, and usage percentages on them are examples. Charts, chats, code and the test sheet without a source line are illustrations, not measurements. GitHub, JetBrains and Claude help pages are real captures. Wallpaper footage: Pexels.
 
 #ClaudeAI #ClaudeCode #AITips
 ```

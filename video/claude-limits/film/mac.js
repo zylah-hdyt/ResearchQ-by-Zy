@@ -78,7 +78,7 @@ const drawB=draw;draw=function(s,t,jobs){for(const im of s.F)if(im.dataset.l==='
 const vw=(txt,at,{step=.08,a=120,b=680,d=.7}={})=>txt.split(' ').map((q,i)=>`<span class="vw" data-t="${(Array.isArray(at)?at[Math.min(i,at.length-1)]:at+i*step).toFixed(2)}" data-a="${a}" data-b="${b}" data-d="${d}">${q}</span>`).join(' ');
 const big=(x,y,size,inner,st='')=>`<div class="big" style="left:${x}px;top:${y}px;font-size:${size}px;${st}">${inner}</div>`;
 const banner=(app,title,body,at,{x=1330,y=150,when='now',out=null,w=560}={})=>`<div class="note" style="left:${x}px;top:${y}px;width:${w}px" a="left ${at.toFixed(2)} .55 620" ${out?`x="right ${out.toFixed(2)} .4"`:''}>${appIcon(app,64)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b class="ttl">${title}</b><span style="font:400 19px IN;color:#77777C">${when}</span></div><div style="font:400 22px/1.3 IN;color:#2C2C2E;margin-top:3px">${body}</div></div></div>`;
-const RECR=`<div class="rec">Recreated screens. Yours may look different.</div>`;
+const RECR=''; // corner disclaimers live in the video description (user request); only sources stay on screen
 // transitions between desktops: swiping to the next Space, or going through Mission Control
 const renderB=render;render=async function(t){await renderB(t);let i=SC.findIndex(s=>t>=s.t0&&t<s.t1);if(i<0)i=SC.length-1;const s=SC[i],pv=SC[i-1],tr=s.tr;if(!tr||!pv||t>=s.t0+tr[1])return;
  const q=cl((t-s.t0)/tr[1]),a=s.el.style,b=pv.el.style;

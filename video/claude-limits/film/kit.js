@@ -5,7 +5,7 @@ const pad=(inner,t=74,s=40)=>`<div style="position:absolute;left:${s}px;right:${
 const tgl=(v,k='0,'+v)=>`<span class="tg" data-v="${v}" data-k="${k}"><i></i></span>`;
 const ins=(t,txt,st='')=>`<span class="ins" data-t="${t}"><span style="${st}">${txt}</span></span>`;
 const wt=(txt,v,k)=>`<span class="wt" data-v="${v}" data-k="${k}">${txt}</span>`;
-const rec=t=>`<div class="rec">${t}</div>`;
+const rec=t=>t.startsWith('Source')?`<div class="rec">${t}</div>`:'';
 const lab=(x,y,t,at,st='')=>`<div style="position:absolute;left:${x}px;top:${y}px;height:58px;border-radius:29px;background:#1D1D1F;color:#fff;font:600 27px/58px IN;padding:0 26px;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.35);${st}" a="pop ${(+at).toFixed(2)} .4 .5">${t}</div>`;
 const bar=(w_,p,at,d,c,h=16,bg='#E4E1D6')=>`<div style="width:${w_};height:${h}px;border-radius:${h/2}px;background:${bg};overflow:hidden"><div style="width:${p*100}%;height:100%;border-radius:${h/2}px;background:${c};transform-origin:0 50%" a="growx ${at} ${d}"></div></div>`;
 const file=(i,n,at,o='')=>`<div style="width:210px;border:1px solid ${K.line};border-radius:16px;background:#fff;padding:14px 16px;font:500 19px IN;color:#1D1D1F;${o}" ${at!=null?`a="pop ${(+at).toFixed(2)} .4 .6"`:''}>${ic(i,48)}<div style="margin-top:8px;white-space:nowrap">${n}</div></div>`;
