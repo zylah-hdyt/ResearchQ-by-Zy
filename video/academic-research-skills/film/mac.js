@@ -50,13 +50,14 @@ function winDraw(el,o,t){let sx=1,sy=1,tx=0,ty=0,op=1,cp='';
 const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return`${(h+11)%12+1}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const WPN={};
 function desk(t0,t1,o){o=Object.assign({wp:'coral',app:[[0,'Finder']],run:['finder'],cam:[[t0,960,540,1]],wins:[],over:'',back:'',top:'',clock:()=>9*60+41,bounce:[],dockOn:1,wx:.5},o);
- const wall=`<div class="wall"><img class="ft" data-n="${o.wp}" data-t0="0" data-r="1" data-l="2"></div>`;
- return S(t0,t1,Object.assign({bg:'#000',cam:[1,1],ink:'lt',desk:o,html:`<div class="desk"><div class="wl">${wall}</div><div class="bk">${o.back}</div>${o.wins.map(winHTML).join('')}<div class="ov" style="position:absolute;inset:0;z-index:40000;pointer-events:none">${o.over}</div>${menubar()}${o.dockOn?dockHTML(o.run):''}</div><div class="tp" style="position:absolute;inset:0">${o.top}</div>`,
+ const bk_=BGMAP[t0]||o.wp,wall=bk_.includes(':')?`<div class="wall gbg" data-k="${bk_}"></div>`:`<div class="wall"><img class="ft" data-n="${bk_}" data-t0="0" data-r="1" data-l="2"></div>`;
+ return S(t0,t1,Object.assign({bg:'#000',cam:[1,1],ink:'lt',desk:o,html:`<div class="desk ${bk_.startsWith('p:')?'pl':''}"><div class="wl">${wall}</div><div class="bk">${o.back}</div>${o.wins.map(winHTML).join('')}<div class="ov" style="position:absolute;inset:0;z-index:40000;pointer-events:none">${o.over}</div>${menubar()}${o.dockOn?dockHTML(o.run):''}</div><div class="tp" style="position:absolute;inset:0">${o.top}</div>`,
  init(e){this.dk=$('.desk',e);this.wl=$('.wall',e);this.bk=$('.bk',e);this.WE=o.wins.map(w=>$(`.W[data-id="${w.id}"]`,e));this.mA=$('.mA',e);this.mM=$('.mM',e);this.mC=$('.mC',e);this.di=o.bounce.map(([n,t])=>[$(`.di[data-n="${n}"]`,e),t]);this.vw=$$('.vw',e);this.gh=$$('.gh',e);this.wt=$$('.wt',e);this.tg=$$('.tg',e);this.ins=$$('.ins',e);this.dc=$('.dock',e)},
  tick(t,el){let[cx,cy,z]=track([o.cam[0].slice(0,4),...o.cam.slice(1)],t,1);z*=1+.006*Math.sin(t*.55);cx+=6*Math.sin(t*.4);cy+=4*Math.sin(t*.53+1);
   if(z<1.02)z=Math.max(z,1);const hx=960/z,hy=540/z;cx=cl(cx,hx,1920-hx);cy=cl(cy,hy,1080-hy);
   this.dk.style.transform=`scale(${z.toFixed(4)}) translate(${(-cx+960/z).toFixed(2)}px,${(-cy+540/z).toFixed(2)}px)`;
   // the wallpaper sits further back than the windows
+  const g=this.gw||(this.gw=$('.gbg',el));if(g)paintBg(g,t);
   const wz=Math.pow(z,-.42),wx=(cx-960)*.55,wy=(cy-540)*.55;this.wl.style.transformOrigin='50% 50%';this.wl.style.transform=`translate(${wx.toFixed(1)}px,${wy.toFixed(1)}px) scale(${Math.max(wz,1/z*1.0).toFixed(4)})`;
   this.bk.style.transform=`translate(${((cx-960)*.22).toFixed(1)}px,${((cy-540)*.22).toFixed(1)}px)`;
   o.wins.forEach((w,i)=>winDraw(this.WE[i],w,t));

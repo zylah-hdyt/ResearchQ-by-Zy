@@ -9,6 +9,11 @@ Source of truth: `video/opus56/film/` (the approved build, revision 2) and `vide
 The user's words on it: they like this style, and it got better after the anti AI slop pass.
 Run antislop in "during" mode while building. Where `rq-yt-video` or an older style spec disagrees, this file wins.
 
+## Variety rules (user, 2026-12-24)
+- Videos do not all have to look the same. The Mac desktop concept is liked, but it is one option, not the default for everything.
+- Do not use video wallpaper all the time: mix video, animated and plain backgrounds, different from one explanation to the next.
+- "Realistic UI" means Claude's interface must look like the real one. Check it against current official demo footage (claude.com pages, assets.claude.com) before building.
+
 ## Design read
 Explainer for a general international or Indonesian audience. Quiet product-film typography. ENERGY 2 / RHYTHM 3 / MOTION 3.
 
