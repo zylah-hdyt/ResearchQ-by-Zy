@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Inter with its optical-size axis (Inter Display at large sizes): closest free match to Apple's SF Pro */
+@font-face{font-family:SG;font-weight:100 900;src:url(fonts/inter-variable-opsz.woff2)}
+@font-face{font-family:IN;font-weight:100 900;src:url(fonts/inter-variable-opsz.woff2)}
+@font-face{font-family:JB;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:SS;font-weight:400;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:IN,sans-serif}
+.sc,.bg,.gr,.ct{position:absolute;inset:0}.sc{overflow:hidden}.ct{transform-origin:50% 50%;perspective:2000px}
+.lt{color:#F5F5F7}.dk{color:#1D1D1F}
+/* emphasis by tone, not by a coloured word: the key word keeps full ink, the rest steps back */
+.kx span{color:rgba(255,255,255,.64)}.dk .kx span{color:#86868B}.kx span.ac{color:#fff}.dk .kx span.ac{color:#1D1D1F}
+.sh .kx span,.terra .kx span,.sky .kx span{color:rgba(255,255,255,.8)}.sh .kx span.ac,.terra .kx span.ac,.sky .kx span.ac{color:#fff}
+.wm{position:absolute;right:26px;top:56px;display:flex;align-items:center;gap:14px;font:600 26px IN;z-index:99;padding:7px 24px 7px 8px;border-radius:40px;background:rgba(22,22,26,.62)}
+.wm img{width:58px;height:58px;border-radius:50%}
+.wm.lt{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}.wm.dk{color:#1B1814}
+.m{font-family:JB,monospace;font-weight:500}
+.card{border-radius:40px;background:#fff;color:#111;box-shadow:0 34px 80px rgba(10,14,12,.26),0 0 0 1.5px rgba(0,0,0,.05)}
+.glass{border-radius:40px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:1.5px solid rgba(255,255,255,.28);box-shadow:0 34px 80px rgba(0,0,0,.35)}
+.pill{display:inline-flex;align-items:center;gap:18px;height:92px;border-radius:46px;padding:0 40px;font:600 40px IN;white-space:nowrap;background:#fff;color:#111;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.sh{text-shadow:0 4px 34px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4)}
+.to{background:url(footage/tex_o.jpg) 50% 100%/cover}.ts{background:url(footage/tex_s.jpg) 50% 100%/cover}
+.ser{font-family:SS,serif;font-weight:400;letter-spacing:-.02em}
+/* ---- macOS 27 desktop ---- */
+.desk{position:absolute;inset:0;transform-origin:0 0}
+.wall{position:absolute;inset:-6%;transform-origin:0 0}.wall img{width:100%;height:100%;object-fit:cover;display:block}
+.W{position:absolute;border-radius:26px;background:#fff;color:#1D1D1F;transform-origin:50% 50%;box-shadow:0 0 0 1px rgba(0,0,0,.16),0 30px 70px rgba(0,0,0,.38),0 8px 22px rgba(0,0,0,.2)}
+.W>.in{position:absolute;inset:0;border-radius:26px;overflow:hidden}
+.W.dkw{background:#1E1F29;color:#E9E9EE;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 2px rgba(0,0,0,.5),0 30px 70px rgba(0,0,0,.5)}
+.tl{position:absolute;left:22px;top:22px;display:flex;gap:11px;z-index:9}.tl i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 2px 3px rgba(255,255,255,.35)}
+.gl{background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.10),inset 0 1px 0 #fff;border-radius:99px}
+.mb{position:absolute;left:0;top:0;width:1920px;height:42px;display:flex;align-items:center;font:500 21px IN;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.35);z-index:70;letter-spacing:-.01em}
+.mb span{margin-right:28px}.mb .r{margin-left:auto;display:flex;align-items:center;gap:22px;padding-right:22px}.mb .r span{margin:0}
+.dock{position:absolute;bottom:12px;left:50%;height:96px;border-radius:32px;display:flex;align-items:center;gap:13px;padding:0 15px;z-index:60;background:rgba(255,255,255,.26);box-shadow:0 0 0 1px rgba(255,255,255,.34),0 14px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.dock .di{position:relative;width:70px;height:70px}.dock .di b{position:absolute;left:32px;bottom:-9px;width:6px;height:6px;border-radius:50%;background:rgba(20,20,20,.75)}
+.vw{display:inline-block;white-space:pre}
+.note{position:absolute;width:560px;border-radius:32px;padding:20px 24px;display:flex;gap:18px;align-items:center;color:#1D1D1F;background:rgba(246,246,250,.93);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 20px 50px rgba(0,0,0,.35)}
+.ttl{font:700 23px IN;letter-spacing:-.015em}
+.big{position:absolute;white-space:nowrap;font-family:SG;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.28);line-height:1}
+.rec{position:absolute;left:18px;bottom:16px;font:500 17px IN;color:#fff;background:rgba(22,22,26,.62);border-radius:20px;padding:7px 14px;z-index:98}
+.ser{font-family:SS,serif}
+</style></head><body><div id="st"></div>
+<script src="words.js"></script><script src="footage/frames.js"></script><script src="engine.js"></script><script src="mac.js"></script><script src="apps.js"></script><script src="story.js"></script>
+<script>Object.assign(FT,window.FRAMES);mount();window.TOTAL=SC[SC.length-1].t1;window.SFX=SC.flatMap(s=>s.sfx||[]);</script></body></html>
