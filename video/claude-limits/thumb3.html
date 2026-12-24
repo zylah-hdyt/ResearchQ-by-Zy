@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="film/"><style>
+@font-face{font-family:IN;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+@font-face{font-family:SS;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:IN;font-optical-sizing:auto;background:#000;color:#fff}
+div,img{position:absolute;white-space:nowrap}</style></head><body><div id="r" style="position:static"></div>
+<script src="words.js"></script><script src="footage/frames.js"></script><script src="engine.js"></script><script src="mac.js"></script><script src="apps.js"></script><script>
+const v=location.hash.slice(1)||'e',R=document.querySelector('#r');
+const t=(x,y,s,h,c='#fff',st='')=>`<div style="left:${x}px;top:${y}px;font:900 ${s}px/.98 IN;letter-spacing:-.055em;color:${c};${st}">${h}</div>`;
+const photo=(src,st)=>`<img src="shots/${src}" style="${st}">`;
+if(v=='e')R.innerHTML=photo('th_fuel.jpg','left:-40px;top:-10px;width:1400px;filter:brightness(1.25) contrast(1.1)')
+ +`<div style="inset:0;left:0;top:0;width:1280px;height:720px;background:linear-gradient(90deg,transparent 45%,rgba(0,0,0,.92) 62%)"></div>`
+ +t(690,135,148,'Out of')+t(690,285,148,'Claude?','#ff5a4f')+`<div style="left:696px;top:470px">${appIcon('claude',110)}</div>`;
+if(v=='f')R.innerHTML=photo('th_glass.jpg','left:-330px;top:-30px;width:1450px;filter:saturate(1.15) brightness(.9)')
+ +`<div style="left:0;top:0;width:1280px;height:720px;background:linear-gradient(90deg,transparent 40%,rgba(8,8,12,.9) 66%)"></div>`
+ +t(700,150,190,'Time’s','#fff',"font-family:SS;font-weight:400;letter-spacing:-.03em")+t(700,340,230,'up.','#ffc08a',"font-family:SS;font-weight:400;font-style:italic;letter-spacing:-.03em")
+ +t(708,90,44,'Claude limit','rgba(255,255,255,.75)','font-weight:600;letter-spacing:0');
+if(v=='g')R.innerHTML=`<div style="left:0;top:0;width:1280px;height:720px;background:#e9e4da"></div>`
+ +`<div style="left:50px;top:60px;width:700px;height:600px;overflow:hidden;background:#fff;transform:rotate(-2.5deg);box-shadow:0 30px 70px rgba(0,0,0,.3)">${photo('jb_rtk.png','left:-40px;top:0;width:900px')}</div>`
+ +t(790,150,140,'Saver?','#17150f')+t(800,330,128,'Costs','#d8321f')+t(800,455,128,'more.','#d8321f')
+ +`<svg style="position:absolute;left:780px;top:272px" width="440" height="50" fill="none" stroke="#d8321f" stroke-width="12" stroke-linecap="round"><path d="M10 34Q170 6 420 22"/></svg>`;
+if(v=='h')R.innerHTML=`<div style="left:0;top:0;width:1280px;height:720px;background:#D97757"></div>`
+ +t(40,-55,860,'8','transparent','background:url(footage/f/fjord/0040.jpg) center/cover;-webkit-background-clip:text;background-clip:text;line-height:1;padding:0 60px 0 30px;filter:drop-shadow(0 20px 30px rgba(60,20,5,.45))')
+ +t(670,170,190,'fixes','#fff')+t(678,380,68,'for your limit','#2a1208','font-weight:700;letter-spacing:-.03em');
+</script></body></html>
