@@ -5,9 +5,9 @@
 2. Berhenti Ketik Prompt yang Sama, Pakai Claude Skills
 3. Claude Skills: Beneran Lebih Hemat Token?
 
-## Thumbnail
-- A "Stop ketik ulang" (thumbnail_a.jpg): pasangkan dengan judul 1 atau 3
-- B "Prompt vs Skill" (thumbnail_b.jpg): pasangkan dengan judul 2
+## Thumbnail (2026-12-24, pilihan user: "Prompt vs Skill")
+- 1 (thumbnail_vs_1.jpg): prompt panjang lawan satu kalimat, dua wallpaper. Pasangkan dengan judul 2 (judul 1 mengulang kata yang sama)
+- 2 (thumbnail_vs_2.jpg): kertas prompt lawan folder skill, latar terang
 
 ## Deskripsi
 ```
