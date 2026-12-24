@@ -1,0 +1,45 @@
+<!doctype html><canvas id=c width=720 height=900></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<style>@font-face{font-family:IN;font-weight:100 900;src:url(fonts/inter-variable-opsz.woff2)}</style>
+<script type="module">
+// Offline sprites of the two physical props: the zip pouch ("skill") and the coin ("token").
+import * as T from 'three';import{RoomEnvironment}from '/three/examples/jsm/environments/RoomEnvironment.js';
+await document.fonts.load('700 100px IN');const logo=new Image();logo.src='ico/claude-icon.svg';await logo.decode();
+const R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});R.toneMapping=T.NoToneMapping;R.toneMappingExposure=1;
+const sc=new T.Scene();sc.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;sc.environmentIntensity=.5;
+const key=new T.DirectionalLight('#fff',1.55);key.position.set(-3,4,5);sc.add(key);const rim=new T.DirectionalLight('#ffe3cf',.6);rim.position.set(4,-1,3);sc.add(rim);
+const cam=new T.PerspectiveCamera(24,.8,.1,50);cam.position.z=7.6;
+const n2=(x,y)=>Math.sin(x*3.1+y*1.7)*.5+Math.sin(x*7.3-y*5.1+1.3)*.3+Math.sin(x*13.1+y*11.7+.4)*.2;
+function sheet(W,H,sgn,mat){const N=190,g=new T.PlaneGeometry(W,H,N,Math.round(N*H/W)),p=g.attributes.position,r=.2;
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i);const u=x/(W/2),v=y/(H/2);
+  // rounded outline
+  const ax=Math.abs(x),ay=Math.abs(y),cx=W/2-r,cy=H/2-r;if(ax>cx&&ay>cy){const dx=(ax-cx)/r,dy=(ay-cy)/r,m=Math.max(dx,dy),l=Math.hypot(dx,dy)||1;x=Math.sign(x)*(cx+dx/l*m*r);y=Math.sign(y)*(cy+dy/l*m*r)}
+  const e=Math.min(1-Math.abs(u),(1-Math.abs(v))*H/W),q=Math.min(1,e/.13),seam=Math.min(1,e/.05);
+  let z=.27*Math.pow(Math.max(0,1-u*u),.42)*Math.pow(Math.max(0,1-v*v),.42)*(q*q*(3-2*q));
+  const edge=Math.exp(-Math.pow((e-.11)/.07,2)),along=Math.abs(u)*W>Math.abs(v)*H?v*H:u*W;
+  z+=Math.min(1,e/.03)*edge*.022*Math.sin(along*27+3*n2(u,v))+.013*n2(u*1.3,v*1.6)*q+(1-seam)*.004*Math.sin(along*70);
+  if(sgn>0){const top=(v-.62)/.10;z-=.055*Math.exp(-top*top)}
+  p.setXYZ(i,x*(1-.018*Math.sin((v+1)*1.57)*0),y,sgn*z)}
+ if(sgn<0){const ix=g.index.array;for(let i=0;i<ix.length;i+=3){const a=ix[i];ix[i]=ix[i+1];ix[i+1]=a}}
+ g.computeVertexNormals();return new T.Mesh(g,mat)}
+function label(){const k=document.createElement('canvas');k.width=1024;k.height=1280;const x=k.getContext('2d');x.fillStyle='#FF7420';x.fillRect(0,0,1024,1280);
+ const t=document.createElement('canvas');t.width=t.height=170;const q=t.getContext('2d');q.drawImage(logo,0,0,170,170);q.globalCompositeOperation='source-in';q.fillStyle='#1a120c';q.fillRect(0,0,170,170);x.drawImage(t,150,500);
+ x.fillStyle='#1a120c';x.font='700 210px IN';x.letterSpacing='-9px';x.fillText('Skill',140,890);x.font='600 82px IN';x.letterSpacing='-3px';x.fillText('ringkas-dokumen',150,1010);x.font='600 50px IN';x.letterSpacing='0px';x.fillText('.zip',800,1150);x.fillText('SKILL.md',150,1150);
+ const m=new T.CanvasTexture(k);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;return m}
+const phys=o=>new T.MeshPhysicalMaterial(Object.assign({roughness:.36,clearcoat:.55,clearcoatRoughness:.3},o));
+const W=2.0,H=2.5,pouch=new T.Group();pouch.add(sheet(W,H,1,phys({map:label()})),sheet(W,H,-1,phys({color:'#E23A22'})));
+const metal=new T.MeshStandardMaterial({color:'#c9ccd1',metalness:1,roughness:.24}),dark=new T.MeshStandardMaterial({color:'#1a1512',roughness:.9});
+const band=new T.Mesh(new T.BoxGeometry(1.66,.115,.03),new T.MeshStandardMaterial({color:'#5b5e64',roughness:.7}));band.position.set(0,.8,.235);pouch.add(band);
+const teeth=new T.Group();for(let i=0;i<54;i++){const b=new T.Mesh(new T.BoxGeometry(.014,.05,.02),metal);b.position.set(-.8+i*.0302,.8,.258);teeth.add(b)}pouch.add(teeth);
+const gap=new T.Mesh(new T.SphereGeometry(1,40,20),dark);pouch.add(gap);
+const sl=new T.Group(),b1=new T.Mesh(new T.BoxGeometry(.12,.17,.07),metal),b2=new T.Mesh(new T.TorusGeometry(.055,.017,12,30),metal),b3=new T.Mesh(new T.BoxGeometry(.075,.24,.022),metal);b2.position.set(0,-.13,.03);b3.position.set(0,-.28,.03);sl.add(b1,b2,b3);pouch.add(sl);
+sc.add(pouch);
+const coin=new T.Group();{const k=document.createElement('canvas');k.width=k.height=1024;const x=k.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,1024,1024);x.strokeStyle='#fff';x.lineWidth=46;x.beginPath();x.arc(512,512,440,0,7);x.stroke();x.lineWidth=8;for(let i=0;i<72;i++){const a=i/72*6.283;x.beginPath();x.moveTo(512+392*Math.cos(a),512+392*Math.sin(a));x.lineTo(512+372*Math.cos(a),512+372*Math.sin(a));x.stroke()}x.fillStyle='#fff';x.font='800 520px IN';x.textAlign='center';x.fillText('T',512,700);
+ const bm=new T.CanvasTexture(k),gold={color:'#FFB13B',metalness:.55,roughness:.3};const side=new T.MeshStandardMaterial(gold),face=new T.MeshStandardMaterial(Object.assign({bumpMap:bm,bumpScale:9},gold));
+ // faces are discs so the lettering stays upright on both sides
+ const cy=new T.Mesh(new T.CylinderGeometry(1,1,.17,120,1,true),side);cy.rotation.x=Math.PI/2;const f=new T.Mesh(new T.CircleGeometry(1,120),face),f2=f.clone();f.position.z=.085;f2.position.z=-.085;f2.rotation.y=Math.PI;
+ const t=new T.Mesh(new T.TorusGeometry(.975,.045,16,140),side),t2=t.clone();t.position.z=.08;t2.position.z=-.08;const lt=document.createElement('canvas');lt.width=lt.height=512;const l=lt.getContext('2d');l.fillStyle='#7a3a00';l.font='800 270px IN';l.textAlign='center';l.fillText('T',256,352);const lm=new T.MeshStandardMaterial({map:new T.CanvasTexture(lt),transparent:true,metalness:.6,roughness:.4}),g1=new T.Mesh(new T.PlaneGeometry(2,2),lm),g2=g1.clone();g1.position.z=.09;g2.position.z=-.09;g2.rotation.y=Math.PI;coin.add(cy,f,f2,t,t2,g1,g2)}sc.add(coin);
+window.shot=(kind,deg,zip,tilt=0)=>{pouch.visible=kind=='pouch';coin.visible=!pouch.visible;const g=pouch.visible?pouch:coin;sc.environmentIntensity=pouch.visible?.5:1.25;g.rotation.set(tilt,deg*Math.PI/180,0);
+ const sx=-.74+1.48*zip;sl.position.set(sx,.8,.285);gap.visible=zip<.97;const w=(.8-sx)/2;gap.position.set(sx+w,.8,.245);gap.scale.set(Math.max(.01,w),.075*Math.min(1,w*2.2),.03);teeth.children.forEach(b=>b.visible=b.position.x<sx);
+ R.setSize(720,900,false);R.render(sc,cam);return c.toDataURL('image/webp',.93)};window.ready=1;
+</script>
