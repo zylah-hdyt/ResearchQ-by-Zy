@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../claude-limits/film/"><style>
+@font-face{font-family:IN;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;background:#000;color:#fff;font-family:IN;font-optical-sizing:auto}
+div,img{position:absolute}div{white-space:nowrap}</style></head><body><script>
+const v=+location.hash.slice(1)||1,OR='#D97757';
+const bx=(x,y,w,h,st,inner='')=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${inner}</div>`;
+const t=(x,y,s,h,c='#fff',st='')=>`<div style="left:${x}px;top:${y}px;font:800 ${s}px/1 IN;letter-spacing:-.05em;color:${c};${st}">${h}</div>`;
+const mid=w=>`width:${w}px;text-align:center`;
+const logo=(x,y,s,white)=>`<img src="ico/claude-icon.svg" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;${white?'filter:brightness(0) invert(1)':''}">`;
+const head=(h)=>logo(70,70,86)+t(174,80,62,'Claude','#fff','font-weight:600')+bx(424,62,4,100,'background:#555')+t(466,66,96,h);
+const P=[['Free','$0'],['Pro','$20'],['Max','$100'],['Ultra','$200']];
+const D={
+1:()=>head(`Worth <span style="color:${OR}">$200?</span>`)+P.map(([n,p],i)=>{const u=i==3,x=[70,330,590,850][i];return bx(x,u?240:300,u?360:236,u?400:280,`border-radius:44px;background:${u?'#1a120f':'#111'};border:${u?'6px solid '+OR:'2px solid #333'}`,
+ t(0,u?70:56,u?62:48,n,u?'#fff':'#8c8c8c',mid(u?348:232)+';font-weight:700')+t(0,u?190:140,u?122:82,p,u?OR:'#8c8c8c',mid(u?348:232)))}).join(''),
+2:()=>bx(0,0,640,720,'background:#F5F1EA')+bx(640,0,640,720,`background:${OR}`)+t(0,100,120,'Free','#1c1917',mid(640))+t(0,270,300,'$0','#1c1917',mid(640))+t(640,100,120,'Ultra','#fff',mid(640))+t(640,310,220,'$200','#fff',mid(640))
+ +bx(545,520,190,190,'border-radius:95px;background:#111;border:10px solid #fff',logo(38,38,94))+t(0,600,70,'Worth it?','#1c1917','width:520px;text-align:center'),
+3:()=>logo(70,56,100)+t(200,62,104,'Which <span style="color:'+OR+'">one?</span>')+P.map(([n,p],i)=>{const h=[120,200,320,440][i],x=70+i*292;return bx(x,660-h,264,h,`border-radius:28px 28px 0 0;background:${i==3?OR:['#2a2a2a','#3a3a3a','#4a4a4a'][i]}`,t(0,24,66,p,'#fff',mid(264)))+t(x,660-h-62,50,n,i==3?OR:'#bbb',mid(264))}).join(''),
+4:()=>logo(540,40,200)+t(0,270,150,'Same Claude.','#fff',mid(1280))+P.map(([,p],i)=>bx(70+i*292,500,264,150,`border-radius:40px;background:${i==3?OR:'#161616'};border:2px solid ${i==3?OR:'#383838'}`,t(0,36,78,p,'#fff',mid(260)))).join(''),
+5:()=>bx(0,0,1280,720,'background:#F5F1EA')+logo(70,60,110)+t(70,200,150,'Stop','#1c1917')+t(70,360,150,'overpaying.','#1c1917','')+bx(70,540,520,14,`background:${OR};border-radius:9px`)
+ +P.slice().reverse().map(([n,p],i)=>bx(870,50+i*158,360,136,`border-radius:36px;background:${i==2?OR:'#fff'};box-shadow:0 14px 36px rgba(60,40,20,.14)`,t(34,44,46,n,i==2?'#fff':'#1c1917','font-weight:700')+`<div style="right:34px;top:36px;font:800 60px/1 IN;letter-spacing:-.05em;color:${i==2?'#fff':'#1c1917'};${i==0?'text-decoration:line-through 8px '+OR:''}">${p}</div>`)).join('')};
+document.body.innerHTML=D[v]();
+</script></body></html>
