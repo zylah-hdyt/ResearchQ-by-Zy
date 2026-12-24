@@ -11,7 +11,7 @@
 
 ## Deskripsi
 ```
-Masih ngetik prompt panjang yang sama tiap buka chat baru? Di video ini aku jelasin apa itu Claude Skills, bedanya dengan prompt biasa, apakah beneran lebih hemat token, dan dari mana dapet skill yang siap dipakai.
+Claude Skills vs Prompt: apa bedanya, dan kapan pakai yang mana? Di video ini kamu lihat apa itu Claude Skills, cara pakainya, dan apakah beneran lebih hemat token.
 
 Skill siap pakai untuk penelitian (punyaku): https://researchqofficial.netlify.app
 
@@ -26,6 +26,10 @@ Skill siap pakai untuk penelitian (punyaku): https://researchqofficial.netlify.a
 09:55 Kapan pakai prompt, kapan pakai skill
 11:08 Kesimpulan
 
+Cocok buat kamu yang sering ngetik instruksi panjang yang sama tiap buka chat baru, entah untuk kerja, kuliah, atau bikin konten. Nggak perlu bisa coding untuk mengikuti.
+
+Yang dibahas: cara bikin prompt yang jelas, isi file SKILL.md, contoh tugas yang sama dikerjakan dengan dua cara, hitungan token, skill bawaan untuk dokumen, dan cara mencari atau membuat skill sendiri.
+
 Sumber:
 - Apa itu Skills: https://support.claude.com/en/articles/12512176-what-are-skills
 - Cara pakai Skills: https://support.claude.com/en/articles/12512180-use-skills-in-claude
@@ -39,7 +43,12 @@ Catatan: tampilan Claude di video ini dibuat ulang (animasi), laporan dan jawaba
 ```
 
 ## Tags
-claude skills, claude ai, claude skills vs prompt, apa itu claude skills, cara pakai claude, prompt claude, skill.md, agent skills, anthropic, claude bahasa indonesia, tutorial claude, hemat token, skill claude gratis, researchq, notyourlecture
+claude skills, claude skills vs prompt, apa itu claude skills, cara pakai claude skills, claude ai, tutorial claude, claude bahasa indonesia, prompt claude, cara bikin prompt, skill.md, agent skills, hemat token claude, skill claude gratis, anthropic, notyourlecture
+
+## Pencarian yang dituju
+- claude skills vs prompt
+- apa itu claude skills
+- cara pakai claude skills
 
 ## Cek sebelum upload
 - File yang di-upload: `skills_vs_prompt_v2.mp4` (versi 1 tetap ada sebagai cadangan). Chapter di atas dan file .srt mengikuti versi 2.
