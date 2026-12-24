@@ -1,7 +1,7 @@
-# Graph Report - ResearchQ-by-Zy  (2026-12-20)
+# Graph Report - ResearchQ-by-Zy  (2026-12-24)
 
 ## Corpus Check
-- 198 files · ~126,591 words
+- 198 files · ~126,649 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .example 2, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3dba2c6b`
+- Built from commit: `42bd22ae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -317,17 +317,17 @@ Nodes (4): graphify, MyFi (ResearchQ-by-Zy), Skill routing (use automatically, d
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Component Architecture` connect `Component Architecture` to `useI18n`?**
-  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Why does `playwright` connect `common.cjs` to `package.json`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
 - **What connects `PATH`, `PATH`, `PATH` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Reports.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `playwright` connect `common.cjs` to `package.json`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `Component Architecture` connect `Component Architecture` to `useI18n`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.051131354687040845 - nodes in this community are weakly interconnected._
 - **Why does `Export pipeline` connect `Component Architecture` to `finance.ts`, `dataset.ts`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `finance.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.14516129032258066 - nodes in this community are weakly interconnected._
