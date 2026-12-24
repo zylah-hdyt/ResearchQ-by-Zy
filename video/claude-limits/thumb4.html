@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="film/"><style>
+@font-face{font-family:IN;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:IN;font-optical-sizing:auto;background:#141414;color:#f4f4f4}
+div{position:absolute;white-space:nowrap}</style></head><body><div id="r" style="position:static"></div><script>
+const v=location.hash.slice(1)||'i',R=document.querySelector('#r'),RED='#CB4B46',BLUE='#4079DB';
+const t=(x,y,s,h,c='#fff',st='')=>`<div style="left:${x}px;top:${y}px;font:800 ${s}px/1 IN;letter-spacing:-.05em;color:${c};${st}">${h}</div>`;
+// one card of the Claude app's Usage screen; s = scale
+const card=(x,y,w,s,label,pct,col,reset,st='')=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${212*s}px;border-radius:${52*s}px;background:#222;border:2px solid #2e2e2e;${st}">
+ <div style="left:${42*s}px;top:${40*s}px;font:500 ${46*s}px/1.2 IN;letter-spacing:-.02em">${label}</div>
+ <div style="right:${42*s}px;top:${42*s}px;font:400 ${42*s}px/1.2 IN;color:#a3a3a3"><b style="font-weight:700;color:#fff">${pct}%</b> used</div>
+ <div style="left:${42*s}px;right:${42*s}px;top:${116*s}px;height:${24*s}px;border-radius:99px;background:#363636;overflow:hidden"><div style="left:0;top:0;height:100%;width:${pct}%;border-radius:99px;background:${col}"></div></div>
+ <div style="left:${42*s}px;top:${156*s}px;font:400 ${32*s}px/1.2 IN;color:#a3a3a3">${reset}</div></div>`;
+if(v=='i')R.innerHTML=t(0,78,180,'Already?','#fff','width:1280px;text-align:center')
+ +card(70,320,1140,1.55,'Current session',97,RED,'Resets at 21.10','box-shadow:0 30px 80px rgba(203,75,70,.28)');
+if(v=='j')R.innerHTML=t(64,190,176,'That')+t(64,370,176,'fast?','#ff6b63')
+ +card(500,80,728,1.1,'Current session',5,BLUE,'Resets at 13.20')+card(500,400,728,1.1,'Current session',97,RED,'Resets at 21.10','box-shadow:0 26px 70px rgba(203,75,70,.3)');
+if(v=='k')R.innerHTML=`<div style="left:64px;top:44px;width:1152px;height:370px;border-radius:64px;background:#222;border:2px solid #2e2e2e"></div>`
+ +t(124,80,62,'Heads up.','#a3a3a3','font-weight:600;letter-spacing:-.03em')+t(120,166,100,'You’ll run out')+t(120,276,100,'<span style="color:#ff6b63">tomorrow.</span>')
+ +card(64,444,860,1.1,'All models',90,RED,'Resets Fri 01.00');
+</script></body></html>
