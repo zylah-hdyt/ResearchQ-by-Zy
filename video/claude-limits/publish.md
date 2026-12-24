@@ -10,6 +10,7 @@
 - B "It cost more" (thumbnail_b.jpg): with title 3
 - C "Drained vs Lasting" (thumbnail_c.jpg): with title 1 or 2, dark style
 - D "Gone already?" (thumbnail_d.jpg): with title 1 or 2, dark style
+- L "One more prompt?" (thumbnail_l.jpg): Claude Usage screen style, recommended, with title 1 or 2
 
 ## Description
 ```
