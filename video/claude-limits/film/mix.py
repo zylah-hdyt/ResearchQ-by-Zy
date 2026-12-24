@@ -18,6 +18,11 @@ def load(p, af='anull'):
     return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
 
 
+def box(x, n):  # centred moving average, same result as np.convolve(x, ones(n) / n, 'same')
+    c = np.concatenate([[0], np.cumsum(x, dtype=np.float64)]); i = np.arange(len(x)) + (n - 1) // 2 + 1
+    return (c[np.clip(i, 0, len(x))] - c[np.clip(i - n, 0, len(x))]) / n
+
+
 info = json.load(open(H + '/info.json')); DUR = float(os.environ.get('CUT', info['total'])); N = int(DUR * SR)
 words = json.loads(open(H + '/words.js').read().split('=', 1)[1].rstrip(';\n'))
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
@@ -44,7 +49,7 @@ for t, name, lev, keep in cues:
     a = a[loud[0]:][:int(keep * SR)].copy()
     f = min(len(a), int(.2 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]
     win = int(.25 * SR)
-    p = np.convolve((a ** 2).mean(1), np.ones(win) / win, 'same') if len(a) > win else np.array([(a ** 2).sum() / 2 / win])
+    p = box((a ** 2).mean(1), win) if len(a) > win else np.array([(a ** 2).sum() / 2 / win])
     a *= min(10 ** ((voice + lev - 10 * np.log10(p.max() + 1e-12)) / 20), .5 / np.abs(a).max())
     peak = int(np.argmax(p)) / SR if len(a) > win else 0
     i = max(0, int((t - (min(peak, .45) if 'woosh' in name.lower() else 0)) * SR))

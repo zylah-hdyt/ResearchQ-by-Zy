@@ -52,7 +52,7 @@ const WPN={};
 function desk(t0,t1,o){o=Object.assign({wp:'coral',app:[[0,'Finder']],run:['finder'],cam:[[t0,960,540,1]],wins:[],over:'',back:'',top:'',clock:()=>9*60+41,bounce:[],dockOn:1,wx:.5},o);
  const wall=`<div class="wall"><img class="ft" data-n="${o.wp}" data-t0="0" data-r="1" data-l="2"></div>`;
  return S(t0,t1,Object.assign({bg:'#000',cam:[1,1],ink:'lt',desk:o,html:`<div class="desk"><div class="wl">${wall}</div><div class="bk">${o.back}</div>${o.wins.map(winHTML).join('')}<div class="ov" style="position:absolute;inset:0;z-index:40000;pointer-events:none">${o.over}</div>${menubar()}${o.dockOn?dockHTML(o.run):''}</div><div class="tp" style="position:absolute;inset:0">${o.top}</div>`,
- init(e){this.dk=$('.desk',e);this.wl=$('.wall',e);this.bk=$('.bk',e);this.WE=o.wins.map(w=>$(`.W[data-id="${w.id}"]`,e));this.mA=$('.mA',e);this.mM=$('.mM',e);this.mC=$('.mC',e);this.di=o.bounce.map(([n,t])=>[$(`.di[data-n="${n}"]`,e),t]);this.vw=$$('.vw',e);this.gh=$$('.gh',e);this.dc=$('.dock',e)},
+ init(e){this.dk=$('.desk',e);this.wl=$('.wall',e);this.bk=$('.bk',e);this.WE=o.wins.map(w=>$(`.W[data-id="${w.id}"]`,e));this.mA=$('.mA',e);this.mM=$('.mM',e);this.mC=$('.mC',e);this.di=o.bounce.map(([n,t])=>[$(`.di[data-n="${n}"]`,e),t]);this.vw=$$('.vw',e);this.gh=$$('.gh',e);this.wt=$$('.wt',e);this.tg=$$('.tg',e);this.ins=$$('.ins',e);this.dc=$('.dock',e)},
  tick(t,el){let[cx,cy,z]=track([o.cam[0].slice(0,4),...o.cam.slice(1)],t,1);z*=1+.006*Math.sin(t*.55);cx+=6*Math.sin(t*.4);cy+=4*Math.sin(t*.53+1);
   if(z<1.02)z=Math.max(z,1);const hx=960/z,hy=540/z;cx=cl(cx,hx,1920-hx);cy=cl(cy,hy,1080-hy);
   this.dk.style.transform=`scale(${z.toFixed(4)}) translate(${(-cx+960/z).toFixed(2)}px,${(-cy+540/z).toFixed(2)}px)`;
@@ -65,6 +65,10 @@ function desk(t0,t1,o){o=Object.assign({wp:'coral',app:[[0,'Finder']],run:['find
   if(this.dc){this.dc.style.transform='translateX(-50%)'}
   for(const[d,b]of this.di){const a=t-b,y=a>0&&a<1.05?Math.abs(Math.sin(a/.35*Math.PI))*46*(1-a*.55):0;d.style.transform=`translateY(${-y}px)`}
   for(const g of this.gh){let H=0;for(const p of g.dataset.h.split(';')){const[a,b]=p.split(',').map(Number);H+=b*o4((t-a)/.38)}g.style.height=H+'px'}
+  const kv=(q,v0)=>{let v=v0;for(const p of q.split(';')){const[a,b]=p.split(',').map(Number);v=L(v,b,o4((t-a)/.45))}return v};
+  for(const g of this.wt){const v=kv(g.dataset.k,+g.dataset.v);g.style.fontVariationSettings=`"wght" ${v.toFixed(0)}`;g.style.opacity=(.5+.5*(v-200)/500).toFixed(3)}
+  for(const g of this.tg){const v=kv(g.dataset.k,+g.dataset.v);g.style.background=`rgb(${[[209,52],[209,199],[214,89]].map(([a,b])=>L(a,b,v)|0)})`;g.children[0].style.transform=`translateX(${(v*24).toFixed(1)}px)`}
+  for(const g of this.ins){const p=o4((t-g.dataset.t)/.5);if(!g._w)g._w=g.children[0].offsetWidth;g.style.width=(g._w*p).toFixed(1)+'px';g.style.opacity=cl(p*1.6-.2)}
   for(const v of this.vw){const a=+v.dataset.t,p=o4((t-a)/(+v.dataset.d||.7)),W0=+v.dataset.a||120,W1=+v.dataset.b||680;v.style.opacity=cl((t-a)/.22);v.style.fontVariationSettings=`"wght" ${L(W0,W1,p).toFixed(0)}`;v.style.transform=`translateY(${((1-p)*26).toFixed(2)}px)`}
  }},o.s||{}))}
 // pingpong footage for wallpapers (data-l="2")

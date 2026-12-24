@@ -1,12 +1,154 @@
 [
- {"name":"coral","file":"4873244.mp4","start":0.2,"dur":13,"source":"https://www.pexels.com/video/4873244/","why":"wallpaper"},
- {"name":"fjord","file":"5208612.mp4","start":2,"dur":13,"source":"https://www.pexels.com/video/5208612/","why":"wallpaper"},
- {"name":"pink","file":"5270405.mp4","start":1,"dur":13,"source":"https://www.pexels.com/video/5270405/","why":"wallpaper"},
- {"name":"island","file":"4205697.mp4","start":3,"dur":13,"source":"https://www.pexels.com/video/4205697/","why":"wallpaper"},
- {"name":"clouds","file":"3129752.mp4","start":1,"dur":13,"source":"https://www.pexels.com/video/3129752/","why":"wallpaper"},
- {"name":"aurora","file":"14947495.mp4","start":1,"dur":13,"source":"https://www.pexels.com/video/14947495/","why":"wallpaper"},
- {"name":"desert","file":"3059062.mp4","start":0.5,"dur":13,"source":"https://www.pexels.com/video/3059062/","why":"wallpaper"},
- {"name":"gold","file":"6989287.mp4","start":2,"dur":13,"source":"https://www.pexels.com/video/6989287/","why":"wallpaper"},
- {"name":"cove","file":"854752.mp4","start":1,"dur":13,"source":"https://www.pexels.com/video/854752/","why":"wallpaper"},
- {"name":"bay","file":"8150552.mp4","start":1,"dur":13,"source":"https://www.pexels.com/video/8150552/","why":"wallpaper"}
+ {
+  "name": "coral",
+  "file": "4873244.mp4",
+  "start": 0.2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/4873244/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "fjord",
+  "file": "5208612.mp4",
+  "start": 2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/5208612/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "pink",
+  "file": "5270405.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/5270405/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "island",
+  "file": "4205697.mp4",
+  "start": 3,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/4205697/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "clouds",
+  "file": "3129752.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/3129752/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "aurora",
+  "file": "14947495.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/14947495/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "desert",
+  "file": "3059062.mp4",
+  "start": 0.5,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/3059062/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "gold",
+  "file": "6989287.mp4",
+  "start": 2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/6989287/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "cove",
+  "file": "854752.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/854752/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "bay",
+  "file": "8150552.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/8150552/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "snowpine",
+  "file": "857019.mp4",
+  "start": 2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/857019/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "teal",
+  "file": "5581560.mp4",
+  "start": 2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/5581560/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "sunflower",
+  "file": "5608091.mp4",
+  "start": 0.2,
+  "dur": 12,
+  "source": "https://www.pexels.com/video/5608091/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "dune",
+  "file": "7895583.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/7895583/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "glacier",
+  "file": "8318417.mp4",
+  "start": 2,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/8318417/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "rice",
+  "file": "6981425.mp4",
+  "start": 3,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/6981425/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "milky",
+  "file": "857134.mp4",
+  "start": 3,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/857134/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "meadow",
+  "file": "6136576.mp4",
+  "start": 3,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/6136576/",
+  "why": "wallpaper"
+ },
+ {
+  "name": "autumn",
+  "file": "13705317.mp4",
+  "start": 1,
+  "dur": 13,
+  "source": "https://www.pexels.com/video/13705317/",
+  "why": "wallpaper"
+ }
 ]
