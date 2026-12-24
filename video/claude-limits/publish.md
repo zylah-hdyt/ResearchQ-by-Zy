@@ -6,6 +6,7 @@
 3. 3 Claude Token Savers, Tested. One Costs More.
 
 ## Thumbnail
+- FINAL (thumbnail_final.jpg): "Send it anyway?", with title 2
 - A "Why so fast?" (thumbnail_a.jpg): with title 1 or 2
 - B "It cost more" (thumbnail_b.jpg): with title 3
 - C "Drained vs Lasting" (thumbnail_c.jpg): with title 1 or 2, dark style
