@@ -1,223 +1,291 @@
-# Skill Riset Gratis untuk Claude: Baca Ini Dulu Sebelum Pakai
+# Audit dan Revisi Naskah YouTube
+## Academic Research Skills untuk Claude
 
-NotYourLecture · 16:9 · Bahasa Indonesia · perkiraan 8 sampai 9 menit · status: **draf, menunggu persetujuan**
-
-Teks biasa = dibaca untuk VO. Baris "Layar:" tidak dibaca.
+**Channel:** NotYourLecture  
+**Format:** YouTube 16:9  
+**Target durasi:** 8–9 menit  
+**Bahasa:** Indonesia percakapan  
+**Status:** Revisi editorial dan fact-check dokumentasi; belum merupakan hasil uji langsung
 
 ---
+
+# A. Hasil audit editorial
+
+## Kesimpulan
+
+Naskah awal sudah punya struktur yang kuat: hook berbasis contoh, pengenalan lima skill, gambaran alur, contoh penggunaan, instalasi, biaya, keterbatasan, lisensi, dan penutup. Masalah utamanya bukan struktur besar, melainkan beberapa klaim yang perlu diberi konteks dan beberapa bagian yang terlalu menjelaskan fitur tanpa cukup menunjukkan manfaatnya bagi mahasiswa.
+
+### Perubahan penting yang diterapkan
+
+1. **Angka 21 dari 68 dipertahankan, tetapi konteksnya diperjelas.** Angka tersebut berasal dari audit terpisah terhadap referensi final pada contoh pipeline Maret 2026, setelah tiga putaran pemeriksaan integritas. Itu bukan pengukuran performa versi 3.24.7. Dokumentasi repositori sendiri menyatakan contoh tersebut menggunakan versi lama dan performa versi sekarang belum diukur pada paper yang sama.
+2. **Lima skill dijelaskan sesuai dokumentasi versi 3.24.7:** Deep Research, Academic Paper, Academic Paper Reviewer, Academic Pipeline, dan SR-Screener. Nama “Paper Reviewer” diperjelas menjadi “Academic Paper Reviewer”.
+3. **Klaim “tiga reviewer AI” diberi konteks.** Dokumentasi menjelaskan panel yang mencakup Journal-Fit Reviewer, tiga reviewer dinamis, dan Devil’s Advocate. Untuk SR-Screener, dua reviewer melakukan penyaringan secara terpisah dan reviewer ketiga mengadjudikasi konflik.
+4. **Academic Pipeline tidak diposisikan sebagai otomatisasi yang dijamin.** Checkpoint dan aturan tahap adalah protokol yang diikuti agen, bukan jaminan runtime bahwa setiap kontrol selalu berjalan sempurna.
+5. **Instalasi dibedakan berdasarkan kanal.** Claude Code harus terpasang dan sudah login (akun langganan atau API key). Claude.ai/Claude Desktop menggunakan marketplace pada paket berbayar, tetapi hook dan plugin agent tidak berjalan di chat biasa. Ketersediaan kontrol dapat berbeda menurut kanal instalasi.
+6. **Estimasi biaya: US$2,80 sampai US$7.** README (dibaca 24 Desember 2026) menyebut estimasi satu proses penuh untuk paper 15.000 kata dengan harga daftar API Desember 2026, sebelum diskon cache.
+7. **Keterbatasan dibuat lebih presisi.** ARS dapat memeriksa naskah dan proses yang dilaporkan, tetapi tidak membuktikan bahwa prosedur penelitian benar-benar dilakukan, data mentah autentik, atau hasil dapat direplikasi.
+8. **Lisensi dijelaskan lebih akurat.** CC BY-NC 4.0 mengizinkan berbagi dan adaptasi dengan atribusi, tetapi melarang penggunaan komersial atas materi berlisensi tersebut.
+9. **Contoh penggunaan dibuat lebih jujur.** Naskah menyatakan contoh topik merupakan ilustrasi alur, bukan demonstrasi hasil uji langsung.
+10. **Bahasa VO dipadatkan.** Pengulangan dikurangi, transisi diperkuat, dan istilah teknis diberi konteks yang mudah dipahami mahasiswa.
+
+## Catatan sebelum rekaman
+
+- Naskah ini tetap berdasarkan dokumentasi repositori, bukan pengujian langsung terhadap semua fitur.
+- Sebelum merekam tutorial instalasi, buka ulang halaman Claude karena label dan letak menu dapat berubah.
+- Bila ingin menyebut angka biaya, tampilkan catatan “estimasi API, bukan tarif tetap” di layar.
+- Jangan menyebut ARS sebagai produk resmi Anthropic. Ini proyek pihak ketiga yang dibuat dan dipelihara Cheng-I Wu.
+- Untuk contoh 21/68, tampilkan keterangan “audit terpisah atas contoh Maret 2026; versi lama” agar tidak terbaca sebagai benchmark versi terbaru.
+
+---
+
+# B. Naskah VO final
+
+*Teks biasa dibaca untuk VO. Baris “Layar:” tidak dibaca.*
 
 ## 1. Hook
 
-Layar: angka 21 dan 68 muncul besar, lalu daftar referensi dengan beberapa baris ditandai.
+Layar: Angka **21 dari 68** muncul besar, dengan keterangan kecil "contoh Maret 2026, versi lama". Potong ke daftar referensi dengan beberapa baris ditandai.
 
-Dua puluh satu dari enam puluh delapan. Itu jumlah referensi yang masih bermasalah di sebuah paper buatan AI, padahal paper itu sudah lewat tiga putaran pengecekan.
+Dua puluh satu dari enam puluh delapan referensi masih bermasalah.
 
-Yang menarik, angka ini tidak dibongkar oleh orang yang benci AI. Angka ini ditulis sendiri oleh pembuat tool-nya, di halaman GitHub mereka.
+Angka ini berasal dari audit terhadap sebuah paper yang dibuat menggunakan Academic Research Skills, bahkan setelah melewati tiga putaran pemeriksaan integritas.
 
-Namanya Academic Research Skills. Gratis diunduh, isinya lima skill untuk Claude, mulai dari cari sumber sampai menelaah paper. Di video ini kita bahas isinya, cara pasangnya, biayanya, dan bagian yang harus kamu cek sendiri.
+Yang menarik, temuan ini dipublikasikan oleh pembuat tool-nya sendiri di GitHub.
 
-## 2. Masalahnya
+Namanya Academic Research Skills, atau ARS. Ini kumpulan lima skill gratis untuk Claude yang dirancang membantu proses riset akademik, dari mencari literatur sampai menelaah paper.
 
-Layar: chat Claude dengan daftar pustaka yang terlihat rapi, lalu satu judul dicari dan hasilnya kosong.
+Tapi apakah tool ini bisa menjamin penelitianmu benar? Di video ini kita bedah fitur, cara instalasi, estimasi biaya, dan batasan yang wajib kamu pahami.
 
-Kalau kamu pernah minta AI mencarikan referensi, kamu mungkin pernah kena ini. Judulnya meyakinkan, nama penulisnya ada, tahunnya masuk akal. Begitu dicari, artikelnya tidak ada.
+## 2. Masalah yang ingin diselesaikan
 
-Ada juga yang lebih halus. Artikelnya benar ada, tapi isinya tidak mendukung kalimat yang kamu tulis.
+Layar: Daftar pustaka rapi, satu judul dicari dan tidak ditemukan. Lalu artikel yang nyata ditampilkan, tetapi isinya tidak mendukung klaim.
 
-Dua masalah ini yang mau dikurangi oleh skill tadi. Perhatikan kata yang aku pakai: dikurangi. Bukan dihilangkan.
+Kalau pernah meminta AI mencarikan referensi, kamu mungkin pernah mengalami ini. Judulnya meyakinkan, nama penulis dan tahunnya masuk akal. Tapi ketika dicari, artikelnya ternyata tidak ada.
 
-## 3. Apa itu Academic Research Skills
+Ada masalah lain yang lebih sulit dikenali: artikelnya memang ada, tetapi isinya tidak benar-benar mendukung klaim yang kamu tulis.
 
-Layar: halaman GitHub asli, lalu lima kartu skill muncul satu per satu.
+Jadi, masalahnya bukan cuma referensi palsu. Referensi yang nyata pun bisa digunakan secara keliru.
 
-Academic Research Skills, disingkat ARS, dibuat oleh Cheng-I Wu. Ini bukan produk resmi Anthropic.
+ARS mencoba mengurangi risiko ini melalui alur kerja yang lebih terstruktur. Mengurangi, bukan menghilangkan.
 
-Kalau kamu belum tahu apa itu skill, gampangnya begini. Skill itu buku panduan yang disimpan, lalu dibaca Claude saat dibutuhkan. Jadi kamu tidak perlu mengetik instruksi panjang berulang-ulang.
+## 3. Apa itu Academic Research Skills?
 
-ARS punya lima.
+Layar: Halaman GitHub. Lima nama skill muncul bergantian.
 
-Satu, Deep Research. Tugasnya mencari sumber, mengecek sumber, dan membantu merumuskan pertanyaan riset. Ada mode tanya jawab, tinjauan pustaka, sampai tinjauan sistematis.
+Academic Research Skills dibuat oleh Cheng-I Wu. Ini proyek independen, bukan produk resmi Anthropic.
 
-Dua, Academic Paper. Ini untuk merencanakan, menulis draf, dan merevisi artikel. Format sitasinya bisa APA, Chicago, MLA, IEEE, atau Vancouver.
+Sederhananya, skill adalah kumpulan instruksi dan panduan kerja yang digunakan Claude untuk tugas tertentu. Jadi, kamu tidak perlu merangkai instruksi panjang dari nol setiap kali bekerja.
 
-Tiga, Paper Reviewer. Dia berperan sebagai penelaah jurnal. Ada beberapa penelaah, ditambah satu yang tugasnya khusus membantah.
+Di versi 3.24.7, ada lima skill utama.
 
-Empat, SR Screener. Ini untuk menyaring hasil pencarian berdasarkan kriteria yang kamu tentukan. Dua penelaah AI menilai terpisah, dan kalau mereka tidak sepakat, yang ketiga memutuskan.
+Pertama, **Deep Research**, untuk merumuskan pertanyaan riset, mencari dan menelaah literatur, fact-checking, hingga tinjauan sistematis.
 
-Lima, Academic Pipeline. Ini yang menyambung semuanya jadi satu alur.
+Kedua, **Academic Paper**, untuk membantu perencanaan, penulisan, dan revisi paper. Format sitasinya mencakup APA 7, Chicago, MLA, IEEE, dan Vancouver.
 
-## 4. Alur kerjanya
+Ketiga, **Academic Paper Reviewer**, untuk menilai naskah dari beberapa perspektif, termasuk kesesuaian jurnal, reviewer dengan fokus berbeda, dan Devil’s Advocate.
 
-Layar: garis alur sepuluh tahap, tiap tahap menyala saat disebut, ada tanda berhenti di antaranya.
+Keempat, **Academic Pipeline**, yang menghubungkan proses riset, penulisan, pemeriksaan integritas, review, revisi, sampai ringkasan proses.
 
-Alurnya begini. Riset, menulis, cek integritas, telaah, revisi, telaah ulang, revisi lagi, cek integritas terakhir, finalisasi, lalu ringkasan proses.
+Kelima, **SR-Screener**, untuk membantu menyaring artikel systematic review, scoping review, atau rapid review berdasarkan kriteria inklusi dan eksklusi.
 
-Kedengarannya panjang, tapi ada satu hal yang membuatnya beda. Di setiap tahap, dia berhenti dan menunggu kamu.
+Jadi, masing-masing skill punya peran berbeda dalam proses akademik.
 
-Kamu yang memilih pertanyaan riset. Kamu yang memilih metode. Kamu yang menafsirkan hasil. Di halaman mereka kalimatnya jelas: AI adalah kopilot, bukan pilot.
+## 4. Bagaimana alur kerjanya?
 
-## 5. Bagian yang menarik: dia membantah kamu
+Layar: Diagram bertahap: riset, penulisan, pemeriksaan integritas, review, revisi, review ulang, finalisasi.
 
-Layar: satu klaim ditulis, lalu muncul bantahan di sebelahnya.
+Bagian menariknya ada pada Academic Pipeline.
 
-Biasanya AI itu gampang setuju. Kamu bilang argumennya bagus, dia ikut bilang bagus.
+Alih-alih meminta AI membuat paper dari awal sampai akhir, pekerjaan dibagi menjadi beberapa tahap. Ada riset, penulisan, pemeriksaan integritas, review, revisi, pemeriksaan ulang, sampai finalisasi.
 
-Di ARS ada peran bernama Devil's Advocate. Tugasnya menyerang argumenmu, dan dia diarahkan untuk tidak mengalah kalau kamu tidak membawa bukti.
+Di antara tahap tersebut, pengguna diminta memberikan konfirmasi atau mengambil keputusan.
 
-Lalu setelah kamu revisi, telaah ulang mengecek satu per satu. Kamu bilang sudah diperbaiki di bab tiga. Dia cek, perubahan itu benar ada atau tidak.
+Kamu tetap perlu menentukan pertanyaan penelitian, memilih metode, memastikan data, dan menafsirkan hasilnya.
 
-Buat yang pernah sidang, rasanya mungkin familier.
+Namun ada catatan: checkpoint ini merupakan protokol yang dirancang untuk diikuti agen, bukan jaminan bahwa setiap kontrol selalu berjalan sempurna di semua kondisi.
 
-## 6. Contoh: satu topik dari awal
+Prinsipnya: AI adalah kopilot, bukan pilot.
 
-Layar: satu topik ditulis di tengah, lalu lima skill menyala bergantian. Diberi tanda "contoh".
+## 5. Fitur menarik: Devil’s Advocate
 
-Biar kebayang, kita pakai satu contoh. Ini gambaran alurnya, bukan hasil yang sudah aku jalankan.
+Layar: Klaim penelitian muncul di kiri. Di kanan, Devil’s Advocate menampilkan kritik.
 
-Misalnya topik kamu: pengaruh belajar pakai AI terhadap kemandirian mahasiswa.
+Salah satu fitur paling menarik menurutku adalah Devil’s Advocate.
 
-Di awal, kamu pakai Deep Research. Topik yang masih lebar itu dipersempit jadi satu pertanyaan yang bisa diteliti. Siapa mahasiswanya, AI yang mana, dan kemandirian itu diukur pakai apa. Lalu dia bantu mencari dan mengecek sumbernya.
+AI kadang terlalu mudah mengikuti arah pembicaraan. Ketika kita menyampaikan argumen, jawabannya bisa terlalu cepat menyetujui.
 
-Setelah itu Academic Paper. Kamu susun kerangka bab, lalu draf. Data dan hasilnya tetap dari kamu. ARS tidak menjalankan penelitian atau eksperimen. Kalau kamu belum ambil data, berhenti dulu di sini, ambil datanya, baru kembali.
+Di ARS, Devil’s Advocate diberi tugas menantang argumen dan mencari kelemahannya. Dokumentasinya juga menjelaskan aturan agar peran ini tidak terlalu cepat menarik kritik hanya karena pengguna membantah.
 
-Kalau drafnya sudah ada, minta Paper Reviewer membacanya. Anggap ini latihan sebelum dibaca dosen atau reviewer jurnal. Komentarnya kamu pilah: mana yang benar, mana yang dia salah paham.
+Setelah kamu merevisi paper, tahap re-review dapat memeriksa apakah perubahan yang kamu klaim memang sudah dilakukan.
 
-Lalu revisi, dan minta telaah ulang.
+Misalnya, reviewer meminta penjelasan tambahan tentang metode. Kamu mengatakan bagian itu sudah diperbaiki. Re-review digunakan untuk memeriksa perubahan tersebut.
 
-Kalau kamu sedang bikin tinjauan sistematis dan punya ratusan hasil pencarian, di situ SR Screener dipakai. Kamu tulis dulu kriteria mana yang masuk dan mana yang dibuang, lalu dia bantu menyaring. Angka akhirnya tetap harus kamu verifikasi.
+Tetapi kritik AI tetap harus kamu nilai. Jangan menganggap semua komentar reviewer AI otomatis benar.
 
-## 7. Cara pasang
+## 6. Contoh penggunaan
 
-Layar: tampilan Claude, menu Customize, Plugins, Add marketplace.
+Layar: Topik “Pengaruh penggunaan AI terhadap kemandirian belajar mahasiswa”. Beri label **ILUSTRASI, BUKAN DEMO UJI LANGSUNG**.
 
-Ada dua jalan.
+Misalnya, kamu ingin meneliti pengaruh penggunaan AI terhadap kemandirian belajar mahasiswa.
 
-Kalau kamu pakai claude.ai atau Claude Desktop, kamu perlu paket berbayar. Buka Customize, lalu Plugins. Pilih Add, Add marketplace, lalu Add from a repository. Masukkan nama repositorinya, ada di deskripsi. Setelah itu pasang Academic Research Skills.
+Pertama, gunakan Deep Research untuk mempersempit topik. Mahasiswa yang mana? Penggunaan AI seperti apa? Kemandirian belajar diukur dengan indikator apa?
 
-Satu catatan. Di chat biasa, skill-nya jalan, tapi pengaman otomatis dan agennya tidak ikut jalan. Kalau mau lebih lengkap, pakai Cowork atau Claude Code.
+Setelah pertanyaan riset lebih jelas, Academic Paper bisa membantu menyusun kerangka dan mengembangkan draf berdasarkan bahan yang kamu berikan.
 
-Layar: terminal, dua perintah diketik.
+Tapi data dan hasil analisis harus berasal dari penelitian yang benar-benar kamu lakukan. ARS bukan pengganti pengumpulan data atau eksperimen.
 
-Di Claude Code cuma dua perintah. Plugin marketplace add, lalu plugin install. Perintah lengkapnya aku taruh di deskripsi.
+Kalau draf sudah ada, gunakan Academic Paper Reviewer untuk mendapatkan kritik dari beberapa perspektif. Setelah revisi, gunakan re-review untuk memeriksa tanggapanmu.
 
-Itu sudah cukup untuk hasil berupa teks Markdown. Kalau butuh file Word atau PDF, ada alat tambahan yang harus dipasang.
+Lalu, kalau kamu mengerjakan systematic review dengan banyak artikel, SR-Screener membantu menyaring artikel berdasarkan kriteria yang sudah ditentukan. Dua reviewer AI melakukan penyaringan secara terpisah, lalu reviewer ketiga membantu mengadjudikasi konflik.
 
-## 8. Cara mulai
+Keputusan akhir dan angka pelaporan tetap perlu diverifikasi oleh peneliti.
 
-Layar: kotak chat, perintah ars-plan diketik, lalu Claude balik bertanya.
+## 7. Cara memasang
 
-Jangan langsung minta dibuatkan paper.
+Layar: Dua jalur terpisah: Claude Code dan Claude.ai/Desktop.
 
-Mulai dari perintah ars plan. Ceritakan topik yang mau kamu kerjakan, dan dia akan bertanya balik untuk membantu menyusun struktur bab.
+Ada beberapa cara menggunakan ARS. Kita fokus pada dua jalur.
 
-Kalau idenya masih kabur, ada mode Socratic. Contohnya kamu tulis: aku tertarik dengan dampak AI pada cara mahasiswa belajar, tapi belum tahu pertanyaan risetnya. Dia tidak langsung memberi jawaban. Dia bertanya, sampai pertanyaanmu lebih tajam.
+Pertama, melalui Claude Code. Kamu perlu memasang Claude Code dan login, bisa pakai akun langganan Claude atau API key. Setelah itu, buka terminal dan jalankan dua perintah berikut.
 
-Sudah punya draf? Tinggal minta: telaah artikel ini.
+Layar: Tampilkan perintah satu per satu.
 
-## 9. Biayanya
+`/plugin marketplace add Imbad0202/academic-research-skills`
 
-Layar: kartu biaya, US$2,80 sampai US$7, tertulis "perkiraan pembuat, harga API".
+`/plugin install academic-research-skills`
 
-Skill-nya gratis. Menjalankannya tidak gratis.
+Setelah instalasi, kamu bisa menguji dengan `/ars-plan` untuk mulai menyusun struktur paper melalui dialog bertahap.
 
-Menurut pembuatnya, satu proses penuh untuk paper lima belas ribu kata diperkirakan sekitar dua dolar delapan puluh sampai tujuh dolar, kalau bayar lewat API. Itu perkiraan, dan bisa lebih mahal.
+Kedua, melalui claude.ai atau Claude Desktop. Dokumentasi menyebut jalur marketplace ini tersedia untuk paket berbayar. Tambahkan repositori melalui menu Customize, Plugins, Add marketplace, lalu Add from a repository.
 
-Kalau kamu pakai paket langganan, yang terpakai adalah jatah pemakaianmu. Satu proses penuh itu berat, dan pembuatnya menyarankan paket Max.
+Ada perbedaan penting: pada chat biasa di claude.ai atau Claude Desktop, hook dan plugin agent tidak berjalan. Jadi, jangan menganggap semua kontrol di Claude Code otomatis aktif di sana.
 
-Jadi kalau jatahmu terbatas, jangan jalankan semuanya sekaligus. Pakai satu skill yang kamu butuhkan saja.
+Untuk output Word atau PDF, ada dependensi tambahan seperti Pandoc untuk DOCX dan Tectonic untuk PDF. Markdown bisa digunakan tanpa keduanya.
 
-Layar: tiga kebiasaan hemat muncul satu per satu.
+## 8. Biaya penggunaan
 
-Ada tiga kebiasaan yang membantu.
+Layar: **Skill: gratis** / **Eksekusi: menggunakan resource Claude/API**. Tampilkan **US$2,80 sampai US$7, estimasi API**.
 
-Siapkan dulu bahanmu sebelum mulai: topik, batasan, gaya sitasi, dan jurnal yang sudah kamu punya. Makin jelas di awal, makin sedikit bolak-balik.
+Skill-nya bisa diakses gratis dari GitHub. Tapi menjalankannya tetap membutuhkan resource model.
 
-Kerjakan per bagian. Selesaikan pertanyaan riset dulu, baru pindah ke kajian pustaka.
+Dokumentasi memperkirakan satu proses penuh untuk paper sekitar lima belas ribu kata membutuhkan biaya API sekitar dua dolar delapan puluh sen sampai tujuh dolar. Angka ini menggunakan harga daftar API Desember 2026, sebelum diskon cache.
 
-Dan kalau mau berhenti lalu lanjut di hari lain, simpan hasil tiap tahap. Jangan mengandalkan riwayat chat saja.
+Itu estimasi, bukan harga tetap. Biaya aktual bisa berubah tergantung model, panjang konteks, jumlah tahap, dan pengulangan proses.
 
-## 10. Yang tidak bisa dia jamin
+Kalau menggunakan paket langganan Claude, pemakaian mengikuti batas dan mekanisme paket tersebut. Jadi, jangan menyamakan estimasi API tadi dengan biaya tambahan yang pasti muncul untuk setiap pelanggan.
 
-Layar: empat baris pendek muncul satu per satu.
+Saran praktisnya: jangan jalankan seluruh pipeline kalau kebutuhanmu hanya memeriksa satu bagian. Mulai dari skill yang memang kamu perlukan, siapkan bahan sejak awal, dan simpan hasil setiap tahap.
 
-Ini bagian paling penting, dan semuanya diakui sendiri di halaman mereka.
+## 9. Batasan yang wajib dipahami
 
-Pertama, dia tidak membuktikan risetmu benar-benar dilakukan. Kalau datanya direkayasa dan ditulis konsisten, itu bisa lolos.
+Layar: Empat poin: **bukan bukti penelitian**, **AI bisa salah**, **aturan bukan jaminan**, **verifikasi manusia tetap perlu**.
 
-Kedua, telaahnya bisa salah. Penelaah AI bisa salah baca naskahmu.
+Ini bagian paling penting.
 
-Ketiga, sebagian besar aturannya cuma instruksi ke AI. Belum tentu selalu diikuti.
+Pertama, ARS tidak bisa membuktikan penelitian benar-benar dilakukan. Sistem dapat memeriksa naskah dan proses yang dilaporkan, tetapi tidak otomatis membuktikan pengumpulan data benar terjadi, data mentah autentik, atau hasil penelitian bisa direplikasi.
 
-Keempat, pengecekan apakah sumber benar mendukung klaimmu itu mati dari awal. Harus kamu nyalakan sendiri.
+Kedua, reviewer AI bisa salah membaca atau menilai naskah. Jangan menerima semua kritik tanpa memeriksa dasarnya.
 
-Layar: kembali ke 21 dari 68, dengan baris sumber.
+Ketiga, sebagian kontrol merupakan aturan yang harus diikuti agen, bukan jaminan bahwa sistem selalu mematuhinya.
 
-Lalu soal angka di awal tadi. Itu dari proses bulan Maret 2026, memakai versi awal. Versi sekarang sudah berbeda, tapi belum diukur ulang pada paper yang sama. Jadi kita tidak tahu seberapa jauh membaiknya.
+Keempat, beberapa pemeriksaan bersifat opsional dan sebagian menggunakan penilaian AI. Hasil verifikasi tetap punya batas.
 
-Kesimpulannya sederhana. Tetap buka setiap referensi, dan baca sendiri.
+Kembali ke angka di awal: 21 dari 68 referensi. Angka itu berasal dari audit terpisah terhadap contoh paper pada Maret 2026 yang menggunakan versi ARS lebih lama. Dokumentasi terbaru menyatakan performa versi sekarang belum diukur ulang pada paper yang sama.
 
-## 11. Cara cek referensi sendiri
+Jadi, angka tersebut bukan bukti bahwa versi terbaru memiliki tingkat kesalahan yang sama. Tapi juga bukan alasan untuk menganggap masalah referensi sudah selesai.
 
-Layar: tiga langkah, tiap langkah satu gambar: DOI, halaman artikel, kalimat yang dikutip.
+## 10. Cara memeriksa referensi sendiri
 
-Apa pun tool yang kamu pakai, lakukan tiga hal ini ke setiap referensi.
+Layar: Tiga langkah: buka DOI, cocokkan metadata, baca isi sumber.
 
-Pertama, buka DOI atau tautannya. Kalau tidak bisa dibuka, cari judulnya persis di Google Scholar.
+Apa pun AI yang kamu gunakan, lakukan tiga pemeriksaan.
 
-Kedua, cocokkan judul, nama penulis, tahun, dan jurnalnya. Satu saja beda, curigai.
+Pertama, buka DOI atau tautan artikel. Kalau tidak tersedia, cari judulnya secara persis melalui database akademik atau Google Scholar.
 
-Ketiga, baca bagian yang kamu kutip. Apakah artikel itu benar bilang begitu? Jangan cuma baca judulnya.
+Kedua, cocokkan judul, penulis, tahun, nama jurnal, dan DOI.
 
-Memang makan waktu. Tapi ini namamu yang tercantum di paper itu, bukan nama Claude.
+Ketiga, baca bagian artikel yang mendukung klaimmu. Pastikan sumber itu memang menyatakan hal yang kamu tulis, bukan sekadar membahas topik yang mirip.
 
-## 12. Lisensi
+Artikel yang benar-benar ada pun belum tentu mendukung interpretasimu.
 
-Layar: label CC BY-NC 4.0.
+Pada akhirnya, nama yang tercantum sebagai penulis adalah namamu, bukan nama Claude.
 
-Lisensinya CC BY-NC. Kamu boleh pakai dan mengubahnya untuk keperluan nonkomersial, dengan mencantumkan nama pembuatnya. Jangan dijual ulang.
+## 11. Lisensi dan etika penggunaan
 
-Dan cek aturan kampus atau jurnalmu soal pemakaian AI. Tool ini malah bisa membantu menyusun pernyataan penggunaan AI, karena dia tidak dibuat untuk menyembunyikannya.
+Layar: **CC BY-NC 4.0**. Tiga kata: atribusi, nonkomersial, adaptasi.
 
-## 13. Penutup
+ARS menggunakan lisensi Creative Commons Attribution-NonCommercial 4.0.
 
-Layar: dua kolom, "cocok" dan "belum perlu". Lalu subscribe dan end card.
+Artinya, kamu boleh membagikan dan mengadaptasi materi dengan memberikan atribusi yang sesuai. Tetapi kamu tidak boleh menggunakan materi berlisensi tersebut untuk tujuan komersial.
 
-Jadi cocok buat siapa?
+Cek juga kebijakan kampus atau jurnal tentang penggunaan AI. Jangan gunakan tool ini untuk menyamarkan kontribusi AI. Dokumentasinya justru mendorong transparansi dan menyediakan bantuan untuk menyusun pernyataan penggunaan AI.
 
-Cocok kalau kamu sedang menulis artikel ilmiah, mau latihan menghadapi penelaah, atau butuh alur kerja yang rapi.
+## 12. Penutup
 
-Belum perlu kalau kamu cuma butuh ringkasan cepat, atau jatah pemakaianmu sedikit.
+Layar: Dua kolom: **Cocok untuk** dan **Belum perlu**. Akhiri dengan halaman repositori.
 
-Pegang satu hal: skill ini membantu kamu bekerja, bukan menggantikan kamu berpikir.
+Jadi, apakah Academic Research Skills layak dicoba?
 
-Kalau video ini membantu, subscribe NotYourLecture. Dan tulis di komentar, bagian riset mana yang paling bikin kamu pusing.
+Tool ini menarik kalau kamu sedang menyusun artikel ilmiah, melakukan tinjauan literatur, mempersiapkan revisi, atau membutuhkan alur kerja riset yang lebih terstruktur.
+
+Tapi kalau kebutuhanmu hanya mencari satu referensi, merangkum jurnal, atau memperbaiki satu paragraf, mungkin kamu belum membutuhkan seluruh pipeline.
+
+Ingat, banyaknya agent, tahap pemeriksaan, atau reviewer AI tidak otomatis membuat penelitian menjadi benar.
+
+Gunakan AI untuk membantu proses berpikir dan pekerjaan teknis. Tapi keputusan akademik, validitas data, dan tanggung jawab atas isi penelitian tetap ada di tangan peneliti.
+
+Repositorinya sudah aku cantumkan di deskripsi. Subscribe NotYourLecture untuk pembahasan tools AI dan riset akademik lainnya. Tulis juga di komentar: bagian mana dari proses penelitian yang paling ingin kamu bantu dengan AI?
 
 ---
 
-## Sumber klaim (tidak dibaca)
+# C. Sumber klaim dan verifikasi
 
-Semua dari https://github.com/Imbad0202/academic-research-skills, versi 3.24.7, dibaca 24 Desember 2026.
+Sumber utama:
+- Repositori: https://github.com/Imbad0202/academic-research-skills
+- README: https://github.com/Imbad0202/academic-research-skills/blob/main/README.md
+- Setup: https://github.com/Imbad0202/academic-research-skills/blob/main/docs/SETUP.md
+- Performance & cost: https://github.com/Imbad0202/academic-research-skills/blob/main/docs/PERFORMANCE.md
+- License: https://github.com/Imbad0202/academic-research-skills/blob/main/LICENSE
+- Architecture: https://github.com/Imbad0202/academic-research-skills/blob/main/docs/ARCHITECTURE.md
 
-| Klaim | Tempat |
-|---|---|
-| 21 dari 68 referensi setelah tiga putaran cek, versi awal, Maret 2026 | README, Example output |
-| Lima skill dan fungsinya, format sitasi | README, What is inside |
-| Berhenti tiap tahap, Devil's Advocate, cek telaah ulang | README, bagian awal |
-| Cara pasang, paket berbayar, chat biasa tanpa hook dan agen | README Install, docs/SETUP.md |
-| US$2,80 sampai US$7, saran paket Max | README, docs/PERFORMANCE.md |
-| Batasan | README, What ARS cannot tell you |
-| Lisensi CC BY-NC 4.0 | LICENSE |
+Poin yang perlu dicocokkan lagi jika repositori berubah:
+- Versi plugin dan daftar skill.
+- Langkah dan menu instalasi pada Claude.ai/Desktop.
+- Prasyarat Claude Code.
+- Estimasi biaya dan harga API yang menjadi acuannya.
+- Status kontrol yang aktif pada masing-masing kanal instalasi.
 
-Belum ada yang diuji dengan menjalankan skill-nya. Naskah ini berdasarkan dokumentasi.
+**Batas audit:** Naskah ini telah dicocokkan dengan dokumentasi repositori yang tersedia pada 24 Desember 2026. Fitur belum dijalankan langsung dalam sesi ini. Karena itu, naskah tidak mengklaim telah menguji output, kualitas reviewer, akurasi screening, atau keberhasilan instalasi.
 
-## Untuk deskripsi
+---
 
-```
-Repositori: https://github.com/Imbad0202/academic-research-skills
-Claude Code:
+# D. Deskripsi YouTube
+
+Academic Research Skills adalah kumpulan lima skill untuk Claude yang membantu proses riset akademik: mulai dari mencari literatur, menyusun paper, melakukan review, sampai screening artikel untuk systematic review.
+
+Di video ini kita membahas fitur, alur kerja, cara instalasi, estimasi biaya, dan keterbatasannya.
+
+**Repositori:**  
+https://github.com/Imbad0202/academic-research-skills
+
+**Claude Code:**
+```bash
 /plugin marketplace add Imbad0202/academic-research-skills
 /plugin install academic-research-skills
-
-Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0).
-Channel ini tidak menjual akun Claude dan tidak berafiliasi dengan Anthropic maupun pembuat ARS.
 ```
+
+Mulai dengan:
+```text
+/ars-plan
+```
+
+Catatan:
+- Skill dapat diakses gratis, tetapi penggunaannya tetap membutuhkan resource Claude/API.
+- Biaya API yang disebutkan adalah estimasi dokumentasi, bukan tarif tetap.
+- Periksa kembali kompatibilitas dan langkah instalasi pada dokumentasi resmi repositori.
+- Pastikan penggunaan AI sesuai kebijakan kampus atau jurnal.
+
+Based on Academic Research Skills by Cheng-I Wu.  
+https://github.com/Imbad0202/academic-research-skills
+
+Channel ini tidak berafiliasi dengan Anthropic maupun pembuat Academic Research Skills.
