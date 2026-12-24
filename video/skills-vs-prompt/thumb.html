@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>thumb</title>
+<style>
+@font-face{font-family:IN;src:url(film/fonts/inter-variable-opsz.woff2);font-weight:100 900}
+@font-face{font-family:JB;src:url(film/fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;font-family:IN;font-variation-settings:'opsz' 32;letter-spacing:-.035em}
+div,img{position:absolute}
+.v{display:none;width:1280px;height:720px;left:0;top:0}
+h1{position:absolute;font-weight:900;line-height:.98;letter-spacing:-.045em}
+.card{background:#fff;border-radius:34px;box-shadow:0 34px 70px rgba(40,10,0,.35)}
+</style>
+<div class="v" id="a" style="background:#C6613F">
+ <h1 style="left:62px;top:96px;font-size:176px;color:#fff">Stop<br>ketik<br>ulang</h1>
+ <div class="card" style="left:690px;top:70px;width:520px;height:580px;transform:rotate(3deg)">
+  <div style="left:110px;top:66px;width:300px;height:300px"><img src="film/ico/claude-icon.svg" style="width:300px;height:300px;left:0;top:0"></div>
+  <div style="left:40px;top:420px;width:440px;height:120px;background:#141413;border-radius:24px;color:#fff;font:700 62px/120px JB;text-align:center;letter-spacing:-.02em">SKILL.md</div>
+ </div>
+</div>
+<div class="v" id="b" style="background:#141413">
+ <div style="left:640px;top:0;width:640px;height:720px;background:#C6613F"></div>
+ <h1 style="left:0;top:44px;width:640px;text-align:center;font-size:128px;color:#fff">Prompt</h1>
+ <h1 style="left:640px;top:44px;width:640px;text-align:center;font-size:128px;color:#fff">Skill</h1>
+ <div class="card" style="left:60px;top:230px;width:520px;height:430px;padding:0"><div id="wall" style="left:34px;top:30px;width:452px;height:370px;overflow:hidden;font:500 31px/1.42 IN;color:#3D3D3A;letter-spacing:-.01em"></div></div>
+ <div class="card" style="left:700px;top:330px;width:520px;height:220px"><img src="film/ico/claude-icon.svg" style="left:40px;top:54px;width:112px;height:112px"><div style="left:182px;top:58px;width:320px;font:800 46px/1.15 IN;color:#141413">rangkum<br>laporan ini</div></div>
+ <div style="left:570px;top:375px;width:140px;height:140px;border-radius:50%;background:#FFD21F;color:#141413;font:900 66px/134px IN;text-align:center">vs</div>
+</div>
+<script>
+const v=location.hash.slice(1)||'a';document.getElementById(v).style.display='block';
+document.getElementById('wall').textContent='Kamu akan meringkas dokumen yang aku unggah. Baca seluruh dokumen dulu. Tulis dengan urutan: (1) Inti, 2 kalimat. (2) Poin penting, 5 poin. (3) Tabel angka penting: angka, artinya, dan halaman asalnya. (4) Hal yang perlu dicek. (5) Langkah berikutnya, maksimal 3. Pakai bahasa Indonesia sehari-hari. Jangan menambah angka...';
+</script>

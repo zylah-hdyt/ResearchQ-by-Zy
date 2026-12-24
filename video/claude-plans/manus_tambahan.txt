@@ -1,0 +1,33 @@
+VOICE-OVER REQUEST (instructions, do not read aloud)
+
+Make one English voice-over file (WAV) from the script below. It is an extra part of an earlier recording, so use the same voice (Achird), pace and tone.
+
+Voice: a friendly, confident narrator explaining something to one person. Neutral American English. Natural, not an advert, no hype.
+Pace: calm and clear, about 160 words per minute. A little slower than a news reader.
+Pauses: about one second between paragraphs. A short pause after each price.
+Completeness: read every sentence. Do not skip, shorten, add or rephrase anything.
+Sound: speech only, one voice, no music, no sound effects. Keep the peaks below -1 dB so nothing clips.
+
+Pronunciation:
+- "Claude" rhymes with "broad". It is one syllable: "klawd".
+- "Claude Code" is two words, "klawd code".
+- "Anthropic" is "an-THROP-ik".
+- "API" is three letters: "A P I".
+- "Max 20x" or "Max twenty x" is "Max twenty ex".
+- "$0, $20, $100, $200" are "zero dollars, twenty dollars, one hundred dollars, two hundred dollars".
+
+Check before you send the file: listen for any skipped sentence and for the word "Claude".
+
+===== SCRIPT: read only the text below this line =====
+
+One more thing before you choose, and it is not about price. It is about your privacy.
+
+On Free, Pro, Max and Ultra, there is a setting that lets Anthropic use your chats to help improve Claude. You can turn it off at any time. So open your privacy settings, read the option, and decide for yourself. Paying for a bigger plan does not make that choice for you.
+
+The Team plan is different. There, your chats are not used for training by default.
+
+There are also incognito chats, on every plan. They are not saved to your history or used for training, but they are still kept for thirty days.
+
+And a simple habit, whatever plan you pick. Do not paste passwords, card numbers or other people's private data into any chat.
+
+Last tip. Before you upgrade, watch your usage page for one normal week. If you never get close to the limit, you do not need more room. If you hit it again and again, now you know which plan to look at.

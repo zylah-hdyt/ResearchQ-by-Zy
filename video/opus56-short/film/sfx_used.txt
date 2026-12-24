@@ -1,0 +1,45 @@
+  0.05  hit   pack2/SFX/Essential Sound Pack/Explosion/SFX- Explosion10.mp3
+  1.34  ui    pack2/MY PACK/Speech Bubble/MA_ThreeStateAudio_SpeechBubbles_01.wav
+  2.95  move  pack2/MY PACK/Whoosh/Copy of Whoosh Airy Suction 01.wav
+  4.40  move  pack2/MY PACK/Whoosh/Copy of Reverse Suction Whoosh 10.wav
+  5.80  move  pack2/MY PACK/Reverse Suction/Copy of Reverse Suction 22.wav
+  7.82  hit   pack2/drive-download-20250624T042404Z-1-001/Punch With Bass Sound Effect By Techno.mp3
+  8.82  ui    pack2/MY PACK/Pops/MA_Jaras72_Cute_Little_Pops_4.wav
+  9.75  move  pack2/SFX 2/Transisi - Whoosh Sedang.mp3
+ 11.72  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui01.mp3
+ 14.52  bed   pack2/MY PACK/Hit Metal/Copy of Hit Slam Metal 04.wav
+ 15.20  move  pack2/drive-download-20250624T042404Z-1-001/Side Swoosh Sound Effect By Techno.mp3
+ 16.75  ui    pack2/drive-download-20250624T042404Z-1-001/Digital TV Glitch 4.mp3
+ 16.98  bed   pool/03_keyboard_clicks.wav
+ 17.50  ui    pack2/SFX 2/Elektronik - Tombol Senter Klik Nyala Mati.mp3
+ 18.65  ui    pack2/SFX/Essential Sound Pack/Electric/SFX- Electric4.mp3
+ 19.80  hit   pack2/SFX 2/Kertas - Sentilan dan Sobekan Kertas Singkat.mp3
+ 19.90  bed   pack2/MY PACK/Digital Caunt/Digital counting.mp3
+ 21.10  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
+ 21.95  ui    pack2/MY PACK/Camera/Camera Shutter_01.wav
+ 22.90  ui    pack2/MY PACK/Camera/Camera Flash 4 - Copy.wav
+ 23.48  bed   pack2/SFX 2/Magic - Kilau Mantra Penyembuhan Surgawi 01.mp3
+ 24.50  move  pack2/SFX/trendy effects/Deep Whoosh Sound Effect By Techno.mp3
+ 27.55  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui08.mp3
+ 28.90  ui    pack2/MY PACK/Safety Cable/Safety Cable Fasteners 3.wav
+ 29.25  move  pack2/SFX/trendy effects/Zhwoop Sound Effect By Techno Mania.mp3
+ 30.45  move  pack2/SFX/Music/mixkit-fast-small-sweep-transition-166.wav
+ 31.75  bed   pack2/drive-download-20250624T042404Z-1-001/Text Readout Sound Effect ( By Ashish Editz )_01.mp3
+ 32.34  ui    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 34.08  ui    pack2/drive-download-20250624T042404Z-1-001/Screenshot Sound Effects ( By Ashish Editz ) .mp3
+ 35.05  move  pack2/drive-download-20250624T042404Z-1-001/Rustle Sound Effect ( By Ashish Editz )_01.mp3
+ 35.72  bed   pack2/drive-download-20250624T042404Z-1-001/Clock Ticking.mp3
+ 38.18  hit   pack2/SFX 2/Kertas - Stempel Karet Dokumen Tunggal.mp3
+ 41.30  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 43.12  hit   pack2/MY PACK/Random Mix/Sub Drop.mp3
+ 44.70  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh09.mp3
+ 46.38  rise  pack2/MY PACK/Riser/Copy of Riser Short 01.wav
+ 46.42  hit   pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor A.wav
+ 47.20  move  pack2/MY PACK/Whoosh/Copy of Whoosh Flange 03.wav
+ 48.46  move  pack2/drive-download-20250624T042404Z-1-001/SFX- Swoosh03.mp3
+ 49.30  move  pack2/MY PACK/Reverse Suction/Copy of Reverse Suction 01.wav
+ 51.15  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
+ 53.25  bed   pack2/SFX/Lighting/Shimmering Light 03.wav
+ 54.38  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
+ 54.74  hit   pack2/MY PACK/Random Mix/mouse click.mp3
+ 54.95  ui    pack2/drive-download-20250624T042404Z-1-001/Notification Bell Sound Effect ( By Ashish Editz )_01.mp3

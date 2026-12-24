@@ -1,0 +1,82 @@
+[
+ {
+  "name": "typing",
+  "file": "2795171.mp4",
+  "start": 1.0,
+  "dur": 4,
+  "source": "https://www.pexels.com/video/2795171/",
+  "why": "hook: hands typing"
+ },
+ {
+  "name": "writing",
+  "file": "4928379.mp4",
+  "start": 1.0,
+  "dur": 7.5,
+  "source": "https://www.pexels.com/video/4928379/",
+  "why": "notes: copy, paste, edit"
+ },
+ {
+  "name": "pages",
+  "file": "856242.mp4",
+  "start": 2.0,
+  "dur": 4,
+  "source": "https://www.pexels.com/video/856242/",
+  "why": "guide book"
+ },
+ {
+  "name": "desk",
+  "file": "6561186.mp4",
+  "start": 1.0,
+  "dur": 4,
+  "source": "https://www.pexels.com/video/6561186/",
+  "why": "new colleague: an empty office desk"
+ },
+ {
+  "name": "reports",
+  "file": "7947407.mp4",
+  "start": 0.5,
+  "dur": 4,
+  "source": "https://www.pexels.com/video/7947407/",
+  "why": "the report to summarise"
+ },
+ {
+  "name": "shelf",
+  "file": "4440125.mp4",
+  "start": 0.5,
+  "dur": 6,
+  "source": "https://www.pexels.com/video/4440125/",
+  "why": "community and academic use"
+ },
+ {
+  "name": "hourglass",
+  "file": "1188938.mp4",
+  "start": 6.0,
+  "dur": 9,
+  "source": "https://www.pexels.com/video/1188938/",
+  "why": "usage limit"
+ },
+ {
+  "name": "calendar",
+  "file": "4378032.mp4",
+  "start": 0.5,
+  "dur": 6,
+  "source": "https://www.pexels.com/video/4378032/",
+  "why": "weekly report"
+ },
+ {
+  "name": "phone",
+  "file": "5679039.mp4",
+  "start": 0.3,
+  "dur": 6,
+  "source": "https://www.pexels.com/video/5679039/",
+  "why": "customer messages"
+ },
+ {
+  "name": "upload",
+  "file": "3ec626bf.webm",
+  "start": 2.0,
+  "dur": 4.9,
+  "source": "https://assets.claude.com/3ec626bfee08f251c31203f17f02c5c032213ffe.webm",
+  "why": "official Anthropic demo: zip and upload a skill"
+ }
+]

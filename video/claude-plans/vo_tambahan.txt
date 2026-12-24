@@ -1,0 +1,11 @@
+One more thing before you choose, and it is not about price. It is about your privacy.
+
+On Free, Pro, Max and Ultra, there is a setting that lets Anthropic use your chats to help improve Claude. You can turn it off at any time. So open your privacy settings, read the option, and decide for yourself. Paying for a bigger plan does not make that choice for you.
+
+The Team plan is different. There, your chats are not used for training by default.
+
+There are also incognito chats, on every plan. They are not saved to your history or used for training, but they are still kept for thirty days.
+
+And a simple habit, whatever plan you pick. Do not paste passwords, card numbers or other people's private data into any chat.
+
+Last tip. Before you upgrade, watch your usage page for one normal week. If you never get close to the limit, you do not need more room. If you hit it again and again, now you know which plan to look at.

@@ -1,0 +1,34 @@
+  0.03  hit   pack2/SFX/HIT/Mountain Audio - Hit/Mountain Audio - Hit.mp3
+  0.90  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
+  2.18  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Complex 01.wav
+  2.74  move  pack2/SFX/Swoosh/SFX- Swoosh06.mp3
+  4.28  move  pack2/MY PACK/Whoosh/Copy of Reverse Suction Whoosh 03.wav
+  4.85  ui    pack2/SFX/Ui Sound/SFX- Ui03.mp3
+  6.52  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui07.mp3
+  7.78  move  pack2/drive-download-20250624T042404Z-1-001/Short Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+  8.45  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui05.mp3
+  9.22  move  pack2/SFX/Swoosh/SFX- Swoosh18.mp3
+ 10.45  ui    pack2/SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3
+ 11.58  move  pack2/MY PACK/Whoosh/Copy of Whoosh Slow 02.wav
+ 12.12  ui    pack2/MY PACK/Safety Cable/Safety Cable Fasteners 1.mp3
+ 12.62  ui    pack2/MY PACK/Safety Cable/Safety Cable Fasteners 3.wav
+ 13.45  move  pack2/drive-download-20250624T042404Z-1-001/Trail Swoosh.mp3
+ 14.22  hit   pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor G.wav
+ 15.68  move  pack2/drive-download-20250624T042404Z-1-001/Whip Low Sound Effect ( By Ashish Editz )_01.mp3
+ 16.98  move  pack2/drive-download-20250624T042404Z-1-001/Flash Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 19.55  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
+ 20.70  move  pack2/drive-download-20250624T042404Z-1-001/Deep Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 21.08  hit   pack2/MY PACK/Hit/Hit 3.mp3
+ 23.44  ui    pack2/SFX/Lighting/Shimmering Light 02.mp3
+ 24.95  move  pack2/MY PACK/Random Mix/swipes.mp3
+ 26.68  move  pack2/MY PACK/Whoosh/Copy of Whoosh Airy Suction 01.wav
+ 28.12  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Magical 01.wav
+ 30.18  ui    pack2/MY PACK/Paper/4 paper rip.wav
+ 30.82  move  pack2/drive-download-20250624T042404Z-1-001/SFX- Swoosh03.mp3
+ 31.64  ui    pack2/MY PACK/Beep/Beep 5.wav
+ 32.62  move  pack2/MY PACK/Whoosh/Copy of Whoosh Glass Debris 01.wav
+ 34.78  ui    pack2/MY PACK/Random Mix/wrong answer.mp3
+ 35.90  hit   pack2/MY PACK/Hit/Hit 2.mp3
+ 36.52  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh09.mp3
+ 37.95  ui    pack2/drive-download-20250624T042404Z-1-001/Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3
+ 39.02  ui    pack2/MY PACK/Random Mix/mouse click.mp3
