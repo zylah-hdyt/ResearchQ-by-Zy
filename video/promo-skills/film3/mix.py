@@ -20,7 +20,8 @@ KIND = {'move': (-8, 1.2, .45), 'rise': (-11, 1.5, 1.2), 'hit': (-6, 1.3, None),
 # (moment on screen, file name ending, kind)
 CUES = [
     (0.14, 'Transisi - Whoosh Lembut Singkat.mp3', 'move'),
-    (2.62, 'Side Swoosh Sound Effect By Techno.mp3', 'move'),
+    (0.55, 'keys.wav', 'ui'),
+    (2.5, 'Side Swoosh Sound Effect By Techno.mp3', 'move'),
     (3.6, 'thump.wav', 'hit'),
     (4.4, 'Kertas - Spidol Mencoret Kardus Singkat.mp3', 'ui'),
     (5.12, 'SFX- Liquid5.mp3', 'ui'),
