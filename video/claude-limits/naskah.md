@@ -32,6 +32,8 @@ You do not need to avoid these. Just use them on purpose. A heavy model for a ha
 
 Long chats deserve a special mention. When a conversation gets close to the size limit, Claude can summarize the earlier messages so you can keep going. That is convenient, but those very long chats use more of your limit. [1]
 
+Here is a quick self check before your next big task. Is this chat already long, with topics I no longer need? Am I attaching a whole file when one page would do? And am I using the strongest setting out of habit? If any answer is yes, you have found an easy saving, and it costs you nothing to fix.
+
 ## 4. Habits for everyone
 Habit one. Put related questions in one message. Five small messages make Claude go back over the chat five times. [2]
 
@@ -85,6 +87,19 @@ And write specific requests. "Improve this project" makes Claude read everything
 
 Here is a simple way to start a coding session. Check your usage. Clear the old context. Describe one task, with the file name and how you will know it works. When that task is done, clear again before the next one.
 
+## Why a long session gets expensive
+This surprises many people. In Claude Code, the whole conversation goes along with every request. When Claude uses a tool, that is another request. [4]
+
+So a one line question at the end of an all day session still draws usage for the whole conversation. [4] The question is small. The history behind it is not.
+
+Caching softens this, because repeated content counts for less. But the cache has a lifetime. Come back after a long break, and your first message processes the full context again. [4]
+
+Some things also run while you are not typing. Scheduled tasks, subagents and agent teammates each send their own requests. [4] So if your usage jumped and you barely typed, look there.
+
+One more detail. Compact is not free. Claude has to read the conversation to summarize it, so compacting a huge session is a large request on its own. If you do not need the history, clear it instead. [4]
+
+And you do not have to guess. On a paid subscription, the usage screen in Claude Code shows your plan bars and a breakdown of what used them. [4]
+
 ## 7. Token saver tools, tested
 Now the popular add-ons. One warning first. These are not made by Anthropic. They run on your computer, so read what they do before you install them.
 
@@ -108,7 +123,7 @@ One try is not enough, because the same task can cost differently each time. The
 ## 9. Recap
 If you remember three things, make it these.
 
-One: your limit is a budget, shared between chat and Claude Code.
+One: your limit is a budget, shared between chat and Claude Code. Long sessions spend it even on small questions.
 
 Two: send clear, complete messages, and start fresh when the topic changes.
 

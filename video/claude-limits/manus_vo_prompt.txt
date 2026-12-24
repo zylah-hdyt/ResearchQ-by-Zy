@@ -3,7 +3,7 @@ VOICE-OVER REQUEST (instructions, do not read aloud)
 Make one English voice-over file (WAV) from the script below.
 
 Voice: a friendly, confident narrator explaining something to one person. Neutral American English. Natural, not an advert, no hype.
-Pace: calm and clear, about 160 words per minute. A little slower than a news reader.
+Pace: calm and clear, not rushed. The finished file should be about 10 minutes long (between 9:45 and 10:30).
 Pauses: about one second between paragraphs. A short pause after each percentage.
 Completeness: read every sentence. Do not skip, shorten, add or rephrase anything.
 Sound: speech only, one voice, no music, no sound effects. Keep the peaks below -1 dB so nothing clips.
@@ -46,6 +46,8 @@ Long messages and big attachments. A conversation that keeps growing. The model 
 You do not need to avoid these. Just use them on purpose. A heavy model for a hard problem makes sense. A heavy model to fix a typo does not.
 
 Long chats deserve a special mention. When a conversation gets close to the size limit, Claude can summarize the earlier messages so you can keep going. That is convenient, but those very long chats use more of your limit.
+
+Here is a quick self check before your next big task. Is this chat already long, with topics I no longer need? Am I attaching a whole file when one page would do? And am I using the strongest setting out of habit? If any answer is yes, you have found an easy saving, and it costs you nothing to fix.
 
 Habit one. Put related questions in one message. Five small messages make Claude go back over the chat five times.
 
@@ -97,6 +99,18 @@ And write specific requests. "Improve this project" makes Claude read everything
 
 Here is a simple way to start a coding session. Check your usage. Clear the old context. Describe one task, with the file name and how you will know it works. When that task is done, clear again before the next one.
 
+This surprises many people. In Claude Code, the whole conversation goes along with every request. When Claude uses a tool, that is another request.
+
+So a one line question at the end of an all day session still draws usage for the whole conversation. The question is small. The history behind it is not.
+
+Caching softens this, because repeated content counts for less. But the cache has a lifetime. Come back after a long break, and your first message processes the full context again.
+
+Some things also run while you are not typing. Scheduled tasks, subagents and agent teammates each send their own requests. So if your usage jumped and you barely typed, look there.
+
+One more detail. Compact is not free. Claude has to read the conversation to summarize it, so compacting a huge session is a large request on its own. If you do not need the history, clear it instead.
+
+And you do not have to guess. On a paid subscription, the usage screen in Claude Code shows your plan bars and a breakdown of what used them.
+
 Now the popular add-ons. One warning first. These are not made by Anthropic. They run on your computer, so read what they do before you install them.
 
 In July 2026, a team at JetBrains ran paired tests: the same tasks, with and without each tool. The tools have been updated since, so take these numbers as a snapshot.
@@ -117,7 +131,7 @@ One try is not enough, because the same task can cost differently each time. The
 
 If you remember three things, make it these.
 
-One: your limit is a budget, shared between chat and Claude Code.
+One: your limit is a budget, shared between chat and Claude Code. Long sessions spend it even on small questions.
 
 Two: send clear, complete messages, and start fresh when the topic changes.
 
