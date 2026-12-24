@@ -40,6 +40,12 @@ Habit five. For simple tasks, lower the effort level, and turn off tools you do 
 
 Habit six. Check your Usage page under Settings. It shows your current session, your weekly limit, and when each one resets.
 
+Habit seven. Do not repeat what Claude can look up. On paid plans, Claude can search your past chats and use memory, so you may not need to explain your project again from zero.
+
+Habit eight. Read your message once before you send it. One missing detail, like the file, the deadline or the format, usually means another round.
+
+Put together, it looks like this. You have a report to finish. Instead of chatting back and forth all morning, you put the files in a Project. You write one message that says what the report is for, who reads it, and what you need today. You ask your related questions together. And when you move on to something unrelated, you open a new chat. Nothing here is complicated. It is just less waste.
+
 Claude has a place for instructions that apply to every chat. Open Settings, then Your Claude, then Instructions. In the older layout it is under Account.
 
 This is the one I wrote for this video. It is my suggestion, not an official Anthropic text.
@@ -66,6 +72,8 @@ Turn off servers and connectors you are not using. And be careful with agent tea
 
 And write specific requests. "Improve this project" makes Claude read everything. "Add input checks to the login function" does not.
 
+Here is a simple way to start a coding session. Check your usage. Clear the old context. Describe one task, with the file name and how you will know it works. When that task is done, clear again before the next one.
+
 Now the popular add-ons. One warning first. These are not made by Anthropic. They run on your computer, so read what they do before you install them.
 
 In July 2026, a team at JetBrains ran paired tests: the same tasks, with and without each tool. The tools have been updated since, so take these numbers as a snapshot.
@@ -76,7 +84,9 @@ Second, RTK. It shrinks the output of terminal commands before Claude reads it. 
 
 Third, Ponytail. It pushes Claude to write less code, and to reuse what already exists. It advertised fifty four percent less code. The test found fifteen percent less code and about ten percent lower cost. The code saving showed up mainly when there was room to overbuild.
 
-So the winner here is real, but much smaller than the advertising. And if you only use the chat app, you can skip these. Your habits matter more.
+Why is the gap so big? A headline number often measures one slice, in a setting that suits the tool. Your bill includes everything Claude reads and writes, again and again, across many steps. Cutting one slice does not cut the whole.
+
+So of these three, Ponytail showed the clearest saving in cost. It is real, but much smaller than the advertising. And if you only use the chat app, you can skip these. Your habits matter more.
 
 Do not take my word for it, or anyone's. Pick three tasks you do every week. Run them without the tool and write down the usage. Then run them again with it. Check two things: did it use less, and is the result still as good?
 

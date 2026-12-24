@@ -49,6 +49,12 @@ Habit five. For simple tasks, lower the effort level, and turn off tools you do 
 
 Habit six. Check your Usage page under Settings. It shows your current session, your weekly limit, and when each one resets. [2]
 
+Habit seven. Do not repeat what Claude can look up. On paid plans, Claude can search your past chats and use memory, so you may not need to explain your project again from zero. [2]
+
+Habit eight. Read your message once before you send it. One missing detail, like the file, the deadline or the format, usually means another round. [2]
+
+Put together, it looks like this. You have a report to finish. Instead of chatting back and forth all morning, you put the files in a Project. You write one message that says what the report is for, who reads it, and what you need today. You ask your related questions together. And when you move on to something unrelated, you open a new chat. Nothing here is complicated. It is just less waste.
+
 ## 5. A custom instruction you can copy
 Claude has a place for instructions that apply to every chat. Open Settings, then Your Claude, then Instructions. In the older layout it is under Account. [3]
 
@@ -77,6 +83,8 @@ Turn off servers and connectors you are not using. [4] And be careful with agent
 
 And write specific requests. "Improve this project" makes Claude read everything. "Add input checks to the login function" does not. [4]
 
+Here is a simple way to start a coding session. Check your usage. Clear the old context. Describe one task, with the file name and how you will know it works. When that task is done, clear again before the next one.
+
 ## 7. Token saver tools, tested
 Now the popular add-ons. One warning first. These are not made by Anthropic. They run on your computer, so read what they do before you install them.
 
@@ -88,7 +96,9 @@ Second, RTK. It shrinks the output of terminal commands before Claude reads it. 
 
 Third, Ponytail. It pushes Claude to write less code, and to reuse what already exists. [10] It advertised fifty four percent less code. The test found fifteen percent less code and about ten percent lower cost. The code saving showed up mainly when there was room to overbuild. [9]
 
-So the winner here is real, but much smaller than the advertising. And if you only use the chat app, you can skip these. Your habits matter more.
+Why is the gap so big? A headline number often measures one slice, in a setting that suits the tool. Your bill includes everything Claude reads and writes, again and again, across many steps. Cutting one slice does not cut the whole.
+
+So of these three, Ponytail showed the clearest saving in cost. It is real, but much smaller than the advertising. And if you only use the chat app, you can skip these. Your habits matter more.
 
 ## 8. How to test a tool yourself
 Do not take my word for it, or anyone's. Pick three tasks you do every week. Run them without the tool and write down the usage. Then run them again with it. Check two things: did it use less, and is the result still as good?
@@ -130,5 +140,6 @@ What drains your limit the fastest, and have you tried any of these tools? Tell 
 - Each repository's current advertised figures can differ from the July ones used in the tests. Caveman's README now shows other numbers.
 - "Five small messages make Claude go back over the chat five times" is a plain-words explanation of the official advice to batch questions.
 - "Claude Code can spend much faster than a normal chat" is our explanation, based on it reading files and running commands.
-- The custom instruction is our own text. That profile instructions apply to all conversations is from source 3; that they therefore add to what Claude reads each time is our own inference.
+- The custom instruction is our own text.
+- "Why is the gap so big" is our explanation; the narrow-slice point is supported by sources 7 and 8. The report and coding-session routines are our own illustrations. That profile instructions apply to all conversations is from source 3; that they therefore add to what Claude reads each time is our own inference.
 - The email example and the three-task test method are our own illustrations.
