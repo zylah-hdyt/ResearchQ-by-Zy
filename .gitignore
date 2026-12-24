@@ -48,3 +48,9 @@ video/promo-newfeat/assets/
 # opus56 video: VO and official footage stay local
 video/opus56/vo/
 video/opus56/film/footage/
+
+# promo-skills: personal VO and the thumbnail stay local
+video/promo-skills/vo.wav
+video/promo-skills/whisper.txt
+video/promo-skills/film/assets/
+video/promo-skills/film/info.json
