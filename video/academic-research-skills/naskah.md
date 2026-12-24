@@ -1,6 +1,6 @@
 # Skill Riset Gratis untuk Claude: Baca Ini Dulu Sebelum Pakai
 
-NotYourLecture · 16:9 · Bahasa Indonesia · perkiraan 9 sampai 10 menit · status: **draf, menunggu persetujuan**
+NotYourLecture · 16:9 · Bahasa Indonesia · perkiraan 8 sampai 9 menit · status: **draf, menunggu persetujuan**
 
 Teks biasa = dibaca untuk VO. Baris "Layar:" tidak dibaca.
 
@@ -68,7 +68,25 @@ Lalu setelah kamu revisi, telaah ulang mengecek satu per satu. Kamu bilang sudah
 
 Buat yang pernah sidang, rasanya mungkin familier.
 
-## 6. Cara pasang
+## 6. Contoh: satu topik dari awal
+
+Layar: satu topik ditulis di tengah, lalu lima skill menyala bergantian. Diberi tanda "contoh".
+
+Biar kebayang, kita pakai satu contoh. Ini gambaran alurnya, bukan hasil yang sudah aku jalankan.
+
+Misalnya topik kamu: pengaruh belajar pakai AI terhadap kemandirian mahasiswa.
+
+Di awal, kamu pakai Deep Research. Topik yang masih lebar itu dipersempit jadi satu pertanyaan yang bisa diteliti. Siapa mahasiswanya, AI yang mana, dan kemandirian itu diukur pakai apa. Lalu dia bantu mencari dan mengecek sumbernya.
+
+Setelah itu Academic Paper. Kamu susun kerangka bab, lalu draf. Data dan hasilnya tetap dari kamu. ARS tidak menjalankan penelitian atau eksperimen. Kalau kamu belum ambil data, berhenti dulu di sini, ambil datanya, baru kembali.
+
+Kalau drafnya sudah ada, minta Paper Reviewer membacanya. Anggap ini latihan sebelum dibaca dosen atau reviewer jurnal. Komentarnya kamu pilah: mana yang benar, mana yang dia salah paham.
+
+Lalu revisi, dan minta telaah ulang.
+
+Kalau kamu sedang bikin tinjauan sistematis dan punya ratusan hasil pencarian, di situ SR Screener dipakai. Kamu tulis dulu kriteria mana yang masuk dan mana yang dibuang, lalu dia bantu menyaring. Angka akhirnya tetap harus kamu verifikasi.
+
+## 7. Cara pasang
 
 Layar: tampilan Claude, menu Customize, Plugins, Add marketplace.
 
@@ -84,7 +102,7 @@ Di Claude Code cuma dua perintah. Plugin marketplace add, lalu plugin install. P
 
 Itu sudah cukup untuk hasil berupa teks Markdown. Kalau butuh file Word atau PDF, ada alat tambahan yang harus dipasang.
 
-## 7. Cara mulai
+## 8. Cara mulai
 
 Layar: kotak chat, perintah ars-plan diketik, lalu Claude balik bertanya.
 
@@ -96,7 +114,7 @@ Kalau idenya masih kabur, ada mode Socratic. Contohnya kamu tulis: aku tertarik 
 
 Sudah punya draf? Tinggal minta: telaah artikel ini.
 
-## 8. Biayanya
+## 9. Biayanya
 
 Layar: kartu biaya, US$2,80 sampai US$7, tertulis "perkiraan pembuat, harga API".
 
@@ -108,7 +126,17 @@ Kalau kamu pakai paket langganan, yang terpakai adalah jatah pemakaianmu. Satu p
 
 Jadi kalau jatahmu terbatas, jangan jalankan semuanya sekaligus. Pakai satu skill yang kamu butuhkan saja.
 
-## 9. Yang tidak bisa dia jamin
+Layar: tiga kebiasaan hemat muncul satu per satu.
+
+Ada tiga kebiasaan yang membantu.
+
+Siapkan dulu bahanmu sebelum mulai: topik, batasan, gaya sitasi, dan jurnal yang sudah kamu punya. Makin jelas di awal, makin sedikit bolak-balik.
+
+Kerjakan per bagian. Selesaikan pertanyaan riset dulu, baru pindah ke kajian pustaka.
+
+Dan kalau mau berhenti lalu lanjut di hari lain, simpan hasil tiap tahap. Jangan mengandalkan riwayat chat saja.
+
+## 10. Yang tidak bisa dia jamin
 
 Layar: empat baris pendek muncul satu per satu.
 
@@ -128,7 +156,21 @@ Lalu soal angka di awal tadi. Itu dari proses bulan Maret 2026, memakai versi aw
 
 Kesimpulannya sederhana. Tetap buka setiap referensi, dan baca sendiri.
 
-## 10. Lisensi
+## 11. Cara cek referensi sendiri
+
+Layar: tiga langkah, tiap langkah satu gambar: DOI, halaman artikel, kalimat yang dikutip.
+
+Apa pun tool yang kamu pakai, lakukan tiga hal ini ke setiap referensi.
+
+Pertama, buka DOI atau tautannya. Kalau tidak bisa dibuka, cari judulnya persis di Google Scholar.
+
+Kedua, cocokkan judul, nama penulis, tahun, dan jurnalnya. Satu saja beda, curigai.
+
+Ketiga, baca bagian yang kamu kutip. Apakah artikel itu benar bilang begitu? Jangan cuma baca judulnya.
+
+Memang makan waktu. Tapi ini namamu yang tercantum di paper itu, bukan nama Claude.
+
+## 12. Lisensi
 
 Layar: label CC BY-NC 4.0.
 
@@ -136,7 +178,7 @@ Lisensinya CC BY-NC. Kamu boleh pakai dan mengubahnya untuk keperluan nonkomersi
 
 Dan cek aturan kampus atau jurnalmu soal pemakaian AI. Tool ini malah bisa membantu menyusun pernyataan penggunaan AI, karena dia tidak dibuat untuk menyembunyikannya.
 
-## 11. Penutup
+## 13. Penutup
 
 Layar: dua kolom, "cocok" dan "belum perlu". Lalu subscribe dan end card.
 
