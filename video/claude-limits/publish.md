@@ -15,7 +15,8 @@
 
 ## Description
 ```
-Claude usage limits explained: how the 5-hour session and weekly limit work, and 8 habits that make your limit last longer.
+Claude limit reached? Here are 8 ways to make your Claude usage limits last longer, in the chat app and in Claude Code.
+How the 5-hour session and the weekly limit work, plus three token savers checked against public tests.
 
 How limits work (official): https://support.claude.com/en/articles/11647753
 
