@@ -42,31 +42,47 @@ Naskah awal sudah punya struktur yang kuat: hook berbasis contoh, pengenalan lim
 
 *Teks biasa dibaca untuk VO. Baris “Layar:” tidak dibaca.*
 
-## 1. Hook
+## 1. Opening: masalah sebelum memperkenalkan tool
 
-Layar: Angka **21 dari 68** muncul besar, dengan keterangan kecil "contoh Maret 2026, versi lama". Potong ke daftar referensi dengan beberapa baris ditandai.
+Layar: Tampilan mahasiswa sedang mengerjakan skripsi. Muncul potongan prompt: “Carikan referensi jurnal untuk topik ini”, lalu daftar pustaka yang terlihat rapi.
 
-Dua puluh satu dari enam puluh delapan referensi masih bermasalah.
+Kalau kamu sedang mengerjakan skripsi atau tesis, kemungkinan kamu pernah menggunakan AI untuk membantu mencari referensi, menyusun kajian pustaka, atau bahkan mengembangkan draf tulisan.
 
-Angka ini berasal dari audit terhadap sebuah paper yang dibuat menggunakan Academic Research Skills, bahkan setelah melewati tiga putaran pemeriksaan integritas.
+Memang praktis. Dalam beberapa menit, AI bisa menghasilkan banyak judul jurnal, merangkai argumen, dan menyusun tulisan yang kelihatannya akademis.
 
-Yang menarik, temuan ini dipublikasikan oleh pembuat tool-nya sendiri di GitHub.
+Tapi ada satu masalah: siapa yang memastikan semua itu benar?
 
-Namanya Academic Research Skills, atau ARS. Ini kumpulan lima skill gratis untuk Claude yang dirancang membantu proses riset akademik, dari mencari literatur sampai menelaah paper.
+Karena referensi yang terlihat meyakinkan belum tentu benar-benar ada. Dan artikel yang memang ada pun belum tentu mendukung klaim yang ditulis AI.
 
-Tapi apakah tool ini bisa menjamin penelitianmu benar? Di video ini kita bedah fitur, cara instalasi, estimasi biaya, dan batasan yang wajib kamu pahami.
+Layar: Daftar pustaka yang rapi berubah menjadi tanda tanya. Muncul teks: **AI membantu menulis. Tapi siapa yang memeriksa hasilnya?**
+
+Nah, ternyata ada proyek yang mencoba menjawab masalah ini. Namanya Academic Research Skills, kumpulan lima skill gratis untuk Claude yang dirancang untuk membantu proses riset akademik, sekaligus memberi struktur pada proses penulisan dan penelaahan paper.
+
+Tapi menariknya, tool yang dirancang untuk membantu memeriksa penelitian ini juga punya catatan keterbatasan yang cukup serius.
+
+Dalam salah satu contoh yang dipublikasikan pembuatnya, ada 21 dari 68 referensi yang masih bermasalah, bahkan setelah tiga putaran pemeriksaan integritas.
+
+Layar: Angka **21 dari 68** memenuhi layar. Tambahkan catatan kecil: **Contoh audit Maret 2026 · versi lama · bukan benchmark versi terbaru**.
+
+Angka itu bukan hasil pengujian yang aku lakukan, dan bukan pengukuran untuk versi terbarunya. Tapi ini memberi kita pertanyaan yang menarik: seberapa jauh AI bisa membantu menjaga kualitas sebuah penelitian?
+
+Di video ini kita akan membedah lima skill di dalamnya, melihat bagaimana alur kerjanya, cara memasangnya, berapa perkiraan biayanya, dan yang paling penting, apa saja yang tetap harus kamu periksa sendiri.
 
 ## 2. Masalah yang ingin diselesaikan
 
-Layar: Daftar pustaka rapi, satu judul dicari dan tidak ditemukan. Lalu artikel yang nyata ditampilkan, tetapi isinya tidak mendukung klaim.
+Layar: Dua contoh berdampingan: judul artikel yang tidak ditemukan dan artikel yang nyata tetapi tidak mendukung klaim.
 
-Kalau pernah meminta AI mencarikan referensi, kamu mungkin pernah mengalami ini. Judulnya meyakinkan, nama penulis dan tahunnya masuk akal. Tapi ketika dicari, artikelnya ternyata tidak ada.
+Ada dua masalah yang perlu dibedakan.
 
-Ada masalah lain yang lebih sulit dikenali: artikelnya memang ada, tetapi isinya tidak benar-benar mendukung klaim yang kamu tulis.
+Pertama, referensi yang ternyata tidak valid. Judulnya terlihat meyakinkan, nama penulis dan tahunnya masuk akal, tetapi ketika ditelusuri, artikelnya tidak ditemukan.
 
-Jadi, masalahnya bukan cuma referensi palsu. Referensi yang nyata pun bisa digunakan secara keliru.
+Kedua, referensinya memang nyata, tetapi isi artikelnya tidak mendukung pernyataan yang kamu buat.
 
-ARS mencoba mengurangi risiko ini melalui alur kerja yang lebih terstruktur. Mengurangi, bukan menghilangkan.
+Masalah kedua ini sering lebih sulit disadari. Karena artikelnya ada, kita bisa merasa kutipannya sudah aman. Padahal, kita tetap harus membaca dan memastikan konteksnya.
+
+Di sinilah Academic Research Skills mencoba membantu: bukan hanya menghasilkan tulisan, tetapi menyediakan alur untuk mencari sumber, menelaah naskah, mengkritik argumen, dan memeriksa kembali hasil revisi.
+
+Tetapi perlu diingat, membantu memeriksa bukan berarti bisa menjamin semuanya benar.
 
 ## 3. Apa itu Academic Research Skills?
 

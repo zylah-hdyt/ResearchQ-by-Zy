@@ -1,0 +1,151 @@
+Kalau kamu sedang mengerjakan skripsi atau tesis, kemungkinan kamu pernah menggunakan AI untuk membantu mencari referensi, menyusun kajian pustaka, atau bahkan mengembangkan draf tulisan.
+
+Memang praktis. Dalam beberapa menit, AI bisa menghasilkan banyak judul jurnal, merangkai argumen, dan menyusun tulisan yang kelihatannya akademis.
+
+Tapi ada satu masalah: siapa yang memastikan semua itu benar?
+
+Karena referensi yang terlihat meyakinkan belum tentu benar-benar ada. Dan artikel yang memang ada pun belum tentu mendukung klaim yang ditulis AI.
+
+Nah, ternyata ada proyek yang mencoba menjawab masalah ini. Namanya Academic Research Skills, kumpulan lima skill gratis untuk Claude yang dirancang untuk membantu proses riset akademik, sekaligus memberi struktur pada proses penulisan dan penelaahan paper.
+
+Tapi menariknya, tool yang dirancang untuk membantu memeriksa penelitian ini juga punya catatan keterbatasan yang cukup serius.
+
+Dalam salah satu contoh yang dipublikasikan pembuatnya, ada dua puluh satu dari enam puluh delapan referensi yang masih bermasalah, bahkan setelah tiga putaran pemeriksaan integritas.
+
+Angka itu bukan hasil pengujian yang aku lakukan, dan bukan pengukuran untuk versi terbarunya. Tapi ini memberi kita pertanyaan yang menarik: seberapa jauh AI bisa membantu menjaga kualitas sebuah penelitian?
+
+Di video ini kita akan membedah lima skill di dalamnya, melihat bagaimana alur kerjanya, cara memasangnya, berapa perkiraan biayanya, dan yang paling penting, apa saja yang tetap harus kamu periksa sendiri.
+
+Ada dua masalah yang perlu dibedakan.
+
+Pertama, referensi yang ternyata tidak valid. Judulnya terlihat meyakinkan, nama penulis dan tahunnya masuk akal, tetapi ketika ditelusuri, artikelnya tidak ditemukan.
+
+Kedua, referensinya memang nyata, tetapi isi artikelnya tidak mendukung pernyataan yang kamu buat.
+
+Masalah kedua ini sering lebih sulit disadari. Karena artikelnya ada, kita bisa merasa kutipannya sudah aman. Padahal, kita tetap harus membaca dan memastikan konteksnya.
+
+Di sinilah Academic Research Skills mencoba membantu: bukan hanya menghasilkan tulisan, tetapi menyediakan alur untuk mencari sumber, menelaah naskah, mengkritik argumen, dan memeriksa kembali hasil revisi.
+
+Tetapi perlu diingat, membantu memeriksa bukan berarti bisa menjamin semuanya benar.
+
+Academic Research Skills dibuat oleh Cheng-I Wu. Ini proyek independen, bukan produk resmi Anthropic.
+
+Sederhananya, skill adalah kumpulan instruksi dan panduan kerja yang digunakan Claude untuk tugas tertentu. Jadi, kamu tidak perlu merangkai instruksi panjang dari nol setiap kali bekerja.
+
+Di versi tiga titik dua empat titik tujuh, ada lima skill utama.
+
+Pertama, Deep Research, untuk merumuskan pertanyaan riset, mencari dan menelaah literatur, fact-checking, hingga tinjauan sistematis.
+
+Kedua, Academic Paper, untuk membantu perencanaan, penulisan, dan revisi paper. Format sitasinya mencakup APA tujuh, Chicago, MLA, IEEE, dan Vancouver.
+
+Ketiga, Academic Paper Reviewer, untuk menilai naskah dari beberapa perspektif, termasuk kesesuaian jurnal, reviewer dengan fokus berbeda, dan Devil’s Advocate.
+
+Keempat, Academic Pipeline, yang menghubungkan proses riset, penulisan, pemeriksaan integritas, review, revisi, sampai ringkasan proses.
+
+Kelima, SR-Screener, untuk membantu menyaring artikel systematic review, scoping review, atau rapid review berdasarkan kriteria inklusi dan eksklusi.
+
+Jadi, masing-masing skill punya peran berbeda dalam proses akademik.
+
+Bagian menariknya ada pada Academic Pipeline.
+
+Alih-alih meminta AI membuat paper dari awal sampai akhir, pekerjaan dibagi menjadi beberapa tahap. Ada riset, penulisan, pemeriksaan integritas, review, revisi, pemeriksaan ulang, sampai finalisasi.
+
+Di antara tahap tersebut, pengguna diminta memberikan konfirmasi atau mengambil keputusan.
+
+Kamu tetap perlu menentukan pertanyaan penelitian, memilih metode, memastikan data, dan menafsirkan hasilnya.
+
+Namun ada catatan: checkpoint ini merupakan protokol yang dirancang untuk diikuti agen, bukan jaminan bahwa setiap kontrol selalu berjalan sempurna di semua kondisi.
+
+Prinsipnya: AI adalah kopilot, bukan pilot.
+
+Salah satu fitur paling menarik menurutku adalah Devil’s Advocate.
+
+AI kadang terlalu mudah mengikuti arah pembicaraan. Ketika kita menyampaikan argumen, jawabannya bisa terlalu cepat menyetujui.
+
+Di ARS, Devil’s Advocate diberi tugas menantang argumen dan mencari kelemahannya. Dokumentasinya juga menjelaskan aturan agar peran ini tidak terlalu cepat menarik kritik hanya karena pengguna membantah.
+
+Setelah kamu merevisi paper, tahap re-review dapat memeriksa apakah perubahan yang kamu klaim memang sudah dilakukan.
+
+Misalnya, reviewer meminta penjelasan tambahan tentang metode. Kamu mengatakan bagian itu sudah diperbaiki. Re-review digunakan untuk memeriksa perubahan tersebut.
+
+Tetapi kritik AI tetap harus kamu nilai. Jangan menganggap semua komentar reviewer AI otomatis benar.
+
+Misalnya, kamu ingin meneliti pengaruh penggunaan AI terhadap kemandirian belajar mahasiswa.
+
+Pertama, gunakan Deep Research untuk mempersempit topik. Mahasiswa yang mana? Penggunaan AI seperti apa? Kemandirian belajar diukur dengan indikator apa?
+
+Setelah pertanyaan riset lebih jelas, Academic Paper bisa membantu menyusun kerangka dan mengembangkan draf berdasarkan bahan yang kamu berikan.
+
+Tapi data dan hasil analisis harus berasal dari penelitian yang benar-benar kamu lakukan. ARS bukan pengganti pengumpulan data atau eksperimen.
+
+Kalau draf sudah ada, gunakan Academic Paper Reviewer untuk mendapatkan kritik dari beberapa perspektif. Setelah revisi, gunakan re-review untuk memeriksa tanggapanmu.
+
+Lalu, kalau kamu mengerjakan systematic review dengan banyak artikel, SR-Screener membantu menyaring artikel berdasarkan kriteria yang sudah ditentukan. Dua reviewer AI melakukan penyaringan secara terpisah, lalu reviewer ketiga membantu mengadjudikasi konflik.
+
+Keputusan akhir dan angka pelaporan tetap perlu diverifikasi oleh peneliti.
+
+Ada beberapa cara menggunakan ARS. Kita fokus pada dua jalur.
+
+Pertama, melalui Claude Code. Kamu perlu memasang Claude Code dan login, bisa pakai akun langganan Claude atau API key. Setelah itu, buka terminal dan jalankan dua perintah berikut.
+
+Setelah instalasi, kamu bisa menguji dengan ars plan untuk mulai menyusun struktur paper melalui dialog bertahap.
+
+Kedua, melalui claude.ai atau Claude Desktop. Dokumentasi menyebut jalur marketplace ini tersedia untuk paket berbayar. Tambahkan repositori melalui menu Customize, Plugins, Add marketplace, lalu Add from a repository.
+
+Ada perbedaan penting: pada chat biasa di claude.ai atau Claude Desktop, hook dan plugin agent tidak berjalan. Jadi, jangan menganggap semua kontrol di Claude Code otomatis aktif di sana.
+
+Untuk output Word atau PDF, ada dependensi tambahan seperti Pandoc untuk DOCX dan Tectonic untuk PDF. Markdown bisa digunakan tanpa keduanya.
+
+Skill-nya bisa diakses gratis dari GitHub. Tapi menjalankannya tetap membutuhkan resource model.
+
+Dokumentasi memperkirakan satu proses penuh untuk paper sekitar lima belas ribu kata membutuhkan biaya API sekitar dua dolar delapan puluh sen sampai tujuh dolar. Angka ini menggunakan harga daftar API Desember dua ribu dua puluh enam, sebelum diskon cache.
+
+Itu estimasi, bukan harga tetap. Biaya aktual bisa berubah tergantung model, panjang konteks, jumlah tahap, dan pengulangan proses.
+
+Kalau menggunakan paket langganan Claude, pemakaian mengikuti batas dan mekanisme paket tersebut. Jadi, jangan menyamakan estimasi API tadi dengan biaya tambahan yang pasti muncul untuk setiap pelanggan.
+
+Saran praktisnya: jangan jalankan seluruh pipeline kalau kebutuhanmu hanya memeriksa satu bagian. Mulai dari skill yang memang kamu perlukan, siapkan bahan sejak awal, dan simpan hasil setiap tahap.
+
+Ini bagian paling penting.
+
+Pertama, ARS tidak bisa membuktikan penelitian benar-benar dilakukan. Sistem dapat memeriksa naskah dan proses yang dilaporkan, tetapi tidak otomatis membuktikan pengumpulan data benar terjadi, data mentah autentik, atau hasil penelitian bisa direplikasi.
+
+Kedua, reviewer AI bisa salah membaca atau menilai naskah. Jangan menerima semua kritik tanpa memeriksa dasarnya.
+
+Ketiga, sebagian kontrol merupakan aturan yang harus diikuti agen, bukan jaminan bahwa sistem selalu mematuhinya.
+
+Keempat, beberapa pemeriksaan bersifat opsional dan sebagian menggunakan penilaian AI. Hasil verifikasi tetap punya batas.
+
+Kembali ke angka di awal: dua puluh satu dari enam puluh delapan referensi. Angka itu berasal dari audit terpisah terhadap contoh paper pada Maret dua ribu dua puluh enam yang menggunakan versi ARS lebih lama. Dokumentasi terbaru menyatakan performa versi sekarang belum diukur ulang pada paper yang sama.
+
+Jadi, angka tersebut bukan bukti bahwa versi terbaru memiliki tingkat kesalahan yang sama. Tapi juga bukan alasan untuk menganggap masalah referensi sudah selesai.
+
+Apa pun AI yang kamu gunakan, lakukan tiga pemeriksaan.
+
+Pertama, buka DOI atau tautan artikel. Kalau tidak tersedia, cari judulnya secara persis melalui database akademik atau Google Scholar.
+
+Kedua, cocokkan judul, penulis, tahun, nama jurnal, dan DOI.
+
+Ketiga, baca bagian artikel yang mendukung klaimmu. Pastikan sumber itu memang menyatakan hal yang kamu tulis, bukan sekadar membahas topik yang mirip.
+
+Artikel yang benar-benar ada pun belum tentu mendukung interpretasimu.
+
+Pada akhirnya, nama yang tercantum sebagai penulis adalah namamu, bukan nama Claude.
+
+ARS menggunakan lisensi Creative Commons Attribution NonCommercial empat titik nol.
+
+Artinya, kamu boleh membagikan dan mengadaptasi materi dengan memberikan atribusi yang sesuai. Tetapi kamu tidak boleh menggunakan materi berlisensi tersebut untuk tujuan komersial.
+
+Cek juga kebijakan kampus atau jurnal tentang penggunaan AI. Jangan gunakan tool ini untuk menyamarkan kontribusi AI. Dokumentasinya justru mendorong transparansi dan menyediakan bantuan untuk menyusun pernyataan penggunaan AI.
+
+Jadi, apakah Academic Research Skills layak dicoba?
+
+Tool ini menarik kalau kamu sedang menyusun artikel ilmiah, melakukan tinjauan literatur, mempersiapkan revisi, atau membutuhkan alur kerja riset yang lebih terstruktur.
+
+Tapi kalau kebutuhanmu hanya mencari satu referensi, merangkum jurnal, atau memperbaiki satu paragraf, mungkin kamu belum membutuhkan seluruh pipeline.
+
+Ingat, banyaknya agent, tahap pemeriksaan, atau reviewer AI tidak otomatis membuat penelitian menjadi benar.
+
+Gunakan AI untuk membantu proses berpikir dan pekerjaan teknis. Tapi keputusan akademik, validitas data, dan tanggung jawab atas isi penelitian tetap ada di tangan peneliti.
+
+Repositorinya sudah aku cantumkan di deskripsi. Subscribe NotYourLecture untuk pembahasan tools AI dan riset akademik lainnya. Tulis juga di komentar: bagian mana dari proses penelitian yang paling ingin kamu bantu dengan AI?
