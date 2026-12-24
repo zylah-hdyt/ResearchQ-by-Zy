@@ -1,0 +1,25 @@
+  0.05  hit   pack2/SFX/HIT/Mountain Audio - Hit/Mountain Audio - Hit.mp3
+  1.10  ui    pack2/SFX/Ui Sound/SFX- Ui03.mp3
+  2.50  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
+  3.78  ui    pack2/MY PACK/Random Mix/wrong answer.mp3
+  5.05  move  pack2/MY PACK/Whoosh/Copy of Reverse Suction Whoosh 03.wav
+  6.50  hit   pack2/MY PACK/Hit/Hit 3.mp3
+  7.40  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Complex 01.wav
+  8.30  ui    pack2/SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3
+  9.45  move  pack2/SFX/Swoosh/SFX- Swoosh06.mp3
+ 10.90  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
+ 12.05  move  pack2/drive-download-20250624T042404Z-1-001/Deep Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 15.05  move  pack2/MY PACK/Whoosh/Copy of Whoosh Slow 02.wav
+ 16.15  hit   pack2/MY PACK/Hit/Hit 2.mp3
+ 17.35  move  pack2/drive-download-20250624T042404Z-1-001/Flash Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 18.92  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui07.mp3
+ 19.34  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui05.mp3
+ 21.05  move  pack2/SFX/Swoosh/SFX- Swoosh18.mp3
+ 21.40  ui    pack2/MY PACK/Beep/Beep 5.wav
+ 22.70  move  pack2/drive-download-20250624T042404Z-1-001/SFX- Swoosh03.mp3
+ 23.50  move  pack2/MY PACK/Random Mix/swipes.mp3
+ 25.15  move  pack2/drive-download-20250624T042404Z-1-001/Trail Swoosh.mp3
+ 28.16  ui    pack2/SFX/Lighting/Shimmering Light 02.mp3
+ 29.55  move  pack2/MY PACK/Whoosh/Copy of Whoosh Airy Suction 01.wav
+ 31.28  hit   pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor G.wav
+ 32.55  ui    pack2/MY PACK/Random Mix/mouse click.mp3
