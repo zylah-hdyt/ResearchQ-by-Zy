@@ -1,7 +1,7 @@
 # Publish: Academic Research Skills (Indonesia, NotYourLecture)
 
 ## Judul (pilih satu)
-Saran (fokus repo gratis): Repo GitHub Ini Kasih 5 Tim Riset Gratis
+Saran (fokus repo gratis): Repo GitHub Ini Kasih 5 Skill Riset Gratis
 
 Pilihan lain:
 1. AI untuk Skripsi: Cara Cek Jurnalnya Asli atau Karangan
@@ -9,7 +9,7 @@ Pilihan lain:
 3. 21 dari 68 Referensi AI Bermasalah. Ini Cara Mengeceknya
 
 ## Thumbnail
-- C "REPO GRATIS" + logo GitHub dan Claude (thumbnail_c.jpg): untuk judul saran
+- C "5 Skill Riset Gratis!" + logo GitHub dan Claude (thumbnail_c.jpg): untuk judul saran
 - A "Jurnal dari AI asli?" (thumbnail_a.jpg): untuk judul 1 atau 2
 - B "21/68 referensi bermasalah" (thumbnail_b.jpg): untuk judul 3. Angkanya dari contoh audit Maret 2026 dengan ARS versi awal, dan ini dijelaskan di video menit 8:25.
 
