@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:radial-gradient(ellipse at 50% 30%,#FFFFFF 0%,#FAF7F2 55%,#F1ECE3 100%);position:relative;color:#1C2430}
+.h1{position:absolute;left:0;right:0;top:44px;text-align:center;font-weight:900;font-size:168px;line-height:1;letter-spacing:-6px}
+.pill{position:absolute;left:50%;top:232px;transform:translateX(-50%);background:#E8590C;color:#fff;font-weight:900;font-size:128px;line-height:1;letter-spacing:-3px;white-space:nowrap;padding:14px 52px 20px;border-radius:26px;box-shadow:0 10px 0 #B8430A}
+.row{position:absolute;left:92px;top:470px;display:flex;align-items:center}
+.src{width:196px;height:196px;border-radius:44px;background:linear-gradient(160deg,#FF7A1A,#E8590C);box-shadow:0 10px 0 #B8430A,0 20px 30px #0003;display:flex;align-items:center;justify-content:center}
+.link{width:64px;height:14px;background:#1C2430;border-radius:7px;position:relative;margin:0 6px}
+.link:before,.link:after{content:"";position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:#1C2430}
+.link:before{left:-10px}.link:after{right:-10px}
+.tiles{display:flex;gap:16px}
+.t{width:124px;height:150px;border-radius:30px;background:linear-gradient(180deg,#fff,#EDEAE4);box-shadow:0 8px 0 #C9C4BA,0 16px 24px #0002;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:96px;color:#1C2430}
+</style></head><body>
+<div class="h1" id="a">SAMBUNGKAN</div><div class="pill" id="b">CLAUDE</div>
+<div class="row">
+ <div class="src"><svg width="150" height="150" viewBox="-75 -75 150 150" stroke="#fff" stroke-linecap="round" stroke-width="11" id="burst"></svg></div>
+ <div class="link"></div>
+ <div class="tiles"><div class="t">?</div><div class="t">?</div><div class="t">?</div><div class="t">?</div><div class="t">?</div><div class="t">?</div></div>
+</div>
+<script>
+const p=new URLSearchParams(location.search);
+if(p.get('v')==='b'){a.textContent='CLAUDE';b.textContent='+ RISETMU';b.style.fontSize='112px'}
+const s=document.getElementById('burst');let h='';
+for(let i=0;i<16;i++){const ang=i*22.5*Math.PI/180,r1=24,r2=(i%2?48:68);h+=`<line x1="${(Math.sin(ang)*r1).toFixed(1)}" y1="${(-Math.cos(ang)*r1).toFixed(1)}" x2="${(Math.sin(ang)*r2).toFixed(1)}" y2="${(-Math.cos(ang)*r2).toFixed(1)}"/>`}
+s.innerHTML=h;
+</script></body></html>
