@@ -50,6 +50,8 @@ function winDraw(el,o,t){let sx=1,sy=1,tx=0,ty=0,op=1,cp='';
 const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return`${(h+11)%12+1}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const WPN={};
 function desk(t0,t1,o){o=Object.assign({wp:'coral',app:[[0,'Finder']],run:['finder'],cam:[[t0,960,540,1]],wins:[],over:'',back:'',top:'',clock:()=>9*60+41,bounce:[],dockOn:1,wx:.5},o);
+ // scenes where a close camera cut headlines or cards at the frame edge: keep it wide and near the centre
+ const k_=CALM[SC.length];if(k_!==undefined)o.cam=o.cam.map(([t,x,y,z,...r])=>[t,960+(x-960)*k_,540+(y-540)*k_,1+(z-1)*k_,...r]);
  const bk_=BGMAP[t0]||o.wp,wall=bk_.includes(':')?`<div class="wall gbg" data-k="${bk_}"></div>`:`<div class="wall"><img class="ft" data-n="${bk_}" data-t0="0" data-r="1" data-l="2"></div>`;
  return S(t0,t1,Object.assign({bg:'#000',cam:[1,1],ink:'lt',desk:o,html:`<div class="desk ${bk_.startsWith('p:')?'pl':''}"><div class="wl">${wall}</div><div class="bk">${o.back}</div>${o.wins.map(winHTML).join('')}<div class="ov" style="position:absolute;inset:0;z-index:40000;pointer-events:none">${o.over}</div>${menubar()}${o.dockOn?dockHTML(o.run):''}</div><div class="tp" style="position:absolute;inset:0">${o.top}</div>`,
  init(e){this.dk=$('.desk',e);this.wl=$('.wall',e);this.bk=$('.bk',e);this.WE=o.wins.map(w=>$(`.W[data-id="${w.id}"]`,e));this.mA=$('.mA',e);this.mM=$('.mM',e);this.mC=$('.mC',e);this.di=o.bounce.map(([n,t])=>[$(`.di[data-n="${n}"]`,e),t]);this.vw=$$('.vw',e);this.gh=$$('.gh',e);this.wt=$$('.wt',e);this.tg=$$('.tg',e);this.ins=$$('.ins',e);this.dc=$('.dock',e)},

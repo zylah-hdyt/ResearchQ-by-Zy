@@ -21,3 +21,5 @@ function paintBg(el,t){const k=el.dataset.k,n=k.slice(2);
  else if(n==='rings'){el.style.background='#1B1730';s=[0,1,2,3,4,5].map(i=>{const r=170+i*150,a=(t*(i%2?-14:11)+i*55)%360;return `<g transform="rotate(${a.toFixed(2)} 1520 330)"><circle cx="1520" cy="330" r="${r}" fill="none" stroke="${i%3?'rgba(150,130,255,.30)':'rgba(230,121,79,.45)'}" stroke-width="${i%2?34:14}" stroke-dasharray="${r*3.4} ${r*1.3}" stroke-linecap="round"/></g>`}).join('')}
  else{el.style.background='#14201C';s=[...Array(16)].map((_,i)=>{let d='';for(let x=-50;x<=W;x+=60)d+=`${d?' L':'M'}${x} ${(60+i*76+Math.sin(x/340+t*.7+i*.45)*90+Math.sin(x/130-t*.5+i)*18).toFixed(1)}`;return path(d,i%5?'rgba(120,220,180,.20)':'rgba(255,200,120,.45)',i%5?3:5)}).join('')}
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`}
+// scene number -> how much of the camera move to keep (see mac.js)
+const CALM={0:.1,1:.1,9:0,11:0,13:.3,19:0,20:0,23:0,27:0,37:0,38:0,47:.1,48:0,52:0,55:0,64:0,73:0};
