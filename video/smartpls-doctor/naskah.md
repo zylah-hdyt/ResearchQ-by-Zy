@@ -1,7 +1,7 @@
 # Naskah: SmartPLS Doctor (NotYourLecture)
 
 Judul kerja: Output SmartPLS Bermasalah? Skill Claude Ini Bantu Diagnosa
-Susunan A (dipilih): skill dijelaskan dulu, baru contoh. Perkiraan 8-9 menit, tergantung kecepatan baca.
+Susunan A (dipilih): skill dijelaskan dulu, baru contoh. Sekitar 770 kata, perkiraan 5-6 menit, tergantung kecepatan baca.
 Angka contoh adalah data ilustrasi, bukan dari penelitian nyata.
 
 ## 1. Skill ini apa
