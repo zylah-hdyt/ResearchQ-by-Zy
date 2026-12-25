@@ -22,4 +22,4 @@ function paintBg(el,t){const k=el.dataset.k,n=k.slice(2);
  else{el.style.background='#14201C';s=[...Array(16)].map((_,i)=>{let d='';for(let x=-50;x<=W;x+=60)d+=`${d?' L':'M'}${x} ${(60+i*76+Math.sin(x/340+t*.7+i*.45)*90+Math.sin(x/130-t*.5+i)*18).toFixed(1)}`;return path(d,i%5?'rgba(120,220,180,.20)':'rgba(255,200,120,.45)',i%5?3:5)}).join('')}
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`}
 // scene number -> how much of the camera move to keep (see mac.js)
-const CALM={0:.1,1:.1,9:0,11:0,13:.3,19:0,20:0,23:0,27:0,37:0,38:0,47:.1,48:0,52:0,55:0,64:0,73:0};
+const CALM={0:.1,1:.1,11:0,13:.3,19:0,20:0,23:0,27:0,37:0,38:0,47:.1,48:0,52:0,55:0,64:0,73:0};
