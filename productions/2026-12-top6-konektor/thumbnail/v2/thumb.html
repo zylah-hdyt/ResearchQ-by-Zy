@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{background:radial-gradient(ellipse at 20% 15%,#232326 0%,#0E0E10 55%,#09090A 100%);position:relative;font-family:'Barlow Condensed','Inter',sans-serif;font-style:italic;font-weight:900}
+.wedge{position:absolute;inset:0}
+.tx{position:absolute;left:48px;white-space:nowrap;line-height:.9;text-transform:uppercase}
+#l1{top:92px;color:#fff;letter-spacing:-1px}
+#l1 .six{font-size:1.55em;margin-right:.08em}
+#pill{top:318px;background:linear-gradient(90deg,#FF8A1F,#F26A0A);color:#0A0A0A;padding:.12em .42em .2em .34em;border-radius:22px;transform:rotate(-1.5deg);transform-origin:left center;box-shadow:0 8px 24px #0006}
+#l3{top:500px;color:#fff}
+#l3 .ar{color:#FF8A1F;margin:0 .18em}
+.sw{position:absolute;left:92px;top:586px;width:380px;height:14px;border-radius:10px;background:#F26A0A;transform:rotate(-1.5deg)}
+.cl{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;transform:translate(690px,62px) scale(.70) translate(-870px,-84px)}
+.cl img{position:absolute;border-radius:22%;filter:drop-shadow(0 14px 18px #0008)}
+.cl svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg class="wedge" width="1280" height="720"><polygon points="900,720 1280,566 1280,720" fill="#F26A0A"/></svg>
+<div class="tx" id="l1"><span class="six">6</span>CONNECTOR</div>
+<div class="tx" id="pill">BUAT RISET</div>
+<div class="tx" id="l3">DARI PAPER<span class="ar">→</span>SIDANG</div>
+<div class="sw"></div>
+<div class="cl">
+<svg width="1672" height="941" fill="none" stroke="#EDEDED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+<path d="M1165 210H1218V330"/><path d="M1322 210H1272V330"/><path d="M1063 450H1115"/><path d="M1430 450H1380"/><path d="M1158 715H1218V580"/><path d="M1332 715H1272V580"/></svg>
+<img src="consensus.png" style="left:953px;top:93px;width:208px;height:198px">
+<img src="elicit.png" style="left:1325px;top:93px;width:210px;height:198px">
+<img src="drive.png" style="left:879px;top:359px;width:180px;height:206px">
+<img src="survey.png" style="left:1433px;top:353px;width:206px;height:216px">
+<img src="vizzlo.png" style="left:941px;top:625px;width:214px;height:206px">
+<img src="gamma.png" style="left:1335px;top:625px;width:222px;height:206px">
+<img src="hub.png" style="left:1111px;top:321px;width:268px;height:268px">
+</div>
+<script>
+function fit(id,w){const e=document.getElementById(id);e.style.fontSize='100px';const r=e.getBoundingClientRect().width;e.style.fontSize=(100*w/r)+'px'}
+document.fonts.ready.then(()=>{fit('l1',590);fit('pill',560);fit('l3',560);
+if(new URLSearchParams(location.search).get('lean')){document.getElementById('l3').style.display='none';document.querySelector('.sw').style.display='none';document.getElementById('l1').style.top='130px';document.getElementById('pill').style.top='356px'}
+document.body.dataset.ready=1})
+</script></body></html>
