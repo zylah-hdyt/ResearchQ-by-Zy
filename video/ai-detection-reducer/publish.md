@@ -3,7 +3,7 @@
 Belum diunggah.
 
 ## Judul
-Cara Menurunkan AI Detection di Penelitian Pakai Claude Skill
+Turunkan Skor AI Detector Tulisan Ilmiah, S1 sampai S3
 
 Cadangan:
 - Tulisan Ilmiah Terdeteksi AI? Ini Cara Rewrite-nya Pakai Claude
