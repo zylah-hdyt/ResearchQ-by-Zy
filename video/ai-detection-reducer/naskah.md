@@ -107,7 +107,7 @@ VISUAL: V3 0:14-0:46: perintah diperbesar, diketik ulang sebagai teks, lalu daft
 VO:
 Balik ke Claude, di chat yang sama. Aku panggil AI detection reducer, lalu ketik perintahnya.
 Rewrite dengan intensitas moderate. Jangan menambahkan atau menghapus data, angka, sitasi, dan klaim. Pertahankan urutan paragraf. Berikan versi final dalam PDF.
-Hasilnya, Claude hanya mengubah tujuh belas titik. Kata penghubung yang itu itu saja dibuang. Penekan kosong seperti benar benar dihapus. Kalimat bukan ini melainkan itu disusun jadi kalimat langsung. Dia juga menemukan satu kesalahan hitung: kalimatnya menyebut dua hal, padahal isinya tiga.
+Hasilnya, Claude hanya mengubah tujuh belas titik. Kata penghubung yang itu itu saja dibuang. Penekan kosong seperti benar benar dihapus. Kalimat bukan ini melainkan itu disusun jadi kalimat langsung. Dia juga merapikan satu bagian yang janggal: kalimatnya menyebut dua hal, tapi setelahnya terbaca seperti ada hal ketiga.
 Sebagian besar paragraf tidak disentuh. Dan menurut laporan Claude, semua angka dan sitasi sudah dicocokkan, tidak ada yang berubah.
 
 ## 8:40 | Cek ulang
