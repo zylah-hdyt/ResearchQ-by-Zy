@@ -1,3 +1,6 @@
 film/assets/
 film/footage/
 film/words.js
+film/frames.js
+film/info.json
+film/sfx_used.txt
