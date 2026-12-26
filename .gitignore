@@ -53,3 +53,6 @@ video/opus56/film/footage/
 video/spss-doctor/assets/vo/
 video/spss-doctor/film/vo.wav
 video/spss-doctor/film/shots/
+
+# Python cache, rewritten on every script run
+.claude/skills/researchq-video-intelligence/scripts/__pycache__/
