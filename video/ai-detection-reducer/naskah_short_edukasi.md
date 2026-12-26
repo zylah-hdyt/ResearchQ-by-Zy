@@ -11,7 +11,7 @@ AI menyusun tulisan dengan menebak kata yang paling mungkin muncul berikutnya. M
 
 Satu, pembukanya lebar. "Di era digital seperti sekarang." Bisa ditempel di topik apa saja.
 
-Dua, serba tiga. "Cepat, mudah, dan efisien." Padahal poinnya belum tentu tiga.
+Dua, suka menderetkan tiga kata. "Cepat, mudah, dan efisien." Kedengarannya lengkap, tapi nggak menjelaskan apa-apa.
 
 Tiga, "bukan cuma ini, tapi juga itu." Sekali masih enak. Berkali-kali, ketahuan.
 
