@@ -1,26 +1,39 @@
 # Paket unggah: AI Detection Reducer (NotYourLecture)
 
-Belum diunggah. Ganti dua tanda [LINK] sebelum dipakai.
+Belum diunggah. Ganti [LINK VIDEO TUTORIAL] sebelum dipakai.
 
-## Judul (pilih satu)
-1. Menurunkan Skor AI di BAB 1 Tanpa Ubah Data dan Sitasi (dipasangkan dengan thumbnail, angkanya sudah ada di gambar)
-2. BAB 1 Terdeteksi AI? Ini yang Aku Ubah
-3. ZeroGPT 67% Jadi 5,6%: Cara Aku Rewrite BAB 1 (dan Batasnya)
+## Judul
+Cara Menurunkan AI Detection di BAB 1 Pakai Claude Skill
+
+Cadangan:
+- BAB 1 Terdeteksi AI? Ini Cara Rewrite-nya Pakai Claude
+- Sudah Capek Nulis, Malah Terdeteksi AI? Coba Cek Ini
 
 ## Deskripsi
 
 ```
-BAB 1 yang sama, dicek di ZeroGPT: 67% sebelum rewrite, 5,6% sesudahnya. Di video ini aku tunjukkan cara kerja skill AI Detection Reducer, apa saja yang diubah, dan kenapa hasil kamu bisa beda.
+Cara menurunkan skor AI detection di BAB 1 skripsi pakai Claude Skill AI Detection Reducer.
+Aku tes di ZeroGPT: 67% sebelum rewrite, 5,6% sesudahnya.
 
-Skill AI Detection Reducer (ResearchQ), berbayar: [LINK SKILL]
+Skill AI Detection Reducer (berbayar): https://linktr.ee/Researchq.id
+Buka link, pilih "Order Ebook, Software & Claude Skill".
+
 Tutorial upload skill dan menyusun judul sampai BAB 1: [LINK VIDEO TUTORIAL]
+
+Di video ini:
+- kenapa tulisan bisa terasa seperti buatan AI
+- pola yang dicek, termasuk pola bahasa Indonesia
+- tiga mode: rewrite, detect, edit
+- praktik dari judul sampai cek ulang di ZeroGPT
+
+Bisa dipakai untuk skripsi, tesis, disertasi, dan artikel.
 
 Catatan jujur
 - Skill ini mengurangi, tidak menjamin 0%.
-- Tes hanya di ZeroGPT. Detektor lain bisa memberi angka berbeda.
+- Tes hanya di ZeroGPT, pada satu BAB 1. Detektor lain bisa memberi angka berbeda.
 - ZeroGPT gratis hanya memeriksa 15.000 karakter pertama.
 - File sebelum diupload sebagai Word, file sesudah sebagai PDF. Format bisa ikut memengaruhi skor.
-- Ikuti aturan kampusmu soal pemakaian AI.
+- Ikuti aturan kampusmu soal pemakaian AI, dan baca ulang hasilnya sendiri.
 
 Kredit: skill ini dikembangkan dari proyek terbuka avoid-ai-writing karya Conor Bronsdon (lisensi MIT): https://github.com/conorbronsdon/avoid-ai-writing
 
@@ -46,11 +59,11 @@ Kredit: skill ini dikembangkan dari proyek terbuka avoid-ai-writing karya Conor 
 09:57 Tentang skill
 10:28 Penutup
 
-#skripsi #ZeroGPT #ClaudeAI
+#skripsi #AIDetector #ClaudeAI
 ```
 
 ## Tag
-ai detector, zerogpt, cara menurunkan ai detection, skripsi terdeteksi ai, claude skills, claude ai skripsi, ai detection reducer, parafrase skripsi, bab 1 skripsi, notyourlecture
+cara menurunkan ai detection, ai detector, zerogpt, skripsi terdeteksi ai, cara menurunkan skor ai skripsi, ai detection reducer, claude skills, claude ai untuk skripsi, claude ai, parafrase skripsi, bab 1 skripsi, tesis, disertasi, notyourlecture
 
 ## Klaim yang perlu kamu pastikan sebelum unggah
 - Angka 67% dan 5,6% berasal dari rekamanmu sendiri.
