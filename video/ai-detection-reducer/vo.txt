@@ -61,7 +61,8 @@ Sekarang file finalnya aku cek lagi di ZeroGPT.
 Hasilnya lima koma enam persen. Keterangannya berubah jadi kemungkinan besar ditulis manusia. Masih ada beberapa kalimat kuning, dan itu wajar.
 Supaya kamu dapat gambaran yang utuh, file sebelum aku upload dalam bentuk Word, sedangkan file sesudah dalam bentuk PDF. Format bisa ikut memengaruhi skor, jadi jangan anggap semua penurunannya berasal dari skill.
 Aku perlu jujur di sini. Skill ini hanya mengurangi. Tidak ada jaminan, dan aku tidak mengklaim bisa sampai nol persen. Kalau kamu lihat kreator atau siapa pun mempromosikan skill pengurang AI dengan janji pasti nol persen, fix, dia lagi jualan.
-Alasannya, tidak semua penelitian itu sama. Topiknya beda, datanya beda, gaya tulisnya beda, dan detektornya juga beda. Cara yang berhasil di BAB 1 punyaku belum tentu memberi angka yang sama di punyamu. Jadi anggap skill ini alat bantu untuk merapikan tulisan, lalu cek sendiri hasilnya.
+Alasannya, tidak semua penelitian itu sama. Topiknya beda, datanya beda, gaya tulisnya beda, dan detektornya juga beda. Cara yang berhasil di BAB 1 punyaku belum tentu memberi angka yang sama di punyamu.
+Setiap AI detector juga berbeda. Cara mereka menilai tidak sama, jadi satu teks yang sama bisa dapat skor rendah di ZeroGPT, tapi tinggi di detector lain. Di video ini aku cuma tes di ZeroGPT. Kalau kampusmu memakai detector tertentu, hasil di sana yang perlu kamu perhatikan, dan jangan anggap angka dari satu situs sebagai hasil akhir. Jadi anggap skill ini alat bantu untuk merapikan tulisan, lalu cek sendiri hasilnya.
 
 Kalau di tes kamu skornya masih tinggi, salin hanya kalimat yang kuning, lalu minta Claude memperbaiki kalimat itu saja tanpa mengubah makna, angka, atau sitasi. Cukup satu atau dua putaran. Setelah itu lebih baik kamu tulis ulang sendiri paragrafnya.
 
