@@ -64,6 +64,11 @@ const hl=(e,p,c)=>e.querySelectorAll('b').forEach(b=>{b.style.transform=`scaleX(
  LIVE.push(t=>{P(h,{y:330,o:p01(t,6.4,.3)});P(tg,{y:450});const s='Pendidikan adalah hal yang sangat ',n=Math.floor(cl((t-6.5)/1.3)*s.length),win=t>9.04;
   P(box,{y:640});box.querySelector('.ln').innerHTML=s.slice(0,n)+(win?`<b style="color:${BLUE}">penting</b>`:'<span style="color:#9AA1B8">_____</span>');
   rows.forEach((e,i)=>{const p=p01(t,7.6+i*.16,.45,bk),g=p01(t,9.04,.3),bar=e.children[1];P(e,{x:540+(1-p)*800,y:880+i*128,s:i?1-.03*g:1+.03*g,o:t>7.6+i*.16?(i?1-.55*p01(t,11.3,.4):1):0});bar.style.background=i==0&&g>.5?BLUE:'#C9D4F2';bar.style.transformOrigin='0 50%';bar.style.transform=`scaleX(${p01(t,8.0+i*.16,.6,io)})`})})}
+// 1b: so it lands on the safe, common choice
+{const S=scene(10.04,'zoom','blue');
+ const a=el(S,`font-size:104px;color:${INK}`,'paling aman','card pill'),b=el(S,`font-size:104px;color:#fff;background:${INK};border-radius:999px`,'paling umum','pill');
+ LIVE.push(t=>{P(a,{y:680,s:p01(t,11.78,.4,bk),r:-4,o:t>11.78?1:0});P(b,{y:900,s:p01(t,12.68,.4,bk),r:3,o:t>12.68?1:0})});
+ const d=el(S,'width:200px;height:200px;border-radius:50px',`<div style="padding:40px">${svgI('M12 2a10 10 0 1 0 .001 0zm0 4a6 6 0 1 1-.001 0zm0 4a2 2 0 1 0 .001 0z',120)}</div>`,'glass');LIVE.push(t=>P(d,{y:420,s:p01(t,10.5,.45,bk),r:K(t,10.5,-90,11.3,0,out)}))}
 // 2: five of them
 {const S=scene(13.5,'grow','navy');
  const h=el(S,'white-space:nowrap;font:750 110px/1 IN;letter-spacing:-.05em;color:#fff','5 pola');
@@ -79,6 +84,7 @@ const hl=(e,p,c)=>e.querySelectorAll('b').forEach(b=>{b.style.transform=`scaleX(
 {const S=scene(21.3,'shrink','blue');header(S,2,'Deret tiga kata',21.3,1);
  const w=[['Cepat,',23.82],['mudah,',24.58],['efisien.',25.36]].map(([x,a])=>[el(S,`font-size:96px;color:${INK}`,x,'card pill'),a]);
  const q=el(S,`font-size:80px;color:#fff;background:${INK};border-radius:999px`,'Apanya?','pill');
+ const sl=[0,1,2].map(()=>el(S,'width:380px;height:140px;border-radius:40px','','glass'));LIVE.push(t=>sl.forEach((e,i)=>{const at=[22.44,22.92,23.26][i],p=p01(t,at,.4,bk),g=p01(t,[23.82,24.58,25.3][i],.2);P(e,{x:540+(i-1)*70,y:640+i*190,s:p,r:(i-1)*3,o:t>at?1-g:0})}));
  LIVE.push(t=>{w.forEach(([e,a],i)=>{const p=p01(t,a,.42,bk),g=p01(t,27.24,.4);P(e,{x:540+(i-1)*70,y:640+i*190,s:p,r:(i-1)*3,o:t>a?1:0});e.style.filter=`grayscale(${g})`;e.style.color=g>.5?'#9AA1B8':INK});P(q,{x:700,y:1190,s:p01(t,27.86,.4,bk),r:-6,o:t>27.86?1:0})})}
 // 5: not only this, but also that
 {const S=scene(28.75,'zoom','navy');header(S,3,'Bukan cuma, tapi juga',28.75,1);
@@ -99,6 +105,7 @@ const hl=(e,p,c)=>e.querySelectorAll('b').forEach(b=>{b.style.transform=`scaleX(
 // 8: a pattern is not proof
 {const S=scene(45.2,'shrink','navy');
  const h=typed(S,300,[['Pola ',46.26],['bukan bukti.',46.62,1]],';font-size:88px;color:#fff');h._blue='#8FC0FF';
+ const nb=el(S,`font-size:110px;color:${INK}`,'bukti?','card pill'),sx=el(S,`width:520px;height:18px;border-radius:9px;background:${RED}`);LIVE.push(t=>{const o=1-p01(t,47.4,.25);P(nb,{y:780,s:p01(t,45.45,.45,bk),o:t>45.45?o:0});P(sx,{y:785,r:-10,s:p01(t,46.62,.25,out),o:t>46.62?o:0})});
  const two=['Tulisan manusia','Tulisan AI'].map(n=>card(S,450,`<div style="font:650 40px/1 IN;text-align:center;margin-bottom:30px">${n}</div>`+[0,1,2,3].map(i=>`<div style="height:26px;border-radius:13px;margin:22px 0;width:${[340,300,340,260][i]}px;background:${i%2?'#FFE27A':'#E3E8F6'}"></div>`).join(''),'padding:40px 48px'));
  const g=[['#FFB340',130],['#4BD58F',30],['#FF6B57',84]].map(([c,v],i)=>{const e=el(S,'width:290px;height:230px;text-align:center',`<svg width="290" height="180" viewBox="0 0 300 190" style="margin-top:20px"><path d="M30 160A120 120 0 0 1 270 160" fill="none" stroke="${c}" stroke-width="28" stroke-linecap="round"/><g class="n"><path d="M150 160L58 160" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g><circle cx="150" cy="160" r="15" fill="#fff"/></svg>`,'glass');e._v=v;return e});
  LIVE.push(t=>{two.forEach((e,i)=>{const a=47.6+i*.35,p=p01(t,a,.45,bk);P(e,{x:(i?800:280),y:K(t,49.28,740,49.7,620),s:p,o:t>a?1:0})});
@@ -138,7 +145,7 @@ const wm=el(st,'','@researchq.id');wm.id='wm';
 
 const D=.55; // length of a move between scenes
 // camera punches on the words that matter; each one holds until its scene ends
-const PUNCH=[1.64,3.4,8.68,12.0,18.1,20.34,22.92,25.36,27.86,31.24,34.54,37.02,38.76,41.4,43.62,46.8,50.54,52.78,55.48,58.32,62.76,65.22];
+const PUNCH=[1.64,32.8,27.0,42.9,2.1,30.7,37.78,47.6,57.0,63.2,7.86,3.4,8.68,12.0,18.1,20.34,22.92,25.36,27.86,31.24,34.54,37.02,38.76,41.4,43.62,46.8,50.54,52.78,55.48,58.32,62.76,65.22];
 window.render=t=>{
  let n=0;while(n+1<SC.length&&t>=SC[n+1].at)n++;const cur=SC[n],p=n?cl((t-cur.at)/D):1;
  SC.forEach((s,i)=>{const on=i==n||(i==n-1&&p<1);s.e.style.display=on?'block':'none';if(on)Object.assign(s.e.style,{transform:'none',clipPath:'none',filter:'none',borderRadius:'0',opacity:1,zIndex:i==n?2:1,boxShadow:'none'})});
