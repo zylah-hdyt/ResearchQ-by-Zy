@@ -110,7 +110,7 @@ Rewrite dengan intensitas moderate. Jangan menambahkan atau menghapus data, angk
 Hasilnya, Claude hanya mengubah tujuh belas titik. Kata penghubung yang itu itu saja dibuang. Penekan kosong seperti benar benar dihapus. Kalimat bukan ini melainkan itu disusun jadi kalimat langsung. Dia juga merapikan satu bagian yang janggal: kalimatnya menyebut dua hal, tapi setelahnya terbaca seperti ada hal ketiga.
 Sebagian besar paragraf tidak disentuh. Dan menurut laporan Claude, semua angka dan sitasi sudah dicocokkan, tidak ada yang berubah.
 
-## 8:40 | Cek ulang
+## 8:43 | Cek ulang
 VISUAL: V3 0:46-1:30: upload PDF, skor 5,6%, scroll hasil. Lalu 67% dan 5,6% berdampingan dengan catatan format.
 VO:
 Sekarang file finalnya aku cek lagi di ZeroGPT.
@@ -120,19 +120,26 @@ Aku perlu jujur di sini. Skill ini hanya mengurangi. Tidak ada jaminan, dan aku 
 Alasannya, tidak semua penelitian itu sama. Topiknya beda, datanya beda, gaya tulisnya beda, dan detektornya juga beda. Cara yang berhasil di BAB 1 punyaku belum tentu memberi angka yang sama di punyamu.
 Setiap AI detector juga berbeda. Cara mereka menilai tidak sama, jadi satu teks yang sama bisa dapat skor rendah di ZeroGPT, tapi tinggi di detector lain. Di video ini aku cuma tes di ZeroGPT. Kalau kampusmu memakai detector tertentu, hasil di sana yang perlu kamu perhatikan, dan jangan anggap angka dari satu situs sebagai hasil akhir. Jadi anggap skill ini alat bantu untuk merapikan tulisan, lalu cek sendiri hasilnya.
 
-## 9:17 | Kalau skornya masih tinggi
+## 10:13 | Kalau skornya masih tinggi
 VISUAL: dua perintah diketik: perbaiki kalimat yang ditandai, lalu contoh gaya tulis sendiri.
 VO:
 Kalau di tes kamu skornya masih tinggi, salin hanya kalimat yang kuning, lalu minta Claude memperbaiki kalimat itu saja tanpa mengubah makna, angka, atau sitasi. Cukup satu atau dua putaran. Setelah itu lebih baik kamu tulis ulang sendiri paragrafnya.
 
-## 9:36 | Yang harus kamu kerjakan sendiri
+## 10:32 | Yang harus kamu kerjakan sendiri
 VISUAL: checklist lima baris muncul satu per satu.
 VO:
 Sebelum file itu kamu pakai, kerjakan ini.
 Satu, isi data yang masih kosong. Dua, buka setiap sumber dan pastikan isinya sama dengan yang kamu kutip. Tiga, bandingkan angka di versi lama dan versi baru. Empat, baca keras keras, dan ganti kalimat yang tidak terdengar seperti caramu menjelaskan. Lima, ikuti aturan kampusmu soal pemakaian AI, termasuk kalau harus kamu cantumkan.
 Halaman ZeroGPT sendiri menulis bahwa hasilnya tidak boleh dipakai untuk menghukum mahasiswa. Detektor bisa salah.
 
-## 10:10 | Penutup
+## 11:06 | Promosi skill
+VISUAL: kartu skill dengan nama dan tiga manfaat, panah ke "link di deskripsi".
+VO:
+Kalau kamu mau pakai skill yang sama dengan yang aku pakai di video ini, skill AI Detection Reducer buatan ResearchQ bisa kamu beli lewat link di deskripsi.
+Yang kamu dapat adalah panduan siap pakai untuk Claude: tiga mode, pengecekan pola bahasa Indonesia, aturan khusus tiap bab skripsi, dan penjagaan angka serta sitasi. Kamu tidak perlu mengetik instruksi panjang berulang kali. Upload sekali, lalu panggil kapan saja.
+Iya, aku juga jualan. Bedanya, aku tidak menjanjikan nol persen. Yang aku tawarkan adalah alat bantu supaya revisimu lebih terarah.
+
+## 11:46 | Penutup
 VISUAL: end card, subscribe dan lonceng.
 VO:
-Urutannya: buat judul yang jelas, susun BAB 1, cek, rewrite dengan batasan yang tegas, cek ulang, lalu periksa sendiri. Link skill-nya ada di deskripsi. Subscribe NotYourLecture, dan tulis di komentar: kalimat AI apa yang paling sering kamu temukan?
+Urutannya: buat judul yang jelas, susun BAB 1, cek, rewrite dengan batasan yang tegas, cek ulang, lalu periksa sendiri. Skill-nya ada di link deskripsi. Subscribe NotYourLecture, dan tulis di komentar: kalimat AI apa yang paling sering kamu temukan?

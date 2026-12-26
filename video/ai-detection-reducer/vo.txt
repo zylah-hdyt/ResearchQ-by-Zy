@@ -70,4 +70,8 @@ Sebelum file itu kamu pakai, kerjakan ini.
 Satu, isi data yang masih kosong. Dua, buka setiap sumber dan pastikan isinya sama dengan yang kamu kutip. Tiga, bandingkan angka di versi lama dan versi baru. Empat, baca keras keras, dan ganti kalimat yang tidak terdengar seperti caramu menjelaskan. Lima, ikuti aturan kampusmu soal pemakaian AI, termasuk kalau harus kamu cantumkan.
 Halaman ZeroGPT sendiri menulis bahwa hasilnya tidak boleh dipakai untuk menghukum mahasiswa. Detektor bisa salah.
 
-Urutannya: buat judul yang jelas, susun BAB 1, cek, rewrite dengan batasan yang tegas, cek ulang, lalu periksa sendiri. Link skill-nya ada di deskripsi. Subscribe NotYourLecture, dan tulis di komentar: kalimat AI apa yang paling sering kamu temukan?
+Kalau kamu mau pakai skill yang sama dengan yang aku pakai di video ini, skill AI Detection Reducer buatan ResearchQ bisa kamu beli lewat link di deskripsi.
+Yang kamu dapat adalah panduan siap pakai untuk Claude: tiga mode, pengecekan pola bahasa Indonesia, aturan khusus tiap bab skripsi, dan penjagaan angka serta sitasi. Kamu tidak perlu mengetik instruksi panjang berulang kali. Upload sekali, lalu panggil kapan saja.
+Iya, aku juga jualan. Bedanya, aku tidak menjanjikan nol persen. Yang aku tawarkan adalah alat bantu supaya revisimu lebih terarah.
+
+Urutannya: buat judul yang jelas, susun BAB 1, cek, rewrite dengan batasan yang tegas, cek ulang, lalu periksa sendiri. Skill-nya ada di link deskripsi. Subscribe NotYourLecture, dan tulis di komentar: kalimat AI apa yang paling sering kamu temukan?
