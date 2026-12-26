@@ -2,7 +2,7 @@
 """Check a render against the ResearchQ production standard (dna.json). Exit code 1 if any FAIL.
 
 usage:
-  python3 -I check_standard.py <video.mp4> --profile short|long|auto [--words words.json] [--footage footage.json]
+  python3 -I check_standard.py <video.mp4> --profile short|short_flow|long|auto [--words words.json] [--footage footage.json]
                                [--report report.json] [--md out.md] [--dna ../dna.json]
 
 --profile auto: short if duration <= 90 s, else long.
@@ -46,7 +46,7 @@ def footage_reuse(path, duration, limit):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
-    ap.add_argument("--profile", default="auto", choices=["short", "long", "auto"])
+    ap.add_argument("--profile", default="auto", choices=["short", "short_flow", "long", "auto"])
     ap.add_argument("--words")
     ap.add_argument("--footage")
     ap.add_argument("--report")

@@ -32,14 +32,14 @@ def validate(sb):
     err, warn = [], []
     m, shots = sb.get("meta", {}), sb.get("shots", [])
     prof = m.get("profile")
-    if prof not in ("short", "long"):
-        err.append("meta.profile must be short or long")
+    if prof not in ("short", "short_flow", "long"):
+        err.append("meta.profile must be short, short_flow or long")
         return err, warn
     fps, total = m.get("fps", 30), m.get("total_s")
     if not total:
         err.append("meta.total_s missing")
         return err, warn
-    if (prof == "short" and total > DNA["profiles"]["short"]["max_duration_s"]) or (prof == "long" and total < DNA["profiles"]["long"]["min_duration_s"]):
+    if (prof in ("short", "short_flow") and total > DNA["profiles"]["short"]["max_duration_s"]) or (prof == "long" and total < DNA["profiles"]["long"]["min_duration_s"]):
         warn.append(f"duration {total}s does not fit profile {prof}")
     if not shots:
         err.append("no shots")
@@ -66,6 +66,8 @@ def validate(sb):
             err.append(f"shot {i}: unknown transition '{tr}'")
         elif t["name"].startswith("NOT USED"):
             err.append(f"shot {i}: transition '{tr}' is not part of this language ({t['ref']})")
+        elif t.get("lang") == "flow" and prof != "short_flow":
+            err.append(f"shot {i}: transition '{tr}' belongs to the flow language (profile short_flow), do not mix")
         for a in s.get("animations", []):
             if a["type"] not in CAT["animations"] and a["type"] not in ("head", "tag", "num", "checks", "chat", "picker", "video", "burst", "mascot", "btn", "cursor"):
                 err.append(f"shot {i}: unknown animation '{a['type']}'")
@@ -85,7 +87,7 @@ def validate(sb):
     if abs(prev - total) > 2 / fps:
         warn.append(f"last shot ends at {prev} but total_s is {total}")
     fx_n = sum(1 for s in shots if s.get("transition_in", {}).get("type") not in (None, "cut", "matchcut"))
-    if fx_n > total / 10 + 1:
+    if prof != "short_flow" and fx_n > total / 10 + 1:
         warn.append(f"{fx_n} special transitions in {total}s: standard allows at most one per ~10 s")
     if total > DNA["rules"]["footage_reuse_min_duration_s"]:
         seen = {}

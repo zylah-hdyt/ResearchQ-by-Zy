@@ -27,7 +27,7 @@ One entry point for every video. It does not replace the account skills (`rq-sho
    | camera / push-ins / 3D panels | `motion-design/camera-language.md` |
    | sound, SFX, mix | `sound-design/audio-language.md` |
    | checking a render | `workflows/render-audit.md`, `production/quality-control.md` |
-   | a new reference video | `workflows/reference-analysis.md`; the 3 existing ones: `reference-analysis/reference-01.md` (V1), `reference-analysis/reference-02.md` (V2), `reference-analysis/reference-03.md` (V3) |
+   | a new reference video | `workflows/reference-analysis.md`; the 3 existing ones: `reference-analysis/reference-01.md` (V1), `reference-analysis/reference-02.md` (V2), `reference-analysis/reference-03.md` (V3); **V4 = the user's new vertical style (2026-12-26), own language `short_flow`: `reference-analysis/reference-04.md`** |
 3. Deep evidence only on demand: `reference-analysis/protocol-A-K.md`.
 
 ## Hard rules (user decisions, never relax)

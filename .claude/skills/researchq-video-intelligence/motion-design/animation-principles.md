@@ -26,5 +26,7 @@ Source: motion catalogue D of `reference-analysis/protocol-A-K.md`, numbers in `
 | blurwall | tile wall blurs behind logo | 1.2-1.8 s | out3 |
 | orb | blurred orb -> dot | 1.2-1.6 s | out3 |
 | push | virtual camera push | whole shot | inOut3 |
+| captionrise | flow language (V4) only: word rises 18 px at 1080 wide, faint to full | 0.2-0.27 s per word | out4 |
+| countfill | flow language (V4) only: counters, bars and rings fill together | 0.7-1.5 s | out3 |
 
 Tuning loop: change one number, re-render the 12 frames around the event (`render.js ... shot`), compare with the reference filmstrip; document the final number in the storyboard `notes` with the tag [E].

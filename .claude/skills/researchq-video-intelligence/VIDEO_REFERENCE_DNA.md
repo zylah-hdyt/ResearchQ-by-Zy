@@ -55,3 +55,16 @@ The production standard, derived from 3 approved reference videos. Numbers are i
 | yt1 post filter | tmix + noise + vignette: edge p99 89.1, Laplacian var 512, 1.46 Mbps on a 20 s sample | same frames without them: 94.0, 562, 0.37 Mbps | filters cost 5 % edge / 9 % Laplacian and 4x the bitrate [M, one 20 s sample]; the effect after YouTube's re-encode is [E] |
 
 Open measurement: whether viewers perceive the 5-9 % difference as "not sharp" is [?]. The cut-rate gap is the larger lever [E].
+
+## 6. V4, a second language for vertical video (`short_flow`)
+Sent by the user on 2026-12-26 as "style baru". Full study: `reference-analysis/reference-04.md`. Sections 1-5 describe V1-V3 only.
+| | V4 "I'm not real" |
+|---|---|
+| Length / fps | 40.6 s / 30, vertical |
+| Scene changes per min, shot median / max [M] | 28.1, 1.8 / 3.97 s |
+| Motion events per s, coverage [M] | 1.4, 78 % |
+| Loudness / LRA [M] | -13.7 LUFS / 2.3 |
+| Seams [O] | hidden: the scene shrinks into UI, the camera flies into a card or phone, a circle opens from the click, a sheet slides up (0.3-0.65 s [M]) |
+| Look [O] | one object per scene, three rotating blue backgrounds, small word-by-word text, glass pills |
+
+Use the `lang: flow` entries of `catalog.json` only with profile `short_flow`. The bands come from one reference plus margin [E].

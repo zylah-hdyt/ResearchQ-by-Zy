@@ -20,3 +20,6 @@ Language: **hard cuts**. 46 cuts measured across 3 references; 0 dissolves, 0 wh
 5. Light/dark alternation counts as pacing: a dark shot after a light shot reads as a cut even when the content is alike [E].
 6. Colour-matched backgrounds hide soft transitions from the automatic detector (promo v3: 6 of ~11 found); use hard cuts and the checker stays honest.
 7. Engine scene `tr` values `up|down|zoom` and the whip-style transitions of `video/engine/clean` are the New_Style look. In a DNA video set every scene to `tr:'cut'` and use `SPEC.fx` for the specials.
+
+## Flow language (V4, profile `short_flow` only)
+Rules 1-4 above are for V1-V3. In `short_flow` the hidden seam is the default: `shrinkin`, `flyin`, `iris`, `sheet`, `pillgrow`, `strips`, `blurpush`, `suck`, `winscroll`, `bgrise` (details in `../catalog.json`, timings in `../reference-analysis/reference-04.md`). Pick the one the voice or the click motivates; vary them; 0.3-0.65 s; the next caption starts during the move.
