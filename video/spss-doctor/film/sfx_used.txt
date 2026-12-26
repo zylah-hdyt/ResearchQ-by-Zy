@@ -1,0 +1,52 @@
+  1.20  ui    click.wav
+  1.65  bed   ticks.wav
+  3.60  move  pack2/drive-download-20250624T042404Z-1-001/SFX- Swoosh03.mp3
+  4.10  ui    pack2/drive-download-20250624T042404Z-1-001/Digital TV Glitch 1.mp3
+  5.15  move  pack2/SFX 2/Transisi - Whoosh Lembut Singkat.mp3
+  5.40  ui    pack2/SFX 2/Kertas - Spidol Mencoret Kardus Singkat.mp3
+  7.85  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh12.mp3
+  9.10  ui    pack2/MY PACK/Pops/MA_Jaras72_Cute_Little_Pops_4.wav
+  9.50  ui    pop.wav
+  9.98  ui    pack2/drive-download-20250624T042404Z-1-001/Notification Bell Sound Effect ( By Ashish Editz )_01.mp3
+ 10.80  move  pack2/drive-download-20250624T042404Z-1-001/Side Swoosh Sound Effect By Techno.mp3
+ 12.98  move  pack2/drive-download-20250624T042404Z-1-001/Short Swoosh Sound Effect ( By Ashish Editz )_01.mp3
+ 13.92  ui    pack2/SFX 2/Elektronik - Tombol Senter Klik Nyala Mati.mp3
+ 14.75  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 16.00  bed   keys.wav
+ 18.70  ui    pack2/drive-download-20250624T042404Z-1-001/Shutter.mp3
+ 20.00  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui07.mp3
+ 20.88  ui    pack2/SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3
+ 22.00  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
+ 23.52  ui    pack2/SFX/Ui Sound/SFX- Ui03.mp3
+ 25.40  ui    tick.wav
+ 27.50  ui    pack2/SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3
+ 28.95  move  pack2/SFX/Swoosh/SFX- Swoosh06.mp3
+ 30.08  ui    pack2/drive-download-20250624T042404Z-1-001/Rustle Sound Effect ( By Ashish Editz )_01.mp3
+ 30.75  move  swoosh.wav
+ 32.20  ui    streak.wav
+ 33.08  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh09.mp3
+ 34.40  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui05.mp3
+ 35.30  move  pack2/drive-download-20250624T042404Z-1-001/Trail Swoosh.mp3
+ 38.55  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh14.mp3
+ 39.75  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui01.mp3
+ 40.10  ui    pack2/drive-download-20250624T042404Z-1-001/SFX- Ui09.mp3
+ 41.60  move  pack2/MY PACK/Whoosh/Copy of Whoosh Airy Suction 01.wav
+ 42.75  ui    pack2/SFX/Lighting/Shimmering Light 03.wav
+ 44.00  move  pack2/SFX/trendy effects/Whoosh Sound Effect By Techno.mp3
+ 46.15  ui    pack2/drive-download-20250624T042404Z-1-001/Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3
+ 48.80  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
+ 50.70  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
+ 52.55  bed   pack2/drive-download-20250624T042404Z-1-001/Text Readout Sound Effect ( By Ashish Editz )_01.mp3
+ 54.80  ui    pack2/SFX/Paper sounds/Paper Crumble 2.wav
+ 56.45  move  pack2/MY PACK/Whoosh/Copy of SFX Whoosh Feedback Swell Airy Rasp 01.wav
+ 57.75  ui    pack2/SFX 2/Kertas - Sentilan dan Sobekan Kertas Singkat.mp3
+ 58.10  bed   pack2/MY PACK/Digital Caunt/Digital counting.mp3
+ 59.85  ui    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 61.05  ui    pack2/SFX 2/Kertas - Stempel Karet Dokumen Tunggal.mp3
+ 62.65  ui    thump.wav
+ 64.85  ui    clunk.wav
+ 66.45  ui    pack2/MY PACK/Hit/Hit 2.mp3
+ 68.65  ui    pack2/SFX 2/Magic - Kilau Mantra Penyembuhan Surgawi 01.mp3
+ 71.10  move  pack2/SFX/trendy effects/Deep Whoosh Sound Effect By Techno.mp3
+ 72.84  ui    pack2/MY PACK/Random Mix/mouse click.mp3
+ 74.52  ui    pack2/SFX/Ui Sound/SFX- Ui08.mp3

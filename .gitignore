@@ -48,3 +48,8 @@ video/promo-newfeat/assets/
 # opus56 video: VO and official footage stay local
 video/opus56/vo/
 video/opus56/film/footage/
+
+# spss-doctor short: user VO and phone screenshots stay local
+video/spss-doctor/assets/vo/
+video/spss-doctor/film/vo.wav
+video/spss-doctor/film/shots/
