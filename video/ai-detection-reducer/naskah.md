@@ -6,8 +6,8 @@ Aturan gambar: iklan, bookmark, jam, dan nama file lain di-crop atau blur.
 ## 0:00 | Pembuka
 VISUAL: skor 67% (V2), potong ke 5,6% (V3), angka besar berdampingan.
 VO:
-Ini BAB 1 yang dibuat pakai AI. Aku cek di ZeroGPT, hasilnya enam puluh tujuh persen terdeteksi AI. Lalu aku rewrite pakai satu skill di Claude, aku cek lagi, dan angkanya jadi lima koma enam persen.
-Di video ini kamu lihat semua langkahnya, dari nol sampai pengecekan. Aku juga kasih tahu bagian yang harus kamu cek sendiri, karena skor rendah belum berarti tulisanmu sudah benar.
+Enam puluh tujuh persen terdeteksi AI. Setelah satu kali rewrite, tinggal lima koma enam persen. Tesnya di ZeroGPT, pakai BAB 1 yang sama.
+Tapi jangan buru-buru percaya angka itu dulu. Aku tunjukkan caranya, apa saja yang diubah, dan kenapa hasil kamu bisa beda.
 
 ## 0:30 | Kenapa tulisan terasa AI
 VISUAL: paragraf contoh, frasa bermasalah disorot satu per satu lalu dicoret. Label "contoh".
