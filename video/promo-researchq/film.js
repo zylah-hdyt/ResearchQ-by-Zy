@@ -53,33 +53,44 @@ const pop=(e,t,a,o,d=.42)=>{const p=p01(t,a,d,bk);P(e,{...o,s:(o.s??1)*p,o:t>a?(
  const c=card(S,900,`<div style="font:750 140px/1 IN;letter-spacing:-.06em;text-align:center;color:${INK}">Research<span style="color:${BLUE}">Q</span></div><div style="font:500 38px/1 IN;text-align:center;color:#5a5f70;margin-top:30px">Your Research Journey, Simplified.</div>`,'padding:80px 20px 72px');
  const k=big(S,'Kenalin,',92,'#fff');
  LIVE.push(t=>{pop(k,t,3.92,{y:560});pop(c,t,4.6,{y:830,r:K(t,4.6,-4,5.1,0,out)})})}
+// thumbnails of the channel's own videos (sharp crops of the user's screenshots; claude, skills, cbsem at 1280 px)
+const thumb=(par,n,w)=>el(par,`width:${w}px;height:${Math.round(w*.5625)}px;border-radius:${Math.round(w*.04)}px;overflow:hidden;box-shadow:0 22px 44px rgba(8,18,60,.34)`,`<img src="${SH}${n}.jpg" style="width:100%;height:100%;object-fit:cover">`);
+const ALL='claude0 pro mediasi install skills de1 spss32 outer bab1 cbsem mod1 regresi new r2 lengkap coding bab2 de2 mod2 mendeley riset de3 mod3 hipotesis guide bab3 scopus duet tema'.split(' ');
+// a row that keeps sliding sideways
+function marquee(par,names,y,w,speed){const e=names.map(n=>thumb(par,n,w)),step=w+24,len=step*names.length;return(t,o=1)=>e.forEach((x,i)=>{const px=((i*step-t*speed)%len+len)%len-step/2;P(x,{x:px,y,o:px<1080+w?o:0})})}
+// two columns that keep sliding up
+function wall(par,speed){const e=ALL.map(n=>thumb(par,n,510)),rows=Math.ceil(ALL.length/2),len=rows*309;return t=>e.forEach((x,i)=>{const c=i%2,py=((Math.floor(i/2)*309+c*150-t*speed)%len+len)%len-200;P(x,{x:c?805:275,y:py,o:py<2120?1:0})})}
+
 // 2: the YouTube channel
 {const S=scene(5.6,'flip','light');rings(S,540,820);
+ const r1=marquee(S,['pro','claude0','mediasi','install','bab1','spss32','outer'],1270,500,150),r2=marquee(S,['de1','regresi','new','mod1','cbsem','r2','mendeley'],970,500,-120);
  const yt=icon(S,'youtube-icon'),h=typed(S,520,[['Not',8.38],['Your',8.48],['Lecture',8.64,1]],';font-size:104px');
- const hd=pic(S,'yt_head.jpg',1000),sm=chip(S,'belajar pelan-pelan, dari awal',44),m1=pic(S,'t_claude.jpg',480,'border-radius:22px'),m2=pic(S,'t_guide.jpg',480,'border-radius:22px');
- LIVE.push(t=>{pop(m1,t,8.5,{x:285,y:1260,r:-3});pop(m2,t,8.75,{x:795,y:1260,r:3});pop(yt,t,5.75,{y:360,r:K(t,5.75,-25,6.3,0,out)});pop(sm,t,6.28,{y:760,o:t<7.6?1:1-p01(t,7.6,.2)});const p=p01(t,7.64,.55);P(hd,{x:540,y:L(1900,920,p),s:K(t,8.2,1,9.4,1.04,lin),o:t>7.64?1:0})})}
+ const hd=pic(S,'yt_head.jpg',1000),sm=chip(S,'belajar pelan-pelan, dari awal',44);
+ LIVE.push(t=>{r1(t,p01(t,5.9,.4));r2(t,p01(t,6.0,.4)*(1-p01(t,7.6,.2)));pop(yt,t,5.75,{y:360,r:K(t,5.75,-25,6.3,0,out)});pop(sm,t,6.28,{y:720,o:t<7.6?1:1-p01(t,7.6,.2)});const p=p01(t,7.64,.55);P(hd,{x:540,y:L(1900,900,p),o:t>7.64?1:0})})}
 // 3: tutorials, Claude then SEM-PLS
 {const S=scene(9.4,'shrink','navy');
  const h=big(S,'Tutorial Claude',92,'#fff'),h2=big(S,'Panduan SEM-PLS',92,'#fff'),z=big(S,'dari nol',92,'#8FC0FF');
- const a=pic(S,'t_claude.jpg',960,'border-radius:34px'),b=pic(S,'t_skills.jpg',760,'border-radius:30px'),g=pic(S,'t_guide.jpg',960,'border-radius:34px'),c=pic(S,'t_cbsem.jpg',760,'border-radius:30px');
- LIVE.push(t=>{const q=p01(t,11.1,.45,io);P(h,{y:330,x:540-q*1100,o:p01(t,9.6,.2)});P(h2,{y:330,x:L(1640,540,q),o:t>11.1?1:0});pop(z,t,10.36,{y:445});
-  P(a,{y:L(2400,820,p01(t,9.76,.5)),x:540-q*1150,r:-2});P(b,{y:L(2400,1240,p01(t,10.1,.5)),x:540-q*1150,r:3});
-  P(g,{y:820,x:L(1700,540,p01(t,11.3,.5)),r:2,o:t>11.3?1:0});P(c,{y:1240,x:L(1900,540,p01(t,12.5,.5)),r:-3,o:t>12.5?1:0})})}
+ const A=thumb(S,'claude',980),a1=thumb(S,'new',480),a2=thumb(S,'riset',480),a3=thumb(S,'skills',480),a4=thumb(S,'pro',480);
+ const B=thumb(S,'cbsem',980),b1=thumb(S,'guide',480),b2=thumb(S,'lengkap',480),b3=thumb(S,'regresi',480),b4=thumb(S,'install',480);
+ LIVE.push(t=>{const q=p01(t,11.1,.45,io),off=-q*1150;P(h,{y:320,x:540+off,o:p01(t,9.6,.2)});P(h2,{y:320,x:540+1100*(1-q),o:t>11.1?1:0});pop(z,t,10.36,{y:435});
+  P(A,{y:L(2400,800,p01(t,9.76,.5)),x:540+off,r:-1.5});[a1,a2,a3,a4].forEach((e,i)=>pop(e,t,10.0+i*.14,{x:(i%2?795:285)+off,y:i<2?1225:1225+0,r:i%2?2:-2,o:i<2?1-p01(t,10.55,.2):1},.35));
+  P(B,{y:800,x:L(1700,540,p01(t,11.3,.45)),r:1.5,o:t>11.3?1:0});[b1,b2,b3,b4].forEach((e,i)=>{const at=11.55+i*.18;pop(e,t,at,{x:i%2?795:285,y:1225,r:i%2?2:-2,o:i<2?1-p01(t,13.3,.2):1},.35)})})}
 // 4: every model has its tutorial
 {const S=scene(14.55,'zoom','light');rings(S,540,800);
- const h=typed(S,300,[['Semua ',14.72],['model',15.02,1]],';font-size:120px');
- const rows=[['t_outer.jpg','efek langsung',16.82],['t_med.jpg','mediasi',17.52],['t_mod.jpg','moderasi',18.48]].map(([s,x,at])=>[el(S,'width:940px;height:300px',`<img src="${SH}${s}" style="width:500px;height:280px;margin:10px;border-radius:26px;object-fit:cover"><div style="position:absolute;left:530px;width:390px;top:120px;text-align:center;font:750 ${x.length>9?48:66}px/1 IN;letter-spacing:-.04em">${x}</div>`,'card'),at]);
- LIVE.push(t=>rows.forEach(([e,a],i)=>{const p=p01(t,[15.3,15.55,15.8][i],.45),on=t>=a;P(e,{y:640+i*330,x:L(1650,540,p),s:1+(on?.04*p01(t,a,.25):0),o:t>[15.3,15.55,15.8][i]?1:0});e.style.outline=on?`8px solid ${BLUE}`:'none'}))}
+ const h=typed(S,270,[['Semua ',14.72],['model',15.02,1]],';font-size:120px');
+ const G=[['efek langsung',['de1','de2','de3'],16.82],['mediasi',['mediasi','lengkap','outer'],17.52],['moderasi',['mod1','mod2','mod3'],18.48]].map(([x,n,at],i)=>({l:chip(S,x,52),th:n.map(k=>thumb(S,k,326)),at,i}));
+ LIVE.push(t=>G.forEach(g=>{const y=500+g.i*330,on=t>=g.at;pop(g.l,t,15.15+g.i*.2,{y});g.l.style.background=on?BLUE:'#fff';g.l.style.color=on?'#fff':INK;
+  g.th.forEach((e,k)=>pop(e,t,15.25+g.i*.2+k*.12,{x:200+k*340,y:y+160,s:1+(on?.04*p01(t,g.at,.25):0)},.38))}))}
 // 5: pause, practise
 {const S=scene(19.4,'grow','navy');
- const v=pic(S,'t_guide.jpg',960,'border-radius:34px'),bt=el(S,'width:220px;height:220px;border-radius:50%;background:rgba(10,16,40,.82);border:6px solid #fff',`<div style="padding:48px">${svgI('M6 4h4v16H6zM14 4h4v16h-4z',112)}</div>`),bar=el(S,'width:900px;height:22px;border-radius:11px;background:rgba(255,255,255,.28);overflow:hidden',`<div style="height:100%;background:#FF3B30;transform-origin:0 50%"></div>`);
+ const v=thumb(S,'claude',980),bt=el(S,'width:220px;height:220px;border-radius:50%;background:rgba(10,16,40,.82);border:6px solid #fff',`<div style="padding:48px">${svgI('M6 4h4v16H6zM14 4h4v16h-4z',112)}</div>`),bar=el(S,'width:900px;height:22px;border-radius:11px;background:rgba(255,255,255,.28);overflow:hidden',`<div style="height:100%;background:#FF3B30;transform-origin:0 50%"></div>`);
  const j=chip(S,'jeda',72),pr=chip(S,'praktik',72,`color:#fff;background:${BLUE}`);
  LIVE.push(t=>{pop(v,t,19.45,{y:700});pop(bt,t,19.88,{y:700});P(bar,{y:1030,o:p01(t,19.6,.3)});bar.firstChild.style.transform=`scaleX(${.2+.14*cl(t-19.6,0,.3)+.3*p01(t,20.7,1.2,lin)})`;pop(j,t,19.9,{x:320,y:1200,r:-4});pop(pr,t,20.7,{x:750,y:1200,r:4})})}
-// 6: free
-{const S=scene(21.85,'circle','blue');
- const h=big(S,'GRATIS',250,'#fff'),s=chip(S,'semua video di channel',52);
- const th=['t_claude','t_guide','t_med','t_skills','t_cbsem','t_mod'].map((n,i)=>pic(S,n+'.jpg',440,'border-radius:24px'));
- LIVE.push(t=>{th.forEach((e,i)=>pop(e,t,21.95+i*.08,{x:i%2?790:290,y:[360,360,1090,1090,1310,1310][i],r:(i%2?4:-4)+Math.sin(t*2+i)}));pop(h,t,22.64,{y:720,r:-5});pop(s,t,23.0,{y:900})})}
+// 6: all of it free
+{const S=scene(21.85,'circle','navy');
+ const w=wall(S,330),dim=el(S,'width:1080px;height:1920px;background:linear-gradient(180deg,rgba(6,12,40,.8) 0,rgba(6,12,40,.32) 14%,rgba(6,12,40,.32) 66%,rgba(6,12,40,.95) 77%)');
+ const h=chip(S,'GRATIS',200),s=chip(S,'ratusan video di channel',52,`color:#fff;background:${BLUE}`);
+ LIVE.push(t=>{w(t);P(dim,{y:960});pop(h,t,22.64,{y:760,r:-5});pop(s,t,23.0,{y:990})})}
 // 7: TikTok and Instagram
 {const S=scene(24.15,'flip','light');rings(S,540,700);
  const h=typed(S,300,[['Cuma ',24.88],['sebentar?',25.06,1]],';font-size:112px');
