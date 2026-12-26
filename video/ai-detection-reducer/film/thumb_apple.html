@@ -2,7 +2,7 @@
 @font-face{font-family:IN;font-weight:100 900;src:url(fonts/inter-variable-opsz.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;font-family:IN;font-optical-sizing:auto;position:relative}
 .v{position:absolute;inset:0;display:none;overflow:hidden}.v>*,.g>*{position:absolute;white-space:nowrap;line-height:1}
-body[data-v=a] .a,body[data-v=b] .b,body[data-v=c] .c,body[data-v=d] .c{display:block}
+body[data-v=a] .a,body[data-v=b] .b,body[data-v=c] .c,body[data-v=d] .c,body[data-v=e] .e{display:block}
 /* C and D: before and after side by side, one line of words above and one below */
 .c{background:linear-gradient(160deg,#fff 35%,#e8ecf5);color:#1d1d1f}
 body[data-v=d] .c{background:radial-gradient(900px 600px at 68% 55%,#1c2b20,#000 70%);color:#f5f5f7}
@@ -16,6 +16,12 @@ body[data-v=d] .row .o{color:#ff9f0a}body[data-v=d] .row .n{color:#30d158}
 .pg{left:700px;top:-150px;width:860px;height:1216px;transform:rotate(5deg);box-shadow:0 40px 90px rgba(20,30,60,.28),0 4px 14px rgba(20,30,60,.12);overflow:hidden;background:#fff;border-radius:4px}
 .pg img{width:100%}.pg i{position:absolute;background:#ffe14a;mix-blend-mode:multiply;border-radius:3px}
 .g{left:560px;top:372px;width:640px;height:270px;border-radius:56px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1.5px rgba(255,255,255,.7),0 34px 70px rgba(20,30,60,.30)}
+body[data-v=e] .e{display:block}
+/* E: before and after as two colours with a white divider, headline sitting across the seam */
+.e{color:#fff}.e>.half{top:0;width:640px;height:720px}
+.half>*{position:absolute;left:0;width:640px;text-align:center;white-space:nowrap;line-height:1}
+.half b{top:236px;font-size:66px;font-weight:700;letter-spacing:-.02em;opacity:.95}.half span{top:322px;font-size:250px;font-weight:750;letter-spacing:-.05em}
+.e>.cap{left:50%;top:38px;transform:translateX(-50%);background:#fff;color:#1d1d1f;border-radius:44px;padding:26px 54px 30px;font-size:112px;font-weight:750;letter-spacing:-.04em;box-shadow:0 22px 50px rgba(0,0,0,.28)}
 </style></head><body>
 <div class="v a"><svg id="arc" width="1280" height="720"></svg>
  <div id="n" style="left:0;width:1280px;text-align:center;top:262px;font-size:300px;font-weight:700;letter-spacing:-.045em">5,6%</div>
@@ -30,6 +36,11 @@ body[data-v=d] .row .o{color:#ff9f0a}body[data-v=d] .row .n{color:#30d158}
 <div class="v c"><div id="h" style="left:0;width:1280px;text-align:center;top:58px;font-size:150px;font-weight:750;letter-spacing:-.045em"></div>
  <div class="row"><span class="o">67%</span><svg width="130" height="100" viewBox="0 0 130 100" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M10 50H116M78 12l40 38-40 38"/></svg><span class="n">5,6%</span></div>
  <div id="f" style="left:0;width:1280px;text-align:center;top:598px;font-size:62px;font-weight:600;letter-spacing:-.025em;opacity:.72"></div>
+</div>
+<div class="v e"><div class="half" style="left:0;background:linear-gradient(160deg,#f0522a,#b81d12)"><b>Before</b><span>67%</span></div>
+ <div class="half" style="left:640px;background:linear-gradient(200deg,#1fb456,#08702f)"><b>After</b><span>5,6%</span></div>
+ <div style="left:632px;top:0;width:16px;height:720px;background:#fff"></div>
+ <div class="cap">Dikira AI?</div>
 </div>
 <script>
 const v=new URLSearchParams(location.search).get('v')||'a';document.body.dataset.v=v;
