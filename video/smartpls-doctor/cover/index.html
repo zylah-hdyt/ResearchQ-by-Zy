@@ -7,7 +7,7 @@
 .pl{border-radius:78px;background:linear-gradient(178deg,#FFC01E,#FF9A0A 55%,#FF7A00);box-shadow:inset 0 3px 0 rgba(255,235,170,.7),0 14px 40px rgba(0,0,0,.55)}
 .tile{border-radius:88px;display:flex;align-items:center;justify-content:center}
 .bd{border:4px solid #FF9A2A;border-radius:60px;display:flex;align-items:center;color:#fff;font:italic 750 40px II;letter-spacing:-.02em}
-</style><div id="c"></div><script src="../../assets/mascot/mascot.js"></script><script>
+</style><div id="c"></div><script>
 (async()=>{await Promise.all([document.fonts.load('italic 850 100px II'),document.fonts.load('800 50px IN')]);
 const V=new URLSearchParams(location.search).get('v')||'916',T=V=='916',H=T?1920:1440;c.style.height=H+'px';
 const add=(css,h='',cls='')=>{const e=document.createElement('div');e.style.cssText=css;e.className=cls;e.innerHTML=h;c.appendChild(e);return e};
@@ -18,20 +18,20 @@ const A=T?[[-260,-330,740],[1290,3080,1560]]:[[1330,2560,1560]];
 add('left:0;top:0',`<svg width="1080" height="${H}"><defs><filter id="b1"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>${A.map((a,i)=>rg(i,...a,.62,.86)).join('')}<radialGradient id="m"><stop offset="0" stop-color="#FF6A00" stop-opacity=".75"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></radialGradient><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#FF9A3A"/></pattern><linearGradient id="df" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient><mask id="dm"><rect x="860" y="0" width="220" height="220" fill="url(#df)"/></mask></defs>${T?'<rect x="860" width="220" height="220" fill="url(#d)" mask="url(#dm)" opacity=".5"/>':''}${T?`<ellipse cx="540" cy="1420" rx="640" ry="420" fill="url(#m)" opacity=".75"/>`:`<ellipse cx="540" cy="1090" rx="560" ry="260" fill="url(#m)" opacity=".35"/>`}${A.map((a,i)=>arc(...a,1,i)).join('')}</svg>`);
 // headline: each line is fitted to a width, all on the same slant
 const R=-4,fit=(t,x,y,w,col='#fff',z=5)=>{const e=add(`left:0;top:0;font-size:200px;color:${col};z-index:${z}`,t,'ln');const k=w/e.offsetWidth;e.style.fontSize=200*k+'px';e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-100*k+'px';e.style.transform=`rotate(${R}deg)`;return e};
-const Y=T?0:-88;
-fit('SmartPLS <span style="color:#FF4A32">Merah?</span>',T?520:504,378+Y,T?860:828);
-add(`left:70px;top:${462+Y}px;width:940px;height:226px;transform:rotate(${R}deg) skewX(-10deg);z-index:4`,'','pl');fit('Pakai Skills',540,570+Y,800,'#080808');
-fit('Ini Dulu!',530,798+Y,800);
-add(`left:190px;top:${905+Y}px;z-index:4`,'<svg width="720" height="90" fill="none"><path d="M16 72C190 22 460 8 700 26" stroke="#FF9A0A" stroke-width="22" stroke-linecap="round"/></svg>');
-add(`left:${T?915:912}px;top:${T?172:142}px;transform:scale(.86);z-index:6`,'<svg width="150" height="130"><g fill="#FFA31A" stroke="#FFA31A" stroke-width="10" stroke-linejoin="round"><path d="M22 8l18 5-14 52-13-3z"/><path d="M84 34l14 16-46 38-7-9z"/><path d="M122 92l2 18-56 2v-11z"/></g></svg>');
+const Y=T?36:-88;
+fit('Claude Bisa',T?516:500,372+Y,T?790:760);
+add(`left:70px;top:${462+Y}px;width:940px;height:226px;transform:rotate(${R}deg) skewX(-10deg);z-index:4`,'','pl');fit('Analisis',540,566+Y,730,'#080808');
+fit('SmartPLS?',540,790+Y,900);
+add(`left:190px;top:${898+Y}px;z-index:4`,'<svg width="720" height="90" fill="none"><path d="M16 72C190 22 460 8 700 26" stroke="#FF9A0A" stroke-width="22" stroke-linecap="round"/></svg>');
+add(`left:${T?915:912}px;top:${T?232:148}px;transform:scale(.86);z-index:6`,'<svg width="150" height="130"><g fill="#FFA31A" stroke="#FFA31A" stroke-width="10" stroke-linejoin="round"><path d="M22 8l18 5-14 52-13-3z"/><path d="M84 34l14 16-46 38-7-9z"/><path d="M122 92l2 18-56 2v-11z"/></g></svg>');
 // 3D tiles with the real logos
 const tile=(x,y,s,r,top,side,h)=>{let sh=[];for(let i=1;i<=20;i++)sh.push(`${(r<0?.35:-.35)*i}px ${i}px 0 ${side}`);return add(`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;transform:perspective(1500px) rotateX(10deg) rotateY(${r<0?12:-12}deg) rotate(${r}deg);background:${top};box-shadow:inset 0 5px 5px rgba(255,255,255,.65),${sh.join()},0 60px 70px rgba(0,0,0,.6),0 0 90px rgba(255,110,0,.35);z-index:3`,h,'tile')};
-const ty=T?1192:1062,ts=T?400:320,dx=T?276:178;
+const ty=T?1238:1062,ts=T?430:320,dx=T?232:178;
 tile(540-dx,ty,ts,-9,'linear-gradient(160deg,#FFF8F0,#F8DFCB)','#C98B66',`<img src="../../assets/icons/color/claude-icon.svg" style="width:68%">`);
 tile(540+dx,ty+8,ts,9,'linear-gradient(160deg,#2E93FF,#0B4FC0 70%,#083C9A)','#062B70',`<img src="../film/shots/sp_512.png" style="width:82%;filter:drop-shadow(0 12px 16px rgba(0,20,80,.5))">`);
-if(T){add('left:0;width:1080px;top:64px;text-align:center','Research<b>Q.</b>','logo');
- const w=740,k=w/900;const m=add(`left:${540-w*.505}px;top:${1920-800*k}px;width:${w}px;height:${873*k}px;z-index:6;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 26px rgba(120,90,255,.55))`,`<div id="mw" style="position:absolute;inset:0;clip-path:polygon(0 0,71% 0,74.5% 12%,75.4% 21%,73.6% 24%,72.5% 40%,100% 45%,100% 100%,0 100%)"></div>`);const d=MASCOT_DATA.m_think.mouth,q=u=>`../../assets/mascot/${u}`;mw.innerHTML=`<img src="${q('poses/b_m_think.png')}" style="position:absolute;left:0;top:0;width:100%"><img src="${q('mouths/mo_m_think.png')}" style="position:absolute;left:${d.x*k}px;top:${d.y*k}px;width:${d.w*k}px">`}
-else{add('left:66px;top:56px','Research<b>Q.</b>','logo');add('right:52px;top:42px;height:84px;padding:0 34px 0 30px;gap:22px',`<img src="../../assets/icons/color/claude-icon.svg" style="width:52px">Claude Skill`,'bd');
- add('left:190px;top:1284px;width:700px;height:120px;padding:0 18px 0 30px;gap:18px;box-shadow:0 0 34px rgba(255,130,0,.6),inset 0 0 18px rgba(255,130,0,.25);background:#0A0705;z-index:7','<svg width="96" height="70" fill="none" stroke="#FFB02A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38h22l9-14 13 40 13-58 11 42 6-10h14"/></svg><div style="flex:1;height:86px;border-radius:14px 43px 43px 14px;transform:skewX(-8deg);background:linear-gradient(#FFC01E,#FF8A00);color:#080808;font:italic 850 56px/84px II;letter-spacing:-.035em;text-align:center">SmartPLS Doctor</div>','bd')}
+const badge=css=>add(css+';height:84px;padding:0 34px 0 30px;gap:22px',`<img src="../../assets/icons/color/claude-icon.svg" style="width:52px">Claude Skills`,'bd');
+const btn=(y,k)=>add(`left:190px;top:${y}px;width:700px;height:120px;transform:scale(${k});padding:0 18px 0 30px;gap:18px;box-shadow:0 0 34px rgba(255,130,0,.6),inset 0 0 18px rgba(255,130,0,.25);background:#0A0705;z-index:7`,'<svg width="96" height="70" fill="none" stroke="#FFB02A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38h22l9-14 13 40 13-58 11 42 6-10h14"/></svg><div style="flex:1;height:86px;border-radius:14px 43px 43px 14px;transform:skewX(-8deg);background:linear-gradient(#FFC01E,#FF8A00);color:#080808;font:italic 850 56px/84px II;letter-spacing:-.028em;text-align:center">SmartPLS Doctor</div>','bd');
+if(T){add('left:0;width:1080px;top:50px;text-align:center','Research<b>Q.</b>','logo');badge('left:351px;top:146px');btn(1530,1.12)}
+else{add('left:66px;top:56px','Research<b>Q.</b>','logo');badge('right:52px;top:42px');btn(1284,1)}
 await Promise.all([...document.images].map(i=>i.decode()));window.OK=1})()
 </script></html>
