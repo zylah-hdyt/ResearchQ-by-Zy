@@ -10,3 +10,6 @@
 Angka SmartPLS merah dan bingung mulai dari mana? Cek outer model dulu, baru hipotesisnya. SmartPLS Doctor bantu jelasin masalah, penyebab, solusi, sampai acuannya. Save dulu, lalu cek link di bio, pilih Official Website.
 Angka di video adalah data contoh.
 #SmartPLS #PLSSEM #OlahData #ClaudeAI #ResearchQ
+
+## Cover
+`cover/index.html?v=916` (TikTok, Reels) dan `?v=34` (grid IG). Render: `node cover/shot.js <folder keluaran>`.
