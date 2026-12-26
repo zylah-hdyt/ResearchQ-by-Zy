@@ -12,8 +12,8 @@ Cadangan:
 ## Deskripsi
 
 ```
-Cara menurunkan skor AI detection di BAB 1 skripsi pakai Claude Skill AI Detection Reducer.
-Aku tes di ZeroGPT: 67% sebelum rewrite, 5,6% sesudahnya.
+Cara menurunkan AI detection di penelitianmu pakai Claude Skill, dicontohkan di BAB 1.
+Tes di ZeroGPT: 67% sebelum rewrite, 5,6% sesudahnya. Hasil tiap tulisan bisa berbeda.
 
 Skill AI Detection Reducer (berbayar): https://linktr.ee/Researchq.id
 Buka link, pilih "Order Ebook, Software & Claude Skill".
@@ -59,11 +59,11 @@ Kredit: skill ini dikembangkan dari proyek terbuka avoid-ai-writing karya Conor 
 09:57 Tentang skill
 10:28 Penutup
 
-#skripsi #AIDetector #ClaudeAI
+#AIDetector #ClaudeAI #Skripsi
 ```
 
 ## Tag
-cara menurunkan ai detection, ai detector, zerogpt, skripsi terdeteksi ai, cara menurunkan skor ai skripsi, ai detection reducer, claude skills, claude ai untuk skripsi, claude ai, parafrase skripsi, bab 1 skripsi, tesis, disertasi, notyourlecture
+cara menurunkan ai detection, ai detector, zerogpt, terdeteksi ai, cara menurunkan skor ai, ai detection reducer, claude skill, claude ai, claude ai untuk penelitian, skripsi terdeteksi ai, parafrase skripsi, bab 1 skripsi, tesis, disertasi, notyourlecture
 
 ## Klaim yang perlu kamu pastikan sebelum unggah
 - Angka 67% dan 5,6% berasal dari rekamanmu sendiri.
