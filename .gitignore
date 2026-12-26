@@ -67,3 +67,8 @@ video/claude-vs-chatgpt/film/vo.wav
 video/claude-vs-chatgpt/film/vo_src.wav
 video/claude-vs-chatgpt/film/shots/
 video/claude-vs-chatgpt/words_raw.json
+
+# yt-tiga-ai: VO and page captures stay local
+video/yt-tiga-ai/film/vo.wav
+video/yt-tiga-ai/film/shots/
+video/yt-tiga-ai/film/mac/

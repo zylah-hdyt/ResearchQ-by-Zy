@@ -1,0 +1,3 @@
+// node lint_words.js : cue words that are missing, or found much later than the search start
+const fs=require('fs'),vm=require('vm');const s=fs.readFileSync(__dirname+'/engine.js','utf8').replace(/function w\(q,a=0\)\{.*\n?/,"function w(q,a=0){const k=norm(q);for(const x of WD)if(x[1]>=a-.02&&norm(x[0]).startsWith(k)){if(x[1]>a+4)LOG.push(['LATE',q,a,x[1]].join(' '));return x[1]}LOG.push(['MISSING',q,a].join(' '));return a}\n");
+const c={document:{},console,LOG:[]};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(__dirname+'/words.js','utf8')+'\n'+s+['mac','ui','f1','f2','f3','f4'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+'\nconsole.log(LOG.join("\\n")||"cues ok")',c);
