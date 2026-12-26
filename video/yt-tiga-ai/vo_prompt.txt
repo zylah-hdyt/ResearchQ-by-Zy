@@ -8,6 +8,28 @@ Jangan bacakan petunjuk ini, hanya naskahnya.
 
 NASKAH:
 
+Claude, ChatGPT, atau Gemini. Banyak orang bayar salah satu cuma karena ikut teman. Padahal ketiganya punya jagoan yang beda. Di video ini kita lihat angkanya, harganya, dan di akhir kamu tahu mana yang cocok buat kerjaanmu.
+
+Ketiganya asisten AI: kamu tanya atau kasih tugas, dia kerjakan. Claude buatan Anthropic. ChatGPT buatan OpenAI. Gemini buatan Google.
+Satu hal yang sering bikin bingung: nama aplikasi dan nama model itu beda. Aplikasinya Claude, ChatGPT, Gemini. Otak di dalamnya punya nama sendiri, misalnya Claude Opus lima titik enam, GPT enam titik tiga Astra, dan Gemini empat Neon. Model terbaik biasanya ada di paket berbayar.
+
+Sebelum lihat angka, pegang tiga hal ini. Pertama, angka tes dipakai untuk melihat arah, bukan vonis. Soal ujian tidak sama dengan pekerjaanmu. Kedua, lihat siapa yang mengeluarkan angkanya. Perusahaan wajar saja menonjolkan hasil yang bagus buat mereka. Ketiga, lihat paket mana yang diuji. Model yang menang di grafik belum tentu model yang kamu pakai di versi gratis.
+Kalau tiga hal ini sudah kamu pegang, kamu tidak gampang terbawa judul heboh seperti AI ini tamat, atau AI itu menang telak. Besok ada model baru, judulnya ganti lagi, tapi cara menilainya tetap sama.
+
+Kita mulai dari nilai gabungan. Lembaga bernama Artificial Analysis menguji banyak model dengan soal yang sama. Hasil di Intelligence Index: Claude Opus lima titik enam dapat enam puluh lima, GPT enam titik tiga Astra enam puluh satu, Gemini empat Neon lima puluh sembilan.
+Claude di depan, tapi jaraknya tidak jauh. Dan nilai gabungan tidak bilang siapa yang paling pas buat tugasmu. Jadi kita pecah per jenis kerjaan.
+
+Untuk ngoding, ada tes Terminal Bench, di mana AI disuruh menyelesaikan tugas di komputer lewat terminal. Menurut tabel yang dirilis Anthropic: Opus lima titik enam tujuh puluh tiga persen, Astra enam puluh tujuh persen, Neon enam puluh lima persen. Di tes Frontier Code, Claude juga paling tinggi.
+Ingat, tabel ini dari pembuat Claude. Selalu cek siapa yang merilis angkanya.
+
+Di sini ceritanya berubah. Tes Automation Bench mengukur seberapa bisa AI menjalankan alur kerja antar aplikasi. Di tabel yang sama, Gemini empat Neon dapat tujuh puluh satu persen, Claude enam puluh tiga, ChatGPT empat puluh lima. Gemini menang, dan ini diakui di tabel milik pesaingnya sendiri.
+
+Untuk riset sains lewat komputer, Claude dan ChatGPT hampir seri: tujuh puluh sembilan koma tiga lawan tujuh puluh delapan koma sembilan persen. Gemini tujuh puluh koma lima. Selisih sekecil itu praktis tidak akan kamu rasakan.
+
+Ada satu hal yang jarang masuk judul video: halusinasi. Artinya AI menjawab dengan yakin, padahal salah atau ngarang. Di tes pengetahuan dari Artificial Analysis, Claude Opus lima titik enam yang barusan ada di peringkat atas masih punya tingkat halusinasi tiga puluh satu persen. Itu sudah turun jauh dari versi sebelumnya yang lima puluh persen, tapi jelas belum nol.
+Angka ini bukan berarti sepertiga jawabannya pasti salah. Tesnya sengaja berisi pertanyaan sulit. Pesannya sederhana: makin penting urusannya, makin wajib kamu cek. Nama orang, tanggal, angka, kutipan, dan sumber jurnal, semuanya cek ke sumber aslinya.
+Trik yang bisa langsung dipakai: tambahkan kalimat, kalau kamu tidak yakin, bilang tidak tahu. Lalu minta sumbernya, dan buka sumber itu. Jangan cuma percaya karena ada tautannya.
+
 Sekarang yang paling penting buat banyak orang: yang gratis.
 ChatGPT gratis: chat teks tanpa batas dengan GPT enam, dengan aturan pemakaian wajar. Upload, gambar, dan riset mendalamnya dibatasi.
 Claude gratis: dapat model Sonnet dan Haiku, dengan batas pemakaian. Opus tidak termasuk.
