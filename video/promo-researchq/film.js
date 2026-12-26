@@ -129,7 +129,7 @@ function wall(par,speed){const e=ALL.map(n=>thumb(par,n,510)),rows=Math.ceil(ALL
 // 13: all links in bio
 {const S=scene(53.25,'zoom','light');rings(S,540,700);
  const h=typed(S,360,[['Link ',53.72],['di bio',54.38,1]],';font-size:150px');
- const n=['youtube-icon','tiktok-icon','instagram-icon','chrome'].map(x=>icon(S,x));
+ const n=['youtube-icon','tiktok-icon','instagram-icon','facebook-icon'].map(x=>icon(S,x));
  const u=chip(S,'@researchq.id',76),f=chip(S,'Follow ya',96,`color:#fff;background:${BLUE}`),y=chip(S,'YouTube: NotYourLecture',44);
  const cu=pointer(S);
  LIVE.push(t=>{n.forEach((e,i)=>pop(e,t,53.4+i*.14,{x:200+i*227,y:700+Math.sin(t*3+i)*8}));pop(u,t,54.54,{y:940});pop(y,t,54.9,{y:1080});pop(f,t,55.95,{y:1260,s:t>56.55?1+.08*Math.exp(-(t-56.55)*6):1});

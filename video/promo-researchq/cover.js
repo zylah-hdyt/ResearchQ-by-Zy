@@ -20,7 +20,7 @@ const icon=(n,x,y,r,s=250)=>`<div style="position:absolute;left:${x}px;top:${y}p
 const th=(n,x,y,w,r)=>`<img src="shots/${n}.jpg" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:22px;border:5px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.65)">`;
 const tag=(y,t)=>`<div style="position:absolute;left:0;width:1080px;text-align:center;top:${y}px"><span style="display:inline-block;background:#fff;color:#140a02;border-radius:30px;font:900 62px/1 IN;letter-spacing:-.03em;padding:28px 44px 34px;transform:rotate(-2deg);box-shadow:0 20px 50px rgba(0,0,0,.5)">${t}</span></div>`;
 const A=page(head(390,'Kenalan Sama',128)+pill(560,'ResearchQ!',150)+swoosh(765)+
- icon('youtube-icon',150,880,-8,350)+icon('tiktok-icon',590,860,7,330)+icon('instagram-icon',300,1220,6,240)+icon('chrome',650,1250,-7,230)+
+ icon('youtube-icon',150,880,-8,350)+icon('tiktok-icon',590,860,7,330)+icon('instagram-icon',300,1220,6,240)+icon('facebook-icon',650,1250,-7,230)+
  spark(60,480,-12,1.2)+spark(905,800,60)+tag(1488,'Belajar, tanya, praktik'));
 const B=page(head(380,'Tutorial',176)+pill(590,'Riset & Claude',108)+swoosh(765,760)+
  th('mediasi',40,870,520,-7)+th('spss32',530,850,520,6)+th('claude',150,1070,780,-2)+

@@ -3,3 +3,5 @@ Full-colour icons (not recoloured by the engine):
 - file-type-* from @iconify-json/vscode-icons (vscode-icons, MIT; file-type art CC BY-SA where noted upstream)
 
 - Added 2026-12-22 from @iconify-json/logos (CC0-1.0): github-icon, figma, visual-studio-code, openai-icon, whatsapp-icon, telegram, linkedin-icon, instagram-icon, tiktok-icon.
+
+- facebook-icon.svg: simple-icons 16.41.0 (npm, CC0), fill #0866FF.
