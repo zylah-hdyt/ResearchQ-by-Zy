@@ -1,12 +1,7 @@
 # Publish: Academic Research Skills (Indonesia, NotYourLecture)
 
-## Judul (pilih satu)
-Saran (fokus repo gratis): Repo GitHub Ini Kasih 5 Skill Riset Gratis
-
-Pilihan lain:
-1. AI untuk Skripsi: Cara Cek Jurnalnya Asli atau Karangan
-2. 5 Skill Claude untuk Riset: Fitur, Biaya, dan Batasannya
-3. 21 dari 68 Referensi AI Bermasalah. Ini Cara Mengeceknya
+## Judul
+5 Skill Claude Gratis untuk Riset (dari Repo GitHub)
 
 ## Thumbnail
 - C "5 Skill Riset Gratis!" + logo GitHub dan Claude (thumbnail_c.jpg): untuk judul saran
@@ -15,9 +10,12 @@ Pilihan lain:
 
 ## Deskripsi
 ```
-Academic Research Skills (ARS) adalah kumpulan lima skill gratis untuk Claude yang membantu riset akademik. Video ini membahas isinya, cara pasang, perkiraan biaya, batasannya, dan cara memeriksa referensi sendiri.
+5 skill Claude gratis untuk riset akademik dari repo GitHub Academic Research Skills: cari literatur, tulis dan review paper, sampai cek referensi.
+Skill-nya gratis diunduh, tapi menjalankannya tetap butuh akses model Claude (langganan atau API).
 
-Repositori: https://github.com/Imbad0202/academic-research-skills
+Repo GitHub: https://github.com/Imbad0202/academic-research-skills
+
+Di video ini: isi kelima skill, cara pasang di Claude Code dan claude.ai, perkiraan biaya API, batasannya, dan 3 langkah memeriksa apakah referensi dari AI benar-benar ada. Cocok untuk mahasiswa, dosen, dan peneliti yang sedang menulis artikel ilmiah atau melakukan tinjauan literatur.
 
 00:00 Referensi AI yang terlihat meyakinkan
 00:31 Apa itu Academic Research Skills
@@ -30,12 +28,12 @@ Repositori: https://github.com/Imbad0202/academic-research-skills
 04:52 Contoh: AI dan kemandirian belajar
 05:51 Cara memasang di Claude Code
 06:14 Cara memasang di claude.ai dan Desktop
-06:52 Perkiraan biaya
+06:53 Perkiraan biaya
 07:47 Batasan yang harus kamu tahu
 08:25 Audit: 21 dari 68 referensi bermasalah
 08:50 Tiga langkah memeriksa referensi
 09:25 Lisensi dan aturan kampus
-09:55 Cocok untuk siapa
+09:56 Cocok untuk siapa
 
 Pasang di Claude Code:
 /plugin marketplace add Imbad0202/academic-research-skills
@@ -58,12 +56,12 @@ Catatan:
 
 Based on Academic Research Skills by Cheng-I Wu. Channel ini tidak berafiliasi dengan Anthropic maupun pembuat ARS. Footage latar: Pexels.
 
-#ClaudeAI #Skripsi #RisetAkademik
+#ClaudeAI #RisetAkademik #GitHub
 ```
 
 ## Tag
-academic research skills, claude untuk skripsi, ai untuk skripsi, cek referensi ai, jurnal palsu ai, cara cek doi, claude code indonesia, claude skills, systematic review ai, tinjauan pustaka ai, devils advocate ai, cara pasang plugin claude, etika ai kampus, notyourlecture
+academic research skills, claude skills, skill claude gratis, claude ai indonesia, claude code, repo github gratis, ai untuk riset, ai untuk penelitian, cek referensi ai, referensi palsu ai, cara cek doi, systematic review ai, literature review ai, review paper ai, notyourlecture
 
 ## Sebelum upload
-- Bahasa video: Indonesia. Unggah `academic_research_skills_id.srt` sebagai subtitle.
+- Bahasa video: Indonesia. Unggah SRT: id, en-US, ja, ms, es (di `out/academic-research-skills/`).
 - 7:54: VO berbunyi "membuktikan naskah", naskah aslinya "memeriksa naskah". Subtitle dan layar memakai "memeriksa".
