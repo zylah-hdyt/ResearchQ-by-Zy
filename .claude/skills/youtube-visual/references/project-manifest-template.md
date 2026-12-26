@@ -1,0 +1,18 @@
+# Visual manifest: <title>
+- Date / slug:
+- Topic and audience:
+- Concept:
+- Palette (hex and role):
+- Type direction:
+- Discipline mix (what and why):
+- Setting metaphor:
+- Backgrounds used:
+- Main layouts:
+- Opening device:
+- Ending device:
+- Transition family:
+- Recurring objects:
+- Production method (code animation / screenshots / generated image, video, voice):
+- Recreated screens:
+- User feedback on this video:
+- Do not repeat next time:
