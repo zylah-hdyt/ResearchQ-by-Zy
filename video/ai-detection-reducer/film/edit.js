@@ -79,8 +79,10 @@ async function draw(s,t){
  const k=K[i]||null,p=K[i-1]||null;
  let v=view(s,k);
  if(k&&!k.cut){const a=view(s,p),q=io((t-k.t)/(k.d||.9));v=a.map((x,j)=>x+(v[j]-x)*q)}
- const since=t-(k?k.t:t0),drift=1+Math.min(.06,since*.009);
- const z=v[2]*drift,f=s.fit;
+ // an editor never holds one framing for long: punch in and back every few seconds
+ const from=k?k.t:t0,len=(K[i+1]?K[i+1].t:s.t1)-from,n=Math.max(1,Math.ceil(len/4.2)),step=len/n,sub=Math.floor(Math.max(0,t-from)/step);
+ const since=Math.max(0,t-from)-sub*step,drift=1+Math.min(.06,since*.012),room=k&&k.r?1800/(k.r[2]*s.fit*v[2]*drift):2,punch=sub%2?(room>=1.12?Math.min(1.16,room):.84):1;
+ const z=v[2]*drift*punch,f=s.fit;
  const enter=out((t-t0)/.5);
  let dx=0,dy=0,es=1;const tr=s.tr;
  if(tr=='left')dx=(1-enter)*1920;else if(tr=='up')dy=(1-enter)*1080;else if(tr=='zoom')es=1.35-.35*enter;else if(tr=='down')dy=-(1-enter)*1080;
