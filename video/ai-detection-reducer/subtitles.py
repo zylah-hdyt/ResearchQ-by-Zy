@@ -449,6 +449,6 @@ times = re.findall(r'^(\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3})', open(src
 for code, text in (('en', EN), ('ms', MS)):
     lines = text.split('\n')
     assert len(lines) == len(times), (code, len(lines), len(times))
-    blocks = [f'{i}\n{t}\n' + textwrap.fill(s, max(42, len(s) // 2 + 6), break_on_hyphens=False) for i, (t, s) in enumerate(zip(times, lines), 1)]
+    blocks = [f'{i}\n{t}\n' + (s if len(s) <= 50 else textwrap.fill(s, max(50, len(s) // 2 + 8), break_on_hyphens=False)) for i, (t, s) in enumerate(zip(times, lines), 1)]
     open(f'{out}/ai-detection-reducer_{code}.srt', 'w', encoding='utf-8').write('\n\n'.join(blocks) + '\n')
     print(code, len(blocks))
