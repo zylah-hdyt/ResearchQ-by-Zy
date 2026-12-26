@@ -13,6 +13,8 @@ ChatGPT kalah 8-0? Tapi cek dulu siapa yang bikin tabelnya. Kamu tim Claude atau
 - Artificial Analysis: Intelligence Index v5.1 (65 / 62 / 61), Terminal-Bench-Science 0.1 (artikel 78 vs 83).
 - Video dibuat dengan bantuan Claude.
 
+Label sumber tampil di layar pada adegan berangka. SFX: tiap transisi dan kemunculan ikon (lihat `film/sfx_used.txt`).
+
 ## Catatan akurasi
 - VO menyebut Claude 77,6% di Terminal-Bench-Science (AA). Artikel AA menulis 78%; halaman evaluasi AA yang dicek
   26 Des 2026 menampilkan 80,0% untuk "Opus 5.6 (Max, Default Fallback)". 82,9% untuk GPT-6.3 Astra cocok.

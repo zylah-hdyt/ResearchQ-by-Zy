@@ -24,7 +24,7 @@ const chk=(s=60,c=GR)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" styl
 // app tile with the real mark, bevel and gloss like the covers
 const LOGO={c:s=>`<div style="color:#fff;width:${s*.66}px;height:${s*.66}px;filter:drop-shadow(0 ${s*.02}px ${s*.02}px rgba(120,40,0,.35))">${SPK}</div>`,g:s=>`<img src="${IC}openai-icon.svg" style="width:${s*.64}px">`,m:s=>`<img src="${IC}gemini-icon.svg" style="width:${s*.7}px;height:${s*.7}px">`,a:s=>`<img src="${IC}anthropic-icon.svg" style="width:${s*.6}px">`},TB={c:'linear-gradient(155deg,#F39A78,#DB7450 55%,#C25A35)',g:'linear-gradient(155deg,#fff,#F1F2F5 60%,#DADDE4)',m:'linear-gradient(155deg,#fff,#F1F5FF 60%,#D6E1FA)',a:'linear-gradient(155deg,#FBF6EC,#F0E9DA 60%,#DDD2BC)'},TD={c:'#97401F',g:'#A9AEBB',m:'#9DB0DC',a:'#B5A88C'};
 const tile=(par,k,s,css='')=>el(par,`width:${s}px;height:${s}px;border-radius:${s*.25}px;background:${TB[k]};display:flex;align-items:center;justify-content:center;box-shadow:inset 0 ${s*.018}px ${s*.012}px rgba(255,255,255,.8),inset 0 ${-s*.03}px ${s*.05}px rgba(0,0,0,.14),0 ${s*.045}px 0 ${TD[k]},0 ${s*.13}px ${s*.17}px rgba(20,8,0,.32);`+css,LOGO[k](s)+`<i style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient(158deg,rgba(255,255,255,.34),rgba(255,255,255,0) 40%)"></i>`);
-const src=(par,x,c)=>el(par,`width:1080px;text-align:center;font:550 27px IN;letter-spacing:-.01em;color:${c||'rgba(40,30,20,.62)'}`,x);
+const src=(par,x,c)=>el(par,'width:1080px;display:flex;justify-content:center',`<span style="background:rgba(255,255,255,.95);color:#1B1410;border-radius:22px;padding:12px 28px;font:650 30px/1.3 IN;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.18)">${x}</span>`);
 const TG={kod:['Ngoding','<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.5 4l-3 16"/>','#1765FF'],huk:['Hukum','<path d="M12 3v18M7 21h10M4 7h16M6.5 7L3.5 14.5h6zM17.5 7l-3 7.5h6zM3.5 14.5a3 3 0 0 0 6 0M14.5 14.5a3 3 0 0 0 6 0"/>','#7A4DE8'],kes:['Kesehatan','<path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9.5 1.6c0 3.4-2.5 6.9-9.5 11.9zM12 9.5v6M9 12.5h6"/>','#E5383B'],sai:['Sains','<path d="M9.5 3h5M10.5 3v6.5L4.6 19A1.6 1.6 0 0 0 6 21.400h12a1.600 1.600 0 0 0 1.400-2.400L13.500 9.500V3M7.500 15h9"/>','#0E9F8E'],kan:['Kantoran','<path d="M3 8h18v12H3zM8.500 8V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v3M3 13h18M12 11.500v3"/>','#F08A24']};
 const ico=(k,s,c)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c||TG[k][2]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${TG[k][1]}</svg>`;
 // answer sheet with bubbles (LJK)
@@ -39,7 +39,7 @@ const MAP=(t,p)=>{if(t<=p[0][0])return p[0][1]-(p[0][0]-t);for(let i=1;i<p.lengt
 const bounce=x=>{const n=7.5625,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984};
 const num=(par,fs,c)=>el(par,`width:520px;text-align:center;font:italic 850 ${fs}px/1.05 IN;letter-spacing:-.06em;color:${c};font-variant-numeric:tabular-nums`);
 const head_=(par,icon,name,n,light)=>{const c=light?'#10131C':'#fff';const h=el(par,`width:1000px;display:flex;align-items:center;justify-content:center;gap:24px;font:750 74px/1 IN;letter-spacing:-.045em;color:${c};white-space:nowrap`,`${icon}${name}`),b=el(par,`width:250px;height:92px;border-radius:30px;background:${COR};color:#fff;font:750 46px/88px IN;letter-spacing:-.03em;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25)`,`Tes ${n}/8`);return{h,b}};
-const headShow=(H,t,a)=>{const p=p01(t,a,.35,bk);P(H.b,{x:200,y:262,s:.6+.4*p,o:p01(t,a,.08)});P(H.h,{x:540,y:380-(1-p)*60,o:p01(t,a,.15)})};
+const headShow=(H,t,a)=>{const p=p01(t,a,.35,bk);P(H.b,{x:200,y:262,s:.6+.4*p,o:p01(t,a,.08)});P(H.h,{x:540,y:402-(1-p)*60,o:p01(t,a,.15)})};
 
 // A (0 to 4.8): ChatGPT just lost, eight to nil
 const wA=waves(lA,'ember'),K_=el(lA,`width:560px;text-align:center;font:italic 850 190px/1 IN;letter-spacing:-.06em;color:#FF5A4D;border:14px solid #FF5A4D;border-radius:44px;padding:14px 0 30px;background:rgba(20,8,4,.55)`,'KALAH'),n1=[0,1].map(i=>el(lA,`width:480px;text-align:center;font:italic 850 420px/1 IN;letter-spacing:-.07em;color:${i?'#9A9088':'#fff'}`)),t1=[tile(lA,'c',290),tile(lA,'g',290)];
@@ -118,7 +118,7 @@ function s5(t){drawR(r5,t);const a=p01(t,24.3,.42,bk),d1=tr(t,25.1,.42),d2=tr(t,
  const m=tr(t,27.12,.45),x=K(t,27.12,1350,27.6,760,io,27.95,540,io),y=K(t,27.12,1500,27.6,1000,io,27.95,800,io);P(lens,{x:x+44,y:y+44,s:L(1,1.25,m),r:K(t,27.1,30,27.6,-6,io,27.95,0,io),o:t>27.1?1:0});lE._l=[x,y]}
 
 // 6 (27.9 to 37.4) the outside lab: its page, then two flasks
-const w6=waves(lF,'sun'),W6=el(lF,'width:1000px;height:1120px',`<div class="tt"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840;margin-right:12px"></i>artificialanalysis.ai</div><div style="position:relative;height:1050px;overflow:hidden"><img class="pg" src="shots/aa.png" style="position:absolute;left:0;top:0;width:1000px;transform-origin:0 0"></div>`,'cd sh'),pl6=el(lF,'','Artificial Analysis','pill'),in6=el(lF,'','Lab independen','pill');in6.style.cssText+=`;background:${GR};color:#fff`;
+const w6=waves(lF,'sun'),W6=el(lF,'width:1000px;height:1120px',`<div class="tt"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840;margin-right:12px"></i>artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6</div><div style="position:relative;height:1050px;overflow:hidden"><img class="pg" src="shots/aa.png" style="position:absolute;left:0;top:0;width:1000px;transform-origin:0 0"></div>`,'cd sh'),pl6=el(lF,'','Artificial Analysis','pill'),in6=el(lF,'','Lab independen','pill');in6.style.cssText+=`;background:${GR};color:#fff`;
 function s6(t){drawW(w6,t,2);const g=q(W6,'.pg');const y=K(t,28,0,28.9,20,lin,30.0,860,io,30.9,900,lin,31.5,2100,io);g.style.transform=`translateY(${-y}px)`;P(W6,{x:540,y:805,s:.93*K(t,27.9,1.08,28.5,1,out,31.6,1.04,lin)});
  const p=p01(t,29.02,.4,bk);P(in6,{x:540,y:1240,s:.7+.3*p,r:-3,o:p01(t,29.02,.1)*(1-p01(t,30.05,.12))});const r=p01(t,30.14,.4,bk);P(pl6,{x:540,y:1240,s:(.7+.3*r)*(1+kick(t,30.66,.06)),r:2,o:p01(t,30.14,.1)})}
 const fG=flasks(lG,'g',[77.6,82.9],1,{k:'b',a:52.0,n:[54.2,56.35],title:'Ujian sains, diulang',src:'Sumber: Artificial Analysis, Terminal-Bench-Science 0.1',win:1,wt:58.5});
@@ -154,13 +154,21 @@ const wm=document.createElement('div');wm.id='wm';wm.textContent='@researchq.id'
 
 // ===== scene list: start, layer, draw, way in =====
 const SC=[[0,lA,sA,''],[4.72,lB,sB,'iris'],...duel.map((d,i)=>[d.a,lC[i],t=>d.f(t),['up','left','iris','up','left','wipe','up'][i]]),
- [39.12,lD,sD,'iris'],[44.55,lE,t=>s5(MAP(t,[[44.64,24.3],[45.7,25.1],[46.8,26.1],[47.7,27.12],[49,28.2]])),'left'],
+ [39.12,lD,sD,'iris'],[44.55,lE,t=>{s5(MAP(t,[[44.64,24.3],[45.7,25.1],[46.8,26.1],[47.7,27.12],[49,28.2]]));page(t)},'left'],
  [48.94,lF,t=>s6(MAP(t,[[49.04,28.0],[49.6,29.02],[50.2,30.14],[52.0,31.6]])),'iris'],[51.95,lG,sG,'left'],[62.52,lH,sH,'up'],
  [70.42,lI,t=>s8(MAP(t,[[70.52,42.4],[71.3,43.1],[72.8,43.9],[74.82,46.6],[76.6,48.2]])),'iris'],
  [76.55,lJ,t=>s11(MAP(t,[[76.62,60.6],[78.54,61.46],[79.18,62.12],[80.3,63.1],[81.5,63.86],[82.3,64.36],[83.1,65.3]])),'wipe']];
 const BEATS=(()=>{const b=[0];for(const w of WD){const last=b[b.length-1];if(w[1]-last>=1.15)b.push(w[1])}return b})(),BEATS_OFF=t=>t>=80.2;
 const TD_=.44,DK=[1,1,0,1,0,0,1,1,1,0,1,0,0,0,1,0,1];
-window.render=t=>{SC.forEach(c=>{reset(c[1]);vis(c[1],false)});
+// source chip: on screen wherever a number is, outside the camera moves
+const SRCS=[[2.3,4.72,250,'Sumber: Anthropic<br>anthropic.com, 21 Des 2026'],[5.3,12.1,1330,'Sumber: rilis Anthropic, 21 Des 2026'],
+...[[12.1,17.18,'FrontierCode 2.0'],[17.18,20.42,'Terminal-Bench 4.1'],[20.42,25.66,'Harvey LAB 2.0'],[25.66,29.48,'HealthBench Professional'],[29.48,32.82,'RoboDojo Sim'],[32.82,35.84,'AA Intelligence Index v5.1'],[35.84,39.12,'AutomationBench 1.5']].map(([a,b,n])=>[a+.3,b,246,'Sumber: tabel Anthropic<br>'+n])];
+const SCH=src(st,'');SCH.style.zIndex=49;const SCs=q(SCH,'span');SCs.style.textAlign='center';SCs.style.fontSize='27px';
+function source(t){const e=SRCS.find(x=>t>=x[0]&&t<x[1]);if(!vis(SCH,!!e))return;SCs.innerHTML=e[3];P(SCH,{x:540,y:e[2],s:.85+.15*p01(t,e[0],.3,bk),o:p01(t,e[0],.15)})}
+// the real release page, shown when the voice says where the table came from
+const PG=el(lE,'width:1000px;height:930px',`<div class="tt"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840;margin-right:12px"></i>anthropic.com/claude-opus-5-6-and-sonnet-5-6</div><div style="position:relative;height:860px;overflow:hidden;background:#FAF9F5"><img class="pg" src="shots/an.png" style="position:absolute;left:0;top:0;width:1000px"></div>`,'cd sh'),PGs=src(lE,'Sumber: anthropic.com, rilis 21 Des 2026');
+function page(t){const p=p01(t,47.15,.45),z=tr(t,47.45,.9);q(PG,'.pg').style.transformOrigin='0 0';q(PG,'.pg').style.transform=`translate(${-195*z}px,${-4330*z}px) scale(${1+.6*z})`;P(PG,{x:540,y:760+(1-p)*1400,o:t>47.15?1:0});P(PGs,{x:540,y:1255,o:p})}
+window.render=t=>{source(t);SC.forEach(c=>{reset(c[1]);vis(c[1],false)});
  let k=0;while(k+1<SC.length&&t>=SC[k+1][0])k++;
  const [a,l,f,how]=SC[k],p=how?tr(t,a,TD_):1;
  if(p<1){const P_=SC[k-1],pl=P_[1];vis(pl,true);P_[2](t);pl.style.zIndex=1;if(how=='up')pl.style.transform=`translateY(${-p*640}px)`;if(how=='left')pl.style.transform=`translateX(${-p*360}px)`}
