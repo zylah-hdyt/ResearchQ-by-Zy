@@ -7,7 +7,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 FF = os.path.expanduser('~/.local/ffmpeg/ffmpeg')
 SR = 48000
-S = os.path.join(H, '../../sfx/user')
+S = os.path.join(H, '../sfx/user')
 VO = os.path.join(H, 'vo.wav')
 W = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'rqpromorq/mix/')
 os.makedirs(W, exist_ok=True)
