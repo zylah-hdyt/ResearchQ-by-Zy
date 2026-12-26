@@ -86,8 +86,8 @@ rec(TS,{play:['menu',2,1],looks:[L(TS,g(120,430,860,180),{cut:1})],tags:[[TS,'Ke
 
 // ---- 5:41 practice: titles ----
 custom(341.4,{w:1600,h:780,title:'youtube.com · NotYourLecture',bg:'ember',dark:true,
- html:`<div style="background:#0f0f0f;width:100%;height:100%;padding:40px 60px"><img src="assets/chan1.jpg" style="width:1480px;display:block"><img src="assets/chan2.jpg" style="width:1480px;display:block;margin-top:30px"></div>`,
- looks:[L(343.8,g(40,30,1520,360),{plain:1}),L(347.6,g(40,370,1520,360),{plain:1})],tags:[[341.6,'Sekarang praktiknya'],[345.8,'Tutorial lengkap: link di deskripsi']]});
+ html:`<div style="background:#fff;width:100%;height:100%;padding:16px 60px"><img src="assets/chan1.jpg" style="width:1180px;display:block;margin:0 auto"><img src="assets/chan2.jpg" style="width:1480px;display:block;margin-top:24px"></div>`,
+ looks:[L(343.8,g(200,16,1200,430),{plain:1}),L(345.6,g(60,462,1480,270),{plain:1})],tags:[[341.6,'Sekarang praktiknya'],[345.8,'Tutorial lengkap: link di deskripsi']]});
 rec(352,{still:['type',600],looks:[L(352.1,g(120,430,860,190),{cut:1,plain:1}),L(w('manajemen',354),g(150,462,780,32)),L(w('objeknya',356),g(150,488,780,32)),L(w('respondenya',360),g(150,488,780,56)),L(w('minta',363),g(150,462,790,84))],
  tags:[[352.2,'judul-generator'],[w('manajemen',354),'Bidang dan metode'],[w('objeknya',356),'Objek dan lokasi'],[w('respondenya',360),'Responden'],[w('minta',363),'5 judul']]});
 rec(366.2,{play:['search',0,1],cut:1,looks:[L(366.3,g(60,60,940,520),{cut:1,plain:1})],tags:[[366.4,'Isian lengkap lebih terpakai']]});

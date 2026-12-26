@@ -1,6 +1,6 @@
 # Paket unggah: AI Detection Reducer (NotYourLecture)
 
-Belum diunggah. Ganti [LINK VIDEO TUTORIAL] sebelum dipakai.
+Belum diunggah.
 
 ## Judul
 Cara Menurunkan AI Detection di BAB 1 Pakai Claude Skill
@@ -18,7 +18,7 @@ Aku tes di ZeroGPT: 67% sebelum rewrite, 5,6% sesudahnya.
 Skill AI Detection Reducer (berbayar): https://linktr.ee/Researchq.id
 Buka link, pilih "Order Ebook, Software & Claude Skill".
 
-Tutorial upload skill dan menyusun judul sampai BAB 1: [LINK VIDEO TUTORIAL]
+Tutorial upload skill dan menyusun judul sampai BAB 1: https://youtu.be/jL5HlTwA_2Y
 
 Di video ini:
 - kenapa tulisan bisa terasa seperti buatan AI
