@@ -1,0 +1,3 @@
+// node thumb.js out.jpg : 2560x1440 thumbnail
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:2});p.on('requestfailed',r=>console.log('MISSING',r.url()));await p.goto('file://'+__dirname+'/thumb.html');await p.evaluate(()=>document.fonts.ready);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.h,.t')].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round).join()}).join(' | ')));await p.screenshot({path:process.argv[2],type:'jpeg',quality:94});await b.close()})()
