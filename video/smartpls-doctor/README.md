@@ -1,0 +1,12 @@
+# SmartPLS Doctor, short TikTok 64 detik (gaya V4, profil `short_flow`)
+
+- VO dari user (`assets/vo/vo.wav`, lokal). Naskah: `naskah-tiktok.md`. Waktu kata: `words.json`, `film/words.js`.
+- `film/film.js` berisi semua adegan. Setiap adegan berubah jadi adegan berikutnya, tanpa dissolve.
+- Angka model adalah contoh dan saling cocok: AVE = rata-rata kuadrat loading (0,468; tanpa KL5 0,549).
+- `film/sheet.sh nama t1,t2 kolom baris` (contact sheet), `film/build.sh` (12 bagian, bisa pilih: `build.sh "2 3"`), `film/mix.py silent.mp4 out.mp4` (VO + SFX), `film/srt.py out.srt`.
+- Logo SmartPLS dari smartpls.com, tangkapan layar profil, Linktree, dan website ada di `film/shots/` (lokal).
+
+## Caption
+Angka SmartPLS merah dan bingung mulai dari mana? Cek outer model dulu, baru hipotesisnya. SmartPLS Doctor bantu jelasin masalah, penyebab, solusi, sampai acuannya. Save dulu, lalu cek link di bio, pilih Official Website.
+Angka di video adalah data contoh.
+#SmartPLS #PLSSEM #OlahData #ClaudeAI #ResearchQ

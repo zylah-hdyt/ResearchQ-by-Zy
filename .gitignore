@@ -56,3 +56,8 @@ video/spss-doctor/film/shots/
 
 # Python cache, rewritten on every script run
 .claude/skills/researchq-video-intelligence/scripts/__pycache__/
+
+# smartpls-doctor short: user VO and phone screenshots stay local
+video/smartpls-doctor/assets/vo/
+video/smartpls-doctor/film/vo.wav
+video/smartpls-doctor/film/shots/
