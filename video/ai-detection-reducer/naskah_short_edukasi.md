@@ -1,34 +1,39 @@
-# Short edukasi (soft selling), draf 1
+# Short edukasi (soft selling), draf 2
 
-Judul: 4 kebiasaan yang bikin tulisanmu terasa seperti AI
-Perkiraan durasi: 55 sampai 65 detik (ikut kecepatan VO sebelumnya).
+Judul: Kenapa tulisan AI gampang ditebak?
+Perkiraan durasi: 60 sampai 70 detik (belum diukur, ikut kecepatan VO kamu).
 
-## Naskah VO (tinggal dibacakan)
+## Naskah VO
 
-Kamu ketik sendiri, tapi kok rasanya kayak buatan AI? Coba cek empat kebiasaan ini.
+Pernah baca tulisan, baru dua baris, langsung merasa "ini pasti AI"? Itu karena ada polanya.
 
-Satu, pembuka yang bisa ditempel di mana saja. Misalnya, "di era digital yang semakin berkembang". Ganti dengan kejadiannya: siapa, di mana, ada apa.
+AI menyusun tulisan dengan menebak kata yang paling mungkin muncul berikutnya. Makanya hasilnya sering jatuh ke pilihan yang paling aman dan paling umum. Ini lima yang sering kelihatan.
 
-Dua, klaim besar tanpa contoh. "Sangat berpengaruh." Pengaruhnya apa? Tulis yang bisa dibayangkan. Kalau pakai angka, pakai yang ada sumbernya.
+Satu, pembukanya lebar. "Di era digital seperti sekarang." Bisa ditempel di topik apa saja.
 
-Tiga, panjang kalimatnya sama semua. Coba baca keras-keras. Kalau iramanya datar, pendekkan satu, gabungkan yang lain.
+Dua, serba tiga. "Cepat, mudah, dan efisien." Padahal poinnya belum tentu tiga.
 
-Empat, kata sambung ditumpuk. Selain itu. Oleh karena itu. Dengan demikian. Kalau kalimatnya sudah nyambung, hapus saja.
+Tiga, "bukan cuma ini, tapi juga itu." Sekali masih enak. Berkali-kali, ketahuan.
 
-Ingat, ini bukan jaminan lolos detektor, karena tiap detektor bisa beda. Tujuannya supaya tulisanmu jelas dan tetap suaramu sendiri.
+Empat, kalimatnya sama panjang. Rapi, tapi datar.
 
-Simpan dulu videonya. Kalau mau dibantu merapikan, aku pakai skill AI Detection Reducer. Ada di link bio.
+Lima, penutupnya mengulang isi. "Kesimpulannya," lalu bilang hal yang sama lagi.
+
+Tapi ingat, pola ini bukan bukti. Manusia juga bisa menulis begitu, dan detektor bisa salah.
+
+Cara merapikannya: ganti yang umum dengan kejadian nyata, contoh, dan pendapatmu sendiri.
+
+Simpan videonya. Kalau mau dibantu mengecek polanya, aku pakai skill AI Detection Reducer. Ada di link bio.
 
 ## Gambaran visual (gaya referensi baru)
 
 | Bagian | Di layar |
 |---|---|
-| Pembuka | Judul diketik, maskot, latar terang dengan lingkaran |
-| 1 | Kalimat klise dicoret, diganti kalimat berisi kejadian |
-| 2 | Tanda tanya muncul di atas klaim, lalu contoh konkret mengisi kartu |
-| 3 | Balok panjang kalimat yang rata, berubah jadi panjang pendek |
-| 4 | Kata sambung menumpuk sebagai pil kaca, lalu dibuang satu per satu |
-| Catatan jujur | Tiga jarum detektor menunjuk arah berbeda |
-| Penutup | Tombol simpan, lalu profil dan link bio, singkat |
+| Pembuka | Paragraf contoh, stempel "AI?" jatuh |
+| Kenapa berpola | Kalimat terpotong, pilihan kata berikutnya muncul, yang paling umum terpilih |
+| 1 sampai 5 | Satu kartu per pola, bagian berpola disorot di paragraf contoh |
+| Bukan bukti | Dua paragraf, tulisan manusia dan AI, sorotannya sama |
+| Cara merapikan | Kalimat umum berubah jadi kalimat berisi kejadian |
+| Penutup | Tombol simpan, lalu link bio |
 
-Contoh kalimat di layar ditandai sebagai contoh. Tidak ada angka atau hasil tes yang dikarang.
+Semua paragraf di layar ditandai sebagai contoh. Tidak ada angka atau hasil tes yang dikarang.
