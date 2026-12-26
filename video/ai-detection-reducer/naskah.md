@@ -116,7 +116,8 @@ VO:
 Sekarang file finalnya aku cek lagi di ZeroGPT.
 Hasilnya lima koma enam persen. Keterangannya berubah jadi kemungkinan besar ditulis manusia. Masih ada beberapa kalimat kuning, dan itu wajar.
 Supaya kamu dapat gambaran yang utuh, file sebelum aku upload dalam bentuk Word, sedangkan file sesudah dalam bentuk PDF. Format bisa ikut memengaruhi skor, jadi jangan anggap semua penurunannya berasal dari skill.
-Hasil kamu juga bisa berbeda. Topiknya lain, tulisannya lain, detektornya lain. Skill ini tidak menjanjikan lolos di detektor mana pun.
+Aku perlu jujur di sini. Skill ini hanya mengurangi. Tidak ada jaminan, dan aku tidak mengklaim bisa sampai nol persen. Kalau kamu lihat kreator atau siapa pun mempromosikan skill pengurang AI dengan janji pasti nol persen, fix, dia lagi jualan.
+Alasannya, tidak semua penelitian itu sama. Topiknya beda, datanya beda, gaya tulisnya beda, dan detektornya juga beda. Cara yang berhasil di BAB 1 punyaku belum tentu memberi angka yang sama di punyamu. Jadi anggap skill ini alat bantu untuk merapikan tulisan, lalu cek sendiri hasilnya.
 
 ## 9:17 | Kalau skornya masih tinggi
 VISUAL: dua perintah diketik: perbaiki kalimat yang ditandai, lalu contoh gaya tulis sendiri.
