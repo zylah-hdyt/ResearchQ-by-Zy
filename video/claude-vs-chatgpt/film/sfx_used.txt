@@ -2,50 +2,32 @@
   1.52  hit   pop.wav
   1.98  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
   2.35  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
-  2.50  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
   2.65  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
-  2.80  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
   2.95  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
-  3.10  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
-  3.25  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
-  3.40  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
   4.72  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
-  5.20  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  6.75  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   8.90  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
-  9.08  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  12.10  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  12.55  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  16.30  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  17.18  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 17.36  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  20.00  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  20.42  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 20.72  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  24.30  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  25.66  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 25.92  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  28.60  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  29.48  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 29.66  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  32.30  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  32.82  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 32.95  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  35.60  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  35.84  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 36.02  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  38.90  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  39.12  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 39.22  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  43.90  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  44.55  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  44.66  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 46.10  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  47.15  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  48.94  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 49.62  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  51.95  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 52.10  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  56.35  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  62.52  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
  65.30  hit   pop.wav
@@ -53,7 +35,5 @@
  70.55  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  74.82  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
  76.55  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 76.95  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 80.46  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  81.52  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  82.30  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
