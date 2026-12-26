@@ -80,28 +80,29 @@ VO:
 Cara pasangnya pendek, dan aku pakai akun gratis. Buka Settings, masuk ke Capabilities, lalu nyalakan Code execution and file creation. Setelah itu upload file ZIP skill-nya di halaman skills, dan pastikan tombolnya aktif. Untuk memanggilnya, ketik garis miring lalu nama skill.
 
 ## 6:12 | Membuat judul
-VISUAL: V1 0:00-2:00, waktu tunggu dipercepat, zoom ke prompt dan lima opsi judul.
+VISUAL: V1 0:00-2:00, waktu tunggu dipercepat, zoom ke prompt dan lima opsi judul. Saat kalimat tutorial diucapkan, tampilkan halaman channel di rekaman V1 (sekitar detik 14 sampai 22), label "link di deskripsi".
 VO:
 Sekarang praktiknya, mulai dari nol.
+Cara upload skill, dan menyusun dari judul sampai BAB 1, tutorialnya sudah ada di channel ini. Linknya di deskripsi.
 Aku panggil skill judul generator, lalu isi datanya: manajemen bisnis, kuantitatif, objeknya Kopi Fore, lokasinya Jabodetabek, respondennya Gen Z yang sering beli di Fore. Aku minta lima judul yang tidak pasaran.
 Makin lengkap isianmu, makin bisa dipakai hasilnya.
 Claude mencari data dulu, lalu memberi lima judul beserta pembeda, tingkat kesulitan, dan tantangannya. Aku pilih nomor tiga, tentang gamifikasi dan personalisasi aplikasi Fore terhadap keterlibatan pelanggan dan kebiasaan beli ulang.
 
-## 6:46 | Membuat BAB 1
+## 6:55 | Membuat BAB 1
 VISUAL: V1 1:55-2:52, lalu daftar tindak lanjut di awal V2 dengan zoom per poin.
 VO:
 Lanjut ke BAB 1. Aku panggil problem master, minta delapan halaman dalam file Word. Dia mencari data tiap variabel, membuat grafik, lalu menyusun dokumennya, ditambah dua halaman daftar pustaka.
 Bagian yang sering dilewati ada di bawah hasilnya. Claude menulis lima hal yang harus ditindaklanjuti. Ada dua data yang masih kosong, satu data yang bukan khusus Indonesia, peringkat jurnal yang belum diverifikasi, celah penelitian yang baru dari pencarian awal, dan satu sumber tanpa tahun.
 Kalau langsung kamu salin ke skripsi, lima masalah ini ikut masuk.
 
-## 7:25 | Cek di ZeroGPT
+## 7:34 | Cek di ZeroGPT
 VISUAL: V2 0:25-1:04: upload DOCX, proses, skor 67%, kalimat berwarna kuning.
 VO:
 Sekarang kita cek. Aku buka ZeroGPT, upload file Word tadi, lalu tekan detect.
 Hasilnya enam puluh tujuh persen. Kalimat kuning adalah yang dicurigai ditulis AI.
 Satu catatan: di akun gratis ZeroGPT, yang diperiksa hanya lima belas ribu karakter pertama, jadi angka ini mewakili bagian awal dokumen.
 
-## 7:47 | Rewrite pakai skill
+## 7:56 | Rewrite pakai skill
 VISUAL: V3 0:14-0:46: perintah diperbesar, diketik ulang sebagai teks, lalu daftar perubahan.
 VO:
 Balik ke Claude, di chat yang sama. Aku panggil AI detection reducer, lalu ketik perintahnya.
@@ -109,7 +110,7 @@ Rewrite dengan intensitas moderate. Jangan menambahkan atau menghapus data, angk
 Hasilnya, Claude hanya mengubah tujuh belas titik. Kata penghubung yang itu itu saja dibuang. Penekan kosong seperti benar benar dihapus. Kalimat bukan ini melainkan itu disusun jadi kalimat langsung. Dia juga menemukan satu kesalahan hitung: kalimatnya menyebut dua hal, padahal isinya tiga.
 Sebagian besar paragraf tidak disentuh. Dan menurut laporan Claude, semua angka dan sitasi sudah dicocokkan, tidak ada yang berubah.
 
-## 8:31 | Cek ulang
+## 8:40 | Cek ulang
 VISUAL: V3 0:46-1:30: upload PDF, skor 5,6%, scroll hasil. Lalu 67% dan 5,6% berdampingan dengan catatan format.
 VO:
 Sekarang file finalnya aku cek lagi di ZeroGPT.
@@ -117,19 +118,19 @@ Hasilnya lima koma enam persen. Keterangannya berubah jadi kemungkinan besar dit
 Supaya kamu dapat gambaran yang utuh, file sebelum aku upload dalam bentuk Word, sedangkan file sesudah dalam bentuk PDF. Format bisa ikut memengaruhi skor, jadi jangan anggap semua penurunannya berasal dari skill.
 Hasil kamu juga bisa berbeda. Topiknya lain, tulisannya lain, detektornya lain. Skill ini tidak menjanjikan lolos di detektor mana pun.
 
-## 9:08 | Kalau skornya masih tinggi
+## 9:17 | Kalau skornya masih tinggi
 VISUAL: dua perintah diketik: perbaiki kalimat yang ditandai, lalu contoh gaya tulis sendiri.
 VO:
 Kalau di tes kamu skornya masih tinggi, salin hanya kalimat yang kuning, lalu minta Claude memperbaiki kalimat itu saja tanpa mengubah makna, angka, atau sitasi. Cukup satu atau dua putaran. Setelah itu lebih baik kamu tulis ulang sendiri paragrafnya.
 
-## 9:27 | Yang harus kamu kerjakan sendiri
+## 9:36 | Yang harus kamu kerjakan sendiri
 VISUAL: checklist lima baris muncul satu per satu.
 VO:
 Sebelum file itu kamu pakai, kerjakan ini.
 Satu, isi data yang masih kosong. Dua, buka setiap sumber dan pastikan isinya sama dengan yang kamu kutip. Tiga, bandingkan angka di versi lama dan versi baru. Empat, baca keras keras, dan ganti kalimat yang tidak terdengar seperti caramu menjelaskan. Lima, ikuti aturan kampusmu soal pemakaian AI, termasuk kalau harus kamu cantumkan.
 Halaman ZeroGPT sendiri menulis bahwa hasilnya tidak boleh dipakai untuk menghukum mahasiswa. Detektor bisa salah.
 
-## 10:01 | Penutup
+## 10:10 | Penutup
 VISUAL: end card, subscribe dan lonceng.
 VO:
 Urutannya: buat judul yang jelas, susun BAB 1, cek, rewrite dengan batasan yang tegas, cek ulang, lalu periksa sendiri. Link skill-nya ada di deskripsi. Subscribe NotYourLecture, dan tulis di komentar: kalimat AI apa yang paling sering kamu temukan?

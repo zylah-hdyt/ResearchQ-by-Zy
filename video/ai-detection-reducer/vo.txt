@@ -39,6 +39,7 @@ Di akhir, kamu bisa dapat laporan status berisi pass atau review. Kalau tingkat 
 Cara pasangnya pendek, dan aku pakai akun gratis. Buka Settings, masuk ke Capabilities, lalu nyalakan Code execution and file creation. Setelah itu upload file ZIP skill-nya di halaman skills, dan pastikan tombolnya aktif. Untuk memanggilnya, ketik garis miring lalu nama skill.
 
 Sekarang praktiknya, mulai dari nol.
+Cara upload skill, dan menyusun dari judul sampai BAB 1, tutorialnya sudah ada di channel ini. Linknya di deskripsi.
 Aku panggil skill judul generator, lalu isi datanya: manajemen bisnis, kuantitatif, objeknya Kopi Fore, lokasinya Jabodetabek, respondennya Gen Z yang sering beli di Fore. Aku minta lima judul yang tidak pasaran.
 Makin lengkap isianmu, makin bisa dipakai hasilnya.
 Claude mencari data dulu, lalu memberi lima judul beserta pembeda, tingkat kesulitan, dan tantangannya. Aku pilih nomor tiga, tentang gamifikasi dan personalisasi aplikasi Fore terhadap keterlibatan pelanggan dan kebiasaan beli ulang.
