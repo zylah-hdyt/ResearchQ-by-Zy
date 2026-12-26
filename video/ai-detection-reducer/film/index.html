@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(fonts/inter-variable-opsz.woff2);font-weight:100 900}
+@font-face{font-family:S;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:C;src:url(fonts/caveat-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#EAE3D7;font-family:I;color:#1C1C1A;font-optical-sizing:auto}
+#stage{position:absolute;inset:0;perspective:2200px;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px;transform-style:preserve-3d}
+#hud{position:absolute;inset:0}
+.a{position:absolute}
+.paper{position:absolute;background:#FFFDF8;border-radius:6px;box-shadow:0 2px 4px #3a2f1c22,0 28px 60px -18px #3a2f1c55}
+.doc{font-family:S;font-size:27px;line-height:50px;padding:70px 80px;white-space:nowrap;overflow:hidden}
+.doc b{display:block;text-align:center;font-weight:400;font-size:30px}
+.ln{position:relative;display:block;width:max-content}
+.hl{position:absolute;left:-4px;top:9px;height:34px;background:#FFE14D;mix-blend-mode:multiply;border-radius:3px 8px 5px 6px}
+.stamp{position:absolute;font-weight:800;letter-spacing:-.04em;border:12px solid;border-radius:28px;padding:6px 46px;font-size:190px;line-height:1.1;background:#FFFDF8ee;white-space:nowrap}
+.red{color:#D6402F}.green{color:#1F8A5B}
+.hand{font-family:C;color:#D6402F;position:absolute;white-space:nowrap;font-size:66px;line-height:1}
+.big{position:absolute;font-weight:750;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}.m i{display:inline-block;font-style:normal}
+.chip{position:absolute;background:#1C1C1A;color:#FFFDF8;font-weight:650;font-size:38px;border-radius:14px;padding:12px 28px;white-space:nowrap}
+svg{position:absolute;overflow:visible;fill:none;stroke:#D6402F;stroke-width:7;stroke-linecap:round}
+#wm{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:30px;background:#FFFDF8;border-radius:40px;padding:10px 24px 10px 12px;box-shadow:0 4px 14px #3a2f1c33}
+#wm img{width:44px;height:44px;border-radius:50%}
+.tab{position:absolute;font-weight:800;font-size:40px;padding:8px 20px;border-radius:8px}
+</style>
+<div id="stage"><div id="world"></div></div><div id="hud"></div>
+<script src="film.js"></script>
+</html>
