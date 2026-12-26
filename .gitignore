@@ -61,3 +61,9 @@ video/spss-doctor/film/shots/
 video/smartpls-doctor/assets/vo/
 video/smartpls-doctor/film/vo.wav
 video/smartpls-doctor/film/shots/
+
+# claude-vs-chatgpt short: user VO and third-party page captures stay local
+video/claude-vs-chatgpt/film/vo.wav
+video/claude-vs-chatgpt/film/vo_src.wav
+video/claude-vs-chatgpt/film/shots/
+video/claude-vs-chatgpt/words_raw.json
