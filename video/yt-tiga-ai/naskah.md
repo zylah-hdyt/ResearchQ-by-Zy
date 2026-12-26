@@ -2,7 +2,7 @@
 
 Judul: **Claude vs ChatGPT vs Gemini: Pilih yang Mana? (Akhir 2026)**
 Thumbnail: 3 logo asli, teks "JANGAN SALAH PILIH"
-Perkiraan durasi: 6-7 menit. Data per 26 Desember 2026.
+Perkiraan durasi: 3-4 menit (465 kata). Data per 26 Desember 2026.
 
 ## VO
 
