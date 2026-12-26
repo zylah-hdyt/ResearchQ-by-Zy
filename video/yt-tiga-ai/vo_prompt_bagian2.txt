@@ -1,0 +1,48 @@
+Bacakan naskah berikut dalam bahasa Indonesia sebagai kreator YouTube yang sedang menjelaskan ke teman.
+
+GAYA: santai, hangat, percaya diri, ekspresif tapi tidak lebay. Bukan gaya iklan, bukan gaya baca berita.
+TEMPO: sedang, sekitar 145 kata per menit. Jeda 1 detik antar bagian, jeda pendek sebelum angka penting.
+PENEKANAN: tekan nama Claude, ChatGPT, Gemini dan angka hasil tes.
+PELAFALAN: Claude = "klod". ChatGPT = "cet ji pi ti". Gemini = "jemini". Anthropic = "antropik". OpenAI = "open ei ai". Opus = "opus". Neon = "nion". Sonnet = "sonit". Docs = "doks". Sheets = "syits". context window = "konteks windo".
+Jangan bacakan petunjuk ini, hanya naskahnya.
+
+NASKAH:
+
+Sekarang yang paling penting buat banyak orang: yang gratis.
+ChatGPT gratis: chat teks tanpa batas dengan GPT enam, dengan aturan pemakaian wajar. Upload, gambar, dan riset mendalamnya dibatasi.
+Claude gratis: dapat model Sonnet dan Haiku, dengan batas pemakaian. Opus tidak termasuk.
+Gemini gratis: cukup pakai akun Google, sudah dapat lima belas giga penyimpanan.
+Jadi jangan bandingkan versi gratis pakai skor tadi. Skor tadi punya model berbayar.
+
+ChatGPT Go delapan dolar, Plus dua puluh dolar per bulan.
+Claude Pro: cek harga di halaman resminya sesuai negaramu.
+Google AI Plus empat koma sembilan sembilan dolar. Google AI Pro sembilan belas koma sembilan sembilan dolar, dapat Gemini empat Neon, Gemini di Docs dan Sheets, dan penyimpanan lima tera.
+Harga di Indonesia bisa beda, jadi lihat di halaman resmi sebelum bayar.
+
+Satu hal lagi yang sering bikin kaget: AI punya batas seberapa panjang teks yang bisa dibaca sekaligus. Istilahnya context window. Di halaman harga ChatGPT, untuk mode Instant, versi gratis muat sekitar dua belas halaman teks. Go dan Plus sekitar empat puluh halaman. Pro sekitar dua ratus lima puluh halaman.
+Jadi kalau kamu menempel laporan enam puluh halaman ke versi gratis, jangan kaget kalau ada bagian yang terlewat. Solusinya, pecah per bab, minta ringkasan tiap bab, baru gabungkan.
+Claude dan Gemini juga punya batas yang berbeda-beda tergantung model dan paket. Cek dulu sebelum mengandalkannya untuk dokumen tebal.
+
+Sebelum upload apa pun, ingat soal privasi. Di halaman ChatGPT tertulis bahwa isi percakapan paket pribadi bisa dipakai untuk melatih model, dan kamu bisa mematikannya di pengaturan. Di Claude dan Gemini, buka juga bagian privasi dan lihat pilihannya.
+Aturan amannya: jangan masukkan nomor KTP, kata sandi, data pelanggan, atau dokumen kantor yang rahasia. Kalau butuh bantuan, ganti dulu nama dan angka aslinya dengan contoh.
+
+Sering ngoding atau mengolah dokumen panjang yang rumit: coba Claude.
+Butuh teman serba bisa dengan chat gratis yang longgar: ChatGPT.
+Hidupmu di Gmail, Docs, dan Drive: Gemini.
+Dan cara paling jujur: ambil satu tugas asli dari kerjaanmu, kasih ke ketiganya dengan perintah yang sama, lalu nilai sendiri. Sepuluh menit, dan kamu tidak perlu percaya siapa pun, termasuk video ini.
+
+Sekarang kita praktikkan cara ujinya. Ambil satu tugas yang benar-benar kamu kerjakan minggu ini. Misalnya membalas keluhan pelanggan, merapikan data penjualan, atau menyusun jadwal belajar.
+Tulis perintah yang lengkap, pakai empat bagian. Peran, kamu jadi siapa. Konteks, situasinya apa. Tugas, yang diminta apa. Format, hasilnya mau seperti apa.
+Contohnya begini. Kamu admin toko online. Pelanggan marah karena paket terlambat lima hari. Buat balasan yang minta maaf, jelaskan langkah selanjutnya, dan jangan menjanjikan hal yang belum pasti. Maksimal enam kalimat, bahasa santai tapi sopan.
+Kirim perintah yang persis sama ke Claude, ChatGPT, dan Gemini. Lalu beri nilai satu sampai lima untuk empat hal. Apakah isinya benar. Apakah semua permintaan diikuti. Apakah bahasanya enak dibaca. Dan berapa lama kamu harus memperbaikinya.
+Yang paling penting justru yang terakhir. AI yang paling cocok bukan yang jawabannya paling panjang, tapi yang paling sedikit kamu edit.
+Ulangi dengan dua tugas lain. Setelah tiga kali, biasanya kamu sudah lihat polanya. Dan kalau hasilnya mirip semua, itu juga jawaban: pakai saja yang gratis, atau yang paling nyaman di HP-mu.
+
+Tiga kesalahan yang paling sering bikin orang bilang AI-nya bodoh. Satu, perintahnya terlalu pendek. Buatkan caption, tanpa bilang produknya apa dan untuk siapa. Dua, semua ditumpuk dalam satu pesan. Lebih baik minta kerangka dulu, baru isinya. Tiga, langsung dipakai tanpa dibaca ulang.
+Perbaiki tiga ini, dan bedanya sering lebih terasa daripada ganti aplikasi.
+Dan soal langganan: tidak perlu bayar tiga sekaligus. Mulai dari yang gratis. Kalau kamu sudah mentok di batasnya hampir tiap hari, baru pilih satu yang paling sering kamu buka, coba sebulan, lalu evaluasi.
+
+Kita rangkum sebentar. Skor gabungan dan coding, Claude di depan. Alur kerja bisnis otomatis, Gemini yang unggul. Sains, Claude dan ChatGPT nyaris seri. Versi gratis ketiganya sudah berguna, tapi jangan samakan dengan model berbayar. Apa pun pilihanmu, tetap cek jawabannya, jaga datamu, dan tulis perintah yang jelas. Tiga kebiasaan itu akan tetap berguna walaupun peringkatnya sudah berubah.
+Kalau kamu mau praktik hari ini, simpan dulu contoh perintah tadi, ganti dengan tugasmu sendiri, lalu coba di ketiganya. Catat hasilnya, biar pilihanmu berdasarkan bukti, bukan ikut-ikutan.
+
+Peringkat seperti ini cepat berubah, kadang dalam hitungan minggu. Kalau mau tetap update soal AI, riset, dan statistik, subscribe NotYourLecture. Tulis di komentar: kamu tim mana?
