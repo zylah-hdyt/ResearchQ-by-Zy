@@ -1,130 +1,59 @@
   0.05  ui    pop.wav
-  1.50  hit   pack2/SFX/error/error-126627.mp3
-  1.56  hit   impact.wav
-  1.98  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
-  2.14  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
+  1.52  hit   impact.wav
+  1.98  move  whoosh.wav
   2.35  ui    tick.wav
-  2.50  ui    pack2/MY PACK/Camera/Camera Shutter_01.wav
-  2.65  ui    pack2/MY PACK/Shutter/Shutter Zenit.mp3
-  2.80  ui    pack2/MY PACK/Safety Cable/Safety Cable Fasteners 1.mp3
-  2.90  move  whoosh.wav
-  2.95  ui    pack2/MY PACK/Safety Cable/Safety Cable Fasteners 3.wav
-  3.10  ui    clunk.wav
+  2.50  ui    tick.wav
+  2.65  ui    tick.wav
+  2.80  ui    tick.wav
+  2.95  ui    tick.wav
+  3.10  ui    tick.wav
   3.25  ui    tick.wav
-  3.40  ui    pack2/MY PACK/Camera/Camera Shutter_01.wav
-  4.72  move  pack2/SFX/Swoosh/SFX- Swoosh06.mp3
-  5.20  ui    pack2/MY PACK/Pops/MA_Jaras72_Cute_Little_Pops_4.wav
-  6.50  hit   pack2/MY PACK/Hit/Hit 2.mp3
-  6.75  ui    pack2/MY PACK/Speech Bubble/MA_ThreeStateAudio_SpeechBubbles_01.wav
-  8.90  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh09.mp3
-  8.98  hit   pack2/MY PACK/Hit/Hit 3.mp3
-  9.08  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui01.mp3
-  9.28  ui    pack2/SFX/Ui Sound/SFX- Ui03.mp3
-  9.48  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui05.mp3
-  9.68  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui07.mp3
- 10.45  ui    pack2/SFX/Ui Sound/SFX- Ui08.mp3
- 11.18  ui    pack2/drive-download-20250624T042404Z-1-001/SFX- Ui09.mp3
- 12.10  move  pack2/SFX/Swoosh/SFX- Swoosh18.mp3
- 12.55  ui    click.wav
- 12.95  bed   riser.wav
- 13.40  ui    ding.wav
- 14.86  ui    ping.wav
- 15.15  bed   pack2/MY PACK/Riser/Copy of Riser Short 01.wav
- 15.72  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
- 16.30  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor A.wav
- 17.18  move  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh14.mp3
- 17.36  move  swoosh.wav
- 17.55  bed   pack2/MY PACK/Digital Caunt/Digital counting.mp3
- 18.06  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor G.wav
- 19.24  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor D#_Eb.wav
- 20.00  ui    pack2/MY PACK/Beep/Beep 5.wav
- 20.42  move  pack2/drive-download-20250624T042404Z-1-001/SFX- Swoosh03.mp3
- 20.72  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
- 20.86  ui    pack2/MY PACK/Random Mix/mouse click.mp3
- 21.55  ui    pack2/SFX 2/Elektronik - Tombol Senter Klik Nyala Mati.mp3
- 22.27  hit   pack2/drive-download-20250624T042404Z-1-001/Punch With Bass Sound Effect By Techno.mp3
- 23.82  hit   pack2/MY PACK/Random Mix/Sub Drop.mp3
- 24.30  ui    pack2/MY PACK/Display Digit/Display Digits 4.wav
- 25.66  move  pack2/SFX/trendy effects/Deep Whoosh Sound Effect By Techno.mp3
- 25.92  ui    pack2/drive-download-20250624T042404Z-1-001/Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3
- 26.45  bed   keys.wav
- 26.95  ui    notif.wav
- 27.80  ui    pack2/drive-download-20250624T042404Z-1-001/Camera Shutter 3.mp3
- 28.20  ui    pack2/SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3
- 28.62  ui    pack2/SFX 2/UI - Nada Notifikasi HP 02.mp3
- 29.48  move  pack2/SFX/trendy effects/Whoosh Sound Effect By Techno.mp3
- 29.66  ui    pack2/drive-download-20250624T042404Z-1-001/Screenshot Sound Effects ( By Ashish Editz ) .mp3
- 29.78  ui    pack2/SFX/Menu/gta-menu.mp3
- 30.00  bed   ticks.wav
- 30.24  ui    pack2/MY PACK/iPhone/iPhone Notification Sound Effect.mp3
- 31.76  ui    pack2/drive-download-20250624T042404Z-1-001/Notification Bell Sound Effect ( By Ashish Editz )_01.mp3
- 32.30  ui    pack2/SFX 2/Magic - Kilau Mantra Penyembuhan Surgawi 01.mp3
- 32.82  move  pack2/drive-download-20250624T042404Z-1-001/Loud Whoosh Sound Effect By Techno.mp3
- 32.95  ui    pack2/MY PACK/Camera/Camera Flash 2 - Copy.wav
- 33.60  ui    pack2/MY PACK/Camera/Camera Flash 4 - Copy.wav
- 34.30  ui    pack2/SFX 2/Magic - Kilau Mantra Penyembuhan Surgawi 02.mp3
- 35.32  ui    pack2/drive-download-20250624T042404Z-1-001/Magic Spell Sound Effect ( By Ashish Editz )_01.mp3
- 35.60  ui    pack2/SFX/Lighting/Shimmering Light 03.wav
- 35.84  move  pack2/drive-download-20250624T042404Z-1-001/Side Swoosh Sound Effect By Techno.mp3
- 36.02  ui    pack2/MY PACK/Shutter/Shutter Click sound effect (no copyright ).mp3
- 36.20  ui    pop.wav
- 36.45  ui    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
- 37.14  ui    pack2/SFX/Lighting/Shimmering Light 02.mp3
- 37.75  ui    pack2/SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3
- 38.46  ui    shimmer.wav
- 38.90  ui    pack2/MY PACK/MA_Floraphonic_Arcade_Bonus_Sequence/MA_Floraphonic_Arcade_Bonus_Sequence_4.wav
- 39.12  move  pack2/drive-download-20250624T042404Z-1-001/Trail Swoosh.mp3
- 39.22  ui    pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 39.40  ui    pack2/MY PACK/Pops/MA_Jaras72_Cute_Little_Pops_4.wav
- 40.46  ui    pack2/MY PACK/Speech Bubble/MA_ThreeStateAudio_SpeechBubbles_01.wav
- 41.30  bed   pack2/SFX/Liquid/SFX- Liquid5.mp3
- 42.02  ui    pack2/MY PACK/Beep/Beep.mp3
- 42.70  bed   pack2/SFX 2/Transisi - Riser Sedot Balik Reverse Whoosh.mp3
- 43.42  ui    ding.wav
- 43.90  ui    pack2/MY PACK/Random Mix/correct sfx.mp3
- 44.55  move  pack2/SFX 2/Transisi - Whoosh Gelap Sinematik Bernada.mp3
- 44.66  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui01.mp3
- 45.70  move  streak.wav
- 45.90  ui    pack2/SFX/Ui Sound/SFX- Ui03.mp3
- 46.60  move  pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 46.82  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui05.mp3
- 47.15  move  pack2/SFX 2/Transisi - Whoosh Lembut Singkat.mp3
- 47.75  move  pack2/MY PACK/Whoosh/Copy of Whoosh Slow 02.wav
- 48.00  ui    pack2/SFX 2/Kertas - Spidol Mencoret Kardus Singkat.mp3
- 48.94  move  pack2/SFX 2/Transisi - Whoosh Sedang.mp3
- 49.20  ui    pack2/SFX 2/Kertas - Sentilan dan Sobekan Kertas Singkat.mp3
- 49.62  ui    pack2/SFX/Essential Sound Pack/Ui Sound/SFX- Ui07.mp3
- 50.22  ui    pack2/SFX/Ui Sound/SFX- Ui08.mp3
- 51.30  ui    pack2/drive-download-20250624T042404Z-1-001/Rustle Sound Effect ( By Ashish Editz )_01.mp3
- 51.95  move  pack2/drive-download-20250624T042404Z-1-001/Short Swoosh Sound Effect ( By Ashish Editz )_01.mp3
- 52.10  ui    pack2/drive-download-20250624T042404Z-1-001/SFX- Ui09.mp3
- 52.40  ui    click.wav
- 53.50  bed   pack2/MY PACK/Riser/ES_Riser Suction 5 - SFX Producer.mp3
- 54.20  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor A.wav
- 55.65  bed   riser.wav
- 56.35  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor G.wav
- 59.40  ui    pack2/Riser Khusus/Ping Boom Major_Minor/Ping Boom Major_Minor D#_Eb.wav
- 60.90  ui    ping.wav
- 62.52  move  pack2/drive-download-20250624T042404Z-1-001/Deep Swoosh Sound Effect ( By Ashish Editz )_01.mp3
- 65.30  hit   pack2/MY PACK/Random Mix/Dramatic Impact.mp3
- 65.52  ui    pack2/SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav
- 67.45  hit   thump.wav
- 67.68  ui    pack2/MY PACK/Random Mix/mouse click.mp3
- 69.40  hit   pack2/SFX/HIT/Mountain Audio - Hit/Mountain Audio - Hit.mp3
- 69.62  ui    pack2/SFX 2/Elektronik - Tombol Senter Klik Nyala Mati.mp3
- 70.42  move  pack2/drive-download-20250624T042404Z-1-001/Flash Swoosh Sound Effect ( By Ashish Editz )_01.mp3
- 70.55  ui    pack2/drive-download-20250624T042404Z-1-001/Pop Slow Down Sound Effect ( By Ashish Editz )_01.mp3
- 71.30  move  pack2/MY PACK/Whoosh/Copy of Whoosh Flange 03.wav
- 72.40  ui    pack2/MY PACK/Beep/Beep 5.wav
- 73.20  move  pack2/SFX/Woosh Sound Effects/Sound Effect 5.wav
- 74.82  ui    pack2/MY PACK/Display Digit/Display Digits 4.wav
- 76.55  move  pack2/MY PACK/Whoosh/Copy of Whoosh Airy Suction 01.wav
- 76.95  ui    pack2/drive-download-20250624T042404Z-1-001/Camera Shutter 3.mp3
- 77.10  ui    pack2/drive-download-20250624T042404Z-1-001/Screenshot Sound Effects ( By Ashish Editz ) .mp3
- 78.55  ui    pack2/SFX/Menu/gta-menu.mp3
- 79.20  ui    pack2/MY PACK/Camera/Camera Flash 2 - Copy.wav
- 80.30  move  pack2/MY PACK/Random Mix/swipes.mp3
- 80.46  ui    pack2/MY PACK/Camera/Camera Flash 4 - Copy.wav
- 80.68  ui    pack2/MY PACK/Shutter/Shutter Click sound effect (no copyright ).mp3
- 81.52  ui    notif.wav
- 82.30  ui    pack2/SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3
+  3.40  ui    tick.wav
+  4.72  move  swoosh.wav
+  5.20  ui    pop.wav
+  6.75  ui    pop.wav
+  8.90  move  whoosh.wav
+  9.08  ui    pop.wav
+ 12.10  move  swoosh.wav
+ 12.55  ui    pop.wav
+ 16.30  ui    ding.wav
+ 17.18  move  whoosh.wav
+ 17.36  ui    pop.wav
+ 20.00  ui    ding.wav
+ 20.42  move  swoosh.wav
+ 20.72  ui    pop.wav
+ 24.30  ui    ding.wav
+ 25.66  move  whoosh.wav
+ 25.92  ui    pop.wav
+ 28.60  ui    ding.wav
+ 29.48  move  swoosh.wav
+ 29.66  ui    pop.wav
+ 32.30  ui    ding.wav
+ 32.82  move  whoosh.wav
+ 32.95  ui    pop.wav
+ 35.60  ui    ding.wav
+ 35.84  move  swoosh.wav
+ 36.02  ui    pop.wav
+ 38.90  ui    ding.wav
+ 39.12  move  whoosh.wav
+ 39.22  ui    pop.wav
+ 43.90  ui    ding.wav
+ 44.55  move  swoosh.wav
+ 44.66  ui    pop.wav
+ 46.10  ui    pop.wav
+ 47.15  ui    pop.wav
+ 48.94  move  whoosh.wav
+ 49.62  ui    pop.wav
+ 51.95  move  swoosh.wav
+ 52.10  ui    pop.wav
+ 56.35  ui    ding.wav
+ 62.52  move  whoosh.wav
+ 65.30  hit   impact.wav
+ 70.42  move  swoosh.wav
+ 70.55  ui    pop.wav
+ 74.82  ui    ding.wav
+ 76.55  move  whoosh.wav
+ 76.95  ui    pop.wav
+ 80.46  ui    pop.wav
+ 81.52  ui    pop.wav
+ 82.30  ui    click.wav
