@@ -15,8 +15,8 @@ function wave(y,amp,f,ph){const p=[[-40,1960]];for(let x=-40;x<=1120;x+=58)p.pus
 // text sits inside its own torn paper strip
 function strip(top,html,{size=96,bg:f=C.paper,color=C.ink,pad='18px 44px 24px',font="800 1em PJ",ls='-.03em'}={}){
  const e=[];const n=14;for(let i=0;i<=n;i++)e.push(`${(i/n*100).toFixed(1)}% ${(rnd()*7).toFixed(1)}px`);for(let i=n;i>=0;i--)e.push(`${(i/n*100).toFixed(1)}% calc(100% - ${(rnd()*7).toFixed(1)}px)`);
- return `<div style="position:absolute;left:80px;width:840px;top:${top}px;display:flex;justify-content:center"><div style="filter:drop-shadow(0 16px 18px rgba(0,0,0,.3))"><div style="clip-path:polygon(${e});background:${f};color:${color};padding:${pad};font:800 ${size}px/1.18 PJ;letter-spacing:${ls};text-align:center;white-space:nowrap">${html}</div></div></div>`}
-const mono=(t,o={})=>strip(o.top,t,{size:40,bg:o.bg||C.ink,color:o.color||C.cream,pad:'14px 30px',ls:'.08em'}).replace('800 40px/1.18 PJ','500 40px/1.3 JB');
+ return `<div style="position:absolute;left:80px;width:840px;top:${top}px;display:flex;justify-content:center"><div style="filter:drop-shadow(0 16px 18px rgba(0,0,0,.3))"><div style="clip-path:polygon(${e});background:${f};color:${color};padding:${pad};font:800 ${size}px/1.3 PJ;letter-spacing:${ls};text-align:center;white-space:nowrap">${html}</div></div></div>`}
+const mono=(t,o={})=>strip(o.top,t,{size:40,bg:o.bg||C.ink,color:o.color||C.cream,pad:'14px 30px',ls:'.08em'}).replace('800 40px/1.3 PJ','500 40px/1.3 JB');
 const circle=(cx,cy,rx,ry)=>`<path d="M${cx-rx} ${cy+6}C${cx-rx} ${cy-ry*1.2} ${cx+rx} ${cy-ry*1.2} ${cx+rx} ${cy}C${cx+rx} ${cy+ry*1.2} ${cx-rx*.9} ${cy+ry*1.15} ${cx-rx*.92} ${cy-ry*.35}" fill="none" stroke="${C.acc}" stroke-width="12" stroke-linecap="round"/>`;
 const S=[
 [0,2.2,()=>{let s=bg(C.ink)+rect(60,250,880,1120,C.sand,14);
