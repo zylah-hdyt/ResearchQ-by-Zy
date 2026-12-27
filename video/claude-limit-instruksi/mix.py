@@ -10,22 +10,34 @@ def one(name):
     if not hit: sys.exit('tidak ada: ' + name)
     return hit[0]
 FILES = {'tap': 'UI - Tombol UI Sentuh Kaca Halus.wav', 'pop': 'Pop Bubble Sound Effect.mp3', 'ding': 'correct sfx.mp3',
-         'klik': 'mouse click.mp3', 'whoosh': 'Copy of Whoosh Airy Suction 01.wav'}
+         'klik': 'mouse click.mp3', 'whoosh': 'Copy of Whoosh Airy Suction 01.wav',
+         'stempel': 'Kertas - Stempel Karet Dokumen Tunggal.mp3', 'spidol': 'Kertas - Spidol Mencoret Kardus Singkat.mp3',
+         'kecil': 'MA_Jaras72_Cute_Little_Pops_4.wav', 'blok': 'MA_ThreeStateAudio_SpeechBubbles_01.wav',
+         'sobek': '9 paper rip.wav'}
 for k, v in FILES.items():
     shutil.copy(one(v), OUT / (k + pathlib.Path(v).suffix))
+# riser: ambil 0,6 dtk terakhir (puncaknya) supaya pas mendarat di kata "Gratis"
+subprocess.run([FF, '-y', '-v', 'error', '-sseof', '-0.6', '-i', str(one('Copy of Riser Short 01.wav')), '-af', 'afade=t=in:d=0.25', str(OUT / 'naik.wav')], check=True)
 # pop bernada naik untuk tiga logo yang muncul berurutan
 pop = next(OUT.glob('pop.*'))
 for j in range(3):
     subprocess.run([FF, '-y', '-v', 'error', '-i', str(pop), '-af', f'aresample={SR},asetrate={int(SR * (1 + .06 * j))},aresample={SR}', str(OUT / f'pop{j+1}.wav')], check=True)
 c = []
 add = lambda t, s, v: c.append({'t': round(t, 2), 'sfx': s, 'vol': v})
-for t in (0.1, 0.85, 1.75, 6.1, 15.1, 16.45, 29.1, 33.0): add(t, 'pop', .2)     # muncul / dipukul
-for t in (5.2, 14.1): add(t, 'pop', .3)                                                   # di bawah suara VO
-for j, t in enumerate((18.6, 19.0, 19.4)): add(t, f'pop{j+1}', .22)                      # tiga logo AI
-for t in (2.5, 9.3, 10.6, 11.75, 21.65, 23.45, 24.65, 27.6, 32.2): add(t, 'tap', .16)     # kartu masuk
-for t in (5.6, 6.65, 22.45, 23.75, 26.7, 37.7): add(t, 'klik', .34)                       # kursor menekan
-for t in (29.65, 31.0): add(t, 'ding', .17)                                               # hasil oke / gratis
-add(20.3, 'whoosh', .15)                                                                  # pindah ke cara pasang
+for t in (0.1, 0.85, 1.75, 12.94, 20.94, 30.45, 37.25): add(t, 'stempel', .3)              # judul besar menghantam
+for t in (7.7, 8.5, 11.8, 20.4, 21.75, 23.45, 24.85): add(t, 'blok', .2)                   # judul terbuka dari bawah
+for t in (5.08, 6.06, 6.38, 28.32, 28.46, 35.96, 36.5): add(t, 'kecil', .2)               # kata muncul ikut suara
+for t in (4.3, 21.2, 23.9, 26.75): add(t, 'spidol', .26)                                   # garis / kotak / lingkaran digambar
+for t in (9.9, 11.0, 29.5): add(t, 'spidol', .16)                                          # stabilo menyapu kata
+add(13.3, 'sobek', .2)                                                                     # jawaban dipangkas
+add(29.85, 'naik', .2)                                                                     # naik menuju "Gratis"
+for t in (5.2, 14.1): add(t, 'pop', .3)                                                    # tombol / pil, di bawah suara VO
+for t in (6.1, 15.1, 16.45, 26.6, 29.1, 32.5, 33.6, 38.0): add(t, 'pop', .2)              # tombol / pil muncul
+for j, t in enumerate((18.6, 19.0, 19.4)): add(t, f'pop{j+1}', .22)                       # tiga logo AI, nada naik
+for t in (2.5, 9.3, 10.6, 12.0, 21.9, 24.9, 27.9, 32.2): add(t, 'tap', .16)              # kartu masuk
+for t in (5.6, 6.65, 22.45, 23.75, 26.7, 37.7): add(t, 'klik', .34)                        # kursor menekan
+for t in (29.65, 31.0): add(t, 'ding', .17)                                                # hasil oke / gratis
+add(20.3, 'whoosh', .15)                                                                   # pindah ke cara pasang
 c.sort(key=lambda x: x['t'])
 (H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
 env = dict(__import__('os').environ, PATH=str(pathlib.Path(FF).parent) + ':' + __import__('os').environ['PATH'])
