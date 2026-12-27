@@ -59,7 +59,7 @@ burst(SC.at(-1).e,2.55,540,1240,330);
 // 1: or even 100
 {const S=DK(3.86,'zoom','day');
  const d=dial(S),a=slab(S,'atau mungkin',80,'#fff'),n=big(S,'skor detektor AI',54);
- LIVE.push(t=>{pop(a,t,3.92,{y:420,r:-2});pop(d,t,3.9,{y:900,s:1.2,x:540+(t>4.9?Math.sin(t*50)*7*(1-p01(t,4.9,.6)):0)});const v=Math.round(K(t,3.9,67,4.4,67,lin,5.15,100,out));setDial(d,v,RED,v+'%');P(n,{y:1330,o:p01(t,4.1,.3)})})}
+ LIVE.push(t=>{pop(a,t,3.92,{y:420,r:-2});pop(d,t,3.9,{y:900,s:1.2,x:540+(t>4.9?Math.sin(t*50)*7*(1-p01(t,4.9,.6)):0)});const v=Math.round(K(t,3.9,67,4.35,67,lin,5.15,100,lin));setDial(d,v,RED,v+'%');P(n,{y:1330,o:p01(t,4.1,.3)})})}
 burst(SC.at(-1).e,5.15,540,900,400);
 // 2: save and follow
 {const S=DK(5.8,'circle','sea');
