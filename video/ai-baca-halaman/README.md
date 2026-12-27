@@ -15,4 +15,5 @@ File 60-200 halaman? AI gratisan belum tentu baca semuanya. Cek batasnya dan 4 c
 - Contoh chat dan "nada percaya diri 100%" di video hanya ilustrasi.
 - Video dibuat dengan bantuan Claude.
 
-SFX: tiap gerakan dan transisi berbunyi, satu sampel per jenis (`film/mix.py`, `film/sfx_used.txt`); dicek dengan `earshot timeline`.
+SFX: transisi, gerakan, tap, ketikan, centang/salah, dan satu bunyi naik untuk angka yang bertambah (`film/mix.py`, `film/sfx_used.txt`).
+Tanpa bunyi pop/ketuk saat elemen muncul (ditolak user). Dicek dengan `earshot`.

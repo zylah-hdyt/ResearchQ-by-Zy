@@ -20,13 +20,12 @@ KIND = {
     'trans': ('Transisi - Whoosh Lembut Halus.mp3', -1, .9, .3),     # scene change (soft air whoosh)
     'trans2': ('SFX- Swoosh01.mp3', -1, .9, .3),                     # scene change (fast whoosh)
     'move': ('SFX- Swoosh01.mp3', -3, .5, .12),                     # something slides, grows, fills
-    'pop': ('Pop Bubble Sound Effect.mp3', -5, .35, None),           # something appears
     'page': ('Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3', -6, .42, None),  # paper moves
     'click': ('mouse click.mp3', -6, .2, None),                      # tap on a button
-    'key': ('mouse click.mp3', -13, .09, None),                      # typing, counting, scanning
+    'rise': ('ES_Riser Suction 5 - SFX Producer.mp3', -8, 1.05, .75),    # a number counting up
+    'key': ('mouse click.mp3', -16, .09, None),                      # typing, counting, scanning
     'ok': ('correct sfx.mp3', -6, .9, None),                         # done, saved, found
     'bad': ('wrong answer.mp3', -5, .8, None),                       # wrong, warning
-    'hit': ('pop.wav', -3, .55, None),                               # big number or word lands
 }
 
 SCENES = [2.74, 5.62, 9.36, 10.92, 14.4, 16.66, 18.4, 22.5, 27.22, 31.04, 35.86, 39.5, 42.22, 43.48, 45.94, 49.34, 54.48, 57.45, 60.04]
@@ -37,7 +36,7 @@ def at(kind, *ts):
     CUES.extend((t, kind) for t in ts)
 
 
-def run(a, b, step=.11, kind='key'):
+def run(a, b, step=.13, kind='key'):
     n = 0
     while a + n * step < b:
         CUES.append((round(a + n * step, 3), kind))
@@ -45,45 +44,45 @@ def run(a, b, step=.11, kind='key'):
 
 
 # 0 hook: pages fly in, the file name, the number counts up and lands
-at('hit', .04, 2.06); at('page', .2, .38, .57, .76, .95); at('pop', .48); run(1.1, 2.0, .09)
+at('page', .2, .38, .57, .76, .95); at('rise', 2.0)
 # 1 three logos, the page grid, the reading frame, the rest greys out
-at('pop', 2.95, 3.09, 3.23, 4.45); at('page', 3.42); at('move', 3.86, 4.34)
+at('page', 3.42); at('move', 3.86, 4.34)
 # 2 save
-at('pop', 5.92, 6.52, 7.48, 8.54); at('move', 6.1); at('click', 6.42); at('ok', 6.5)
+at('move', 6.1); at('click', 6.42); at('ok', 6.5)
 # 3 follow
-at('pop', 9.56, 9.76); at('click', 9.98); at('ok', 10.06)
+at('click', 9.98); at('ok', 10.06)
 # 4 how much is read at once
-at('page', 11.15, 12.35); at('pop', 11.7, 13.6); at('move', 11.95, 12.92); at('pop', 13.74)
+at('page', 11.15, 12.35); at('move', 11.95, 12.92)
 # 5 context window
-at('move', 14.6); at('hit', 15.22, 15.82); at('pop', 15.98)
+at('move', 14.6)
 # 6 free accounts
-at('pop', 16.82, 17.04, 17.34, 17.64); at('click', 17.92)
+at('click', 17.92)
 # 7 ChatGPT
-at('pop', 18.56, 19.72, 20.52, 21.32); run(20.72, 21.55, .08); at('hit', 21.62)
+at('rise', 21.55)
 # 8 Gemini
-at('pop', 22.66, 23.34, 26.02); run(23.9, 24.76, .085); at('hit', 24.82); at('move', 25.12); run(25.3, 25.85, .09, 'key'); at('pop', 25.92); at('hit', 26.3)
+at('rise', 24.76); at('move', 25.12)
 # 9 Claude
-at('pop', 27.36, 27.82, 28.2, 28.62, 29.34, 29.92); at('move', 29.6); at('hit', 30.3)
+at('move', 29.6)
 # 10 asking about page 80
-at('pop', 31.28); at('page', 31.92, 32.2, 32.48); at('move', 32.72); at('pop', 32.92); at('hit', 33.56); run(33.72, 34.55, .14); at('pop', 34.62); at('bad', 35.02)
+at('page', 31.92, 32.2, 32.48); at('move', 32.72); at('bad', 35.02)
 # 11 never read
-at('page', 35.98, 36.2); at('move', 36.42, 37.92); at('pop', 36.64, 36.9, 38.02); at('hit', 38.5); at('bad', 38.6)
+at('page', 35.98, 36.2); at('move', 36.42, 37.92); at('bad', 38.6)
 # 12 still answers with confidence
-at('pop', 39.66, 40.52); run(39.82, 41.3, .1); run(40.62, 41.5, .16, 'key'); at('bad', 41.52)
+run(39.82, 41.3, .1); at('bad', 41.52)
 # 13 four tips
-at('hit', 42.32); at('pop', 42.52, 42.68, 42.8, 42.92, 43.04)
+
 # 14 split by chapter
-at('pop', 43.64); at('page', 43.82, 44.46, 44.66, 44.86); at('pop', 45.12)
+at('page', 43.82, 44.46, 44.66, 44.86)
 # 15 summaries merge
-at('pop', 46.04, 46.88, 47.18, 47.48); at('move', 48.14); at('pop', 48.48); at('ok', 48.72)
+at('move', 48.14); at('ok', 48.72)
 # 16 ask for the original sentence
-at('pop', 49.48, 49.94, 50.62); run(50.32, 51.68, .1); run(52.22, 53.46, .1); at('pop', 53.58)
+run(50.32, 51.68, .1); run(52.22, 53.46, .1)
 # 17 check it in the file
-at('pop', 54.62, 54.94, 55.52); run(55.56, 56.28, .16); at('click', 56.3); at('ok', 56.46)
+at('click', 56.3); at('ok', 56.46)
 # 18 follow again
-at('pop', 57.58, 57.74); at('move', 59.0); at('click', 59.34); at('ok', 59.42)
+at('move', 59.0); at('click', 59.34); at('ok', 59.42)
 # 19 comment
-at('pop', 60.18, 60.62, 61.02, 61.32, 61.62); run(62.02, 63.2, .1); at('hit', 63.3); at('move', 63.82); at('click', 64.2); at('ok', 64.3)
+run(62.02, 63.2, .1); at('move', 63.82); at('click', 64.2); at('ok', 64.3)
 CUES.sort()
 
 

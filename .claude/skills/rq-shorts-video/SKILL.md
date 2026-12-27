@@ -32,6 +32,8 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
    (6-15 dB under the voice; the user found 12-23 dB too quiet).
    User, 2026-12-27: every animation, movement and transition gets a sound (one sample per kind of event, not one per
    icon), and the mix is checked with `~/.local/earshot/bin/earshot timeline <mp4> --cues <json>` before it is sent.
+   Same day, after hearing it: no pop or knock ("tok") sound on element entrances, and no run of clicks under a number
+   counting up (use one soft rise that peaks when the number lands).
 8. Mascot: at most 3 scenes (hook, one tip/myth, CTA), bottom-right, lip-synced from the VO (`vo.py` makes
    `mouth_env.js`). A static mascot without a moving mouth is a defect.
 9. The user's personal recordings, VO and extracted frames stay local: keep `assets/rec/`, `assets/vo/`, `assets/frames/`

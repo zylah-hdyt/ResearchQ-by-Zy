@@ -1,141 +1,49 @@
-  0.04  hit     pop.wav
   0.20  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
   0.38  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
-  0.48  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   0.57  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
   0.76  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
   0.95  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
-  1.10  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.19  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.28  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.37  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.46  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.55  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.64  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.73  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.82  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  1.91  key     pack2/MY PACK/Random Mix/mouse click.mp3
-  2.06  hit     pop.wav
+  2.00  rise    pack2/MY PACK/Riser/ES_Riser Suction 5 - SFX Producer.mp3
   2.86  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
-  2.95  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  3.09  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  3.23  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   3.42  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
   3.86  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
   4.34  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
-  4.45  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   5.74  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
-  5.92  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   6.10  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
   6.42  click   pack2/MY PACK/Random Mix/mouse click.mp3
   6.50  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
-  6.52  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  7.48  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  8.54  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   9.48  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
-  9.56  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
-  9.76  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
   9.98  click   pack2/MY PACK/Random Mix/mouse click.mp3
  10.06  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
  11.04  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  11.15  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
- 11.70  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  11.95  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  12.35  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  12.92  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 13.60  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 13.74  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  14.52  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
  14.60  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 15.22  hit     pop.wav
- 15.82  hit     pop.wav
- 15.98  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  16.78  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 16.82  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 17.04  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 17.34  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 17.64  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  17.92  click   pack2/MY PACK/Random Mix/mouse click.mp3
  18.52  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 18.56  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 19.72  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 20.52  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 20.72  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 20.80  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 20.88  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 20.96  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.04  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.12  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.20  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.28  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.32  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 21.36  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.44  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.52  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 21.62  hit     pop.wav
+ 21.55  rise    pack2/MY PACK/Riser/ES_Riser Suction 5 - SFX Producer.mp3
  22.62  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 22.66  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 23.34  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 23.90  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 23.98  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.07  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.16  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.24  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.32  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.41  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.50  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.58  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.66  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.75  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 24.82  hit     pop.wav
+ 24.76  rise    pack2/MY PACK/Riser/ES_Riser Suction 5 - SFX Producer.mp3
  25.12  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 25.30  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.39  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.48  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.57  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.66  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.75  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.84  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 25.92  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 26.02  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 26.30  hit     pop.wav
  27.34  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 27.36  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 27.82  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 28.20  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 28.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 29.34  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  29.60  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 29.92  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 30.30  hit     pop.wav
  31.16  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 31.28  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  31.92  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  32.20  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  32.48  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  32.72  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 32.92  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 33.56  hit     pop.wav
- 33.72  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 33.86  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 34.00  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 34.14  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 34.28  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 34.42  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 34.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  35.02  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
  35.98  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  35.98  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
  36.20  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  36.42  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 36.64  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 36.90  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  37.92  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 38.02  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 38.50  hit     pop.wav
  38.60  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
  39.62  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 39.66  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  39.82  key     pack2/MY PACK/Random Mix/mouse click.mp3
  39.92  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.02  key     pack2/MY PACK/Random Mix/mouse click.mp3
@@ -144,51 +52,28 @@
  40.32  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.42  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.52  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 40.52  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 40.62  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.62  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.72  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 40.78  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.82  key     pack2/MY PACK/Random Mix/mouse click.mp3
  40.92  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 40.94  key     pack2/MY PACK/Random Mix/mouse click.mp3
  41.02  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 41.10  key     pack2/MY PACK/Random Mix/mouse click.mp3
  41.12  key     pack2/MY PACK/Random Mix/mouse click.mp3
  41.22  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 41.26  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 41.42  key     pack2/MY PACK/Random Mix/mouse click.mp3
  41.52  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
- 42.32  hit     pop.wav
  42.34  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 42.52  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 42.68  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 42.80  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 42.92  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 43.04  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  43.60  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 43.64  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  43.82  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  44.46  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  44.66  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
  44.86  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
- 45.12  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 46.04  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  46.06  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 46.88  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 47.18  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 47.48  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  48.14  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 48.48  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  48.72  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
  49.46  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 49.48  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 49.94  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  50.32  key     pack2/MY PACK/Random Mix/mouse click.mp3
  50.42  key     pack2/MY PACK/Random Mix/mouse click.mp3
  50.52  key     pack2/MY PACK/Random Mix/mouse click.mp3
  50.62  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 50.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  50.72  key     pack2/MY PACK/Random Mix/mouse click.mp3
  50.82  key     pack2/MY PACK/Random Mix/mouse click.mp3
  50.92  key     pack2/MY PACK/Random Mix/mouse click.mp3
@@ -212,30 +97,14 @@
  53.22  key     pack2/MY PACK/Random Mix/mouse click.mp3
  53.32  key     pack2/MY PACK/Random Mix/mouse click.mp3
  53.42  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 53.58  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  54.60  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 54.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 54.94  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 55.52  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 55.56  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 55.72  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 55.88  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 56.04  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 56.20  key     pack2/MY PACK/Random Mix/mouse click.mp3
  56.30  click   pack2/MY PACK/Random Mix/mouse click.mp3
  56.46  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
  57.57  trans2  pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
- 57.58  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 57.74  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  59.00  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  59.34  click   pack2/MY PACK/Random Mix/mouse click.mp3
  59.42  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
  60.16  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
- 60.18  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 60.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 61.02  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 61.32  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
- 61.62  pop     pack2/MY PACK/Pops/Pop Bubble Sound Effect.mp3
  62.02  key     pack2/MY PACK/Random Mix/mouse click.mp3
  62.12  key     pack2/MY PACK/Random Mix/mouse click.mp3
  62.22  key     pack2/MY PACK/Random Mix/mouse click.mp3
@@ -248,7 +117,6 @@
  62.92  key     pack2/MY PACK/Random Mix/mouse click.mp3
  63.02  key     pack2/MY PACK/Random Mix/mouse click.mp3
  63.12  key     pack2/MY PACK/Random Mix/mouse click.mp3
- 63.30  hit     pop.wav
  63.82  move    pack2/SFX/Essential Sound Pack/Swoosh/SFX- Swoosh01.mp3
  64.20  click   pack2/MY PACK/Random Mix/mouse click.mp3
  64.30  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
