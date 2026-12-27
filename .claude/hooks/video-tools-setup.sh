@@ -16,6 +16,11 @@ if [ -f "$T/package.json" ] && [ ! -x "$T/node_modules/.bin/remotion" -o ! -x "$
   (cd "$T" && npm install --no-audit --no-fund --loglevel=error >&2) || true
 fi
 
+# reference teardown (scripts/teardown.py): cut detection and on-screen text reading
+if ! python3 -c 'import scenedetect, rapidocr, onnxruntime' >/dev/null 2>&1; then
+  python3 -m pip install -q scenedetect rapidocr onnxruntime >&2 || true
+fi
+
 # earshot (sound effects, MIT): pinned commit; listening models (torch) are not installed.
 if ! command -v earshot >/dev/null 2>&1; then
   echo "[video-tools] installing earshot..." >&2

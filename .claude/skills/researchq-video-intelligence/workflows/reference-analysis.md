@@ -2,6 +2,9 @@
 
 Goal: add a reference to the DNA with the same instruments, without inventing detail. Never publish or commit the video file (third-party content stays local; commit only the analysis).
 
+## Start here: teardown
+`python3 -I scripts/teardown.py ref.mp4 --out out/teardown/<name> --lang id|en|auto` writes `report.md` (shots, every transition, large on-screen text, speech, sound), `overview.jpg` and one frame-by-frame sheet per transition (`tr_NN.jpg`). About 4 minutes for a 40 s short. Read the sheets: transition and sound names are guesses, and detection can miss or add one. Show the user the report and take corrections before copying anything.
+
 ## Steps
 1. **Put the file in its own scratch folder** (untrusted download). Run Python with `-I`. YouTube is blocked in this environment; users provide the file.
 2. **Probe + measure**: `python3 -I scripts/analyze_media.py ref.mp4 --out ref.json` (after step 3 add `--words`). Record resolution, fps (an 18 fps source quantises motion), bitrate (re-encodes lose grain/detail).
