@@ -15,21 +15,18 @@ D = 33.2
 N = int(D * SR)
 
 # kind: level of the loudest 100 ms against the voice (dB), longest length kept (s), seconds kept before the peak
-KIND = {'move': (-1, 1.2, .45), 'rise': (-4, 1.5, 1.2), 'hit': (1, 1.3, None), 'ui': (1, .7, None), 'count': (3, 1.4, None), 'page': (-1, .9, None), 'bed': (-5, 1.0, None)}
+KIND = {'move': (-1, 1.2, .45), 'rise': (0, 1.25, 1.1), 'success': (3, 1.45, None), 'hit': (1, 1.3, None), 'ui': (1, .7, None), 'count': (3, 1.4, None), 'page': (-1, .9, None), 'bed': (-5, 1.0, None)}
 
 # (moment on screen, file name ending, kind)
 # one sound per kind of event, every entrance gets one; each sample was checked with earshot describe
 W1, W2, W3 = 'SFX- Swoosh12.mp3', 'Transisi - Whoosh Lembut Halus.mp3', 'Side Swoosh Sound Effect By Techno.mp3'
-POP, CLICK, DING = 'MA_Jaras72_Cute_Little_Pops_4.wav', 'mouse click.mp3', 'correct sfx.mp3'
+DING, RISER = 'correct sfx.mp3', 'Riser (1).mp3'
 PAGE, SPARK, HIT = 'Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3', 'Shimmering Light 03.wav', 'Punch With Bass Sound Effect By Techno.mp3'
-GEN = os.path.join(H, 'sfx')  # made with earshot make
+# no synthetic beeps or clicks (user, "tut tu"): pack samples only, one success sound, at the 5,6% moment
 CUES = [(t, n, k) for n, k, ts in [
     (W1, 'move', [3.86, 9.26, 15.5, 23.5, 29.0]), (W2, 'move', [5.8, 11.34, 18.42, 27.2]), (W3, 'move', [1.6, 10.6]),
-    ('blip.wav', 'ui', [.12, 1.34, 3.94, 5.9, 6.02, 7.4, 7.62, 7.77, 9.36, 10.46, 11.45, 12.58, 13.84, 15.64, 17.1,
-                        18.82, 21.02, 21.76, 23.62, 24.52, 24.66, 24.84, 25.02, 29.1, 29.32, 30.38, 31.02, 31.52]),
-    ('tap.wav', 'ui', [6.55, 8.06, 17.44, 32.12]), (PAGE, 'page', [9.55, 15.75, 24.02, 27.38]),
-    (HIT, 'hit', [2.54, 18.62]), (DING, 'hit', [27.84]), (SPARK, 'bed', [32.2]), ('notify.wav', 'hit', [8.12]),
-    ('up.wav', 'count', [4.35]), ('down.wav', 'count', [20.02])] for t in ts]
+    (PAGE, 'page', [9.55, 11.75, 15.75, 22.42, 24.02, 27.38]), (HIT, 'hit', [2.54, 18.62]), (SPARK, 'bed', [32.2]),
+    (RISER, 'rise', [5.15]), (DING, 'success', [20.8])] for t in ts]
 CUES.sort()
 
 
@@ -47,7 +44,7 @@ out = np.zeros((N, 2), np.float32)
 out[:len(vo)] += vo[:N]
 voice = rms(vo[SR:int(31 * SR)])
 
-files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p) and '/pool/' not in p and '/reference_cues/' not in p] + glob.glob(glob.escape(GEN) + '/*.wav')  # both are cut from reference videos and carry voices
+files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p) and '/pool/' not in p and '/reference_cues/' not in p]  # both are cut from reference videos and carry voices
 sfx = np.zeros_like(out)
 used = []
 for t, name, kind in CUES:
