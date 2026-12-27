@@ -1,0 +1,209 @@
+Look at how much the world has changed over the past few years.
+
+Not long ago, if we wanted to find information, we opened a search engine. If we wanted to learn something, we looked for books, attended classes, or asked someone who knew more about the subject.
+
+Today, we can do many of those things simply by having a conversation with AI.
+
+And this transformation is happening faster than many of us realize.
+
+According to the OECD's Global Economic Survey on AI, which gathered responses from more than 70,000 people across 62 countries, between 60 and 75 percent of adults in most OECD countries report using generative AI.
+
+AI is no longer an experimental technology used by a small group of people.
+
+It's becoming part of everyday life.
+
+But here's something interesting.
+
+Even though AI adoption is widespread, only around 6 percent of people across OECD countries use AI for work every single day.
+
+So there's a significant difference between simply using AI and actually integrating it into the way we work.
+
+And I think this raises a much more important question.
+
+Are we really understanding the potential of this technology?
+
+Or are we simply using new technology with the same old way of thinking?
+
+We're seeing this transformation in education as well.
+
+According to Stanford's 2026 AI Index, citing the 2025 Chegg Global Student Survey, around 80 percent of university students surveyed across 15 countries have used generative AI to support their learning.
+
+That's double the figure reported in 2023, when only 40 percent had used it.
+
+But there's another interesting detail.
+
+In that survey, Indonesia recorded 95 percent, up from 53 percent just two years earlier.
+
+Malaysia reached 90 percent.
+
+Saudi Arabia, 89 percent.
+
+Meanwhile, the United States and the United Kingdom both recorded 67 percent.
+
+This tells us something important.
+
+The adoption of AI in education isn't limited to the world's most technologically advanced countries.
+
+It's happening across different parts of the world, including developing economies.
+
+But here's the thing.
+
+High adoption doesn't automatically mean better learning outcomes.
+
+And that's something we need to pay attention to.
+
+Because having access to technology isn't the same as knowing how to use it effectively.
+
+Think about how most people use AI.
+
+When they get an assignment, they ask AI to write the answer.
+
+When they don't understand something, they ask AI to explain it.
+
+When they need a presentation, they ask AI to put it together.
+
+And once the result is ready, they simply copy it, use it, and move on.
+
+Is that wrong?
+
+Not necessarily.
+
+AI is designed to help us.
+
+But the problem begins when we only use AI to get the final result.
+
+We start treating it as an answer machine instead of a tool that can help us explore ideas and develop our thinking.
+
+Because getting an answer and actually understanding something are two very different things.
+
+And perhaps it's time to change the way we interact with this technology.
+
+I think there are three important shifts we need to start making.
+
+First, from answer seeker to question asker.
+
+Don't just go to AI looking for answers.
+
+Use it to discover questions you haven't even thought of yet.
+
+For example, imagine you want to start a business.
+
+You could simply ask AI to create a business plan.
+
+But you could approach it differently.
+
+You could say: "I have a business idea, but I'm not sure whether it's worth pursuing. Help me explore its potential, ask me questions I haven't considered, and challenge the assumptions I'm making."
+
+See the difference?
+
+You're not just asking AI to produce something.
+
+You're using it to expand the way you think.
+
+Second, from doing everything to delegating intelligently.
+
+We're used to doing so many things manually.
+
+Finding references, summarizing documents, organizing information, creating reports, and handling countless other tasks.
+
+But AI can now help with many of these processes.
+
+With the rise of AI agents and automation, some tasks can even be delegated to automated workflows that carry out multiple steps.
+
+So instead of always asking how to do everything ourselves, start asking: "Which parts actually require human skills and judgment, and which parts can technology help me with?"
+
+This isn't about becoming lazy.
+
+It's about using our time and energy more intelligently.
+
+Third, from passive user to critical thinker.
+
+And this might be the most important one.
+
+Don't automatically accept everything AI tells you.
+
+Ask it to explain the reasoning behind its answers.
+
+Ask for opposing perspectives.
+
+Look for weaknesses in its arguments.
+
+And always remember to verify the information.
+
+Because the easier it becomes to get answers, the more important our ability to evaluate those answers becomes.
+
+But there's another side to this that we shouldn't ignore.
+
+AI can certainly help us work faster.
+
+But is it always a good thing to hand over too much of our thinking to technology?
+
+Researchers from Carnegie Mellon University and Microsoft Research surveyed 319 knowledge workers and collected 936 real-world examples of AI use in professional tasks. The study was presented at the CHI 2025 conference.
+
+One of its findings was that greater confidence in AI was associated with less critical thinking.
+
+At the same time, people who were more confident in their own skills reported doing more critical thinking.
+
+The researchers also found that the nature of critical thinking changes when people work with AI.
+
+The focus shifts toward verifying information, integrating AI-generated responses, and overseeing the work performed by these systems.
+
+And this tells us something important.
+
+AI doesn't make critical thinking unnecessary.
+
+It changes how we need to apply it.
+
+We don't have to do everything ourselves.
+
+But we still need to understand what we're doing.
+
+So, what's the real advantage of using AI?
+
+I don't think it's simply about getting more work done in less time.
+
+It's about being able to explore more possibilities.
+
+You can learn about new fields.
+
+Develop ideas.
+
+Challenge your own thinking.
+
+Explore different perspectives.
+
+And do things that once felt too complicated to accomplish on your own.
+
+But all of this requires the initiative to learn and the willingness to think.
+
+Because AI doesn't automatically make someone smarter.
+
+Technology creates possibilities.
+
+What you do with those possibilities is what makes the difference.
+
+So maybe it's time to stop seeing AI as just another technology that gives us quick answers.
+
+Start seeing it as a tool that can expand what we're capable of.
+
+Use AI to learn, not just to complete assignments.
+
+Use AI to challenge your ideas, not just to validate what you already believe.
+
+Use AI to simplify your work, but don't hand over all your responsibilities.
+
+And most importantly, don't stop thinking just because there's now a technology that can generate things for us.
+
+Because in a world where almost everyone has access to the same technology, the difference isn't simply who uses AI.
+
+It's who knows how to use it.
+
+This is NotYourLecture.
+
+I'm not your lecturer.
+
+I'm just here to explore ideas, technology, and the way we think.
+
+And hopefully, help you see things a little differently.
+
+See you in the next one.

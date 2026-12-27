@@ -1,0 +1,1502 @@
+[
+{
+"t": 0.0,
+"f": "blocks0",
+"st": "3D",
+"why": "Open a question before any fact: these pieces mean something, but not from here.",
+"scene": "Thirty-eight white blocks and four blue ones hang in a dark studio. From this side they are only a scatter.",
+"cam": "Slow orbit, 6 degrees, 50 mm",
+"mot": "Blocks are still; only the viewpoint changes",
+"light": "One large key from upper left, blue rim behind",
+"tr": "Hard cut on \"few years\"",
+"met": "3D animation",
+"snd": "Low room tone, first soft piano note",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 4.0,
+"n": 1,
+"vo": "Look at how much the world has changed over the past few years."
+},
+{
+"t": 4.0,
+"f": "search",
+"st": "UI",
+"why": "The old habit: type keywords, get a list.",
+"scene": "A plain, unbranded search window. A question is typed and suggestions drop down.",
+"cam": "Static, 2 percent push-in",
+"mot": "Typing at a natural uneven pace, cursor moves to a suggestion",
+"light": "Neutral daylight on a warm grey desk colour",
+"tr": "Match cut: search box to shelf line",
+"met": "UI animation",
+"snd": "Soft key taps, 6 at most",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 9.0,
+"n": 2,
+"vo": "Not long ago, if we wanted to find information, we opened a search engine."
+},
+{
+"t": 9.0,
+"f": "aisle",
+"st": "B-ROLL",
+"why": "Finding information used to mean walking to it.",
+"scene": "Long aisle between full bookshelves, nobody in frame.",
+"cam": "Existing forward glide",
+"mot": "Movement comes from the camera",
+"light": "Warm tungsten, cooled in the grade",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Quiet library air",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 12.1,
+"n": 3,
+"vo": "If we wanted to learn something, we looked for books,"
+},
+{
+"t": 12.1,
+"f": "corridor",
+"st": "B-ROLL",
+"why": "Learning had a place and a timetable.",
+"scene": "Empty school corridor, morning light through the windows.",
+"cam": "Existing slow forward move",
+"mot": "None",
+"light": "Window light, deep shadows",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Distant door, very low",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 13.8,
+"n": 4,
+"vo": "attended classes,"
+},
+{
+"t": 13.8,
+"f": "readers",
+"st": "B-ROLL",
+"why": "Knowledge passed from one person to another.",
+"scene": "Two people over open books, only hands and sleeves visible.",
+"cam": "Handheld, close",
+"mot": "One hand explains, the other holds the page",
+"light": "Window light from the right",
+"tr": "Hard cut on \"Today\"",
+"met": "Stock footage",
+"snd": "Page turn",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 16.3,
+"n": 5,
+"vo": "or asked someone who knew more about the subject."
+},
+{
+"t": 16.3,
+"f": "chat1",
+"st": "UI",
+"why": "The new habit: ask in a sentence, get an explanation.",
+"scene": "Recreated Claude window. The same interest rate question as shot 02, now a conversation.",
+"cam": "Push-in from the full window to the answer",
+"mot": "Question lands, answer streams line by line",
+"light": "Interface light, off-white",
+"tr": "Hard cut",
+"met": "UI animation",
+"snd": "One soft send click",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 22.0,
+"n": 6,
+"vo": "Today, we can do many of those things simply by having a conversation with AI."
+},
+{
+"t": 22.0,
+"f": "train",
+"st": "B-ROLL",
+"why": "Speed you can feel without being told.",
+"scene": "City time-lapse, clouds and traffic running over the skyline.",
+"cam": "Locked time-lapse",
+"mot": "Clouds and light change quickly",
+"light": "Dawn into day",
+"tr": "Cut to black for 6 frames",
+"met": "Stock footage",
+"snd": "Air movement rises, then stops dead",
+"sc": [
+"01 THE WORLD HAS CHANGED",
+"Curiosity"
+],
+"e": 26.2,
+"n": 7,
+"vo": "And this transformation is happening faster than many of us realize."
+},
+{
+"t": 26.2,
+"f": "mapsrc",
+"st": "MOTION",
+"why": "Show the size of the evidence first.",
+"scene": "World map in slate. The number 70,000+ counts up over it, then the line \"people in 62 countries\". No countries are singled out because the VO names none.",
+"cam": "Very slow drift right",
+"mot": "Number counts once and settles",
+"light": "Flat navy, soft vignette",
+"tr": "Map stays, colours change",
+"met": "Motion graphics",
+"snd": "One soft rise that ends on the number",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 34.7,
+"n": 8,
+"vo": "According to the OECD's Global Economic Survey on AI, which gathered responses from more than 70,000 people across 62 countries,"
+},
+{
+"t": 34.7,
+"f": "use",
+"st": "3D",
+"why": "Turn a percentage into a room full of people.",
+"scene": "One hundred blocks, one per adult. Sixty rise in white, the next fifteen in light blue for the range up to 75.",
+"cam": "Slow arc, 42 mm, high angle",
+"mot": "Blocks rise front to back in a wave",
+"light": "Dark studio, warm key",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Low soft roll while the blocks rise",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 37.8,
+"n": 9,
+"vo": "between 60 and 75 percent of adults"
+},
+{
+"t": 37.8,
+"f": "mapoecd",
+"st": "MOTION",
+"why": "Say exactly which countries the range describes.",
+"scene": "Back to the world map. The 38 OECD member countries turn light blue, the rest stay dark.",
+"cam": "Same drift as the first map",
+"mot": "Countries change colour together",
+"light": "Flat navy",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Light air",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 41.5,
+"n": 10,
+"vo": "in most OECD countries report using generative AI."
+},
+{
+"t": 41.5,
+"f": "tap",
+"st": "B-ROLL",
+"why": "Not a lab tool any more. A thumb and a phone.",
+"scene": "Macro side view of a finger touching a phone.",
+"cam": "Locked macro",
+"mot": "One tap, then a second",
+"light": "Bright and shallow",
+"tr": "Cut to black for 8 frames",
+"met": "Stock footage",
+"snd": "One real tap",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 49.0,
+"n": 11,
+"vo": "AI is no longer an experimental technology used by a small group of people. It's becoming part of everyday life."
+},
+{
+"t": 49.0,
+"f": "work",
+"st": "3D",
+"why": "The surprise: the same hundred, and only six stand.",
+"scene": "The hundred again, all flat and dark. Six blue ones rise in the front row.",
+"cam": "Low push toward the six, shallow focus",
+"mot": "Six rise together on the word \"six\"",
+"light": "Same studio, darker",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Single low hit on \"six\"",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 59.8,
+"n": 12,
+"vo": "But here's something interesting. Even though AI adoption is widespread, only around 6 percent of people across OECD countries use AI for work every single day."
+},
+{
+"t": 59.8,
+"f": "gap",
+"st": "MOTION",
+"why": "Put both numbers on one scale so the gap is visible.",
+"scene": "Two bars on off-white, same scale. 60 to 75 percent above, 6 percent below. The range is hatched.",
+"cam": "Static",
+"mot": "Top bar draws first, the lower one stops early",
+"light": "Flat off-white",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Silence under the second bar",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 66.8,
+"n": 13,
+"vo": "So there's a significant difference between simply using AI and actually integrating it into the way we work."
+},
+{
+"t": 66.8,
+"f": "blocks45",
+"st": "3D",
+"why": "Return to the opening object: the viewpoint has started to move.",
+"scene": "The scattered blocks from shot 01, turned further. Still no shape, but the pieces begin to gather.",
+"cam": "Orbit continues from where shot 01 ended",
+"mot": "Only the camera moves",
+"light": "Dark studio, blue rim",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Piano note from the opening returns",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 73.6,
+"n": 14,
+"vo": "And I think this raises a much more important question. Are we really understanding the potential of this technology?"
+},
+{
+"t": 73.6,
+"f": "typewriter",
+"st": "B-ROLL",
+"why": "New tool, old habit.",
+"scene": "Macro of a typewriter arm hitting the page.",
+"cam": "Locked macro",
+"mot": "Letters strike on the ribbon",
+"light": "Soft side light",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Three typewriter strikes, then none",
+"sc": [
+"02 AI ADOPTION AROUND THE WORLD",
+"Discovery"
+],
+"e": 78.0,
+"n": 15,
+"vo": "Or are we simply using new technology with the same old way of thinking?"
+},
+{
+"t": 78.0,
+"f": "campus",
+"st": "B-ROLL",
+"why": "Place the viewer in the world of education.",
+"scene": "Aerial of a university campus against a wooded hill.",
+"cam": "Existing aerial drift",
+"mot": "Camera only",
+"light": "Late sun",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Wind, low",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 81.0,
+"n": 16,
+"vo": "We're seeing this transformation in education as well."
+},
+{
+"t": 81.0,
+"f": "report",
+"st": "MOTION",
+"why": "Show where the number comes from, then the number.",
+"scene": "80% large on the left. The report chapter stands on the right with the exact sentence highlighted.",
+"cam": "Page turns 4 degrees toward the viewer",
+"mot": "Highlight sweeps across the sentence as it is read",
+"light": "Navy, soft page light",
+"tr": "Slide left",
+"met": "Motion graphics",
+"snd": "Paper movement",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 93.9,
+"n": 17,
+"vo": "According to Stanford's 2026 AI Index, citing the 2025 Chegg Global Student Survey, around 80 percent of university students surveyed across 15 countries have used generative AI to support their learning."
+},
+{
+"t": 93.9,
+"f": "double",
+"st": "MOTION",
+"why": "Make \"double\" physical.",
+"scene": "Two columns: 40% in 2023, 80% in 2025. The second is exactly twice as tall.",
+"cam": "Static",
+"mot": "The 2025 column grows from the height of the first",
+"light": "Flat off-white",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "One soft rise",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 99.2,
+"n": 18,
+"vo": "That's double the figure reported in 2023 when only 40 percent had used it."
+},
+{
+"t": 99.2,
+"f": "indo",
+"st": "MOTION",
+"why": "Give Indonesia its own moment.",
+"scene": "One long scale on navy. A dot travels from 53% in 2023 to 95% in 2025 and grows blue.",
+"cam": "Slow push toward the right end",
+"mot": "Dot travels in one movement",
+"light": "Navy",
+"tr": "Match cut: dot to blue column",
+"met": "Motion graphics",
+"snd": "Soft rise ending on 95",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 108.3,
+"n": 19,
+"vo": "But there's another interesting detail. In that survey, Indonesia recorded 95 percent, up from 53 percent just two years earlier."
+},
+{
+"t": 108.3,
+"f": "cols",
+"st": "3D",
+"why": "Compare five countries at a glance.",
+"scene": "Five columns at true heights: 95, 90, 89, 67, 67. Indonesia stays blue from the last shot.",
+"cam": "Slow arc right to left, 50 mm",
+"mot": "Columns rise in the order they are spoken",
+"light": "Dark studio, strong key",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Low roll, five very soft landings",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 118.0,
+"n": 20,
+"vo": "Malaysia reached 90 percent, Saudi Arabia 89 percent. Meanwhile, the United States and the United Kingdom both recorded 67 percent."
+},
+{
+"t": 118.0,
+"f": "mapchegg",
+"st": "MOTION",
+"why": "Show that this is spread across the world.",
+"scene": "The 15 surveyed countries in blue on an off-white map.",
+"cam": "Static, 2 percent pull-out",
+"mot": "Countries light up from east to west",
+"light": "Flat off-white",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Light air",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 130.2,
+"n": 21,
+"vo": "This tells us something important. The adoption of AI in education isn't limited to the world's most technologically advanced countries. It's happening across different parts of the world, including developing economies."
+},
+{
+"t": 130.2,
+"f": "notebook",
+"st": "B-ROLL",
+"why": "Access on one side, learning on the other.",
+"scene": "Top view of a desk: closed laptop, open notebook, a hand starting to write.",
+"cam": "Locked top shot",
+"mot": "The hand writes one line and stops",
+"light": "Even daylight",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Pen on paper",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 139.3,
+"n": 22,
+"vo": "But here's the thing. High adoption doesn't automatically mean better learning outcomes. And that's something we need to pay attention to."
+},
+{
+"t": 139.3,
+"f": "same50",
+"st": "3D",
+"why": "Same block, different use.",
+"scene": "Rows of identical dark blocks. One in front starts opening into steps.",
+"cam": "Low push, shallow focus",
+"mot": "Five blue steps rise inside one block",
+"light": "Dark studio, narrow key",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Soft wood movement",
+"sc": [
+"03 AI IN EDUCATION",
+"Discovery"
+],
+"e": 144.7,
+"n": 23,
+"vo": "Because having access to technology isn't the same as knowing how to use it effectively."
+},
+{
+"t": 144.7,
+"f": "essay",
+"st": "UI",
+"why": "The first shortcut: the assignment writes itself.",
+"scene": "Recreated Claude window. \"Write my essay about renewable energy. 800 words.\" A finished essay fills the page.",
+"cam": "Fast scroll with the text",
+"mot": "Text fills faster than anyone could read",
+"light": "Interface light",
+"tr": "Push left",
+"met": "UI animation",
+"snd": "Fast soft ticks, then stop",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 150.7,
+"n": 24,
+"vo": "Think about how most people use AI. When they get an assignment, they ask AI to write the answer."
+},
+{
+"t": 150.7,
+"f": "explain",
+"st": "UI",
+"why": "The second: understanding on demand.",
+"scene": "A phone. \"Explain photosynthesis simply\" and a short clear answer.",
+"cam": "Slow rise along the phone",
+"mot": "Answer appears in two parts",
+"light": "Cool grey daylight",
+"tr": "Push left",
+"met": "UI animation",
+"snd": "One tap",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 154.3,
+"n": 25,
+"vo": "When they don't understand something, they ask AI to explain it."
+},
+{
+"t": 154.3,
+"f": "slides",
+"st": "UI",
+"why": "The third: a deck without a thought.",
+"scene": "A presentation window fills itself, slide by slide.",
+"cam": "Static",
+"mot": "Four slides build in the side column",
+"light": "Dark desk colour",
+"tr": "Push left",
+"met": "UI animation",
+"snd": "Three soft card sounds",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 157.7,
+"n": 26,
+"vo": "When they need a presentation, they ask AI to put it together."
+},
+{
+"t": 157.7,
+"f": "copy",
+"st": "UI",
+"why": "The real action behind all three: select, copy, paste.",
+"scene": "The AI answer on the left, all text selected. A report on the right, cursor on Paste.",
+"cam": "Slow drift from left window to right",
+"mot": "Selection, menu, paste, window closes",
+"light": "Neutral daylight",
+"tr": "Cut to black",
+"met": "UI animation",
+"snd": "Two clicks, a window close",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 163.0,
+"n": 27,
+"vo": "And once the result is ready, they simply copy it, use it, and move on."
+},
+{
+"t": 163.0,
+"f": "wrong",
+"st": "MOTION",
+"why": "Stop the pace. Let the question sit.",
+"scene": "\"Is that wrong?\" alone on charcoal. On \"Not necessarily\" the words fade to half strength and stay.",
+"cam": "None",
+"mot": "Almost nothing moves",
+"light": "Charcoal",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Music drops out for 2 seconds",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 167.8,
+"n": 28,
+"vo": "Is that wrong? Not necessarily. AI is designed to help us."
+},
+{
+"t": 167.8,
+"f": "machine",
+"st": "3D",
+"why": "The answer machine: one slot, identical sheets.",
+"scene": "A sealed grey machine pushes out one blank sheet after another onto a neat pile.",
+"cam": "Slow arc toward the slot",
+"mot": "Sheets leave at a steady rhythm",
+"light": "Dark studio, soft front key",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Paper feed, regular beat",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 175.4,
+"n": 29,
+"vo": "But the problem begins when we only use AI to get the final result. We start treating it as an answer machine, instead"
+},
+{
+"t": 175.4,
+"f": "grow35",
+"st": "3D",
+"why": "The other option: something that builds outward.",
+"scene": "One blue cube on a pale floor. White cubes attach to it and it starts to grow.",
+"cam": "Gentle orbit",
+"mot": "Cubes join from the blue one outward",
+"light": "First bright studio in the film",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Soft wooden contacts, few",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 179.1,
+"n": 30,
+"vo": "of a tool that can help us explore ideas and develop our thinking."
+},
+{
+"t": 179.1,
+"f": "split",
+"st": "3D",
+"why": "Two things that look alike from the front.",
+"scene": "Left: one flat page. Right: the same page opened into its layers.",
+"cam": "Locked split",
+"mot": "Right side opens while the left stays shut",
+"light": "Off-white against navy",
+"tr": "Hard cut",
+"met": "3D animation + motion graphics",
+"snd": "Low paper movement on the right only",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 184.2,
+"n": 31,
+"vo": "Because getting an answer and actually understanding something are two very different things."
+},
+{
+"t": 184.2,
+"f": "blocks60",
+"st": "3D",
+"why": "The viewpoint keeps turning.",
+"scene": "The blocks again. The curve of a question mark begins to show.",
+"cam": "Orbit continues",
+"mot": "Only the camera moves",
+"light": "Dark studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Piano note, one step higher",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 189.2,
+"n": 32,
+"vo": "And perhaps it's time to change the way we interact with this technology."
+},
+{
+"t": 189.2,
+"f": "trip",
+"st": "3D",
+"why": "Promise three clear parts.",
+"scene": "Three tall panels: the question mark, the work line, the opened page.",
+"cam": "Each panel drifts a little",
+"mot": "Panels open left to right on the beat of the sentence",
+"light": "Dark studio",
+"tr": "The left panel fills the frame",
+"met": "3D animation",
+"snd": "Three soft low notes",
+"sc": [
+"04 THE PROBLEM WITH HOW WE USE AI",
+"Critical reflection"
+],
+"e": 192.6,
+"n": 33,
+"vo": "I think there are three important shifts we need to start making."
+},
+{
+"t": 192.6,
+"f": "ch1",
+"st": "3D",
+"why": "Chapter opening.",
+"scene": "Solid ivory question mark on a dark floor, title on the left.",
+"cam": "Slow turn of the object, camera still",
+"mot": "The mark rotates 26 degrees toward the viewer",
+"light": "Warm key, blue side light",
+"tr": "Hard cut",
+"met": "3D animation + motion graphics",
+"snd": "Chapter sound, used 3 times only",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 196.4,
+"n": 34,
+"vo": "First, from answer seeker to question asker."
+},
+{
+"t": 196.4,
+"f": "branch",
+"st": "MOTION",
+"why": "One question becomes five better ones.",
+"scene": "\"Is this idea any good?\" on the left. Five sharper questions branch out to the right.",
+"cam": "Slow pull-out",
+"mot": "Lines draw first, questions follow one by one",
+"light": "Bright pale blue",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Light pencil line",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 202.4,
+"n": 35,
+"vo": "Don't just go to AI looking for answers. Use it to discover questions you haven't even thought of yet."
+},
+{
+"t": 202.4,
+"f": "plan",
+"st": "UI",
+"why": "The usual request, the usual result.",
+"scene": "\"Create a business plan for a coffee shop.\" A generic plan appears.",
+"cam": "Static",
+"mot": "Headings appear, body stays as grey lines",
+"light": "Interface light",
+"tr": "Scroll up into the next window",
+"met": "UI animation",
+"snd": "Send click",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 207.2,
+"n": 36,
+"vo": "For example, imagine you want to start a business. You could simply ask AI to create a"
+},
+{
+"t": 207.2,
+"f": "better",
+"st": "UI",
+"why": "The request that changes the result. Exactly what the VO says.",
+"scene": "A large empty composer. The full spoken prompt is typed in time with the voice.",
+"cam": "Slow push-in, 6 percent",
+"mot": "Words appear with the voice",
+"light": "Warm off-white",
+"tr": "Zoom into the send button",
+"met": "UI animation",
+"snd": "Soft typing under the voice",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 219.9,
+"n": 37,
+"vo": "business plan, but you could approach it differently. You could say, I have a business idea, but I'm not sure whether it's worth pursuing. Help me explore its potential. Ask me questions I haven't considered, and challenge the assumptions I'm"
+},
+{
+"t": 219.9,
+"f": "asks",
+"st": "UI",
+"why": "Now the AI asks you.",
+"scene": "Claude answers with three questions and a challenged assumption. The user types a reply.",
+"cam": "Scroll follows the questions",
+"mot": "Questions arrive one by one",
+"light": "Interface light",
+"tr": "Hard cut",
+"met": "UI animation",
+"snd": "Three soft arrivals",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 224.2,
+"n": 38,
+"vo": "making. See the difference? You're not just asking AI to produce something."
+},
+{
+"t": 224.2,
+"f": "grow60",
+"st": "3D",
+"why": "Your thinking gets larger.",
+"scene": "The white structure from shot 30, now wider.",
+"cam": "Orbit and slight rise",
+"mot": "Cubes keep joining",
+"light": "Bright studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Low swell",
+"sc": [
+"05A FROM ANSWER SEEKER TO QUESTION ASKER",
+"Insight"
+],
+"e": 226.9,
+"n": 39,
+"vo": "You're using it to expand the way you think."
+},
+{
+"t": 226.9,
+"f": "ch2",
+"st": "3D",
+"why": "Chapter opening.",
+"scene": "The work line with its blue gate, title on the left.",
+"cam": "Slow lateral move",
+"mot": "Pages travel along the line",
+"light": "Warm key, blue gate",
+"tr": "Hard cut",
+"met": "3D animation + motion graphics",
+"snd": "Chapter sound",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 231.7,
+"n": 40,
+"vo": "Second, from doing everything to delegating intelligently."
+},
+{
+"t": 231.7,
+"f": "pile",
+"st": "MOTION",
+"why": "Feel the load of small tasks.",
+"scene": "Task cards land on a dark desk, one per spoken task, and begin to overlap.",
+"cam": "Slow pull-out",
+"mot": "Each card lands on its word",
+"light": "Navy",
+"tr": "Cards slide off to the right",
+"met": "Motion graphics",
+"snd": "Paper card landings, one per card",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 242.3,
+"n": 41,
+"vo": "We're used to doing so many things manually. Finding references, summarizing documents, organizing information, creating reports, and handling countless other tasks."
+},
+{
+"t": 242.3,
+"f": "line15",
+"st": "3D",
+"why": "The pile becomes a flow.",
+"scene": "The same cards enter a line and pass under the first grey gate.",
+"cam": "Tracks sideways with one card",
+"mot": "Steady speed, no acceleration",
+"light": "Dark studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Low belt hum",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 247.6,
+"n": 42,
+"vo": "But AI can now help with many of these processes. With the rise of AI agents and"
+},
+{
+"t": 247.6,
+"f": "agent",
+"st": "UI",
+"why": "What delegation looks like on a real screen.",
+"scene": "A Monday routine. Four steps done, the last one waits: \"Send to the team: waiting for you\".",
+"cam": "Slow push toward the last row",
+"mot": "Rows complete one after another",
+"light": "Interface light",
+"tr": "Hard cut",
+"met": "UI animation",
+"snd": "One soft tick per step",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 253.9,
+"n": 43,
+"vo": "automation, some tasks can even be delegated to automated workflows that carry out multiple steps."
+},
+{
+"t": 253.9,
+"f": "clay",
+"st": "B-ROLL",
+"why": "Some work needs hands and judgment.",
+"scene": "Hands shaping clay on a dark cloth.",
+"cam": "Locked close shot",
+"mot": "Hands press and turn the clay",
+"light": "Soft window light",
+"tr": "Split wipe",
+"met": "Stock footage",
+"snd": "Clay and cloth",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 260.0,
+"n": 44,
+"vo": "So instead of always asking how to do everything ourselves, start asking which parts"
+},
+{
+"t": 260.0,
+"f": "sort",
+"st": "MOTION",
+"why": "Sort the work out loud.",
+"scene": "Two halves: what needs a person, what can be handed over.",
+"cam": "Static",
+"mot": "Cards move to their side as the VO names them",
+"light": "Off-white against navy",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Two card slides",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 265.6,
+"n": 45,
+"vo": "actually require human skills and judgment, and which parts can technology help me with."
+},
+{
+"t": 265.6,
+"f": "gate",
+"st": "3D",
+"why": "The person is the gate.",
+"scene": "Close on the end of the line. Nothing passes the blue gate until it is checked.",
+"cam": "Push toward the gate",
+"mot": "A page stops, waits, passes",
+"light": "Dark studio, blue gate brightest",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Belt stops, then one step",
+"sc": [
+"05B FROM DOING EVERYTHING TO DELEGATING INTELLIGENTLY",
+"Insight"
+],
+"e": 271.3,
+"n": 46,
+"vo": "This isn't about becoming lazy. It's about using our time and energy more intelligently."
+},
+{
+"t": 271.3,
+"f": "ch3",
+"st": "3D",
+"why": "Chapter opening.",
+"scene": "A page opened into three layers, title on the left.",
+"cam": "Slow orbit",
+"mot": "The closed page opens",
+"light": "Dark studio, glass layer catches the light",
+"tr": "Hard cut",
+"met": "3D animation + motion graphics",
+"snd": "Chapter sound",
+"sc": [
+"05C FROM PASSIVE USER TO CRITICAL THINKER",
+"Insight"
+],
+"e": 277.6,
+"n": 47,
+"vo": "Third, from passive user to critical thinker. And this might be the most important one."
+},
+{
+"t": 277.6,
+"f": "reason",
+"st": "UI",
+"why": "Ask how it got there.",
+"scene": "\"Explain the reasoning behind your answer.\" Two assumptions are highlighted in the reply.",
+"cam": "Slow push to the highlights",
+"mot": "Highlights sweep in",
+"light": "Interface light",
+"tr": "Hard cut",
+"met": "UI animation",
+"snd": "One marker stroke",
+"sc": [
+"05C FROM PASSIVE USER TO CRITICAL THINKER",
+"Insight"
+],
+"e": 284.7,
+"n": 48,
+"vo": "Don't automatically accept everything AI tells you. Ask it to explain the reasoning behind its answers."
+},
+{
+"t": 284.7,
+"f": "sides",
+"st": "MOTION",
+"why": "Make it argue against itself.",
+"scene": "The case for on the left, the case against on the right, in reversed colours.",
+"cam": "Static",
+"mot": "Right side slides in and pushes the left",
+"light": "Off-white against near black",
+"tr": "Push right",
+"met": "Motion graphics",
+"snd": "One firm slide",
+"sc": [
+"05C FROM PASSIVE USER TO CRITICAL THINKER",
+"Insight"
+],
+"e": 288.8,
+"n": 49,
+"vo": "Ask for opposing perspectives. Look for weaknesses in its arguments."
+},
+{
+"t": 288.8,
+"f": "verify",
+"st": "UI",
+"why": "Verification in one picture, with a real number from this video.",
+"scene": "An AI sentence says 40% in 2025. The source table says 80%. The wrong figure is struck through.",
+"cam": "Eye moves left to right, small pan",
+"mot": "Strike draws when the table row lights up",
+"light": "Navy desk",
+"tr": "Hard cut",
+"met": "UI animation",
+"snd": "One pen stroke",
+"sc": [
+"05C FROM PASSIVE USER TO CRITICAL THINKER",
+"Insight"
+],
+"e": 292.6,
+"n": 50,
+"vo": "And always remember to verify the information."
+},
+{
+"t": 292.6,
+"f": "layers100",
+"st": "3D",
+"why": "Judging an answer means opening it.",
+"scene": "The three layers fully apart: what it claims, what supports it, what it assumes.",
+"cam": "Continues the orbit of the chapter opening",
+"mot": "Labels arrive after the layers settle",
+"light": "Dark studio",
+"tr": "Hold, then cut",
+"met": "3D animation + motion graphics",
+"snd": "Low glass tone",
+"sc": [
+"05C FROM PASSIVE USER TO CRITICAL THINKER",
+"Insight"
+],
+"e": 299.3,
+"n": 51,
+"vo": "Because the easier it becomes to get answers, the more important our ability to evaluate those answers becomes."
+},
+{
+"t": 299.3,
+"f": "escalator",
+"st": "B-ROLL",
+"why": "Faster, without a step of your own.",
+"scene": "Top view of two empty escalators running.",
+"cam": "Locked top shot",
+"mot": "Steps run past",
+"light": "Low, cold",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Machine hum",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 305.3,
+"n": 52,
+"vo": "But there's another side to this that we shouldn't ignore. AI can certainly help us work faster."
+},
+{
+"t": 305.3,
+"f": "tilt",
+"st": "3D",
+"why": "How much did you hand over?",
+"scene": "A beam: one blue block on one end, white blocks added to the other until it tips.",
+"cam": "Slow drift left to right",
+"mot": "One block per phrase, the beam tips on \"too much\"",
+"light": "Dark studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Soft wood, low creak",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 310.3,
+"n": 53,
+"vo": "But is it always a good thing to hand over too much of our thinking to technology?"
+},
+{
+"t": 310.3,
+"f": "paper",
+"st": "MOTION",
+"why": "Name the study clearly.",
+"scene": "The first page of the paper: real title, both institutions, \"CHI 2025\".",
+"cam": "Slow move down the page",
+"mot": "Institutions appear as they are named",
+"light": "Cool grey",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Paper",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 314.2,
+"n": 54,
+"vo": "Researchers from Carnegie Mellon University and Microsoft Research surveyed"
+},
+{
+"t": 314.2,
+"f": "c319",
+"st": "3D",
+"why": "Real people behind the finding.",
+"scene": "Exactly 319 figures on a pale floor.",
+"cam": "High slow glide",
+"mot": "Figures appear in rows",
+"light": "Bright studio",
+"tr": "Match move",
+"met": "3D animation",
+"snd": "Quiet roll",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 317.4,
+"n": 55,
+"vo": "319 knowledge workers and collected"
+},
+{
+"t": 317.4,
+"f": "c936",
+"st": "3D",
+"why": "And exactly how much they shared.",
+"scene": "Exactly 936 cards, laid out edge to edge.",
+"cam": "Same glide, continues",
+"mot": "Cards settle in a wave",
+"light": "Bright studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Many small papers, very low",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 326.0,
+"n": 56,
+"vo": "936 real-world examples of AI use in professional tasks. The study was presented at the CHI 2025 conference."
+},
+{
+"t": 326.0,
+"f": "assoc",
+"st": "MOTION",
+"why": "Two findings, side by side, no overclaiming.",
+"scene": "Two lines: confidence in AI goes with less critical thinking, confidence in yourself with more. Note: association, not proof of cause.",
+"cam": "Static",
+"mot": "Left line draws first, right line on \"At the same time\"",
+"light": "Flat off-white",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "None",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 338.3,
+"n": 57,
+"vo": "One of its findings was that greater confidence in AI was associated with less critical thinking. At the same time, people who were more confident in their own skills reported doing more critical thinking."
+},
+{
+"t": 338.3,
+"f": "shift",
+"st": "MOTION",
+"why": "Where the thinking goes instead.",
+"scene": "Verify, Integrate, Oversee. Each word takes full strength when it is spoken.",
+"cam": "Static",
+"mot": "Strength moves down the list",
+"light": "Charcoal",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Three low notes",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 352.1,
+"n": 58,
+"vo": "The researchers also found that the nature of critical thinking changes when people work with AI. The focus shifts toward verifying information, integrating AI-generated responses, and overseeing the work performed by these systems."
+},
+{
+"t": 352.1,
+"f": "doors0",
+"st": "3D",
+"why": "A pause, and the first daylight.",
+"scene": "A small blue figure in front of a single opening in a white wall.",
+"cam": "Very slow push",
+"mot": "Figure stands still",
+"light": "Soft daylight",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Music thins to one note",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 360.6,
+"n": 59,
+"vo": "And this tells us something important. AI doesn't make critical thinking unnecessary. It changes how we need to apply it."
+},
+{
+"t": 360.6,
+"f": "over",
+"st": "3D",
+"why": "You do not do every step. You still know the line.",
+"scene": "The whole line from directly above, gates and pages like a diagram.",
+"cam": "Slow pull-out",
+"mot": "Everything runs calmly",
+"light": "Dark studio, last dark 3D shot before the turn",
+"tr": "Fade up to white, 10 frames",
+"met": "3D animation",
+"snd": "Belt hum fades",
+"sc": [
+"06 THE HIDDEN COST OF DEPENDENCY",
+"Critical reflection"
+],
+"e": 366.9,
+"n": 60,
+"vo": "We don't have to do everything ourselves. But we still need to understand what we're doing."
+},
+{
+"t": 366.9,
+"f": "doors1",
+"st": "3D",
+"why": "Step through.",
+"scene": "The figure is inside. Opening after opening leads to light.",
+"cam": "Follows the figure forward",
+"mot": "Figure glides through the first opening",
+"light": "Bright daylight from the far end",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Strings enter",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 374.4,
+"n": 61,
+"vo": "So what's the real advantage of using AI? I don't think it's simply about getting more work done in less time."
+},
+{
+"t": 374.4,
+"f": "fog",
+"st": "B-ROLL",
+"why": "Room to think.",
+"scene": "Sun over a sea of cloud.",
+"cam": "Existing slow aerial",
+"mot": "Camera only",
+"light": "Golden, open",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Wide air",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 378.4,
+"n": 62,
+"vo": "It's about being able to explore more possibilities."
+},
+{
+"t": 378.4,
+"f": "dome",
+"st": "B-ROLL",
+"why": "New fields.",
+"scene": "Observatory dome above mountain ridges.",
+"cam": "Existing aerial approach",
+"mot": "Camera only",
+"light": "Evening ridges",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Wind",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 384.4,
+"n": 63,
+"vo": "You can learn about new fields, develop ideas, challenge your own thinking,"
+},
+{
+"t": 384.4,
+"f": "openlib",
+"st": "B-ROLL",
+"why": "Many perspectives in one place.",
+"scene": "Vast modern library, levels and shelves in every direction.",
+"cam": "Existing slow pan",
+"mot": "People far away, tiny",
+"light": "White daylight",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Large room tone",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 391.0,
+"n": 64,
+"vo": "explore different perspectives, and do things that once felt too complicated to accomplish on your own."
+},
+{
+"t": 391.0,
+"f": "pages",
+"st": "B-ROLL",
+"why": "It still takes your own effort.",
+"scene": "A page being turned in a real book.",
+"cam": "Close, locked",
+"mot": "One page turns",
+"light": "Warm side light",
+"tr": "Hard cut",
+"met": "Stock footage",
+"snd": "Page turn",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 396.6,
+"n": 65,
+"vo": "But all of this requires the initiative to learn and the willingness to think."
+},
+{
+"t": 396.6,
+"f": "grow3",
+"st": "3D",
+"why": "On its own, the tool is one block.",
+"scene": "A single blue cube on an empty pale floor.",
+"cam": "Still",
+"mot": "Nothing happens, on purpose",
+"light": "Bright studio",
+"tr": "Same frame continues",
+"met": "3D animation",
+"snd": "Silence",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 402.9,
+"n": 66,
+"vo": "Because AI doesn't automatically make someone smarter. Technology creates possibilities."
+},
+{
+"t": 402.9,
+"f": "grow100",
+"st": "3D",
+"why": "What you build is the difference.",
+"scene": "The full structure rises from that one cube.",
+"cam": "Orbit and rise, 14 seconds in two parts",
+"mot": "150 cubes join in one long movement",
+"light": "Bright studio, sun from the left",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Music at its fullest",
+"sc": [
+"07 THE REAL ADVANTAGE OF AI",
+"Inspiration"
+],
+"e": 417.4,
+"n": 67,
+"vo": "What you do with those possibilities is what makes the difference. So maybe it's time to stop seeing AI as just another technology that gives us quick answers. Start seeing it as a tool that can expand what we're capable of."
+},
+{
+"t": 417.4,
+"f": "u1",
+"st": "B-ROLL",
+"why": "Callback one: learning.",
+"scene": "The readers from shot 05, later in the same clip.",
+"cam": "Slower than before",
+"mot": "Words \"to learn\" at the bottom",
+"light": "Window light",
+"tr": "Hard cut",
+"met": "Stock footage + motion graphics",
+"snd": "Music steps back",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 421.2,
+"n": 68,
+"vo": "Use AI to learn, not just to complete assignments."
+},
+{
+"t": 421.2,
+"f": "u2",
+"st": "MOTION",
+"why": "Callback two: challenge.",
+"scene": "The case for and against, dimmed, with \"to challenge your ideas\".",
+"cam": "Still",
+"mot": "Dim down, words arrive",
+"light": "Dark",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "None",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 426.2,
+"n": 69,
+"vo": "Use AI to challenge your ideas, not just to validate what you already believe."
+},
+{
+"t": 426.2,
+"f": "u3",
+"st": "3D",
+"why": "Callback three: simplify, but stay at the gate.",
+"scene": "The blue gate at the end of the line, with \"to simplify your work\".",
+"cam": "Slow push",
+"mot": "A page stops and waits",
+"light": "Dark studio",
+"tr": "Hard cut",
+"met": "3D animation + motion graphics",
+"snd": "Belt stops",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 431.8,
+"n": 70,
+"vo": "Use AI to simplify your work. But don't hand over all your responsibilities."
+},
+{
+"t": 431.8,
+"f": "blocks80",
+"st": "3D",
+"why": "Nearly there.",
+"scene": "The blocks are one step away from their shape.",
+"cam": "Orbit slows down",
+"mot": "Only the camera moves",
+"light": "Dark studio",
+"tr": "Hard cut",
+"met": "3D animation",
+"snd": "Piano from the opening",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 438.1,
+"n": 71,
+"vo": "And most importantly, don't stop thinking just because there's now a technology that can generate things for us."
+},
+{
+"t": 438.1,
+"f": "same100",
+"st": "3D",
+"why": "Everyone has the same block.",
+"scene": "Rows of identical blocks. One is fully opened into steps.",
+"cam": "Slow push, shallow focus",
+"mot": "Steps settle",
+"light": "Dark studio, narrow key",
+"tr": "Cut to black for 10 frames",
+"met": "3D animation",
+"snd": "Everything fades to silence",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 445.4,
+"n": 72,
+"vo": "Because in a world where almost everyone has access to the same technology, the difference isn't simply who uses AI."
+},
+{
+"t": 445.4,
+"f": "final",
+"st": "MOTION",
+"why": "The sentence the film was built for.",
+"scene": "\"It's who knows how to use it.\" alone on black. The words that carry the meaning are at full strength.",
+"cam": "None",
+"mot": "Words appear with the voice, then hold",
+"light": "Near black",
+"tr": "Hold, then cut",
+"met": "Motion graphics",
+"snd": "Silence, then one low note after \"it\"",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 447.9,
+"n": 73,
+"vo": "It's who knows how to use it."
+},
+{
+"t": 447.9,
+"f": "brand",
+"st": "MOTION",
+"why": "Sign off.",
+"scene": "Channel avatar and name.",
+"cam": "None",
+"mot": "Simple reveal",
+"light": "Near black",
+"tr": "Hard cut",
+"met": "Motion graphics",
+"snd": "Warm chord",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 456.2,
+"n": 74,
+"vo": "This is NotYourLecture. I'm not your lecturer. I'm just here to explore ideas, technology, and the way we think."
+},
+{
+"t": 456.2,
+"f": "end",
+"st": "3D",
+"why": "Pay off the first shot.",
+"scene": "Daylight. The camera completes its turn and the scatter becomes a question mark. It was always there.",
+"cam": "Orbit ends exactly at the one angle where it reads",
+"mot": "Last blocks line up on \"differently\"",
+"light": "Bright studio",
+"tr": "Fade to off-white",
+"met": "3D animation",
+"snd": "Opening melody resolves",
+"sc": [
+"08 FINAL MESSAGE",
+"Resolution"
+],
+"e": 460.05,
+"n": 75,
+"vo": "And hopefully, help you see things a little differently. See you in the next one."
+}
+]
