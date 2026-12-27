@@ -1,188 +1,203 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><title>Claude cepat kena limit</title><style>
 @font-face{font-family:IN;font-weight:100 900;src:url({{URI:../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2}}) format('woff2')}
+@font-face{font-family:PJ;font-weight:800;src:url({{URI:../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2}}) format('woff2')}
+@font-face{font-family:IS;font-style:italic;src:url({{URI:../assets/fonts/instrument-serif-latin-400-italic.woff2}}) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1920px;overflow:hidden;background:#F2F2F2;font-family:IN;color:#262626;font-weight:700;letter-spacing:-.025em}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE9;font-family:IN;color:#1B1A18;font-weight:500;letter-spacing:-.02em}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
-.p{position:absolute;top:0}
-.blob{position:absolute;width:900px;height:900px;border-radius:50%}
-.a{position:absolute;left:130px;width:740px;text-align:center;line-height:1.1;opacity:0}
-.w{display:inline-block;opacity:0;margin:0 .1em}
-.card{position:absolute;left:130px;width:740px;background:#fff;border-radius:36px;box-shadow:0 30px 60px rgba(20,24,40,.13),0 8px 18px rgba(20,24,40,.06);opacity:0}
-.tile{display:flex;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 18px 36px rgba(20,24,40,.15),0 4px 10px rgba(20,24,40,.07)}
-.tile img{width:58%;height:58%;display:block}
-.tile svg{width:46%;height:46%;fill:#262626}
-.mid{display:flex;justify-content:center;align-items:center;gap:36px}
-.src{font-size:34px;font-weight:600;color:#6E6E76;letter-spacing:-.01em}
-.sub{font-size:44px;font-weight:600;color:#6E6E76}
-.acc{color:#EE6A1F}
-.row{display:flex;align-items:center;gap:26px}
-.trk{flex:1;height:40px;border-radius:20px;background:#ECECEF;overflow:hidden}
-.bar{height:100%;border-radius:20px;background:#C9C9D0;width:0}
-.win .bar{background:#EE6A1F}
-.num{width:262px;flex:none;text-align:right;white-space:nowrap;font-size:88px;font-weight:800;color:#77777F;line-height:1.2}
-.win .num{color:#262626}
-.lab{font-size:36px;font-weight:600;color:#6E6E76;line-height:1.3}
-.pill{display:inline-flex;align-items:center;gap:16px;background:#262626;color:#fff;border-radius:999px;padding:18px 36px;font-size:56px;line-height:1.2;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;width:340px;height:120px;border-radius:999px;background:#fff;font-size:56px;box-shadow:0 18px 36px rgba(20,24,40,.15)}
-svg.ov{position:absolute;left:0;top:0;overflow:visible}
+.p{position:absolute;top:0;width:1080px;height:1920px}
+.a{position:absolute;left:160px;width:760px;text-align:center;line-height:1.12;opacity:0}
+.card{position:absolute;left:160px;width:760px;background:#fff;border-radius:34px;box-shadow:0 34px 70px rgba(60,48,30,.14),0 8px 18px rgba(60,48,30,.06);opacity:0;overflow:hidden}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 24px 44px rgba(60,48,30,.17),0 5px 12px rgba(60,48,30,.07)}
+.tile img{width:56%;height:56%;display:block}
+.tile svg{width:44%;height:44%;display:block}
+.tile.f svg{fill:#1B1A18}
+.tile.s svg{fill:none;stroke:#1B1A18;stroke-width:2}
+.cw{display:inline-block;opacity:0;margin:0 .12em}
+.k{font-family:PJ;font-weight:800;letter-spacing:-.035em}
+.it{font-family:IS;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lab{font-size:38px;font-weight:600;color:#8C877E;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:20px;background:#1B1A18;color:#fff;border-radius:999px;padding:22px 44px;font-size:60px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill .ic{width:56px;height:56px;display:inline-block}
 .ic svg{width:100%;height:100%;display:block}
-.mk{background:linear-gradient(rgba(238,106,31,.28),rgba(238,106,31,.28)) no-repeat 0 88%/0% 40%;padding:0 .06em}
+.rw{display:flex;align-items:center;gap:26px;font-size:60px;font-weight:700;line-height:1.2;white-space:nowrap;opacity:0}
+.rw .ic{width:62px;height:62px;flex:none}
+.rw .ic svg{fill:none;stroke:currentColor;stroke-width:2.2}
+.tn{display:inline-block;white-space:nowrap}
+.mk{background:linear-gradient(rgba(238,106,31,.3),rgba(238,106,31,.3)) no-repeat 0 88%/0% 42%;padding:0 .06em}
 .ty{white-space:pre-wrap}
+svg.ov{position:absolute;left:0;top:0;overflow:visible}
 </style><body>
 <div id="world"></div>
-<div id="brand" style="position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92">@researchq.id</div>
+<div id="brand">@researchq.id</div>
 <script>
 const DUR=40.5, W=1400;
 const ENV={{ENV}};
-const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x,
- eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2), mix=(a,b,k)=>a.map((v,j)=>Math.round(v+(b[j]-v)*k));
+const GREY=[184,177,166],INK=[27,26,24],ACC=[238,106,31];
 const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',gpt:'{{URI:../assets/icons/color/openai-icon.svg}}',gem:'{{URI:../assets/icons/color/gemini-icon.svg}}',yt:'{{URI:../assets/icons/color/youtube-icon.svg}}'};
 const I={save:{{SVG:../assets/icons/bookmark-24.svg}},plus:{{SVG:../assets/icons/plus-24.svg}},work:{{SVG:../assets/icons/workflow-24.svg}},
- ok:{{SVG:../assets/icons/check-circle-24.svg}},copy:{{SVG:../assets/icons/copy-24.svg}},link:{{SVG:../assets/icons/link-24.svg}}};
-const logo=(k,d,pid='')=>`<div class="tile" ${pid} style="width:${d}px;height:${d}px"><img src="${L[k]}" alt=""></div>`;
-const ico=(k,d)=>`<div class="tile" style="width:${d}px;height:${d}px">${I[k]}</div>`;
-// waktu mulai tiap adegan = detik VO
-const T=[0,1.6,4.9,7.6,11.6,18.2,20.3,21.6,24.6,27.5,30.3,37.0];
-const GLOW=['238,106,31','245,180,0','59,130,246','139,92,246','238,106,31','22,163,74','245,180,0','59,130,246','238,106,31','22,163,74','239,68,68','245,180,0'];
+ ok:{{SVG:../assets/icons/check-circle-24.svg}},link:{{SVG:../assets/icons/link-24.svg}},
+ doc:{{SVG:../assets/icons/lucide/file-text.svg}},msg:{{SVG:../assets/icons/lucide/message-square-text.svg}},zap:{{SVG:../assets/icons/lucide/zap.svg}},
+ bat:{{SVG:../assets/icons/lucide/battery-low.svg}},chk:{{SVG:../assets/icons/lucide/check.svg}}};
+// waktu mulai tiap adegan = detik VO; potong langsung, blur hanya di 20.3 dan 30.3
+const T=[0,1.6,4.9,7.6,11.6,14.0,18.2,20.3,21.6,24.6,27.5,30.3,32.15,37.0], BLUR=[20.3,30.3];
 const world=document.getElementById('world');
-const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';
- p.innerHTML=`<div class="blob" data-bebas style="left:${i===0?50:i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
- world.appendChild(p);return p});
+const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';world.appendChild(p);return p});
 const items=[];
-function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);if(t0<T[i]+.45&&fx!=='draw')t0-=.3;items.push({e,fx,t0});return e}
-const wt=(s,ts)=>s.split(' ').map((w,i)=>`<span class="w" data-t="${ts[i]}">${w}</span>`).join(' ');
-const words=(s,t0,step=.16)=>s.split(' ').map((w,i)=>`<span class="w" data-t="${(t0+i*step).toFixed(2)}">${w}</span>`).join(' ');
-const num=(v,dec,suf,t0,cls,style='')=>`<span class="${cls}" style="${style}" data-count="${v}" data-dec="${dec}" data-suf="${suf}" data-t="${t0}">${v}</span>`;
-const source=(i,y,s,t)=>add(i,s,`top:${y}px`,'up',t,'a src');
-function mascot(i,pose,dw,t0){const M={n_shrug:{W:1233,H:1179,x:547,y:534,w:162,h:95,u:'{{URI:../assets/mascot/poses/b_n_shrug.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_shrug.png}}'},
- n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_idea.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_idea.png}}'},
- n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93,u:'{{URI:../assets/mascot/poses/b_n_wink.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_wink.png}}'}}[pose];
- const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${M.m}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
- `left:${(pose==='n_shrug'?500-dw/2:1024-dw)}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
-function line(i,d,t0,color='#B9B9C2',w=5){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
-
-const punch=(e,at)=>{e.dataset.punch=at;return e};
+function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);
+ if(t0>-1&&i&&t0<T[i]+.3)t0=T[i]-.5; /* potong ke frame yang sudah terbentuk (V5+V6) */items.push({e,fx,t0});return e}
+// node bulat + batang penghubung (V5+V6)
+const node=(i,x,y,d,inner,t0,kind='f')=>add(i,`<div class="tile ${kind}" style="width:${d}px;height:${d}px">${inner}</div>`,`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`,'pop',t0,'a');
+const logo=(i,x,y,d,k,t0)=>node(i,x,y,d,`<img src="${L[k]}" alt="">`,t0);
+function line(i,d,t0,color='#2A2824',w=4,dash=''){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';if(dash)e.dataset.dash=dash;return e}
+// teks: kata datang abu-abu lalu menghitam; k = kata kunci tebal, f = kata biasa, a = aksen
+const early=(i,t)=>i&&t>-1&&t<T[i]+.6?T[i]-.5:t;  /* kata pertama sudah ada saat potong */
+const cap=(i,y,parts,style='')=>add(i,parts.map(([s,kind,t,fs])=>(t=early(i,t),`<span class="cw ${kind.includes('k')?'k':''} ${kind.includes('i')?'it':''}" data-t="${t}" data-c="${kind.includes('a')?'a':'i'}" style="font-size:${fs}px">${s}</span>`)).join(''),`top:${y}px;${style}`,'none',-1);
+const row=(i,y,icon,s,t,color='')=>add(i,`<div class="rw" data-t="${t}" ${color?'data-c="a"':''}><span class="ic">${I[icon]}</span>${s}</div>`,`top:${y}px;display:flex;justify-content:center`,'none',-1);
+const trackName=(i,y,s,t,end)=>{t=early(i,t);const e=add(i,`<span class="tn k" data-t="${t}">${s}</span>`,`top:${y}px;font-size:124px`,'none',-1);if(end)e.dataset.until=end;return e};
 const until=(e,at)=>{e.dataset.until=at;return e};
-const cursor=(i,x,y,t0,end)=>{const e=add(i,`<svg class="ov" width="90" height="100" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#262626" stroke="#fff" stroke-width="1.5"/></svg>`,`left:${x}px;top:${y}px;width:90px;height:100px`,'cursor',t0);e.dataset.bebas='';if(end)until(e,end);return e};
-const lines=(n,w0,cls='')=>Array.from({length:n},(_,j)=>`<div class="ln ${cls}" data-j="${j}" style="height:22px;border-radius:11px;background:#E3E3E8;margin:16px 0;width:${[96,88,92,70,94,84,60][j%7]}%"></div>`).join('');
+const punch=(e,at)=>{e.dataset.punch=at;return e};
+const cursor=(i,x,y,t0,end)=>{const e=add(i,`<svg class="ov" width="90" height="100" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#1B1A18" stroke="#fff" stroke-width="1.5"/></svg>`,`left:${x}px;top:${y}px;width:90px;height:100px`,'cursor',t0);e.dataset.bebas='';if(end)until(e,end);return e};
+const bars=(n,id,c='#E6E1D8')=>`<div id="${id}">`+Array.from({length:n},(_,j)=>`<div class="ln" data-j="${j}" style="height:22px;border-radius:11px;background:${c};margin:16px 0;width:${[96,88,92,70,94,84,60][j%7]}%"></div>`).join('')+'</div>';
+function mascot(i,pose,dw,t0,left){const M={n_shrug:{W:1233,H:1179,x:547,y:534,w:162,h:95},n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103},n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93}}[pose];
+ const U={n_shrug:['{{URI:../assets/mascot/poses/b_n_shrug.png}}','{{URI:../assets/mascot/mouths/mo_n_shrug.png}}'],n_idea:['{{URI:../assets/mascot/poses/b_n_idea.png}}','{{URI:../assets/mascot/mouths/mo_n_idea.png}}'],n_wink:['{{URI:../assets/mascot/poses/b_n_wink.png}}','{{URI:../assets/mascot/mouths/mo_n_wink.png}}']}[pose];
+ const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${U[0]}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${U[1]}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
+ `left:${left??540-dw/2}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas='';return e}
 
-// 1 hook (frame 0 = cover)
-punch(add(0,'Claude','top:300px;font-size:170px;font-weight:800;letter-spacing:-.04em','up',-1,'a mid'),.1);
-punch(add(0,'KENA LIMIT','top:500px;font-size:136px;font-weight:800;line-height:1.1;color:#EE6A1F;letter-spacing:-.04em;white-space:nowrap','up',-1,'a mid'),.85);
-add(0,`<div style="display:flex;align-items:center;gap:30px;padding:40px 44px">${logo('claude',120)}<div style="flex:1"><div class="lab" style="font-size:40px;padding-bottom:16px">cepet banget habis</div><div class="trk" style="height:44px;border-radius:22px"><div class="bar" id="lim" style="background:#EE6A1F;border-radius:22px"></div></div></div></div>`,'top:740px','up',-1,'card');
-mascot(0,'n_shrug',640,-1);
+// 0 hook, frame 0 = cover lengkap: jaringan node (V6) + teks dua ketebalan
+[[250,360,'msg'],[830,360,'doc'],[250,640,'zap'],[830,640,'bat']].forEach(([x,y,k])=>{line(0,`M540 500 L${x} ${y}`,-1,'#CFC7BA',3);node(0,x,y,120,I[k],-1,'s')});
+punch(logo(0,540,500,250,'claude',-1),.1);
+cap(0,800,[['Claude','f',-1,88],['cepet','f',-1,88]]);
+punch(cap(0,915,[['kena','k',-1,150],['limit','ka',-1,150]],'white-space:nowrap'),.85);
+mascot(0,'n_shrug',560,-1);
 
-// 2 satu instruksi
-add(1,`<span class="acc" style="font-size:250px;font-weight:800;line-height:1.05">1</span><span style="font-size:120px;font-weight:800;margin-left:28px">instruksi</span>`,'top:270px;white-space:nowrap;display:flex;align-items:baseline;justify-content:center','slam',1.75);
-add(1,`<div style="padding:34px 44px 38px;text-align:left"><div class="lab" style="padding-bottom:10px">Instructions</div><div style="font-size:46px;font-weight:600;line-height:1.3"><span class="ty" data-t="2.75" data-cps="42" data-full="Langsung ke inti: jawaban dulu, alasan singkat sesudahnya.">Langsung ke inti: jawaban dulu, alasan singkat sesudahnya.</span></div><div style="font-size:46px;font-weight:600;line-height:1.3;margin-top:18px;color:#6E6E76">Satu paragraf maksimal tiga kalimat.</div></div>`,'top:600px','card',2.5,'card');
-add(1,wt('biar limit nggak cepat habis',[3.38,3.68,3.96,4.18,4.42]),'top:1150px;font-size:54px;white-space:nowrap','none',3.4);
-line(1,'M300 1250 Q500 1272 700 1250',4.3,'#EE6A1F',12);
+// 1 satu instruksi: node dokumen -> batang -> kartu Instructions (diketik)
+node(1,540,330,190,I.doc,1.75,'s');
+line(1,'M540 430 V530',2.1);
+add(1,`<div style="padding:34px 44px 38px;text-align:left"><div class="lab" style="padding-bottom:10px">Instructions</div><div style="font-size:46px;font-weight:650;line-height:1.3"><span class="ty" data-t="2.75" data-cps="40" data-full="Langsung ke inti: jawaban dulu, alasan singkat sesudahnya.">x</span></div></div>`,'top:540px','card',2.4,'card');
+cap(1,880,[['1','ka',1.9,210],['instruksi','k',2.54,130]],'white-space:nowrap');
+cap(1,1130,[['limit','f',3.68,66],['nggak','f',3.96,66],['cepet','f',4.18,66],['habis','f',4.42,66]],'white-space:nowrap');
+line(1,'M330 1222 Q540 1244 750 1222',4.5,'#1B1A18',8);
 
-// 3 save + follow
-add(2,wt('Save',[5.08]),'top:260px;font-size:150px;font-weight:800','none',5.0);
-add(2,wt('dan follow',[6.06,6.38]),'top:420px;font-size:130px;font-weight:800;color:#EE6A1F;white-space:nowrap','none',6.3);
-const sv=punch(add(2,`<span class="btn" style="gap:18px;width:auto;padding:0 46px"><span class="ic" style="width:56px;height:56px;display:inline-block">${I.save}</span>Save</span>`,'top:660px','pop',5.2,'a mid'),5.6);
-const fo=punch(add(2,`<span class="btn" style="gap:18px;width:auto;padding:0 46px;background:#262626;color:#fff"><span class="ic" style="width:56px;height:56px;display:inline-block;fill:#fff">${I.plus}</span>Follow</span>`,'top:880px','pop',6.1,'a mid'),6.65);
-cursor(2,650,720,5.0,6.1);cursor(2,663,940,6.0);
-add(2,wt('video ini, akun ini',[5.68,5.84,6.6,6.88]),'top:1130px;font-size:52px;color:#6E6E76','none',5.6);
+// 2 save + follow: dua pil hitam (V5)
+const sv=punch(add(2,`<span class="pill"><span class="ic" style="fill:#fff">${I.save}</span>video ini</span>`,'top:330px;display:flex;justify-content:center','pop',5.2,'a'),5.6);
+const fo=punch(add(2,`<span class="pill"><span class="ic" style="fill:#fff">${I.plus}</span>akun ini</span>`,'top:500px;display:flex;justify-content:center','pop',6.1,'a'),6.65);
+line(2,'M540 445 V495',5.9);
+cursor(2,775,380,5.0,6.1);cursor(2,765,550,6.0);
+cap(2,760,[['Save','k',5.08,170]]);
+cap(2,960,[['dan','f',6.06,90],['follow','k',6.38,150]],'white-space:nowrap');
 
-// 4 kenapa cepat habis
-add(3,'Kenapa','top:270px;font-size:110px;font-weight:800','mask',7.7);
-add(3,'cepat habis?','top:395px;font-size:118px;font-weight:800;color:#EE6A1F;white-space:nowrap','mask',8.5);
-add(3,`<div style="padding:34px 44px"><div style="font-size:56px;line-height:1.2;padding-bottom:6px">Jawaban <span class="mk" data-t="9.9">kepanjangan</span></div><div id="grow">${lines(7)}</div></div>`,'top:600px','card',9.3,'card');
-add(3,`<div style="display:flex;align-items:center;gap:30px;padding:34px 44px">${ico('work',110)}<span style="font-size:56px;line-height:1.2">Tugasnya <span class="mk" data-t="11.0">berat</span></span></div>`,'top:1170px','card',10.6,'card');
+// 3 kenapa cepat habis: pohon bercabang (V5)
+logo(3,540,320,170,'claude',7.7);
+line(3,'M540 405 V470 H320 V555',9.1);line(3,'M540 470 H760 V555',10.35);
+node(3,320,630,150,I.msg,9.4,'s');node(3,760,630,150,I.work,10.66);
+add(3,`<div style="font-size:48px;font-weight:700;line-height:1.2">Jawaban <span class="mk" data-t="9.95">kepanjangan</span></div>${bars(3,'grow')}`,'left:160px;width:320px;top:730px','up',9.6,'a');
+add(3,`<div style="font-size:48px;font-weight:700;line-height:1.2">Tugas <span class="mk" data-t="11.1">berat</span></div>`,'left:600px;width:320px;top:730px','up',10.8,'a');
+cap(3,1030,[['Kenapa','k',7.78,120]]);
+cap(3,1170,[['cepat','f',8.68,110],['habis?','k',8.94,120]],'white-space:nowrap');
 
-// 5 langsung ke inti
-add(4,'Langsung','top:270px;font-size:120px;font-weight:800','mask',11.8);
-add(4,'ke inti','top:395px;font-size:150px;font-weight:800;color:#EE6A1F','slam',12.94);
-add(4,`<div style="padding:26px 44px" id="shrink">${lines(7,0,'sh')}</div>`,'top:600px','card',12.0,'card');
-[['Jawaban dulu',14.1],['Alasan singkat',15.1],['Tanpa basa-basi',16.45]].forEach(([s,t],j)=>add(4,`<span class="pill">${s}</span>`,`top:${880+j*150}px`,'pop',t));
+// 4 ke inti: dokumen -> balon jawaban dipangkas -> checklist
+node(4,540,320,170,I.doc,11.76,'s');
+line(4,'M540 410 V470',12.0);
+add(4,`<div style="padding:24px 44px">${bars(7,'shrink')}</div>`,'top:480px','card',12.1,'card');
+cap(4,770,[['ke','k',11.8,150],['inti','ka',12.0,150]],'white-space:nowrap');
 
-// 6 AI lain
-add(5,wt('Bisa di AI lain',[18.76,19.24,19.36,19.56]),'top:300px;font-size:120px;font-weight:800;white-space:nowrap','none',18.3);
-[['claude','Claude',18.6],['gpt','ChatGPT',19.0],['gem','Gemini',19.4]].forEach(([k,n,t],j)=>
- add(5,`<div style="display:flex;flex-direction:column;align-items:center;gap:18px">${logo(k,190)}<span style="font-size:44px;line-height:1.3">${n}</span></div>`,`left:${500-120+(j-1)*270-0}px;width:240px;top:640px`,'pop',t,'a'));
-add(5,wt('juga',[19.72]),'top:1000px;font-size:90px;color:#6E6E76','none',19.6);
+// 4b: tumpukan pil 01/02/03, pil aktif oranye, teksnya besar (V5)
+[['01',14.12,15.12],['02',15.12,16.46],['03',16.46,99]].forEach(([n,t,e],j)=>{const y=300+j*140;
+ add(5,`<span class="pill np" data-on="${t}" data-off="${e}" style="padding:18px 64px">${n}</span>`,`top:${y}px;display:flex;justify-content:center`,'pop',t,'a');
+ if(j)line(5,`M540 ${y-50} V${y-8}`,t-.1)});
+until(cap(5,780,[['Jawaban','k',14.12,120]]),15.12);until(cap(5,910,[['dulu','k',14.44,120]]),15.12);
+until(cap(5,780,[['Alasan','k',15.12,120]]),16.46);until(cap(5,910,[['singkat','k',15.34,120]]),16.46);
+cap(5,780,[['Tanpa','k',16.46,120]]);cap(5,910,[['basa-basi','k',17.48,120]]);
 
-// 7 cara pasang
-add(6,'Cara pasang','top:330px;font-size:118px;font-weight:800;white-space:nowrap','mask',20.4);
-add(6,'gampang','top:500px;font-size:150px;font-weight:800;color:#EE6A1F','slam',20.94);
-line(6,'M300 690 Q500 712 700 690',21.2,'#262626',10);
-mascot(6,'n_idea',520,20.3);
 
-// 8 Settings -> Your Claude
-const step=(n,s,t,end)=>until(add(7,`<span style="display:inline-flex;align-items:center;gap:26px"><span style="width:96px;height:96px;border-radius:50%;background:#EE6A1F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:60px">${n}</span>${s}</span>`,'top:290px;font-size:110px;font-weight:800;white-space:nowrap','mask',t,'a mid'),end||99);
-step(1,'Settings',21.75,23.4);step(2,'Your Claude',23.45);
-until(add(7,`<div style="padding:22px"><img src="{{URI:img/menu.png}}" alt="" style="width:616px;display:block"></div>`,'top:540px;left:162px;width:660px','card',21.9,'card'),23.4);
-cursor(7,300,600,22.0,23.4);
-add(7,`<div style="padding:20px"><img src="{{URI:img/side.png}}" alt="" style="width:382px;display:block"></div>`,'top:470px;left:289px;width:422px','card',23.45,'card');
-line(7,'M330 852 H658 V918 H330 Z',23.9,'#EE6A1F',7);
+// 5 AI lain: satu instruksi bercabang ke tiga AI (V5)
+node(6,540,320,160,I.doc,18.3,'s');
+line(6,'M540 400 V470 H300 V560',18.45);line(6,'M540 470 V560',18.85);line(6,'M540 470 H780 V560',19.25);
+[['claude','Claude',300,18.6],['gpt','ChatGPT',540,19.0],['gem','Gemini',780,19.4]].forEach(([k,n,x,t])=>{logo(6,x,645,170,k,t);add(6,n,`left:${x-140}px;width:280px;top:745px;font-size:44px;font-weight:600;color:#8C877E`,'up',t+.1,'a')});
+cap(6,880,[['Bisa','k',18.35,120],['di','k',18.5,120]]);
+cap(6,1010,[['AI','k',19.36,150],['lain','k',19.56,150]],'white-space:nowrap');
 
-// 9 tempel + save changes
-add(8,'Tempel','top:270px;font-size:140px;font-weight:800','mask',24.85);
-add(8,wt('teksnya di kolom Instructions',[25.1,25.4,25.5,25.64]),'top:440px;font-size:44px;color:#6E6E76','none',25.1);
-add(8,`<img src="{{URI:img/inst.png}}" alt="" style="width:660px;display:block;border-radius:36px">`,'top:540px;left:170px;width:660px','card',24.9,'card');
-add(8,'<span class="pill">klik Save changes</span>','top:1000px','pop',26.6);
-line(8,'M150 773 A73 32 0 1 0 296 773 A73 32 0 1 0 150 773',26.7,'#EE6A1F',8);
-cursor(8,235,780,26.0);
+// 6 cara pasang: maskot naik dari bawah (jangkar, V6)
+cap(7,360,[['Cara','k',20.4,112],['pasang','k',20.62,112]],'white-space:nowrap');
+cap(7,470,[['gampang','ia',20.94,210]]);
+line(7,'M330 690 Q540 712 750 690',21.2,'#1B1A18',8);
+mascot(7,'n_idea',560,20.3);
 
-// 10 chat baru
-add(9,wt('Chat baru',[28.32,28.46]),'top:300px;font-size:140px;font-weight:800','none',27.65);
-add(9,`<img src="{{URI:img/chat.png}}" alt="" style="width:700px;display:block;border-radius:36px">`,'top:560px;left:150px;width:700px','card',27.9,'card');
-add(9,'<span class="pill">tes <span class="mk" data-t="29.5" style="background-image:linear-gradient(rgba(238,106,31,.7),rgba(238,106,31,.7))">1 pertanyaan</span></span>','top:840px','pop',29.1);
-add(9,ico('ok',170),'top:1020px','pop',29.65,'a mid');
+// 7 langkah 01/02: label kecil + nama yang merapat (V6)
+until(add(8,'Langkah 01','top:250px','up',21.75,'a lab'),23.4);trackName(8,300,'Settings',21.9,23.4);
+until(add(8,`<div style="padding:22px"><img src="{{URI:img/menu.png}}" alt="" style="width:616px;display:block"></div>`,'top:560px;left:212px;width:660px','card',22.0,'card'),23.4);
+cursor(8,350,620,22.0,23.4);
+add(8,'Langkah 02','top:250px','up',23.45,'a lab');trackName(8,300,'Your Claude',23.6);
+add(8,`<div style="padding:20px"><img src="{{URI:img/side.png}}" alt="" style="width:382px;display:block"></div>`,'top:500px;left:339px;width:422px','card',23.5,'card');
+line(8,'M380 882 H708 V948 H380 Z',23.95,'#EE6A1F',7);
 
-// 11 gratis + video tutorial
-add(10,'Gratis','top:270px;font-size:200px;font-weight:800;color:#EE6A1F','slam',30.45);
-punch(add(10,`<img src="{{URI:img/thumb.jpg}}" alt="" style="width:690px;display:block;border-radius:30px">`,'top:550px;left:155px;width:690px','card',32.2,'card'),35.4);
-add(10,`<span style="display:inline-flex;align-items:center;gap:20px"><img src="${L.yt}" alt="" style="height:52px">NotYourLecture</span>`,'top:960px;font-size:52px','up',32.5,'a mid');
-add(10,'<span class="pill">cek deskripsinya</span>','top:1050px','pop',32.5);
-add(10,`<span class="pill" style="background:#EE6A1F"><span class="ic" style="width:50px;height:50px;display:inline-block;fill:#fff">${I.link}</span>link YouTube di bio</span>`,'top:1160px','pop',33.6);
-add(10,wt('sekalian belajar Claude',[35.96,36.24,36.5]),'top:1275px;font-size:50px;color:#6E6E76','none',35.3);
+// 8 langkah 03: tempel, lingkari Save changes, kamera mendekat
+add(9,'Langkah 03','top:250px','up',24.82,'a lab');trackName(9,300,'Tempel',24.95);
+add(9,`<img src="{{URI:img/inst.png}}" alt="" style="width:660px;display:block">`,'top:540px;left:210px;width:660px','card',25.1,'card');
+add(9,'<span class="pill">klik Save changes</span>','top:1000px;display:flex;justify-content:center','pop',26.6,'a');
+line(9,'M190 773 A73 32 0 1 0 336 773 A73 32 0 1 0 190 773',26.7,'#EE6A1F',8);
+cursor(9,275,780,26.0);
 
-// 12 follow
-add(11,'Follow','top:300px;font-size:200px;font-weight:800','slam',37.25);
-const fb=punch(add(11,`<span class="btn" style="gap:18px;width:auto;padding:0 46px;background:#262626;color:#fff"><span class="ic" style="width:56px;height:56px;display:inline-block;fill:#fff">${I.plus}</span>Follow</span>`,'top:560px','pop',37.4,'a mid'),37.95);
-cursor(11,663,620,37.3);
-add(11,'@researchq.id','top:730px;font-size:64px','up',37.6,'a mid');
-add(11,`<span style="display:inline-flex;align-items:center;gap:14px"><span class="ic" style="width:44px;height:44px;display:inline-block;fill:#EE6A1F">${I.link}</span>link YouTube di bio</span>`,'top:840px;font-size:48px;color:#EE6A1F','up',38.0,'a mid');
-add(11,wt('update AI & riset lainnya',[38.3,39.28,39.4,39.46,39.76]),'top:960px;font-size:52px;color:#6E6E76','none',38.3);
-mascot(11,'n_wink',470,37.1);
+// 9 langkah 04: chat baru -> batang -> centang
+add(10,'Langkah 04','top:250px','up',27.6,'a lab');trackName(10,300,'Chat baru',27.62);
+add(10,`<img src="{{URI:img/chat.png}}" alt="" style="width:700px;display:block">`,'top:540px;left:190px;width:700px','card',27.9,'card');
+add(10,'<span class="pill">tes 1 pertanyaan</span>','top:730px;display:flex;justify-content:center','pop',29.14,'a');
+line(10,'M540 860 V930',29.4);
+node(10,540,1020,170,I.ok,29.65);
 
-// kamera: tiap adegan panel sendiri; dorong pelan 1,00 -> 1,05, geser 0,5 dtk antar adegan
-function cam(t){let i=0;while(i<T.length-1&&t>=T[i+1]-.2)i++;
- const start=i?T[i]-.2:0,end=i<T.length-1?T[i+1]-.2:DUR,push=z=>1+.05*cl((z-start)/(end-start));
- if(i&&t<start+.5){const p=eio(cl((t-start)/.5));return[(i-1+p)*W+500,845,1.05-.05*p]}
- let z=push(t),dx=0,dy=0;if(i===8){const k=eio(cl((t-26.5)/.5));z+=.08*k;dy=-30*k}if(i===4){const k=eio(cl((t-12.3)/.4))*(1-eio(cl((t-13.6)/.4)));z+=.03*k}return[i*W+500+dx,845+dy,z]}
+// 10a gratis: node instruksi -> batang -> Gratis
+node(11,540,400,190,I.doc,30.4,'s');
+line(11,'M540 500 V590',30.7);
+cap(11,620,[['Setup','f',30.52,84],['instruksinya','f',31.04,84]],'white-space:nowrap');
+cap(11,740,[['Gratis','k',30.5,230]]);
+
+// 10b video tutorial asli: thumbnail, kanal, deskripsi, link di bio
+punch(add(12,`<img src="{{URI:img/thumb.jpg}}" alt="" style="width:690px;display:block">`,'top:270px;left:195px;width:690px','card',32.2,'card'),35.4);
+add(12,`<span style="display:inline-flex;align-items:center;gap:20px"><img src="${L.yt}" alt="" style="height:54px">NotYourLecture</span>`,'top:705px;font-size:54px;font-weight:700','up',32.5,'a');
+cap(12,800,[['cek','f',32.46,84]]);cap(12,895,[['deskripsinya','k',32.6,124]]);
+add(12,`<span class="pill" style="background:#EE6A1F"><span class="ic" style="fill:#fff">${I.link}</span>link YouTube di bio</span>`,'top:1090px;display:flex;justify-content:center','pop',33.6,'a');
+
+// 11 follow
+cap(13,280,[['Follow','k',37.2,210]]);
+const fb=punch(add(13,`<span class="pill"><span class="ic" style="fill:#fff">${I.plus}</span>@researchq.id</span>`,'top:560px;display:flex;justify-content:center','pop',37.4,'a'),37.95);
+cursor(13,850,610,37.3);
+row(13,740,'link','link YouTube di bio',38.0,'a');
+mascot(13,'n_wink',470,37.1,1024-470);
+
+// kamera: potong langsung antar adegan, dorong pelan 1,00 -> 1,04; blur hanya di BLUR
+function scene(t){let i=0;while(i<T.length-1&&t>=T[i+1])i++;return i}
+function cam(t){const i=scene(t),s=T[i],e=i<T.length-1?T[i+1]:DUR;let z=1+.04*cl((t-s)/(e-s)),dy=0;
+ if(i===9){const k=eio(cl((t-26.5)/.5));z+=.1*k;dy=-40*k}
+ return[i*W+540,845+dy,z]}
 window.render=t=>{
- const [cx,cy,z]=cam(t),[nx]=cam(t+1/30);
- world.style.transform=`translate(${540-cx*z}px,${845-cy*z}px) scale(${z})`;
- const v=Math.abs(nx-cx)*z;world.style.filter=v>12?`blur(${Math.min(12,v/12)}px)`:'none';
- const br=document.getElementById('brand');br.style.cssText=t<1.5?'position:absolute;left:0;width:1080px;text-align:center;top:228px;font-size:36px;font-weight:600;color:#8A8A92':'position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92';
- for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=t<o.t0?0:cl((t-o.t0)/.15),f='';
-  if(o.fx==='up')tr=p<1?`translateY(${(1-eo(p))*60}px)`:'';
-  else if(o.fx==='slam'){const k=eo(cl((t-o.t0)/.3));if(k<1){tr=`scale(${2-k})`;f=`blur(${(1-k)*18}px)`}}
-  else if(o.fx==='pop')tr=p<1?`scale(${.4+.6*eb(p)})`:'';
-  else if(o.fx==='card')tr=p<1?`translateY(${(1-eo(p))*240}px) scale(${.9+.1*eo(p)})`:'';
-  else if(o.fx==='mask'){const k=eo(cl((t-o.t0)/.5));if(k<1){tr=`translateY(${(1-k)*40}px)`;o.e.style.clipPath=`inset(${(1-k)*100}% -60px -10px -60px)`}else o.e.style.clipPath=''}
+ const [cx,cy,z]=cam(t);world.style.transform=`translate(${540-cx*z}px,${845-cy*z}px) scale(${z})`;
+ let b=0;for(const c of BLUR){const d=Math.abs(t-c);if(d<.16)b=Math.max(b,(1-d/.16)*22)}world.style.filter=b>.3?`blur(${b}px)`:'none';
+ const br=document.getElementById('brand');br.style.cssText=t<1.5?'position:absolute;left:0;width:1080px;text-align:center;top:228px;font-size:36px;font-weight:600;color:#8C877E':'position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8C877E';
+ for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=o.t0<=-1?1:(t<o.t0?0:cl((t-o.t0)/.15));
+  if(o.fx==='up')tr=p<1?`translateY(${(1-eo(p))*50}px)`:'';
+  else if(o.fx==='pop'){const k=cl((t-o.t0)/.42);tr=k<1?`scale(${.3+.7*eb(k)})`:''}
+  else if(o.fx==='card')tr=p<1?`translateY(${(1-eo(p))*120}px) scale(${.94+.06*eo(p)})`:'';
   else if(o.fx==='rise')tr=p<1?`translateY(${(1-eo(p))*420}px)`:'';
   else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
-  else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
+  else if(o.fx==='draw'){op=t<o.t0?0:1;const path=o.e.querySelector('path'),len=path.getTotalLength(),k=o.t0<=-1?1:eio(cl((t-o.t0)/.4));
+   if(o.e.dataset.dash){path.style.strokeDashoffset=0}else{path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-k)}}
   if(o.e.dataset.punch){const k=cl((t-o.e.dataset.punch)/.4);if(k>0&&k<1)tr+=` scale(${1+(o.e.classList.contains('card')?.035:.06)*Math.sin(Math.PI*k)})`}
   if(o.e.dataset.until&&t>=+o.e.dataset.until)op=0;
-  o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
-
- // bar limit penuh, balon jawaban memanjang lalu menyusut
- const lim=document.getElementById('lim');if(lim)lim.style.width=(55+45*eio(cl(t/1.1)))+'%';
- document.querySelectorAll('#grow .ln').forEach(l=>{const k=cl((t-9.5-l.dataset.j*.18)/.3);l.style.opacity=k;l.style.transform=`scaleX(${.3+.7*eo(k)})`;l.style.transformOrigin='0 50%'});
- document.querySelectorAll('#shrink .ln').forEach(l=>{const j=+l.dataset.j,k=eio(cl((t-13.3-(6-j)*.06)/.45));const hide=j>=2?k:0;l.style.opacity=1-hide;l.style.height=(22*(1-hide))+'px';l.style.margin=(16*(1-hide))+'px 0';if(j<2)l.style.background=k>.5?'#262626':'#E3E3E8'});
- const lv=[.45,.62,.8,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
- document.querySelectorAll('.w').forEach(s=>{const p=cl((t-s.dataset.t)/.3);s.style.opacity=cl((t-s.dataset.t)/.12);s.style.transform=p<1?`translateY(${(1-eb(p))*50}px)`:''});
- document.querySelectorAll('.mk').forEach(m=>m.style.backgroundSize=`${eio(cl((t-m.dataset.t)/.4))*100}% 40%`);
+  o.e.style.opacity=op;o.e.style.transform=tr}
+ // kata: datang abu-abu dan sedikit di bawah, lalu menghitam (V5+V6)
+ document.querySelectorAll('.cw').forEach(s=>{const d=+s.dataset.t;if(d<=-1){s.style.opacity=1;s.style.transform='';s.style.color=`rgb(${(s.dataset.c==='a'?ACC:INK).join()})`;return}
+  const k=cl((t-d)/.38);s.style.opacity=cl((t-d)/.1);s.style.transform=k<1?`translateY(${(1-eo(k))*26}px)`:'';s.style.color=`rgb(${mix(GREY,s.dataset.c==='a'?ACC:INK,eo(k)).join()})`});
+ document.querySelectorAll('.rw').forEach(s=>{const d=+s.dataset.t,k=cl((t-d)/.38);s.style.opacity=cl((t-d)/.1);s.style.transform=k<1?`translateX(${(1-eo(k))*-36}px)`:'';s.style.color=`rgb(${mix(GREY,s.dataset.c==='a'?ACC:INK,eo(k)).join()})`});
+ document.querySelectorAll('.tn').forEach(s=>{const k=eo(cl((t-s.dataset.t)/.55));s.style.letterSpacing=`${.42-(.455*k)}em`;s.style.opacity=t<+s.dataset.t?0:.25+.75*k;s.style.color=`rgb(${mix(GREY,INK,k).join()})`});
+ document.querySelectorAll('.np').forEach(e=>e.style.background=t>=+e.dataset.on&&t<+e.dataset.off?'#EE6A1F':'#1B1A18');
+ document.querySelectorAll('.mk').forEach(m=>m.style.backgroundSize=`${eio(cl((t-m.dataset.t)/.4))*100}% 42%`);
  document.querySelectorAll('.ty').forEach(e=>{const n=Math.max(0,Math.floor((t-e.dataset.t)*e.dataset.cps)),s=e.dataset.full;e.textContent=s.slice(0,n)||'\u200b';e.style.borderRight=n>0&&n<s.length?'4px solid #EE6A1F':'none'});
- document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*(e.closest('.p')===panels[8]||e.closest('.p')===panels[10]?eio(cl((t-e.dataset.t)/FILL)):eo(cl((t-e.dataset.t)/.8)));
-  const s=d?v.toFixed(d).replace('.',','):String(Math.round(v));e.textContent=s+e.dataset.suf;e.style.visibility=t<+e.dataset.t?'hidden':''});
- document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w*eo(cl((t-b.dataset.t)/.8))+'%');
+ document.querySelectorAll('#grow .ln').forEach(l=>{const k=cl((t-9.7-l.dataset.j*.18)/.3);l.style.opacity=k;l.style.transform=`scaleX(${.3+.7*eo(k)})`;l.style.transformOrigin='0 50%'});
+ document.querySelectorAll('#shrink .ln').forEach(l=>{const j=+l.dataset.j,k=eio(cl((t-13.3-(6-j)*.06)/.45));const hide=j>=2?k:0;l.style.opacity=1-hide;l.style.height=(22*(1-hide))+'px';l.style.margin=(16*(1-hide))+'px 0';if(j<2)l.style.background=k>.5?'#1B1A18':'#E6E1D8'});
+ const lv=[.45,.62,.8,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
 };
 window.render(0);
 </script></body></html>
