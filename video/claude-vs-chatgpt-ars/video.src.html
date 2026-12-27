@@ -47,7 +47,7 @@ const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p'
  p.innerHTML=`<div class="blob" data-bebas style="left:${i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
  world.appendChild(p);return p});
 const items=[];
-function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);items.push({e,fx,t0});return e}
+function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);if(t0<T[i]+.45&&fx!=='draw')t0-=.3;items.push({e,fx,t0});return e}
 const words=(s,t0,step=.16)=>s.split(' ').map((w,i)=>`<span class="w" data-t="${(t0+i*step).toFixed(2)}">${w}</span>`).join(' ');
 const num=(v,dec,suf,t0,cls,style='')=>`<span class="${cls}" style="${style}" data-count="${v}" data-dec="${dec}" data-suf="${suf}" data-t="${t0}">${v}</span>`;
 const source=(i,y,s,t)=>add(i,s,`top:${y}px`,'up',t,'a src');
@@ -148,6 +148,7 @@ add(12,'indeks dari lab yang sama','top:470px','up',63.6,'a sub');
 source(12,1270,'Sumber: Artificial Analysis, 21 Des 2026',65);
 // 14 gemini
 add(13,'Di kantoran','top:300px;font-size:120px;font-weight:800','slam',70.6);
+add(13,ico('work',250),'top:470px','pop',70.9,'a mid').dataset.until=72.8;
 add(13,logo('gem',250),'top:470px','pop',72.8,'a mid');
 add(13,num(71,0,'%',74.8,'acc','font-size:250px;font-weight:800;line-height:1.2'),'top:740px','up',72.9);
 add(13,'<span style="display:inline-block;line-height:1.3">Claude 63%</span>','top:1070px;font-size:76px;color:#77777F','up',73.4);
@@ -180,6 +181,7 @@ window.render=t=>{
   else if(o.fx==='rise')tr=p<1?`translateY(${(1-eo(p))*420}px)`:'';
   else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
   else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
+  if(o.e.dataset.until&&t>=+o.e.dataset.until)op=0;
   o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
  fill(t);
  const lv=[.12,.4,.7,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);

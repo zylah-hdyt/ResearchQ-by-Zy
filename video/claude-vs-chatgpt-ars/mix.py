@@ -48,5 +48,15 @@ subprocess.run([FF, '-y', '-v', 'error', '-i', str(H / '../claude-vs-chatgpt/fil
 LN = 'loudnorm=I=-14:TP=-1.5:LRA=11'
 log = subprocess.run([FF, '-hide_banner', '-i', pre, '-af', LN + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 m = json.loads(log[log.rindex('{'):log.rindex('}') + 1])
-subprocess.run([FF, '-y', '-v', 'error', '-i', pre, '-af', LN + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", '-ar', '48000', str(H / 'audio.wav')], check=True)
+subprocess.run([FF, '-y', '-v', 'error', '-i', pre, '-af', LN + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", '-ar', '48000', str(H / 'ln.wav')], check=True)
+# loudnorm mentok di batas puncak; naikkan sisanya lewat limiter
+def lufs(p):
+    out = subprocess.run([FF, '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(out[out.rindex('I:') + 2:].split()[0])
+gain = -14 - lufs(str(H / 'ln.wav'))
+for _ in range(3):
+    subprocess.run([FF, '-y', '-v', 'error', '-i', str(H / 'ln.wav'), '-af', f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=3:release=60:level=false,aresample=48000', str(H / 'audio.wav')], check=True)
+    d = -14 - lufs(str(H / 'audio.wav'))
+    if abs(d) < .2: break
+    gain += d
 print('cue:', len(c))
