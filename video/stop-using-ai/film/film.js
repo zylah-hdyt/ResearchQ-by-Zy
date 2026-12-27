@@ -62,6 +62,3 @@ add(41.5,44.62,foot('lab_b',1.03,1.08,doc('No longer an experiment',42.9)));add(
 // ---- 12 the same hundred
 add(48.95,51.9,foot('crowd',1.0,1.4,'','42% 78%'));add(51.9,53.9,foot('square',1.0,1.16,doc('Widespread use',52.35),'62% 60%'));
 add(53.9,59.8,foot('night',1.0,1.5,stat(M(94,300,'font-size:300px','6%',54.85),0,'use AI for work<br>every single day',56.0,'OECD country average, 2026',56.4),'60% 78%'));
-const f=$('#f');S.forEach(s=>{s.el=document.createElement('div');s.el.className='sc';s.el.innerHTML=s.html;f.append(s.el)});f.insertAdjacentHTML('beforeend','<div class="wm"><img src="avatar.png">NotYourLecture</div>');
-let last;window.render=async t=>{const s=S.find(s=>t>=s.t0-1e-6&&t<s.t1-1e-6)||S[S.length-1];if(last!=s){last&&(last.el.style.visibility='hidden');s.el.style.visibility='visible';last=s}if(s.tick)await s.tick(t,s.el,s);$('.wm').className='wm'+(s.dk?' dk':'');$('.wm').style.opacity=s.html?1:0};
-window.SCN=S.map(s=>[s.t0,s.t1]);
