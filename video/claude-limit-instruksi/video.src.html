@@ -1,0 +1,180 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Claude cepat kena limit</title><style>
+@font-face{font-family:IN;font-weight:100 900;src:url({{URI:../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2}}) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2F2F2;font-family:IN;color:#262626;font-weight:700;letter-spacing:-.025em}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.p{position:absolute;top:0}
+.blob{position:absolute;width:900px;height:900px;border-radius:50%}
+.a{position:absolute;left:130px;width:740px;text-align:center;line-height:1.1;opacity:0}
+.w{display:inline-block;opacity:0;margin:0 .1em}
+.card{position:absolute;left:130px;width:740px;background:#fff;border-radius:36px;box-shadow:0 30px 60px rgba(20,24,40,.13),0 8px 18px rgba(20,24,40,.06);opacity:0}
+.tile{display:flex;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 18px 36px rgba(20,24,40,.15),0 4px 10px rgba(20,24,40,.07)}
+.tile img{width:58%;height:58%;display:block}
+.tile svg{width:46%;height:46%;fill:#262626}
+.mid{display:flex;justify-content:center;align-items:center;gap:36px}
+.src{font-size:34px;font-weight:600;color:#6E6E76;letter-spacing:-.01em}
+.sub{font-size:44px;font-weight:600;color:#6E6E76}
+.acc{color:#EE6A1F}
+.row{display:flex;align-items:center;gap:26px}
+.trk{flex:1;height:40px;border-radius:20px;background:#ECECEF;overflow:hidden}
+.bar{height:100%;border-radius:20px;background:#C9C9D0;width:0}
+.win .bar{background:#EE6A1F}
+.num{width:262px;flex:none;text-align:right;white-space:nowrap;font-size:88px;font-weight:800;color:#77777F;line-height:1.2}
+.win .num{color:#262626}
+.lab{font-size:36px;font-weight:600;color:#6E6E76;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:16px;background:#262626;color:#fff;border-radius:999px;padding:18px 36px;font-size:56px;line-height:1.2;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:340px;height:120px;border-radius:999px;background:#fff;font-size:56px;box-shadow:0 18px 36px rgba(20,24,40,.15)}
+svg.ov{position:absolute;left:0;top:0;overflow:visible}
+.ic svg{width:100%;height:100%;display:block}
+</style><body>
+<div id="world"></div>
+<div id="brand" style="position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92">@researchq.id</div>
+<script>
+const DUR=40.5, W=1400;
+const ENV={{ENV}};
+const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x,
+ eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',gpt:'{{URI:../assets/icons/color/openai-icon.svg}}',gem:'{{URI:../assets/icons/color/gemini-icon.svg}}',yt:'{{URI:../assets/icons/color/youtube-icon.svg}}'};
+const I={save:{{SVG:../assets/icons/bookmark-24.svg}},plus:{{SVG:../assets/icons/plus-24.svg}},work:{{SVG:../assets/icons/workflow-24.svg}},
+ ok:{{SVG:../assets/icons/check-circle-24.svg}},copy:{{SVG:../assets/icons/copy-24.svg}}};
+const logo=(k,d,pid='')=>`<div class="tile" ${pid} style="width:${d}px;height:${d}px"><img src="${L[k]}" alt=""></div>`;
+const ico=(k,d)=>`<div class="tile" style="width:${d}px;height:${d}px">${I[k]}</div>`;
+// waktu mulai tiap adegan = detik VO
+const T=[0,1.6,4.9,7.6,11.6,18.2,20.3,21.6,24.6,27.5,30.3,37.0];
+const GLOW=['238,106,31','245,180,0','59,130,246','139,92,246','238,106,31','22,163,74','245,180,0','59,130,246','238,106,31','22,163,74','239,68,68','245,180,0'];
+const world=document.getElementById('world');
+const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';
+ p.innerHTML=`<div class="blob" data-bebas style="left:${i===0?50:i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
+ world.appendChild(p);return p});
+const items=[];
+function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);if(t0<T[i]+.45&&fx!=='draw')t0-=.3;items.push({e,fx,t0});return e}
+const words=(s,t0,step=.16)=>s.split(' ').map((w,i)=>`<span class="w" data-t="${(t0+i*step).toFixed(2)}">${w}</span>`).join(' ');
+const num=(v,dec,suf,t0,cls,style='')=>`<span class="${cls}" style="${style}" data-count="${v}" data-dec="${dec}" data-suf="${suf}" data-t="${t0}">${v}</span>`;
+const source=(i,y,s,t)=>add(i,s,`top:${y}px`,'up',t,'a src');
+function mascot(i,pose,dw,t0){const M={n_shrug:{W:1233,H:1179,x:547,y:534,w:162,h:95,u:'{{URI:../assets/mascot/poses/b_n_shrug.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_shrug.png}}'},
+ n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_idea.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_idea.png}}'},
+ n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93,u:'{{URI:../assets/mascot/poses/b_n_wink.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_wink.png}}'}}[pose];
+ const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${M.m}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
+ `left:${(pose==='n_shrug'?500-dw/2:1024-dw)}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
+function line(i,d,t0,color='#B9B9C2',w=5){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
+
+const punch=(e,at)=>{e.dataset.punch=at;return e};
+const until=(e,at)=>{e.dataset.until=at;return e};
+const cursor=(i,x,y,t0,end)=>{const e=add(i,`<svg class="ov" width="90" height="100" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#262626" stroke="#fff" stroke-width="1.5"/></svg>`,`left:${x}px;top:${y}px;width:90px;height:100px`,'cursor',t0);e.dataset.bebas='';if(end)until(e,end);return e};
+const lines=(n,w0,cls='')=>Array.from({length:n},(_,j)=>`<div class="ln ${cls}" data-j="${j}" style="height:22px;border-radius:11px;background:#E3E3E8;margin:16px 0;width:${[96,88,92,70,94,84,60][j%7]}%"></div>`).join('');
+
+// 1 hook (frame 0 = cover)
+punch(add(0,'Claude','top:300px;font-size:170px;font-weight:800;letter-spacing:-.04em','up',-1,'a mid'),.1);
+punch(add(0,'KENA LIMIT','top:500px;font-size:136px;font-weight:800;line-height:1.1;color:#EE6A1F;letter-spacing:-.04em;white-space:nowrap','up',-1,'a mid'),.85);
+add(0,`<div style="display:flex;align-items:center;gap:30px;padding:40px 44px">${logo('claude',120)}<div style="flex:1"><div class="lab" style="font-size:40px;padding-bottom:16px">cepet banget habis</div><div class="trk" style="height:44px;border-radius:22px"><div class="bar" id="lim" style="background:#EE6A1F;border-radius:22px"></div></div></div></div>`,'top:740px','up',-1,'card');
+mascot(0,'n_shrug',640,-1);
+
+// 2 satu instruksi
+add(1,`<span class="acc" style="font-size:250px;font-weight:800;line-height:1.05">1</span><span style="font-size:120px;font-weight:800;margin-left:28px">instruksi</span>`,'top:270px;white-space:nowrap;display:flex;align-items:baseline;justify-content:center','slam',1.75);
+add(1,`<div style="padding:34px 44px 38px;text-align:left"><div class="lab" style="padding-bottom:10px">Instructions</div><div style="font-size:46px;font-weight:600;line-height:1.3">Langsung ke inti: jawaban dulu, alasan singkat sesudahnya.</div><div style="font-size:46px;font-weight:600;line-height:1.3;margin-top:18px;color:#6E6E76">Satu paragraf maksimal tiga kalimat.</div></div>`,'top:600px','card',2.5,'card');
+add(1,words('biar limit nggak cepat habis',3.4,.14),'top:1150px;font-size:60px','none',3.4);
+line(1,'M300 1240 Q500 1262 700 1240',4.3,'#EE6A1F',12);
+
+// 3 save + follow
+add(2,words('Save',5.05),'top:260px;font-size:150px;font-weight:800','none',5.0);
+add(2,words('dan follow',6.3,.2),'top:420px;font-size:130px;font-weight:800;color:#EE6A1F;white-space:nowrap','none',6.3);
+const sv=punch(add(2,`<span class="btn" style="gap:18px;width:auto;padding:0 46px"><span class="ic" style="width:56px;height:56px;display:inline-block">${I.save}</span>Save</span>`,'top:660px','pop',5.2,'a mid'),5.6);
+const fo=punch(add(2,`<span class="btn" style="gap:18px;width:auto;padding:0 46px;background:#262626;color:#fff"><span class="ic" style="width:56px;height:56px;display:inline-block;fill:#fff">${I.plus}</span>Follow</span>`,'top:880px','pop',6.1,'a mid'),6.65);
+cursor(2,650,720,5.0,6.1);cursor(2,663,940,6.0);
+add(2,'video ini, akun ini','top:1130px','up',6.9,'a sub');
+
+// 4 kenapa cepat habis
+add(3,'Kenapa','top:270px;font-size:110px;font-weight:800','slam',7.7);
+add(3,'cepat habis?','top:395px;font-size:118px;font-weight:800;color:#EE6A1F;white-space:nowrap','slam',8.0);
+add(3,`<div style="padding:34px 44px"><div style="font-size:56px;line-height:1.2;padding-bottom:6px">Jawaban kepanjangan</div><div id="grow">${lines(7)}</div></div>`,'top:600px','card',9.3,'card');
+add(3,`<div style="display:flex;align-items:center;gap:30px;padding:34px 44px">${ico('work',110)}<span style="font-size:56px;line-height:1.2">Tugasnya berat</span></div>`,'top:1170px','card',10.6,'card');
+
+// 5 langsung ke inti
+add(4,'Langsung','top:270px;font-size:120px;font-weight:800','slam',11.75);
+add(4,'ke inti','top:395px;font-size:150px;font-weight:800;color:#EE6A1F','slam',12.3);
+add(4,`<div style="padding:26px 44px" id="shrink">${lines(7,0,'sh')}</div>`,'top:600px','card',12.0,'card');
+[['Jawaban dulu',14.1],['Alasan singkat',15.1],['Tanpa basa-basi',16.45]].forEach(([s,t],j)=>add(4,`<span class="pill">${s}</span>`,`top:${880+j*150}px`,'pop',t));
+
+// 6 AI lain
+add(5,'Bisa di AI lain','top:300px;font-size:120px;font-weight:800;white-space:nowrap','slam',18.3);
+[['claude','Claude',18.6],['gpt','ChatGPT',19.0],['gem','Gemini',19.4]].forEach(([k,n,t],j)=>
+ add(5,`<div style="display:flex;flex-direction:column;align-items:center;gap:18px">${logo(k,190)}<span style="font-size:44px;line-height:1.3">${n}</span></div>`,`left:${500-120+(j-1)*270-0}px;width:240px;top:640px`,'pop',t,'a'));
+add(5,words('juga',19.6),'top:1000px;font-size:90px;color:#6E6E76','none',19.6);
+
+// 7 cara pasang
+add(6,'Cara pasang','top:330px;font-size:118px;font-weight:800;white-space:nowrap','slam',20.4);
+add(6,'gampang','top:500px;font-size:150px;font-weight:800;color:#EE6A1F','slam',20.9);
+mascot(6,'n_idea',520,20.3);
+
+// 8 Settings -> Your Claude
+const step=(n,s,t,end)=>until(add(7,`<span style="display:inline-flex;align-items:center;gap:26px"><span style="width:96px;height:96px;border-radius:50%;background:#EE6A1F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:60px">${n}</span>${s}</span>`,'top:290px;font-size:110px;font-weight:800;white-space:nowrap','slam',t,'a mid'),end||99);
+step(1,'Settings',21.75,23.4);step(2,'Your Claude',23.45);
+until(add(7,`<div style="padding:22px"><img src="{{URI:img/menu.png}}" alt="" style="width:616px;display:block"></div>`,'top:540px;left:162px;width:660px','card',21.9,'card'),23.4);
+cursor(7,300,600,22.0,23.4);
+add(7,`<div style="padding:20px"><img src="{{URI:img/side.png}}" alt="" style="width:382px;display:block"></div>`,'top:470px;left:289px;width:422px','card',23.45,'card');
+line(7,'M330 852 H658 V918 H330 Z',23.9,'#EE6A1F',7);
+
+// 9 tempel + save changes
+add(8,'Tempel','top:270px;font-size:140px;font-weight:800','slam',24.85);
+add(8,'teksnya di kolom Instructions','top:440px;font-size:44px','up',25.1,'a sub');
+add(8,`<img src="{{URI:img/inst.png}}" alt="" style="width:660px;display:block;border-radius:36px">`,'top:540px;left:170px;width:660px','card',24.9,'card');
+add(8,'<span class="pill">klik Save changes</span>','top:1000px','pop',26.6);
+line(8,'M150 773 A73 32 0 1 0 296 773 A73 32 0 1 0 150 773',26.7,'#EE6A1F',8);
+cursor(8,235,780,26.0);
+
+// 10 chat baru
+add(9,'Chat baru','top:300px;font-size:140px;font-weight:800','slam',27.65);
+add(9,`<img src="{{URI:img/chat.png}}" alt="" style="width:700px;display:block;border-radius:36px">`,'top:560px;left:150px;width:700px','card',27.9,'card');
+add(9,'<span class="pill">tes 1 pertanyaan</span>','top:840px','pop',29.1);
+add(9,ico('ok',170),'top:1020px','pop',29.65,'a mid');
+
+// 11 gratis + video tutorial
+add(10,'Gratis','top:270px;font-size:200px;font-weight:800;color:#EE6A1F','slam',30.45);
+punch(add(10,`<img src="{{URI:img/thumb.jpg}}" alt="" style="width:690px;display:block;border-radius:30px">`,'top:550px;left:155px;width:690px','card',32.2,'card'),35.4);
+add(10,`<span style="display:inline-flex;align-items:center;gap:20px"><img src="${L.yt}" alt="" style="height:52px">NotYourLecture</span>`,'top:1000px;font-size:52px','up',32.5,'a mid');
+add(10,'<span class="pill">cek deskripsinya</span>','top:1110px','pop',33.0);
+add(10,words('sekalian belajar Claude',35.35,.2),'top:1270px;font-size:56px;color:#6E6E76','none',35.3);
+
+// 12 follow
+add(11,'Follow','top:300px;font-size:200px;font-weight:800','slam',37.25);
+const fb=punch(add(11,`<span class="btn" style="gap:18px;width:auto;padding:0 46px;background:#262626;color:#fff"><span class="ic" style="width:56px;height:56px;display:inline-block;fill:#fff">${I.plus}</span>Follow</span>`,'top:560px','pop',37.4,'a mid'),37.95);
+cursor(11,663,620,37.3);
+add(11,'@researchq.id','top:740px;font-size:64px','up',37.6,'a mid');
+add(11,words('update AI & riset lainnya',38.3,.18),'top:880px;font-size:52px;color:#6E6E76','none',38.3);
+mascot(11,'n_wink',470,37.1);
+
+// kamera: tiap adegan panel sendiri; dorong pelan 1,00 -> 1,05, geser 0,5 dtk antar adegan
+function cam(t){let i=0;while(i<T.length-1&&t>=T[i+1]-.2)i++;
+ const start=i?T[i]-.2:0,end=i<T.length-1?T[i+1]-.2:DUR,push=z=>1+.05*cl((z-start)/(end-start));
+ if(i&&t<start+.5){const p=eio(cl((t-start)/.5));return[(i-1+p)*W+500,845,1.05-.05*p]}
+ let z=push(t),dx=0,dy=0;if(i===8){const k=eio(cl((t-26.5)/.5));z+=.08*k;dy=-30*k}if(i===4){const k=eio(cl((t-12.3)/.4))*(1-eio(cl((t-13.6)/.4)));z+=.03*k}return[i*W+500+dx,845+dy,z]}
+window.render=t=>{
+ const [cx,cy,z]=cam(t),[nx]=cam(t+1/30);
+ world.style.transform=`translate(${540-cx*z}px,${845-cy*z}px) scale(${z})`;
+ const v=Math.abs(nx-cx)*z;world.style.filter=v>12?`blur(${Math.min(12,v/12)}px)`:'none';
+ const br=document.getElementById('brand');br.style.cssText=t<1.5?'position:absolute;left:0;width:1080px;text-align:center;top:228px;font-size:36px;font-weight:600;color:#8A8A92':'position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92';
+ for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=t<o.t0?0:cl((t-o.t0)/.15),f='';
+  if(o.fx==='up')tr=p<1?`translateY(${(1-eo(p))*60}px)`:'';
+  else if(o.fx==='slam'){const k=eo(cl((t-o.t0)/.3));if(k<1){tr=`scale(${2-k})`;f=`blur(${(1-k)*18}px)`}}
+  else if(o.fx==='pop')tr=p<1?`scale(${.4+.6*eb(p)})`:'';
+  else if(o.fx==='card')tr=p<1?`translateY(${(1-eo(p))*240}px) scale(${.9+.1*eo(p)})`:'';
+  else if(o.fx==='rise')tr=p<1?`translateY(${(1-eo(p))*420}px)`:'';
+  else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
+  else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
+  if(o.e.dataset.punch){const k=cl((t-o.e.dataset.punch)/.4);if(k>0&&k<1)tr+=` scale(${1+(o.e.classList.contains('card')?.035:.06)*Math.sin(Math.PI*k)})`}
+  if(o.e.dataset.until&&t>=+o.e.dataset.until)op=0;
+  o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
+
+ // bar limit penuh, balon jawaban memanjang lalu menyusut
+ const lim=document.getElementById('lim');if(lim)lim.style.width=(55+45*eio(cl(t/1.1)))+'%';
+ document.querySelectorAll('#grow .ln').forEach(l=>{const k=cl((t-9.5-l.dataset.j*.18)/.3);l.style.opacity=k;l.style.transform=`scaleX(${.3+.7*eo(k)})`;l.style.transformOrigin='0 50%'});
+ document.querySelectorAll('#shrink .ln').forEach(l=>{const j=+l.dataset.j,k=eio(cl((t-13.3-(6-j)*.06)/.45));const hide=j>=2?k:0;l.style.opacity=1-hide;l.style.height=(22*(1-hide))+'px';l.style.margin=(16*(1-hide))+'px 0';if(j<2)l.style.background=k>.5?'#262626':'#E3E3E8'});
+ const lv=[.45,.62,.8,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
+ document.querySelectorAll('.w').forEach(s=>{const p=cl((t-s.dataset.t)/.3);s.style.opacity=cl((t-s.dataset.t)/.12);s.style.transform=p<1?`translateY(${(1-eb(p))*50}px)`:''});
+ void 0;
+ document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*(e.closest('.p')===panels[8]||e.closest('.p')===panels[10]?eio(cl((t-e.dataset.t)/FILL)):eo(cl((t-e.dataset.t)/.8)));
+  const s=d?v.toFixed(d).replace('.',','):String(Math.round(v));e.textContent=s+e.dataset.suf;e.style.visibility=t<+e.dataset.t?'hidden':''});
+ document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w*eo(cl((t-b.dataset.t)/.8))+'%');
+};
+window.render(0);
+</script></body></html>

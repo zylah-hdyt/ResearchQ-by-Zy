@@ -23,3 +23,7 @@ VO user (achird), ditranskrip faster-whisper, nama "Claude" dibetulkan manual.
 Gaya: video ARS (paket-video-rq), mesin sama dengan `../claude-vs-chatgpt-ars/`.
 Rekaman layar user: hanya potongan Settings > Your Claude > Instructions > Save changes. Tidak dipakai:
 halaman Account (nama, Organization ID, perangkat login), dialog Turn off memory, layar beranda yang menyapa nama.
+
+## Build
+`bash render.sh` -> `out/claude-limit-instruksi/` (mp4, cover png, SRT terpisah). Butuh `src/` (VO, rekaman layar,
+thumbnail YouTube user) dan `../sfx/user`, keduanya di luar git. Cek: `node cek_layout.js video.html 40.5` harus `LOLOS`.
