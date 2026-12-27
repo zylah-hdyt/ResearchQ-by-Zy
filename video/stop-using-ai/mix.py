@@ -35,6 +35,8 @@ cue(189.4,'MY PACK/Hit/Hit 2.mp3',-23,d=2.5,fo=1.2)      # three shifts
 if END>193:
  for t in (194.5,229.5,273.45):cue(t,W1,-24,fo=.8)          # the three chapter cards
  for t in (206.3,281.2,430.45):cue(t,G,-20)                 # send, send, review
+ cue(186.7,G,-19)                                           # the switch
+ cue(442.5,W2,-24)                                          # push in on one phone
  cue(242.75,WM,-24,fo=.8)                                   # pile tidies itself
  cue(253.0,'SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3',-25)  # waiting for you
  cue(289.7,W2,-24)                                          # source slides in
