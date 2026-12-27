@@ -55,7 +55,26 @@ Every new Short script, in this order, unless the user says otherwise for that v
 | 3 | Content | most of the video | teaching first, product mention light and late |
 | 4 | End CTA | 3-5 s | **follow again + comment**, with a concrete thing to type ("Follow ya, terus komen 'MAU' kalau butuh panduannya.") |
 
-- Vary the wording of parts 2 and 4 between videos; keep one line each.
+- Vary the wording of parts 2 and 4 between videos; keep one line each. Never reuse the line of the previous Short
+  (check the latest `video/*/naskah*.md`). Tone: casual, a bit humorous, like talking to a friend.
+
+**Part 2 pool (save + follow).** Favourites the user picked on 2026-12-27:
+1. "Save videonya, nanti pas ngerjain kamu bakal nyari ini lagi. Follow buat bagian lainnya."
+2. "Kamu pasti lupa kalau cuma ditonton. Simpan, dan follow biar kita ketemu lagi."
+3. "Save buat nanti, follow buat lanjutannya."
+4. "Simpan dulu. Follow, masih banyak yang belum dibahas."
+
+Humorous variants (same request; write new ones in this voice too):
+5. "Save dulu. Otak kita suka sok-sokan bakal ingat. Follow sekalian."
+6. "Disimpan ya, jangan cuma janji 'nanti aku cari lagi'. Follow juga."
+7. "Tombol save-nya nganggur, kasihan. Pencet, terus follow."
+8. "Simpan, biar nanti nggak nanya temen 'video yang itu mana ya?'. Follow juga."
+
+**Part 4 pool (follow + comment).** Swap the question for one that fits the video:
+- "Udah sampai sini, sayang kalau nggak follow. Komen juga: kamu tim mana?"
+- "Yang belum follow, masih keburu. Komen satu kata aja juga boleh."
+- "Nonton sampai habis berarti kita udah temenan. Follow, terus komen."
+- "Komen bagian mana yang paling bikin pusing, siapa tahu jadi video berikutnya. Follow ya."
 - Only ask for a comment keyword if the user will really send what it promises.
 - On screen: a small Save + Follow chip at part 2, Follow + Comment chips at part 4; real platform icons, no emoji.
 - Sales Shorts: "link di bio" is added after part 4 only when the user asks for it.
