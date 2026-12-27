@@ -1,4 +1,4 @@
-// node cover.js <outdir> : a 9:16 cover, key content inside the 3:4 grid crop (y 240..1680). Upright type only.
+// node cover.js <outdir> : a 9:16 cover and its 3:4 cut, key content inside the 3:4 grid crop (y 240..1680). Upright type only.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const card=(x,label,v,c1,c2)=>`<div style="position:absolute;left:${x}px;top:850px;width:452px;height:430px;border-radius:48px;background:linear-gradient(170deg,${c1},${c2});color:#fff;text-align:center">
 <div style="margin:40px auto 0;width:300px;border-radius:60px;background:rgba(255,255,255,.92);color:#10131f;font:800 52px/96px IN">${label}</div>
@@ -25,4 +25,4 @@ ${spark(20,462,-12,1.1)}${spark(950,776,60)}
 <div class="c" style="top:1460px;font:850 78px/1.15 IN;letter-spacing:-.04em">Cara lengkapnya</div>
 <div class="c" style="top:1566px;display:flex;justify-content:center;align-items:center;gap:22px;font:850 78px IN;letter-spacing:-.04em"><img src="../assets/icons/color/youtube-icon.svg" style="width:96px">di YouTube</div>`;
 (async()=>{const out=process.argv[2],b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
- for(const[n,h]of[['oranye',page]]){const f=path.join(__dirname,`.cover_${n}.html`);fs.writeFileSync(f,h);await p.goto('file://'+f);await p.evaluate(()=>Promise.all([document.fonts.load('900 40px IN'),...[...document.images].map(m=>m.decode())]));await p.screenshot({path:`${out}/cover_adr_${n}.jpg`,type:'jpeg',quality:93});fs.unlinkSync(f)}await b.close()})();
+ for(const[n,h]of[['oranye',page]]){const f=path.join(__dirname,`.cover_${n}.html`);fs.writeFileSync(f,h);await p.goto('file://'+f);await p.evaluate(()=>Promise.all([document.fonts.load('900 40px IN'),...[...document.images].map(m=>m.decode())]));await p.screenshot({path:`${out}/cover_adr_${n}.jpg`,type:'jpeg',quality:93});await p.screenshot({path:`${out}/cover_adr_${n}_3x4.jpg`,type:'jpeg',quality:93,clip:{x:0,y:250,width:1080,height:1440}});fs.unlinkSync(f)}await b.close()})();
