@@ -14,76 +14,42 @@ os.makedirs(W, exist_ok=True)
 D = 65.2
 N = int(D * SR)
 
-# one sound per kind of movement, each checked with `earshot describe`; level of its loudest 100 ms against the voice (dB),
-# longest length kept (s), seconds kept before the peak (moves put their peak on the moment)
+# few sounds, only on the moments that matter; level of the loudest 100 ms against the voice (dB),
+# longest length kept (s), seconds kept before the peak (the whoosh peaks on the moment)
 KIND = {
-    'trans': ('Transisi - Whoosh Lembut Halus.mp3', -1, .9, .3),     # scene change (soft air whoosh)
-    'trans2': ('SFX- Swoosh01.mp3', -1, .9, .3),                     # scene change (fast whoosh)
-    'move': ('SFX- Swoosh01.mp3', -3, .5, .12),                     # something slides, grows, fills
-    'page': ('Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3', -6, .42, None),  # paper moves
-    'click': ('mouse click.mp3', -6, .2, None),                      # tap on a button
-    'rise': ('ES_Riser Suction 5 - SFX Producer.mp3', -8, 1.05, .75),    # a number counting up
-    'key': ('mouse click.mp3', -16, .09, None),                      # typing, counting, scanning
-    'ok': ('correct sfx.mp3', -6, .9, None),                         # done, saved, found
-    'bad': ('wrong answer.mp3', -5, .8, None),                       # wrong, warning
+    'trans': ('Transisi - Whoosh Lembut Halus.mp3', -4, .9, .3),     # the four big section changes only
+    'page': ('Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3', -7, .42, None),  # paper moves
+    'click': ('mouse click.mp3', -6, .2, None),                      # the cursor taps a button
+    'ok': ('correct sfx.mp3', -7, .9, None),                         # done, saved, found
+    'bad': ('wrong answer.mp3', -6, .8, None),                       # wrong, warning
+    'rise': (None, -5, None, None),                                 # a number counting up (tone computed below)
 }
 
-SCENES = [2.74, 5.62, 9.36, 10.92, 14.4, 16.66, 18.4, 22.5, 27.22, 31.04, 35.86, 39.5, 42.22, 43.48, 45.94, 49.34, 54.48, 57.45, 60.04]
-CUES = [(t + .12, 'trans' if i % 2 == 0 else 'trans2') for i, t in enumerate(SCENES)]
+CUES = []
 
 
 def at(kind, *ts):
     CUES.extend((t, kind) for t in ts)
 
 
-def run(a, b, step=.13, kind='key'):
-    n = 0
-    while a + n * step < b:
-        CUES.append((round(a + n * step, 3), kind))
-        n += 1
-
-
-# 0 hook: pages fly in, the file name, the number counts up and lands
-at('page', .2, .38, .57, .76, .95); at('rise', 2.0)
-# 1 three logos, the page grid, the reading frame, the rest greys out
-at('page', 3.42); at('move', 3.86, 4.34)
-# 2 save
-at('move', 6.1); at('click', 6.42); at('ok', 6.5)
-# 3 follow
-at('click', 9.98); at('ok', 10.06)
-# 4 how much is read at once
-at('page', 11.15, 12.35); at('move', 11.95, 12.92)
-# 5 context window
-at('move', 14.6)
-# 6 free accounts
-at('click', 17.92)
-# 7 ChatGPT
-at('rise', 21.55)
-# 8 Gemini
-at('rise', 24.76); at('move', 25.12)
-# 9 Claude
-at('move', 29.6)
-# 10 asking about page 80
-at('page', 31.92, 32.2, 32.48); at('move', 32.72); at('bad', 35.02)
-# 11 never read
-at('page', 35.98, 36.2); at('move', 36.42, 37.92); at('bad', 38.6)
-# 12 still answers with confidence
-run(39.82, 41.3, .1); at('bad', 41.52)
-# 13 four tips
-
-# 14 split by chapter
-at('page', 43.82, 44.46, 44.66, 44.86)
-# 15 summaries merge
-at('move', 48.14); at('ok', 48.72)
-# 16 ask for the original sentence
-run(50.32, 51.68, .1); run(52.22, 53.46, .1)
-# 17 check it in the file
-at('click', 56.3); at('ok', 56.46)
-# 18 follow again
-at('move', 59.0); at('click', 59.34); at('ok', 59.42)
-# 19 comment
-run(62.02, 63.2, .1); at('move', 63.82); at('click', 64.2); at('ok', 64.3)
+at('trans', 16.78, 31.16, 42.34, 57.57)
+at('page', .25, .76, 3.42, 11.15, 31.92, 35.98, 44.46)
+at('rise', 2.06, 21.6, 24.8)                  # the moment each number lands
+at('click', 6.42, 9.98, 56.3, 59.34, 64.2)
+at('ok', 6.5, 10.06, 48.72, 56.46, 59.42, 64.3)
+at('bad', 35.02, 38.6, 41.52)
 CUES.sort()
+
+
+def rising(d=.9, tail=.12):
+    """a smooth tone that climbs from 392 to 1047 Hz and swells until the number lands"""
+    t = np.arange(int(d * SR)) / SR
+    ph = 2 * np.pi * np.cumsum(392 * (1047 / 392) ** (t / d)) / SR
+    x = (np.sin(ph) + .2 * np.sin(2 * ph)) * (.15 + .85 * (t / d) ** 1.5) * np.minimum(1, t / .03)
+    u = np.arange(int(tail * SR)) / SR
+    end = (np.sin(ph[-1] + 2 * np.pi * 1047 * u) + .2 * np.sin(2 * (ph[-1] + 2 * np.pi * 1047 * u))) * np.exp(-u / .04) * np.minimum(1, (tail - u) / .02)
+    x = np.concatenate([x, end])
+    return np.repeat(x[:, None], 2, axis=1).astype(np.float32)
 
 
 def load(p, af='anull'):
@@ -105,17 +71,22 @@ sfx = np.zeros_like(out)
 used = []
 for t, kind in CUES:
     name, level, keep, before = KIND[kind]
-    found = sorted((p for p in files if p.endswith('/' + name)), key=len)
-    if not found:
-        sys.exit('missing sample: ' + name)
-    x = load(found[0])
-    a = np.abs(x).max(axis=1)
-    on = int(np.argmax(a > a.max() * .08))
-    pk = int(a.argmax())
-    start = max(0, on - SR // 100) if before is None else max(on - SR // 100, pk - int(before * SR), 0)
-    x = x[start:start + int(keep * SR)].copy()
-    f = max(1, int(len(x) * .3))
-    x[-f:] *= np.linspace(1, 0, f)[:, None]
+    if name is None:
+        x = rising()
+        start, pk, before, rel = 0, int(.9 * SR), .9, 'computed rising tone'
+    else:
+        found = sorted((p for p in files if p.endswith('/' + name)), key=len)
+        if not found:
+            sys.exit('missing sample: ' + name)
+        rel = os.path.relpath(found[0], S)
+        x = load(found[0])
+        a = np.abs(x).max(axis=1)
+        on = int(np.argmax(a > a.max() * .08))
+        pk = int(a.argmax())
+        start = max(0, on - SR // 100) if before is None else max(on - SR // 100, pk - int(before * SR), 0)
+        x = x[start:start + int(keep * SR)].copy()
+        f = max(1, int(len(x) * .3))
+        x[-f:] *= np.linspace(1, 0, f)[:, None]
     g = min(30., voice + level - loudest(x))
     x *= db(g)
     # moves and risers put their peak on the moment; the rest start on it
@@ -124,7 +95,7 @@ for t, kind in CUES:
         x, at = x[-at:], 0
     x = x[:N - at]
     sfx[at:at + len(x)] += x
-    used.append(f'{t:6.2f}  {kind:6s}  {os.path.relpath(found[0], S)}')
+    used.append(f'{t:6.2f}  {kind:6s}  {rel}')
 
 # a few consistent sounds, one per kind of event (user: reuse is fine, do not overdo it)
 open(H + '/sfx_used.txt', 'w').write('\n'.join(used) + '\n')

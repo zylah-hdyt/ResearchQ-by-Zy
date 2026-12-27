@@ -12,8 +12,9 @@ File 60-200 halaman? AI gratisan belum tentu baca semuanya. Cek batasnya dan 4 c
 - ChatGPT Free, mode Instant, sekitar 12 halaman: chatgpt.com/pricing (dicek 26 Des 2026).
 - Gemini tanpa paket AI, 32k token: support.google.com/gemini/answer/16275805 (dicek 27 Des 2026). "Sekitar 50 halaman" hitungan dari rasio Google.
 - Claude gratis: angka tidak diumumkan (support.claude.com, dicek 27 Des 2026).
-- Contoh chat dan "nada percaya diri 100%" di video hanya ilustrasi.
+- Contoh chat di video hanya ilustrasi.
 - Video dibuat dengan bantuan Claude.
 
-SFX: transisi, gerakan, tap, ketikan, centang/salah, dan satu bunyi naik untuk angka yang bertambah (`film/mix.py`, `film/sfx_used.txt`).
-Tanpa bunyi pop/ketuk saat elemen muncul (ditolak user). Dicek dengan `earshot`.
+SFX sedikit: whoosh cuma di 4 pergantian bagian besar, kertas, tap, centang/salah, nada naik untuk angka (`film/mix.py`).
+Tanpa pop, ketukan, klik ketikan, atau swoosh di tiap gerakan. Dicek dengan `earshot`.
+Tampilan: huruf tegak, tidak ada stiker miring, ikon dan kartu datar, subtitle muncul utuh per baris.

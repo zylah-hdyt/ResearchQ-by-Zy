@@ -34,6 +34,10 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
    icon), and the mix is checked with `~/.local/earshot/bin/earshot timeline <mp4> --cues <json>` before it is sent.
    Same day, after hearing it: no pop or knock ("tok") sound on element entrances, and no run of clicks under a number
    counting up (use one soft rise that peaks when the number lands).
+   Then: a whoosh on every transition "jadinya aneh", so keep SFX sparse (a whoosh only at the few big section changes).
+   Same message: text must be precise, no italic display type or tilted stickers, and apply `antislop-ui` and
+   `antislop-copywriting` BEFORE the first render (no glossy tiles, glass, glow, made-up metrics). This replaces the
+   "every animation has a sound" ask above.
 8. Mascot: at most 3 scenes (hook, one tip/myth, CTA), bottom-right, lip-synced from the VO (`vo.py` makes
    `mouth_env.js`). A static mascot without a moving mouth is a defect.
 9. The user's personal recordings, VO and extracted frames stay local: keep `assets/rec/`, `assets/vo/`, `assets/frames/`
