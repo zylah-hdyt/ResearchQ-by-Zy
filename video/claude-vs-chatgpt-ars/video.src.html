@@ -1,0 +1,170 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Claude vs ChatGPT</title><style>
+@font-face{font-family:IN;font-weight:100 900;src:url({{URI:../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2}}) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2F2F2;font-family:IN;color:#262626;font-weight:700;letter-spacing:-.025em}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.p{position:absolute;top:0}
+.blob{position:absolute;width:900px;height:900px;border-radius:50%}
+.a{position:absolute;left:130px;width:740px;text-align:center;line-height:1.1;opacity:0}
+.w{display:inline-block;opacity:0;margin:0 .1em}
+.card{position:absolute;left:130px;width:740px;background:#fff;border-radius:36px;box-shadow:0 30px 60px rgba(20,24,40,.13),0 8px 18px rgba(20,24,40,.06);opacity:0}
+.tile{display:flex;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 18px 36px rgba(20,24,40,.15),0 4px 10px rgba(20,24,40,.07)}
+.tile img{width:58%;height:58%;display:block}
+.tile svg{width:46%;height:46%;fill:#262626}
+.mid{display:flex;justify-content:center;align-items:center;gap:36px}
+.src{font-size:34px;font-weight:600;color:#6E6E76;letter-spacing:-.01em}
+.sub{font-size:44px;font-weight:600;color:#6E6E76}
+.acc{color:#EE6A1F}
+.row{display:flex;align-items:center;gap:26px}
+.trk{flex:1;height:40px;border-radius:20px;background:#ECECEF;overflow:hidden}
+.bar{height:100%;border-radius:20px;background:#C9C9D0;width:0}
+.win .bar{background:#EE6A1F}
+.num{width:262px;flex:none;text-align:right;white-space:nowrap;font-size:88px;font-weight:800;color:#77777F;line-height:1.2}
+.win .num{color:#262626}
+.lab{font-size:36px;font-weight:600;color:#6E6E76;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:16px;background:#262626;color:#fff;border-radius:999px;padding:18px 36px;font-size:56px;line-height:1.2;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:340px;height:120px;border-radius:999px;background:#fff;font-size:56px;box-shadow:0 18px 36px rgba(20,24,40,.15)}
+svg.ov{position:absolute;left:0;top:0;overflow:visible}
+</style><body>
+<div id="world"></div>
+<div id="brand" style="position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92">@researchq.id</div>
+<script>
+const DUR=83.2, W=1400;
+const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x,
+ eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',gpt:'{{URI:../assets/icons/color/openai-icon.svg}}',gem:'{{URI:../assets/icons/color/gemini-icon.svg}}'};
+const I={code:{{SVG:../assets/icons/file-code-24.svg}},term:{{SVG:../assets/icons/device-desktop-24.svg}},law:{{SVG:../assets/icons/book-24.svg}},
+ health:{{SVG:../assets/icons/people-24.svg}},eye:{{SVG:../assets/icons/eye-24.svg}},idea:{{SVG:../assets/icons/light-bulb-24.svg}},
+ work:{{SVG:../assets/icons/workflow-24.svg}},search:{{SVG:../assets/icons/search-24.svg}}};
+const logo=(k,d,pid='')=>`<div class="tile" ${pid} style="width:${d}px;height:${d}px"><img src="${L[k]}" alt=""></div>`;
+const ico=(k,d)=>`<div class="tile" style="width:${d}px;height:${d}px">${I[k]}</div>`;
+// waktu mulai tiap adegan = detik VO
+const T=[0,4.6,8.8,12.0,20.4,29.4,32.9,35.9,39.2,44.6,49.0,58.6,62.6,70.5,76.6];
+const GLOW=['238,106,31','59,130,246','245,180,0','47,111,237','22,163,74','139,92,246','59,130,246','245,180,0','22,163,74','238,106,31','139,92,246','22,163,74','238,106,31','59,130,246','245,180,0'];
+const world=document.getElementById('world');
+const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';
+ p.innerHTML=`<div class="blob" data-bebas style="left:${i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
+ world.appendChild(p);return p});
+const items=[];
+function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);items.push({e,fx,t0});return e}
+const words=(s,t0,step=.16)=>s.split(' ').map((w,i)=>`<span class="w" data-t="${(t0+i*step).toFixed(2)}">${w}</span>`).join(' ');
+const num=(v,dec,suf,t0,cls,style='')=>`<span class="${cls}" style="${style}" data-count="${v}" data-dec="${dec}" data-suf="${suf}" data-t="${t0}">${v}</span>`;
+const source=(i,y,s,t)=>add(i,s,`top:${y}px`,'up',t,'a src');
+function mascot(i,pose,dw,t0){const M={n_present:{W:1198,H:1177,x:512,y:535,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_present.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_present.png}}'},
+ n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_idea.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_idea.png}}'},
+ n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93,u:'{{URI:../assets/mascot/poses/b_n_wink.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_wink.png}}'}}[pose];
+ const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="${M.m}" alt="" style="position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
+ `left:${1066-dw}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
+function line(i,d,t0,color='#B9B9C2',w=5){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
+// kartu duel dengan batang
+function duel(i,y,label,a,b,dec,suf,max,t0){const r=(k,v,win,t)=>`<div class="row ${win?'win':''}" style="margin-top:22px">${logo(k,84)}<div class="trk"><div class="bar" data-w="${v/max*100}" data-t="${t}"></div></div>${num(v,dec,suf,t,'num')}</div>`;
+ add(i,`<div style="padding:28px 36px 34px"><div class="lab">${label}</div>${r('claude',a,a>=b,t0+.15)}${r('gpt',b,b>a,t0+.6)}</div>`,`top:${y}px`,'card',t0,'card')}
+// duel besar satu ujian
+function big(i,title,label,a,b,dec,suf,src){const t=T[i];
+ add(i,title,'top:300px;font-size:130px','slam',t+.1);add(i,label,'top:470px','up',t+.3,'a sub');
+ add(i,`<div style="padding:80px 50px"><div class="row" style="justify-content:space-between">${logo('claude',170)}${num(a,dec,suf,t+.5,'acc','font-size:154px;font-weight:800;line-height:1.2;white-space:nowrap')}</div>
+  <div class="row" style="justify-content:space-between;margin-top:100px">${logo('gpt',140)}${num(b,dec,suf,t+.9,'','font-size:128px;font-weight:800;color:#77777F;line-height:1.2;white-space:nowrap')}</div></div>`,'top:580px','card',t+.3,'card');
+ source(i,1240,src,t+.8)}
+
+// 1 hook
+add(0,'ChatGPT','top:298px;font-size:150px;font-weight:800','slam',0);
+add(0,words('baru aja',.85,.4),'top:468px;font-size:82px;font-weight:600','none',.8);
+add(0,'kalah.','top:556px;font-size:222px;font-weight:800;line-height:1.1','slam',1.5);
+line(0,'M360 915 L640 915',.6);
+add(0,`${logo('claude',190)}<div style="width:150px"></div>${logo('gpt',190)}`,'top:820px','pop',.2,'a mid');
+add(0,`<span style="width:190px">Claude</span><span style="width:150px"></span><span style="width:190px">ChatGPT</span>`,'top:1025px;font-size:46px','up',.5,'a mid');
+add(0,'8–0','top:1090px;font-size:210px;font-weight:800;line-height:1.1','slam',2.7);
+mascot(0,'n_present',590,.3);
+// 2 siapa lawan siapa
+const who=(i,k,n,v,y,t)=>add(i,`<div style="display:flex;align-items:center;gap:40px;padding:50px 50px">${logo(k,170)}<div style="text-align:left"><div style="font-size:116px;font-weight:800;line-height:1.1;white-space:nowrap">${n}</div><div style="font-size:64px;color:#6E6E76;line-height:1.3">${v}</div></div></div>`,`top:${y}px`,'card',t,'card');
+who(1,'claude','Claude','Opus 5.6',300,4.75);
+add(1,'vs','top:680px;font-size:130px;font-weight:800','slam',6.4);
+who(1,'gpt','GPT-6.3','Astra',880,6.8);
+source(1,1270,'Sumber: rilis Anthropic, 21 Des 2026',7.4);
+// 3 delapan tes
+add(2,'8 tes','top:290px;font-size:240px;font-weight:800;line-height:1.1','slam',8.95);
+const ring=['code','term','law','health','eye','idea','work','search'];
+ring.forEach((k,j)=>{const a=j/8*Math.PI*2-Math.PI/2,x=500+295*Math.cos(a),y=935+295*Math.sin(a);
+ line(2,`M500 935 L${x} ${y}`,9.4+j*.2);add(2,ico(k,130),`left:${x-65}px;top:${y-65}px;width:130px`,'pop',9.5+j*.2,'a')});
+add(2,`${logo('claude',130)}${logo('gpt',130)}`,'left:350px;width:300px;top:870px;gap:24px','pop',9.2,'a mid');
+source(2,1325,'Sumber: rilis Anthropic, 21 Des 2026',10);
+// 4 coding + terminal
+add(3,'Ngoding','top:290px;font-size:140px;font-weight:800','slam',12.1);
+duel(3,500,'FrontierCode 2.0',57.6,44.1,1,'%',100,12.5);
+duel(3,900,'Terminal-Bench 4.1',73,67.3,1,'%',100,17.3);
+source(3,1300,'Sumber: tabel Anthropic, 21 Des 2026',13);
+// 5 hukum + medis
+add(4,'Hukum, medis','top:300px;font-size:112px;font-weight:800;white-space:nowrap','slam',20.5);
+duel(4,500,'Harvey LAB 2.0 (skor Elo)',2219,1996,0,'',2500,20.9);
+duel(4,900,'HealthBench Professional',76.7,72,1,'%',100,25.7);
+source(4,1300,'Sumber: tabel Anthropic, 21 Des 2026',21.4);
+// 6-9 ujian berikutnya
+big(5,'Robotika','RoboDojo Sim',82.2,75.5,1,'%','Sumber: tabel Anthropic');
+big(6,'Skor umum','AA Intelligence Index v5.1',65,61,0,'','Sumber: tabel Anthropic');
+big(7,'Kantoran','AutomationBench 1.5',63,45,0,'%','Sumber: tabel Anthropic');
+big(8,'Sains','Terminal-Bench-Science 0.1',79.3,78.9,1,'%','Sumber: tabel Anthropic');
+add(8,'<span class="pill" style="font-size:42px;padding:12px 30px">beda cuma 0,4 poin</span>','top:870px','pop',41);
+// 10 tapi tunggu
+add(9,words('Tapi tunggu.',44.65,.5),'top:290px;font-size:122px;font-weight:800;white-space:nowrap','none',44.6);
+add(9,`<div style="padding:22px 10px"><div class="lab" style="text-align:center;padding-bottom:14px">anthropic.com</div><img src="{{URI:img/table.png}}" alt="" style="width:720px;display:block"></div>`,'top:470px','card',45.2,'card');
+add(9,words('Ini rilis Anthropic sendiri.',46.85),'top:1185px;font-size:60px;white-space:nowrap','none',46.8);
+line(9,'M250 1262 Q500 1284 750 1262',47.9,'#EE6A1F',12);
+mascot(9,'n_idea',460,44.8);
+// 11 lab independen
+add(10,'Lab<br>independen','top:265px;font-size:124px;font-weight:800;line-height:1.06','slam',49.1);
+add(10,`<div style="padding:24px 0;display:flex;flex-direction:column;align-items:center;gap:14px"><img src="{{URI:img/aa_head.png}}" alt="" style="width:700px"><img src="{{URI:img/aa_a.png}}" alt="" style="width:680px"><img src="{{URI:img/aa_b.png}}" alt="" style="width:444px"></div>`,'top:560px','card',49.8,'card');
+add(10,`<div class="mid" style="gap:16px">${logo('claude',90)}${num(78,0,'%',54.1,'','font-size:108px;font-weight:800;color:#77777F;line-height:1.2')}<div style="width:14px"></div>${logo('gpt',90)}${num(83,0,'%',56.3,'acc','font-size:124px;font-weight:800;line-height:1.2')}</div>`,'top:1010px;white-space:nowrap','up',53.6);
+source(10,1250,'Sumber: artificialanalysis.ai, 21 Des 2026',52);
+// 12 chatgpt menang
+add(11,'ChatGPT','top:320px;font-size:170px;font-weight:800','slam',58.7);
+add(11,'menang','top:520px;font-size:200px;font-weight:800;color:#EE6A1F','slam',60.0);
+add(11,logo('gpt',260),'top:780px','pop',59.2,'a mid');
+add(11,words('di tes ini',59.0),'top:1110px;font-size:80px','none',59);
+add(11,'<span class="pill">setup tesnya beda</span>','top:1230px','pop',60.9);
+// 13 peringkat
+add(12,'Skor total','top:300px;font-size:140px;font-weight:800','slam',62.7);
+add(12,'indeks dari lab yang sama','top:470px','up',63.6,'a sub');
+[['65','claude','Claude Opus 5.6',65.4],['62','claude','Claude Fable 5.2',67.5],['61','gpt','GPT-6.3 Astra',69.4]].forEach(([v,k,n,t],j)=>
+ add(12,`<div style="display:flex;align-items:center;gap:28px;padding:30px 30px"><span style="width:170px;flex:none;font-size:${j?104:132}px;font-weight:800;line-height:1.2;color:${j?'#77777F':'#EE6A1F'}">${v}</span>${logo(k,110)}<span style="font-size:46px;white-space:nowrap;line-height:1.3">${n}</span></div>`,`top:${565+j*235-(j>1?30:0)}px`,'card',t,'card'));
+source(12,1270,'Sumber: Artificial Analysis, 21 Des 2026',65);
+// 14 gemini
+add(13,'Di kantoran','top:300px;font-size:120px;font-weight:800','slam',70.6);
+add(13,logo('gem',250),'top:470px','pop',72.8,'a mid');
+add(13,num(71,0,'%',74.8,'acc','font-size:250px;font-weight:800;line-height:1.2'),'top:740px','up',72.9);
+add(13,'<span style="display:inline-block;line-height:1.3">Claude 63%</span>','top:1070px;font-size:76px;color:#77777F','up',73.4);
+add(13,'<span style="display:inline-block;line-height:1.3">ChatGPT 45%</span>','top:1180px;font-size:76px;color:#77777F','up',73.6);
+line(13,'M330 1122 L670 1122',73.9,'#262626',8);line(13,'M305 1232 L695 1232',74.1,'#262626',8);
+source(13,1300,'Sumber: tabel Anthropic, AutomationBench',72);
+// 15 CTA
+add(14,words('Pilih yang',76.65,.3),'top:300px;font-size:110px;font-weight:800','none',76.6);
+add(14,'mana?','top:440px;font-size:210px;font-weight:800','slam',77.8);
+add(14,`${logo('claude',210)}${logo('gpt',210)}`,'top:720px;gap:100px','pop',78.5,'a mid');
+add(14,'<span class="btn">Komentar</span><span class="btn">Follow</span>','top:1020px;gap:40px','up',80.3,'a mid');
+add(14,`<svg class="ov" width="90" height="100" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#262626" stroke="#fff" stroke-width="1.5"/></svg>`,'left:775px;top:1125px;width:90px;height:100px','cursor',80.9).dataset.bebas='';
+mascot(14,'n_wink',470,77);
+
+// kamera: tiap adegan panel sendiri; dorong pelan 1,00 -> 1,05, geser 0,5 dtk antar adegan
+function cam(t){let i=0;while(i<T.length-1&&t>=T[i+1]-.2)i++;
+ const start=i?T[i]-.2:0,end=i<T.length-1?T[i+1]-.2:DUR,push=z=>1+.05*cl((z-start)/(end-start));
+ if(i&&t<start+.5){const p=eio(cl((t-start)/.5));return[(i-1+p)*W+500,845,1.05-.05*p]}
+ let z=push(t);if(i===0)z+=.05*eio(cl((t-2.6)/.7));return[i*W+500,845,z]}
+window.render=t=>{
+ const [cx,cy,z]=cam(t),[nx]=cam(t+1/30);
+ world.style.transform=`translate(${500-cx*z}px,${845-cy*z}px) scale(${z})`;
+ const v=Math.abs(nx-cx)*z;world.style.filter=v>12?`blur(${Math.min(12,v/12)}px)`:'none';
+ for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=t<o.t0?0:cl((t-o.t0)/.15),f='';
+  if(o.fx==='up')tr=p<1?`translateY(${(1-eo(p))*60}px)`:'';
+  else if(o.fx==='slam'){const k=eo(cl((t-o.t0)/.3));if(k<1){tr=`scale(${2-k})`;f=`blur(${(1-k)*18}px)`}}
+  else if(o.fx==='pop')tr=p<1?`scale(${.4+.6*eb(p)})`:'';
+  else if(o.fx==='card')tr=p<1?`translateY(${(1-eo(p))*240}px) scale(${.9+.1*eo(p)})`:'';
+  else if(o.fx==='rise')tr=p<1?`translateY(${(1-eo(p))*420}px)`:'';
+  else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
+  else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
+  o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
+ document.querySelectorAll('.w').forEach(s=>{const p=cl((t-s.dataset.t)/.3);s.style.opacity=cl((t-s.dataset.t)/.12);s.style.transform=p<1?`translateY(${(1-eb(p))*50}px)`:''});
+ document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*eo(cl((t-e.dataset.t)/.8));
+  const s=d?v.toFixed(d).replace('.',','):String(Math.round(v));e.textContent=s+e.dataset.suf;e.style.visibility=t<+e.dataset.t?'hidden':''});
+ document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w*eo(cl((t-b.dataset.t)/.8))+'%');
+};
+window.render(0);
+</script></body></html>
