@@ -68,3 +68,16 @@ Sent by the user on 2026-12-26 as "style baru". Full study: `reference-analysis/
 | Look [O] | one object per scene, three rotating blue backgrounds, small word-by-word text, glass pills |
 
 Use the `lang: flow` entries of `catalog.json` only with profile `short_flow`. The bands come from one reference plus margin [E].
+
+## 7. V5 + V6, the node language (`short_node`), combined into the ResearchQ vertical style
+Sent together by the user on 2026-12-27 with the instruction to combine both into our own style, SFX included. Full study: `reference-analysis/reference-05.md`.
+| | V5 voice AI | V6 5 GitHub tools |
+|---|---|---|
+| Length / fps | 104.5 s / 30, vertical | 90.3 s / 30, vertical |
+| Scene changes per min, shot median / max [M] | 20.7, 2.5 / 7.13 s | 21.9, 2.42 / 6.43 s |
+| Motion events per s, coverage [M] | 0.49, 39 % | 0.98, 60 % |
+| Loudness / LRA [M] | -14.0 LUFS / 4.4 | -14.0 LUFS / 1.2 |
+| Look [O] | flat light grey stage; white round icon tiles with soft shadows joined by thin stems into small diagrams; two-weight word-by-word captions that arrive grey and turn black; black pill payoff word; real screenshot cards; 01/02/03 dark pills | same, plus a "Number 0N" chapter marker with a node rising from the bottom edge and a tracked-in product name |
+| Sound [M] | music bed under the whole voice; tonal notes on pops and rows, dings on payoffs, swells landing on cuts, sub drops on reveals | same |
+
+The ResearchQ version (warm #F2EFE9 stage, one #EE6A1F accent, user SFX map, music only on request) is section 5 of reference-05.md. The bands come from two references plus margin [E].
