@@ -42,5 +42,6 @@ Rules:
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
 ## Video tools (installed every session by `.claude/hooks/video-tools-setup.sh`)
+earshot (sound effects, skills `earshot` / `real-sound`) is installed too. To listen (`earshot describe|compare|timeline`), first run `bash .claude/hooks/earshot-listen.sh` (on demand: large download). Its labels are a model's guess, reliable mainly for single sounds, not for mixes with voice.
 FFmpeg (`~/.local/ffmpeg`), yt-dlp, Remotion + HyperFrames CLI (`video/tools`, run with `cd video/tools && npx remotion|hyperframes ...`), faster-whisper (`python3 -I video/tools/whisper_words.py <audio> --lang en|id|auto`; `--lang` is required, no silent default).
 Use the Chromium in `/opt/pw-browsers` (the hook exports `PUPPETEER_EXECUTABLE_PATH`); Remotion needs `--browser-executable`, `--gl=swangle`. YouTube is blocked by the network policy, so yt-dlp cannot fetch it here. HyperFrames sends usage telemetry (blocked hosts, harmless): do not run its `events`/feedback commands without the user's OK.
