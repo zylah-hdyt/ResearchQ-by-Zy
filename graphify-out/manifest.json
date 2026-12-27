@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797942659.9681711,
-    "seen": 1797944389.3403563,
-    "ast_hash": "5ca66035e35b99e40ea8090794bdad28",
+    "mtime": 1798332213.3089628,
+    "seen": 1798334002.8172019,
+    "ast_hash": "36080b7d41c902d4db01d8928d82d1bd",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1251,6 +1251,12 @@
     "mtime": 1798111878.1814485,
     "seen": 1798114808.9810374,
     "ast_hash": "11b232e5d14bf345ed2d415cb8354050",
+    "semantic_hash": ""
+  },
+  ".claude/hooks/earshot-listen.sh": {
+    "mtime": 1798332213.294242,
+    "seen": 1798334002.8169272,
+    "ast_hash": "28ea73d06c631d92a83d0dcff13675fb",
     "semantic_hash": ""
   },
   "app/package-lock.json": {
