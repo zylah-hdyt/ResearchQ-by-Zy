@@ -32,6 +32,17 @@ cue(148.62,G,-20);cue(161.32,G,-20)                      # send, paste
 cue(163.3,'MY PACK/Hit/Hit 3.mp3',-24,d=2.5,fo=1.3)      # is that wrong
 cue(180.5,W2,-24)                                        # second panel slides in
 cue(189.4,'MY PACK/Hit/Hit 2.mp3',-23,d=2.5,fo=1.2)      # three shifts
+if END>193:
+ for t in (194.5,229.5,273.45):cue(t,W1,-24,fo=.8)          # the three chapter cards
+ for t in (206.3,281.2,430.45):cue(t,G,-20)                 # send, send, review
+ cue(242.75,WM,-24,fo=.8)                                   # pile tidies itself
+ cue(253.0,'SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3',-25)  # waiting for you
+ cue(289.7,W2,-24)                                          # source slides in
+ cue(310.5,W1,-25,fo=.8)                                    # paper rises
+ cue(314.5,'MY PACK/Hit/Hit 2.mp3',-24,d=2.5,fo=1.2)
+ cue(387.0,'SFX/Wind/SFX- Wind2.mp3',-25,d=4,fo=1.2)        # snow slope
+ cue(445.6,'MY PACK/Hit/Hit 3.mp3',-23,d=3,fo=1.5)          # it's who knows
+ cue(456.15,W1,-23,fo=.8)                                   # globe returns
 open('sfx_used.txt','w').write('\n'.join(log))
 def lufs(x):
     p=sp.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','ebur128=peak=true','-f','null','-'],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode();return float(re.findall(r'I:\s+(-?[\d.]+)',p)[-1])
