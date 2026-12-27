@@ -63,7 +63,7 @@ for t, name, kind in CUES:
     x = x[start:start + int(keep * SR)].copy()
     f = max(1, int(len(x) * .3))
     x[-f:] *= np.linspace(1, 0, f)[:, None]
-    g = min(30., voice + level - loudest(x))
+    g = min(30., voice + level + 5 - loudest(x))  # +5: the user wants them clearly heard
     x *= db(g)
     # moves and risers put their peak on the moment; the rest start on it
     at = int(t * SR) - (pk - start if before is not None and pk - start < len(x) else 0)
