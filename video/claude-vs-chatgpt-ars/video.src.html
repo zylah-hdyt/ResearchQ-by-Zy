@@ -44,7 +44,7 @@ const T=[0,4.6,8.8,12.0,20.4,29.4,32.9,35.9,39.2,44.6,49.0,58.6,62.6,70.5,76.6];
 const GLOW=['238,106,31','59,130,246','245,180,0','47,111,237','22,163,74','139,92,246','59,130,246','245,180,0','22,163,74','238,106,31','139,92,246','22,163,74','238,106,31','59,130,246','245,180,0'];
 const world=document.getElementById('world');
 const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';
- p.innerHTML=`<div class="blob" data-bebas style="left:${i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
+ p.innerHTML=`<div class="blob" data-bebas style="left:${i===0?50:i%2?340:-260}px;top:${i%3===2?820:180}px;background:radial-gradient(circle,rgba(${GLOW[i]},.20),rgba(${GLOW[i]},0) 66%)"></div>`;
  world.appendChild(p);return p});
 const items=[];
 function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);if(t0<T[i]+.45&&fx!=='draw')t0-=.3;items.push({e,fx,t0});return e}
@@ -55,7 +55,7 @@ function mascot(i,pose,dw,t0){const M={n_present:{W:1198,H:1177,x:512,y:535,w:16
  n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_idea.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_idea.png}}'},
  n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93,u:'{{URI:../assets/mascot/poses/b_n_wink.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_wink.png}}'}}[pose];
  const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${M.m}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
- `left:${1066-dw}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
+ `left:${(pose==='n_present'?500-dw/2:1024-dw)}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
 function line(i,d,t0,color='#B9B9C2',w=5){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
 // kartu duel dengan batang
 function duel(i,y,label,a,b,dec,suf,max,t0,ta,tb){const r=(k,v,win,t)=>`<div class="row ${win?'win':''}" style="margin-top:22px">${logo(k,84)}<div class="trk"><div class="bar" data-w="${v/max*100}" data-t="${t}"></div></div>${num(v,dec,suf,t,'num')}</div>`;
@@ -76,15 +76,13 @@ function fill(t){for(const F of flasks){const p=eio(cl((t-F.tFill)/FILL)),top=65
  let d='';for(let X=0;X<=440;X+=20)d+=(X?'L':'M')+X+' '+(top+Math.sin(X*.028+t*6)*amp).toFixed(1);F.e.querySelector('.lq').setAttribute('d',d+'V680H0Z');
  F.e.querySelector('.bu').innerHTML=Array.from({length:9},(_,j)=>{const u=(t*(.55+j*.06)+j*.31)%1;return `<circle cx="${105+(j*97)%230+Math.sin(t*3+j)*10}" cy="${650-u*Math.max(0,650-top)}" r="${6+j%3*4}" fill="#fff" opacity="${(.45*(1-u)).toFixed(2)}"/>`}).join('')}}
 
-// 1 hook
-add(0,'ChatGPT','top:298px;font-size:150px;font-weight:800','slam',0);
-add(0,words('baru aja',.85,.4),'top:468px;font-size:82px;font-weight:600','none',.8);
-add(0,'kalah.','top:556px;font-size:222px;font-weight:800;line-height:1.1','slam',1.5);
-line(0,'M360 915 L640 915',.6);
-add(0,`${logo('claude',190)}<div style="width:150px"></div>${logo('gpt',190)}`,'top:820px','pop',.2,'a mid');
-add(0,`<span style="width:190px">Claude</span><span style="width:150px"></span><span style="width:190px">ChatGPT</span>`,'top:1025px;font-size:46px','up',.5,'a mid');
-add(0,'8–0','top:1090px;font-size:210px;font-weight:800;line-height:1.1','slam',2.7);
-mascot(0,'n_present',590,.3);
+// 1 hook (frame 0 = cover)
+const punch=(e,at)=>{e.dataset.punch=at;return e};
+add(0,'ChatGPT','top:326px;font-size:164px;font-weight:800;letter-spacing:-.04em','up',-1,'a mid');
+punch(add(0,'KALAH','top:512px;font-size:200px;font-weight:800;line-height:1.1;color:#EE6A1F;letter-spacing:-.04em','up',-1,'a mid'),1.5);
+const side=(k,n)=>`<div style="width:170px;display:flex;flex-direction:column;align-items:center;gap:14px">${logo(k,150)}<span style="font-size:42px;line-height:1.3">${n}</span></div>`;
+punch(add(0,`<div style="display:flex;align-items:center;justify-content:space-between;padding:48px 36px 36px">${side('claude','Claude')}<span style="font-size:164px;font-weight:800;line-height:1.1;white-space:nowrap">8–0</span>${side('gpt','ChatGPT')}</div>`,'top:800px','up',-1,'card'),2.7);
+mascot(0,'n_present',690,-1);
 // 2 siapa lawan siapa
 const who=(i,k,n,v,y,t)=>add(i,`<div style="display:flex;align-items:center;gap:40px;padding:50px 50px">${logo(k,170)}<div style="text-align:left"><div style="font-size:116px;font-weight:800;line-height:1.1;white-space:nowrap">${n}</div><div style="font-size:64px;color:#6E6E76;line-height:1.3">${v}</div></div></div>`,`top:${y}px`,'card',t,'card');
 who(1,'claude','Claude','Opus 5.6',300,4.75);
@@ -104,7 +102,7 @@ duel(3,500,'FrontierCode 2.0',57.6,44.1,1,'%',100,12.5,13.25,15.6);
 duel(3,900,'Terminal-Bench 4.1',73,67.3,1,'%',100,17.2,17.9,19.1);
 source(3,1300,'Sumber: tabel Anthropic, 21 Des 2026',13);
 // 5 hukum + medis
-add(4,'Hukum, medis','top:300px;font-size:112px;font-weight:800;white-space:nowrap','slam',20.5);
+add(4,'Hukum, medis','top:300px;font-size:112px;font-weight:800;white-space:nowrap;letter-spacing:-.047em','slam',20.5);
 duel(4,500,'Harvey LAB 2.0 (skor Elo)',2219,1996,0,'',2500,20.9,22.15,23.7);
 duel(4,900,'HealthBench Professional',76.7,72,1,'%',100,25.6,26.55,28.05);
 source(4,1300,'Sumber: tabel Anthropic, 21 Des 2026',21.4);
@@ -121,22 +119,23 @@ add(8,'<span class="pill" style="font-size:44px;padding:12px 32px">beda cuma 0,4
  add(8,num(v,1,'%',tf,c,'font-size:104px;font-weight:800;line-height:1.2;white-space:nowrap'),`left:${x-190}px;top:1145px;width:380px`,'up',tf)});
 source(8,1300,'Sumber: tabel Anthropic',40);
 // 10 tapi tunggu
-add(9,words('Tapi tunggu.',44.65,.5),'top:290px;font-size:122px;font-weight:800;white-space:nowrap','none',44.6);
+add(9,words('Tapi tunggu.',44.65,.5),'top:290px;font-size:112px;font-weight:800;white-space:nowrap','none',44.6);
 add(9,`<div style="padding:22px 10px"><div class="lab" style="text-align:center;padding-bottom:14px">anthropic.com</div><img src="{{URI:img/table.png}}" alt="" style="width:720px;display:block"></div>`,'top:470px','card',45.2,'card');
 add(9,words('Ini rilis Anthropic sendiri.',46.85),'top:1185px;font-size:60px;white-space:nowrap','none',46.8);
 line(9,'M250 1262 Q500 1284 750 1262',47.9,'#EE6A1F',12);
 mascot(9,'n_idea',460,44.8);
 // 11 lab independen
-add(10,'Lab independen','top:270px;font-size:110px;font-weight:800;white-space:nowrap;letter-spacing:-.048em','slam',49.1,'a mid');
-add(10,`<div style="padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:10px"><img src="{{URI:img/aa_head.png}}" alt="" style="width:620px"><img src="{{URI:img/aa_a.png}}" alt="" style="width:640px"><img src="{{URI:img/aa_b.png}}" alt="" style="width:420px"></div>`,'top:430px','card',49.8,'card');
+add(10,'Dicek ulang','top:268px;font-size:120px;font-weight:800;white-space:nowrap','slam',49.1,'a mid');
+add(10,'lab independen','top:405px;font-size:40px','up',49.3,'a sub');
+add(10,`<div style="padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:10px"><img src="{{URI:img/aa_head.png}}" alt="" style="width:620px"><img src="{{URI:img/aa_a.png}}" alt="" style="width:640px"><img src="{{URI:img/aa_b.png}}" alt="" style="width:420px"></div>`,'top:452px','card',49.8,'card');
 [['claude',300,78,54.05,''],['gpt',700,83,56.2,'acc']].forEach(([k,x,v,tf,c])=>{
- flask(10,x,740,380,k,v,51.6,tf);
- add(10,logo(k,90),`left:${x-45}px;top:1105px;width:90px`,'pop',52,'a');
+ flask(10,x,752,370,k,v,50.3,tf);
+ add(10,logo(k,90),`left:${x-45}px;top:1105px;width:90px`,'pop',50.6,'a');
  add(10,num(v,0,'%',tf,c,'font-size:104px;font-weight:800;line-height:1.2;white-space:nowrap'),`left:${x-190}px;top:1200px;width:380px`,'up',tf)});
 source(10,1345,'Sumber: artificialanalysis.ai, 21 Des 2026',52);
 // 12 chatgpt menang
 add(11,'ChatGPT','top:320px;font-size:170px;font-weight:800','slam',58.7);
-add(11,'menang','top:520px;font-size:200px;font-weight:800;color:#EE6A1F','slam',60.0);
+add(11,'menang','top:525px;font-size:182px;font-weight:800;color:#EE6A1F','slam',60.0);
 add(11,logo('gpt',260),'top:780px','pop',59.2,'a mid');
 add(11,words('di tes ini',59.0),'top:1110px;font-size:80px','none',59);
 add(11,'<span class="pill">setup tesnya beda</span>','top:1230px','pop',60.9);
@@ -168,11 +167,12 @@ mascot(14,'n_wink',470,77);
 function cam(t){let i=0;while(i<T.length-1&&t>=T[i+1]-.2)i++;
  const start=i?T[i]-.2:0,end=i<T.length-1?T[i+1]-.2:DUR,push=z=>1+.05*cl((z-start)/(end-start));
  if(i&&t<start+.5){const p=eio(cl((t-start)/.5));return[(i-1+p)*W+500,845,1.05-.05*p]}
- let z=push(t);if(i===13)z+=.07*eio(cl((t-75.2)/.5));if(i===0)z+=.05*eio(cl((t-2.6)/.7));return[i*W+500,845,z]}
+ let z=push(t);if(i===13)z+=.07*eio(cl((t-75.2)/.5));if(i===0)z+=.015*eio(cl((t-2.6)/.7));return[i*W+500,845,z]}
 window.render=t=>{
  const [cx,cy,z]=cam(t),[nx]=cam(t+1/30);
- world.style.transform=`translate(${500-cx*z}px,${845-cy*z}px) scale(${z})`;
+ world.style.transform=`translate(${540-cx*z}px,${845-cy*z}px) scale(${z})`;
  const v=Math.abs(nx-cx)*z;world.style.filter=v>12?`blur(${Math.min(12,v/12)}px)`:'none';
+ const br=document.getElementById('brand');br.style.cssText=t<4.4?'position:absolute;left:0;width:1080px;text-align:center;top:228px;font-size:36px;font-weight:600;color:#8A8A92':'position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92';
  for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=t<o.t0?0:cl((t-o.t0)/.15),f='';
   if(o.fx==='up')tr=p<1?`translateY(${(1-eo(p))*60}px)`:'';
   else if(o.fx==='slam'){const k=eo(cl((t-o.t0)/.3));if(k<1){tr=`scale(${2-k})`;f=`blur(${(1-k)*18}px)`}}
@@ -181,10 +181,11 @@ window.render=t=>{
   else if(o.fx==='rise')tr=p<1?`translateY(${(1-eo(p))*420}px)`:'';
   else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
   else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
+  if(o.e.dataset.punch){const k=cl((t-o.e.dataset.punch)/.4);if(k>0&&k<1)tr+=` scale(${1+(o.e.classList.contains('card')?.035:.06)*Math.sin(Math.PI*k)})`}
   if(o.e.dataset.until&&t>=+o.e.dataset.until)op=0;
   o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
  fill(t);
- const lv=[.12,.4,.7,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
+ const lv=[.45,.62,.8,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
  document.querySelectorAll('.w').forEach(s=>{const p=cl((t-s.dataset.t)/.3);s.style.opacity=cl((t-s.dataset.t)/.12);s.style.transform=p<1?`translateY(${(1-eb(p))*50}px)`:''});
  document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*(e.closest('.p')===panels[8]||e.closest('.p')===panels[10]?eio(cl((t-e.dataset.t)/FILL)):eo(cl((t-e.dataset.t)/.8)));
   const s=d?v.toFixed(d).replace('.',','):String(Math.round(v));e.textContent=s+e.dataset.suf;e.style.visibility=t<+e.dataset.t?'hidden':''});

@@ -26,16 +26,21 @@ def rise(name, dur):
     y /= np.abs(y).max()
     with wave.open(str(OUT / (name + '.wav')), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32000).astype('<i2').tobytes())
-rise('air_naik', .95); rise('air_labu', 1.25)
+rise('air_labu', 1.25)
+# pop per ikon "8 tes": sampel pop yang sama, nada naik sedikit tiap ikon
+pop = next(OUT.glob('pop.*'))
+for j in range(8):
+    subprocess.run([FF, '-y', '-v', 'error', '-i', str(pop), '-af', f'aresample={SR},asetrate={int(SR * (1 + .05 * j))},aresample={SR}', str(OUT / f'pop{j+1}.wav')], check=True)
 c = []
-add = lambda t, s, v: c.append({'t': t, 'sfx': s, 'vol': v})
-add(.2, 'pop', .22); add(2.7, 'ding', .16)
-for t in (4.75, 6.8, 9.5, 45.2, 67.5, 69.4): add(t, 'tap', .16)
-for t in (13.25, 15.6, 17.9, 19.1, 22.15, 23.7, 26.55, 28.05, 30.1, 31.65, 34.15, 35.2, 37.0, 38.3): add(t, 'air_naik', .17)
-for t in (41.55, 43.0, 54.05, 56.2): add(t, 'air_labu', .26)
-add(74.8, 'air_naik', .24)
+add = lambda t, s, v: c.append({'t': round(t, 2), 'sfx': s, 'vol': v})
+add(.05, 'pop', .22); add(1.5, 'pop', .2); add(2.7, 'ding', .16)
+for t in (4.5, 6.8): add(t, 'tap', .16)
+add(8.95, 'whoosh', .14)
+for j in range(8): add(9.5 + j * .2, f'pop{j+1}', .24)
+for t in (12.2, 17.2, 20.9, 25.6, 29.4, 32.9, 35.9, 45.2, 67.5, 69.4): add(t, 'tap', .15)
+for t in (41.55, 43.0, 54.05, 56.2): add(t, 'air_labu', .28)          # air hanya untuk labu
 add(40.6, 'pop', .18); add(44.4, 'whoosh', .16)
-add(60.05, 'ding', .18); add(60.9, 'pop', .16); add(65.4, 'ding', .15); add(75.65, 'ding', .16)
+add(60.05, 'ding', .18); add(60.9, 'pop', .16); add(65.4, 'ding', .15); add(72.8, 'pop', .2); add(75.65, 'ding', .16)
 add(76.4, 'whoosh', .14); add(81.6, 'klik', .35)
 c.sort(key=lambda x: x['t'])
 (H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
