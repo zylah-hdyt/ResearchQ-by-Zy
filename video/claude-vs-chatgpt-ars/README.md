@@ -1,4 +1,5 @@
-# Claude vs ChatGPT, gaya video ARS (Short 9:16)
-Aturan: `ATURAN-VIDEO-ResearchQ.md` dari paket user (27 Des 2026). Status: Gerbang 2 (frame kunci), menunggu persetujuan.
-`bash img.sh` lalu `python3 build.py` -> `video.html` (butuh `img/`, potongan dari `../claude-vs-chatgpt/film/shots`, tidak di git),
-`node cek_layout.js video.html 83.2`, `node sheet.js <folder>`.
+# Claude vs ChatGPT, gaya video ARS (Short 9:16, 83 detik)
+Aturan: `ATURAN-VIDEO-ResearchQ.md` dari paket user (27 Des 2026). Gerbang 2 disetujui, dengan tambahan:
+labu takar di dua adegan sains dan suara air naik mengikuti animasi yang naik.
+`bash render.sh` -> `out/claude-vs-chatgpt-ars/` (butuh `vo.wav` dan screenshot di `../claude-vs-chatgpt/film/`, SFX di `../sfx/user`, tidak di git).
+Cek: `node cek_layout.js video.html 83.2` (harus `LOLOS`), `node sheet.js <folder> [detik,...]`.

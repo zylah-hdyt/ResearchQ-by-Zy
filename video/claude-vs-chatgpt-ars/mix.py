@@ -1,0 +1,52 @@
+"""SFX dari folder user (+ suara air naik dari sampel gelembung user) lalu digabung VO, -14 LUFS.
+python3 -I mix.py -> audio.wav"""
+import json, pathlib, shutil, subprocess, sys, wave
+import numpy as np
+H = pathlib.Path(__file__).resolve().parent; SR = 48000
+FF = str(pathlib.Path.home() / '.local/ffmpeg/ffmpeg'); USER = H / '../sfx/user'; OUT = H / 'sfx'
+OUT.mkdir(exist_ok=True)
+def one(name):
+    hit = sorted(USER.rglob(name))
+    if not hit: sys.exit('tidak ada: ' + name)
+    return hit[0]
+FILES = {'tap': 'UI - Tombol UI Sentuh Kaca Halus.wav', 'pop': 'Pop Bubble Sound Effect.mp3', 'ding': 'correct sfx.mp3',
+         'klik': 'mouse click.mp3', 'whoosh': 'Copy of Whoosh Airy Suction 01.wav'}
+for k, v in FILES.items():
+    shutil.copy(one(v), OUT / (k + pathlib.Path(v).suffix))
+# air naik: sampel gelembung diputar makin cepat (nada naik) selama animasi
+raw = subprocess.run([FF, '-v', 'error', '-i', str(one('SFX- Liquid5.mp3')), '-af', 'highpass=f=250', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+src = np.frombuffer(raw, dtype='<f4').astype(float)[int(.15 * SR):]
+def rise(name, dur):
+    n = int(dur * SR); u = np.linspace(0, 1, n)
+    pos = np.cumsum(.75 * (2.4 ** u))
+    y = np.interp(pos % (len(src) - 1), np.arange(len(src)), src)
+    k = int(.04 * SR); env = np.sqrt(np.convolve(y * y, np.ones(k * 3) / (k * 3), 'same'))
+    y = y / np.maximum(env, np.percentile(env, 40))          # ratakan gelembung supaya terdengar mengalir
+    y *= (.4 + .6 * u) * np.minimum(1, u * dur / .08) * np.minimum(1, (1 - u) * dur / .14)
+    y /= np.abs(y).max()
+    with wave.open(str(OUT / (name + '.wav')), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32000).astype('<i2').tobytes())
+rise('air_naik', .95); rise('air_labu', 1.25)
+c = []
+add = lambda t, s, v: c.append({'t': t, 'sfx': s, 'vol': v})
+add(.2, 'pop', .22); add(2.7, 'ding', .16)
+for t in (4.75, 6.8, 9.5, 45.2, 67.5, 69.4): add(t, 'tap', .16)
+for t in (13.25, 15.6, 17.9, 19.1, 22.15, 23.7, 26.55, 28.05, 30.1, 31.65, 34.15, 35.2, 37.0, 38.3): add(t, 'air_naik', .17)
+for t in (41.55, 43.0, 54.05, 56.2): add(t, 'air_labu', .26)
+add(74.8, 'air_naik', .24)
+add(40.6, 'pop', .18); add(44.4, 'whoosh', .16)
+add(60.05, 'ding', .18); add(60.9, 'pop', .16); add(65.4, 'ding', .15); add(75.65, 'ding', .16)
+add(76.4, 'whoosh', .14); add(81.6, 'klik', .35)
+c.sort(key=lambda x: x['t'])
+(H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
+env = dict(__import__('os').environ, PATH=str(pathlib.Path(FF).parent) + ':' + __import__('os').environ['PATH'])
+subprocess.run([sys.executable, '-I', str(H / 'sfx.py'), 'mix', str(H / 'cues.json'), '83.2', str(H / 'sfx_track.wav'), str(OUT)], check=True, env=env)
+# VO + SFX, lalu loudnorm dua tahap
+pre = str(H / 'pre.wav')
+subprocess.run([FF, '-y', '-v', 'error', '-i', str(H / '../claude-vs-chatgpt/film/vo.wav'), '-i', str(H / 'sfx_track.wav'), '-filter_complex',
+    '[0]aresample=48000,apad=whole_dur=83.2[v];[1]anull[s];[v][s]amix=inputs=2:normalize=0:duration=longest,atrim=0:83.2', pre], check=True)
+LN = 'loudnorm=I=-14:TP=-1.5:LRA=11'
+log = subprocess.run([FF, '-hide_banner', '-i', pre, '-af', LN + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m = json.loads(log[log.rindex('{'):log.rindex('}') + 1])
+subprocess.run([FF, '-y', '-v', 'error', '-i', pre, '-af', LN + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", '-ar', '48000', str(H / 'audio.wav')], check=True)
+print('cue:', len(c))

@@ -29,7 +29,8 @@ svg.ov{position:absolute;left:0;top:0;overflow:visible}
 <div id="world"></div>
 <div id="brand" style="position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8A8A92">@researchq.id</div>
 <script>
-const DUR=83.2, W=1400;
+const DUR=83.2, W=1400, FILL=1.1;
+const ENV={{ENV}};
 const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x,
  eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
 const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',gpt:'{{URI:../assets/icons/color/openai-icon.svg}}',gem:'{{URI:../assets/icons/color/gemini-icon.svg}}'};
@@ -53,18 +54,27 @@ const source=(i,y,s,t)=>add(i,s,`top:${y}px`,'up',t,'a src');
 function mascot(i,pose,dw,t0){const M={n_present:{W:1198,H:1177,x:512,y:535,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_present.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_present.png}}'},
  n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103,u:'{{URI:../assets/mascot/poses/b_n_idea.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_idea.png}}'},
  n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93,u:'{{URI:../assets/mascot/poses/b_n_wink.png}}',m:'{{URI:../assets/mascot/mouths/mo_n_wink.png}}'}}[pose];
- const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="${M.m}" alt="" style="position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
+ const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${M.u}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${M.m}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
  `left:${1066-dw}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas=''}
 function line(i,d,t0,color='#B9B9C2',w=5){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
 // kartu duel dengan batang
-function duel(i,y,label,a,b,dec,suf,max,t0){const r=(k,v,win,t)=>`<div class="row ${win?'win':''}" style="margin-top:22px">${logo(k,84)}<div class="trk"><div class="bar" data-w="${v/max*100}" data-t="${t}"></div></div>${num(v,dec,suf,t,'num')}</div>`;
- add(i,`<div style="padding:28px 36px 34px"><div class="lab">${label}</div>${r('claude',a,a>=b,t0+.15)}${r('gpt',b,b>a,t0+.6)}</div>`,`top:${y}px`,'card',t0,'card')}
+function duel(i,y,label,a,b,dec,suf,max,t0,ta,tb){const r=(k,v,win,t)=>`<div class="row ${win?'win':''}" style="margin-top:22px">${logo(k,84)}<div class="trk"><div class="bar" data-w="${v/max*100}" data-t="${t}"></div></div>${num(v,dec,suf,t,'num')}</div>`;
+ add(i,`<div style="padding:28px 36px 34px"><div class="lab">${label}</div>${r('claude',a,a>=b,ta)}${r('gpt',b,b>a,tb)}</div>`,`top:${y}px`,'card',t0,'card')}
 // duel besar satu ujian
-function big(i,title,label,a,b,dec,suf,src){const t=T[i];
+function big(i,title,label,a,b,dec,suf,src,ta,tb){const t=T[i];
  add(i,title,'top:300px;font-size:130px','slam',t+.1);add(i,label,'top:470px','up',t+.3,'a sub');
- add(i,`<div style="padding:80px 50px"><div class="row" style="justify-content:space-between">${logo('claude',170)}${num(a,dec,suf,t+.5,'acc','font-size:154px;font-weight:800;line-height:1.2;white-space:nowrap')}</div>
-  <div class="row" style="justify-content:space-between;margin-top:100px">${logo('gpt',140)}${num(b,dec,suf,t+.9,'','font-size:128px;font-weight:800;color:#77777F;line-height:1.2;white-space:nowrap')}</div></div>`,'top:580px','card',t+.3,'card');
+ add(i,`<div style="padding:80px 50px"><div class="row" style="justify-content:space-between">${logo('claude',170)}${num(a,dec,suf,ta,'acc','font-size:154px;font-weight:800;line-height:1.2;white-space:nowrap')}</div>
+  <div class="row" style="justify-content:space-between;margin-top:100px">${logo('gpt',140)}${num(b,dec,suf,tb,'','font-size:128px;font-weight:800;color:#77777F;line-height:1.2;white-space:nowrap')}</div></div>`,'top:580px','card',t+.3,'card');
  source(i,1240,src,t+.8)}
+
+const FP='M150 20H290M170 20V250L40 560A60 60 0 0 0 95 650H345A60 60 0 0 0 400 560L270 250V20',FI='M170 20V250L40 560A60 60 0 0 0 95 650H345A60 60 0 0 0 400 560L270 250V20Z';
+const flasks=[];
+function flask(i,cx,top,h,k,v,tIn,tFill){const w=h*440/680,id='f'+flasks.length,c=k==='claude'?['#F9A07C','#E4621A']:['#4B5160','#15171D'];
+ const e=add(i,`<svg width="${w}" height="${h}" viewBox="0 0 440 680" style="display:block;overflow:visible"><defs><clipPath id="${id}c"><path d="${FI}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${FI}" fill="#fff" opacity=".9"/><g clip-path="url(#${id}c)"><path class="lq" fill="url(#${id}g)"/><g class="bu"></g></g><path d="${FP}" fill="none" stroke="#262626" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px`,'rise',tIn,'a');e.dataset.bebas='';flasks.push({e,v,tFill,k})}
+function fill(t){for(const F of flasks){const p=eio(cl((t-F.tFill)/FILL)),top=650-630*(.07+.85*F.v/100*p),amp=7+24*Math.sin(Math.PI*cl((t-F.tFill)/(FILL+.5)));
+ let d='';for(let X=0;X<=440;X+=20)d+=(X?'L':'M')+X+' '+(top+Math.sin(X*.028+t*6)*amp).toFixed(1);F.e.querySelector('.lq').setAttribute('d',d+'V680H0Z');
+ F.e.querySelector('.bu').innerHTML=Array.from({length:9},(_,j)=>{const u=(t*(.55+j*.06)+j*.31)%1;return `<circle cx="${105+(j*97)%230+Math.sin(t*3+j)*10}" cy="${650-u*Math.max(0,650-top)}" r="${6+j%3*4}" fill="#fff" opacity="${(.45*(1-u)).toFixed(2)}"/>`}).join('')}}
 
 // 1 hook
 add(0,'ChatGPT','top:298px;font-size:150px;font-weight:800','slam',0);
@@ -90,20 +100,26 @@ add(2,`${logo('claude',130)}${logo('gpt',130)}`,'left:350px;width:300px;top:870p
 source(2,1325,'Sumber: rilis Anthropic, 21 Des 2026',10);
 // 4 coding + terminal
 add(3,'Ngoding','top:290px;font-size:140px;font-weight:800','slam',12.1);
-duel(3,500,'FrontierCode 2.0',57.6,44.1,1,'%',100,12.5);
-duel(3,900,'Terminal-Bench 4.1',73,67.3,1,'%',100,17.3);
+duel(3,500,'FrontierCode 2.0',57.6,44.1,1,'%',100,12.5,13.25,15.6);
+duel(3,900,'Terminal-Bench 4.1',73,67.3,1,'%',100,17.2,17.9,19.1);
 source(3,1300,'Sumber: tabel Anthropic, 21 Des 2026',13);
 // 5 hukum + medis
 add(4,'Hukum, medis','top:300px;font-size:112px;font-weight:800;white-space:nowrap','slam',20.5);
-duel(4,500,'Harvey LAB 2.0 (skor Elo)',2219,1996,0,'',2500,20.9);
-duel(4,900,'HealthBench Professional',76.7,72,1,'%',100,25.7);
+duel(4,500,'Harvey LAB 2.0 (skor Elo)',2219,1996,0,'',2500,20.9,22.15,23.7);
+duel(4,900,'HealthBench Professional',76.7,72,1,'%',100,25.6,26.55,28.05);
 source(4,1300,'Sumber: tabel Anthropic, 21 Des 2026',21.4);
 // 6-9 ujian berikutnya
-big(5,'Robotika','RoboDojo Sim',82.2,75.5,1,'%','Sumber: tabel Anthropic');
-big(6,'Skor umum','AA Intelligence Index v5.1',65,61,0,'','Sumber: tabel Anthropic');
-big(7,'Kantoran','AutomationBench 1.5',63,45,0,'%','Sumber: tabel Anthropic');
-big(8,'Sains','Terminal-Bench-Science 0.1',79.3,78.9,1,'%','Sumber: tabel Anthropic');
-add(8,'<span class="pill" style="font-size:42px;padding:12px 30px">beda cuma 0,4 poin</span>','top:870px','pop',41);
+big(5,'Robotika','RoboDojo Sim',82.2,75.5,1,'%','Sumber: tabel Anthropic',30.1,31.65);
+big(6,'Skor umum','AA Intelligence Index v5.1',65,61,0,'','Sumber: tabel Anthropic',34.15,35.2);
+big(7,'Kantoran','AutomationBench 1.5',63,45,0,'%','Sumber: tabel Anthropic',37,38.3);
+add(8,'Sains','top:290px;font-size:140px;font-weight:800','slam',39.3);
+add(8,'Terminal-Bench-Science 0.1','top:465px','up',39.6,'a sub');
+add(8,'<span class="pill" style="font-size:44px;padding:12px 32px">beda cuma 0,4 poin</span>','top:545px','pop',40.6);
+[['claude',300,79.3,41.55,'acc'],['gpt',700,78.9,43.0,'']].forEach(([k,x,v,tf,c])=>{
+ flask(8,x,650,400,k,v,39.4,tf);
+ add(8,logo(k,100),`left:${x-50}px;top:1035px;width:100px`,'pop',39.7,'a');
+ add(8,num(v,1,'%',tf,c,'font-size:104px;font-weight:800;line-height:1.2;white-space:nowrap'),`left:${x-190}px;top:1145px;width:380px`,'up',tf)});
+source(8,1300,'Sumber: tabel Anthropic',40);
 // 10 tapi tunggu
 add(9,words('Tapi tunggu.',44.65,.5),'top:290px;font-size:122px;font-weight:800;white-space:nowrap','none',44.6);
 add(9,`<div style="padding:22px 10px"><div class="lab" style="text-align:center;padding-bottom:14px">anthropic.com</div><img src="{{URI:img/table.png}}" alt="" style="width:720px;display:block"></div>`,'top:470px','card',45.2,'card');
@@ -111,10 +127,13 @@ add(9,words('Ini rilis Anthropic sendiri.',46.85),'top:1185px;font-size:60px;whi
 line(9,'M250 1262 Q500 1284 750 1262',47.9,'#EE6A1F',12);
 mascot(9,'n_idea',460,44.8);
 // 11 lab independen
-add(10,'Lab<br>independen','top:265px;font-size:124px;font-weight:800;line-height:1.06','slam',49.1);
-add(10,`<div style="padding:24px 0;display:flex;flex-direction:column;align-items:center;gap:14px"><img src="{{URI:img/aa_head.png}}" alt="" style="width:700px"><img src="{{URI:img/aa_a.png}}" alt="" style="width:680px"><img src="{{URI:img/aa_b.png}}" alt="" style="width:444px"></div>`,'top:560px','card',49.8,'card');
-add(10,`<div class="mid" style="gap:16px">${logo('claude',90)}${num(78,0,'%',54.1,'','font-size:108px;font-weight:800;color:#77777F;line-height:1.2')}<div style="width:14px"></div>${logo('gpt',90)}${num(83,0,'%',56.3,'acc','font-size:124px;font-weight:800;line-height:1.2')}</div>`,'top:1010px;white-space:nowrap','up',53.6);
-source(10,1250,'Sumber: artificialanalysis.ai, 21 Des 2026',52);
+add(10,'Lab independen','top:270px;font-size:110px;font-weight:800;white-space:nowrap;letter-spacing:-.048em','slam',49.1,'a mid');
+add(10,`<div style="padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:10px"><img src="{{URI:img/aa_head.png}}" alt="" style="width:620px"><img src="{{URI:img/aa_a.png}}" alt="" style="width:640px"><img src="{{URI:img/aa_b.png}}" alt="" style="width:420px"></div>`,'top:430px','card',49.8,'card');
+[['claude',300,78,54.05,''],['gpt',700,83,56.2,'acc']].forEach(([k,x,v,tf,c])=>{
+ flask(10,x,740,380,k,v,51.6,tf);
+ add(10,logo(k,90),`left:${x-45}px;top:1105px;width:90px`,'pop',52,'a');
+ add(10,num(v,0,'%',tf,c,'font-size:104px;font-weight:800;line-height:1.2;white-space:nowrap'),`left:${x-190}px;top:1200px;width:380px`,'up',tf)});
+source(10,1345,'Sumber: artificialanalysis.ai, 21 Des 2026',52);
 // 12 chatgpt menang
 add(11,'ChatGPT','top:320px;font-size:170px;font-weight:800','slam',58.7);
 add(11,'menang','top:520px;font-size:200px;font-weight:800;color:#EE6A1F','slam',60.0);
@@ -134,6 +153,7 @@ add(13,num(71,0,'%',74.8,'acc','font-size:250px;font-weight:800;line-height:1.2'
 add(13,'<span style="display:inline-block;line-height:1.3">Claude 63%</span>','top:1070px;font-size:76px;color:#77777F','up',73.4);
 add(13,'<span style="display:inline-block;line-height:1.3">ChatGPT 45%</span>','top:1180px;font-size:76px;color:#77777F','up',73.6);
 line(13,'M330 1122 L670 1122',73.9,'#262626',8);line(13,'M305 1232 L695 1232',74.1,'#262626',8);
+line(13,'M225 885 A275 140 0 1 0 775 885 A275 140 0 1 0 225 885',75.6,'#262626',9);
 source(13,1300,'Sumber: tabel Anthropic, AutomationBench',72);
 // 15 CTA
 add(14,words('Pilih yang',76.65,.3),'top:300px;font-size:110px;font-weight:800','none',76.6);
@@ -147,7 +167,7 @@ mascot(14,'n_wink',470,77);
 function cam(t){let i=0;while(i<T.length-1&&t>=T[i+1]-.2)i++;
  const start=i?T[i]-.2:0,end=i<T.length-1?T[i+1]-.2:DUR,push=z=>1+.05*cl((z-start)/(end-start));
  if(i&&t<start+.5){const p=eio(cl((t-start)/.5));return[(i-1+p)*W+500,845,1.05-.05*p]}
- let z=push(t);if(i===0)z+=.05*eio(cl((t-2.6)/.7));return[i*W+500,845,z]}
+ let z=push(t);if(i===13)z+=.07*eio(cl((t-75.2)/.5));if(i===0)z+=.05*eio(cl((t-2.6)/.7));return[i*W+500,845,z]}
 window.render=t=>{
  const [cx,cy,z]=cam(t),[nx]=cam(t+1/30);
  world.style.transform=`translate(${500-cx*z}px,${845-cy*z}px) scale(${z})`;
@@ -161,8 +181,10 @@ window.render=t=>{
   else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
   else if(o.fx==='draw'){const path=o.e.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-eio(cl((t-o.t0)/.4)))}
   o.e.style.opacity=op;o.e.style.transform=tr;o.e.style.filter=f}
+ fill(t);
+ const lv=[.12,.4,.7,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
  document.querySelectorAll('.w').forEach(s=>{const p=cl((t-s.dataset.t)/.3);s.style.opacity=cl((t-s.dataset.t)/.12);s.style.transform=p<1?`translateY(${(1-eb(p))*50}px)`:''});
- document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*eo(cl((t-e.dataset.t)/.8));
+ document.querySelectorAll('[data-count]').forEach(e=>{const d=+e.dataset.dec,v=e.dataset.count*(e.closest('.p')===panels[8]||e.closest('.p')===panels[10]?eio(cl((t-e.dataset.t)/FILL)):eo(cl((t-e.dataset.t)/.8)));
   const s=d?v.toFixed(d).replace('.',','):String(Math.round(v));e.textContent=s+e.dataset.suf;e.style.visibility=t<+e.dataset.t?'hidden':''});
  document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w*eo(cl((t-b.dataset.t)/.8))+'%');
 };
