@@ -39,10 +39,26 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
 **1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA. Save `brief.md`.
 
 **2 Script (G1).** Account skills `researchq-script-intelligence` (BRAND_VOICE + HOOK_AND_ANGLE_PLAYBOOK), `rq-script-konten`,
-`hook-viral-researchq`. Skeleton: hook claim (< 2 s) -> value beats -> how-to (if a tool) -> CTA -> handle + logos.
+`hook-viral-researchq`. Skeleton (user's fixed format, see "Script format"): hook claim (< 2 s) -> ask to save + follow ->
+value beats -> how-to (if a tool) -> end CTA: follow + comment -> handle + logos.
 Deliver the script as plain copyable lines without timestamps (the user generates VO from it) plus a Manus/TTS voice
 prompt when asked. Beat table: `# | VO line | scene type (style spec catalogue) | real asset | mascot`. List every
 factual claim to verify; never invent numbers. Ask about SFX here.
+
+### Script format (user's standing request, 2026-12-27)
+Every new Short script, in this order, unless the user says otherwise for that video:
+
+| # | part | length | what it says |
+|---|---|---|---|
+| 1 | Hook | 0-2 s | one claim or problem; VO and text from the first frame |
+| 2 | Early ask | 1 short line (~2-3 s) | **save + follow**, tied to the content ("Save dulu, follow biar nggak ketinggalan.") |
+| 3 | Content | most of the video | teaching first, product mention light and late |
+| 4 | End CTA | 3-5 s | **follow again + comment**, with a concrete thing to type ("Follow ya, terus komen 'MAU' kalau butuh panduannya.") |
+
+- Vary the wording of parts 2 and 4 between videos; keep one line each.
+- Only ask for a comment keyword if the user will really send what it promises.
+- On screen: a small Save + Follow chip at part 2, Follow + Comment chips at part 4; real platform icons, no emoji.
+- Sales Shorts: "link di bio" is added after part 4 only when the user asks for it.
 
 **3 Capture plan.** Real assets into `video/<slug>/assets/`: GitHub via Playwright (hosts github.com,
 github.githubassets.com, avatars/camo.githubusercontent.com must be allowed), then crop the parts that carry the
