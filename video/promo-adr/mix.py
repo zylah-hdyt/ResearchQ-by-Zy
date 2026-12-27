@@ -15,15 +15,22 @@ D = 33.2
 N = int(D * SR)
 
 # kind: level of the loudest 100 ms against the voice (dB), longest length kept (s), seconds kept before the peak
-KIND = {'move': (-10, 1.2, .45), 'rise': (-11, 1.5, 1.2), 'hit': (-8, 1.3, None), 'ui': (-11, .7, None), 'bed': (-15, 1.3, None)}
+KIND = {'move': (-1, 1.2, .45), 'rise': (-4, 1.5, 1.2), 'hit': (1, 1.3, None), 'ui': (1, .7, None), 'page': (-1, .9, None), 'bed': (-5, 1.0, None)}
 
 # (moment on screen, file name ending, kind)
-# a small set, one sound per kind of event (user: consistent, not a new sample for every icon)
-W1, W2, POP, TICK, DING, HIT = 'SFX- Swoosh03.mp3', 'Side Swoosh Sound Effect By Techno.mp3', 'pop.wav', 'tick.wav', 'ding.wav', 'Punch With Bass Sound Effect By Techno.mp3'
+# one sound per kind of event, every entrance gets one; each sample was checked with earshot describe
+W1, W2, W3 = 'SFX- Swoosh12.mp3', 'Transisi - Whoosh Lembut Halus.mp3', 'Side Swoosh Sound Effect By Techno.mp3'
+POP, CLICK, DING = 'MA_Jaras72_Cute_Little_Pops_4.wav', 'mouse click.mp3', 'correct sfx.mp3'
+PAGE, SPARK, HIT = 'Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3', 'Shimmering Light 03.wav', 'Punch With Bass Sound Effect By Techno.mp3'
+GEN = os.path.join(H, 'sfx')  # made with earshot make
 CUES = [(t, n, k) for n, k, ts in [
-    (W1, 'move', [3.9, 9.3, 15.55, 23.55, 29.05]), (W2, 'move', [5.85, 11.4, 18.45, 27.25]),
-    (POP, 'ui', [.1, 1.34, 7.22, 11.45, 12.56, 13.82, 17.1, 24.5, 25.44, 27.82, 30.36, 31.0]),
-    (TICK, 'ui', [6.55, 8.06, 17.44, 32.12]), (DING, 'hit', [20.8]), (HIT, 'hit', [2.52, 4.95])] for t in ts]
+    (W1, 'move', [3.86, 9.26, 15.5, 23.5, 29.0]), (W2, 'move', [5.8, 11.34, 18.42, 27.2]), (W3, 'move', [1.6, 10.6]),
+    (POP, 'ui', [.12, 1.34, 3.94, 5.9, 6.02, 7.4, 7.62, 7.77, 9.36, 10.46, 11.45, 12.58, 13.84, 15.64, 17.1,
+                 18.82, 21.02, 21.76, 23.62, 24.52, 24.66, 24.84, 25.02, 29.1, 29.32, 30.38, 31.02, 31.52]),
+    (CLICK, 'ui', [6.55, 8.06, 17.44, 32.12]), (PAGE, 'page', [9.55, 11.75, 15.75, 22.42, 24.02, 27.38]),
+    (HIT, 'hit', [2.54, 5.15, 18.62]), (DING, 'hit', [20.82, 27.84]), (SPARK, 'bed', [32.2]),
+    ('notify.wav', 'hit', [8.12]), ('riser.wav', 'rise', [5.1, 20.8]), ('typing.wav', 'ui', [16.3, 25.46]),
+    ] for t in ts]
 CUES.sort()
 
 
@@ -41,7 +48,7 @@ out = np.zeros((N, 2), np.float32)
 out[:len(vo)] += vo[:N]
 voice = rms(vo[SR:int(31 * SR)])
 
-files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p) and '/pool/' not in p and '/reference_cues/' not in p]  # both are cut from reference videos and carry voices
+files = [p for p in glob.glob(glob.escape(S) + '/**/*', recursive=True) if os.path.isfile(p) and '/pool/' not in p and '/reference_cues/' not in p] + glob.glob(glob.escape(GEN) + '/*.wav')  # both are cut from reference videos and carry voices
 sfx = np.zeros_like(out)
 used = []
 for t, name, kind in CUES:
@@ -65,7 +72,7 @@ for t, name, kind in CUES:
         x, at = x[-at:], 0
     x = x[:N - at]
     sfx[at:at + len(x)] += x
-    used.append(f'{t:6.2f}  {kind:4s}  {os.path.relpath(found[0], S)}')
+    used.append(f'{t:6.2f}  {kind:4s}  {os.path.basename(found[0])}')
 
 open(H + '/sfx_used.txt', 'w').write('\n'.join(used) + '\n')
 print('cues', len(used), 'different files', len({u.split(None, 2)[2] for u in used}), '| per s %.2f' % (len(used) / D))
