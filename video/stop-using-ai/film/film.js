@@ -19,7 +19,7 @@ const navy='background:radial-gradient(1200px 800px at 74% 78%,#13294B,transpare
 const mapMove=(t,el)=>{const p=(t-26.2)/(41.5-26.2);$('.mp',el).style.transform=`translate(${mix(250,170,p)}px,${mix(6,-14,p)}px) scale(${mix(.98,1.09,p)})`};
 const S=[];const add=(t0,t1,o)=>S.push({t0,t1,...o});
 // ---- 01
-{const q=seq('../shots/globe','jpg',120);add(0,4.0,{html:q.html+M(100,330,'font-size:150px','The world',.95)+M(100,486,'font-size:150px','has changed',1.5)+M(106,690,'font-size:64px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#9DB8E8','<span class="y">2022</span>',2.2),async tick(t,el,s){await q.tick(t,el,s);masks(el,t);$('.y',el).textContent=2022+cl(Math.floor((t-2.45)/.24),0,4)}})}
+{const q=seq('../shots/globe','jpg',120);add(0,4.0,{html:q.html+`<div class="a" style="inset:0;background:linear-gradient(90deg,rgba(3,5,10,.86) 22%,rgba(3,5,10,.6) 40%,transparent 62%)"></div>`+M(100,330,'font-size:150px','The world',.95)+M(100,486,'font-size:150px','has changed',1.5)+M(106,690,'font-size:64px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#9DB8E8','<span class="y">2022</span>',2.2),async tick(t,el,s){await q.tick(t,el,s);masks(el,t);$('.y',el).textContent=2022+cl(Math.floor((t-2.45)/.24),0,4)}})}
 // ---- 02 search
 const Q='how do interest rates work';
 add(4.0,9.0,{dk:1,html:`<div class="a" style="inset:0;background:#E4E1DB"></div><div class="a cam" style="inset:0"><div class="win" style="left:210px;top:120px;width:1500px;height:840px"><div class="bar"><i></i><i></i><i></i><span style="margin-left:26px;background:#fff;border-radius:12px;padding:8px 24px;width:900px">Search</span></div>
