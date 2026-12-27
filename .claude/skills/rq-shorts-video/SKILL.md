@@ -51,7 +51,7 @@ Every new Short script, in this order, unless the user says otherwise for that v
 | # | part | length | what it says |
 |---|---|---|---|
 | 1 | Hook | 0-2 s | one claim or problem; VO and text from the first frame |
-| 2 | Early ask | 1 short line (~2-3 s) | **save + follow**, tied to the content ("Save dulu, follow biar nggak ketinggalan.") |
+| 2 | Early ask | 1 short line (~2-3 s) | **save + follow**, tied to what this video gives; never the generic "save dulu, follow biar nggak ketinggalan" (user rejected it, 2026-12-27) |
 | 3 | Content | most of the video | teaching first, product mention light and late |
 | 4 | End CTA | 3-5 s | **follow again + comment**, with a concrete thing to type ("Follow ya, terus komen 'MAU' kalau butuh panduannya.") |
 
