@@ -1,17 +1,14 @@
 # Publish: Claude vs ChatGPT vs Gemini (NotYourLecture)
 
-## Judul (pilih satu)
-1. Claude vs ChatGPT vs Gemini: Pilih yang Mana? (rekomendasi)
-2. Claude vs ChatGPT vs Gemini: Jangan Bayar Sebelum Nonton Ini
-3. AI Mana yang Paling Bagus? Claude, ChatGPT, atau Gemini
+## Judul
+Jangan Langganan AI Sebelum Cek 9 Hal Ini
 
-## Teks thumbnail
-JANGAN SALAH PILIH, dengan tiga logo asli.
+## Thumbnail
+`out/yt-tiga-ai/thumbnail_v2.jpg`, teks SALAH PILIH?
 
 ## Deskripsi
-Claude vs ChatGPT vs Gemini: mana yang cocok buat kerjaanmu? Di video ini kita bandingkan skor umum, coding, kerjaan bisnis otomatis, sains, halusinasi, versi gratis, harga paket, batas panjang dokumen, dan privasi. Di akhir ada cara uji sendiri dalam sepuluh menit pakai satu perintah yang sama.
-
-Data dicek 26 Desember 2026. Harga dan peringkat bisa berubah, jadi cek halaman resminya sebelum bayar.
+ChatGPT vs Claude vs Gemini: mana AI yang cocok buat kerja, dan perlu langganan atau cukup yang gratis?
+Cek perbedaan ketiganya dari 9 hal, lalu uji sendiri dalam 10 menit pakai perintah yang sama.
 
 00:00 Claude, ChatGPT, atau Gemini?
 00:16 Beda nama aplikasi dan nama model
@@ -28,6 +25,10 @@ Data dicek 26 Desember 2026. Harga dan peringkat bisa berubah, jadi cek halaman 
 07:05 Tiga kesalahan yang sering terjadi
 07:39 Rangkuman
 
+Yang dibandingkan: skor kepintaran umum, coding, alur kerja bisnis otomatis, sains, halusinasi, versi gratis, harga paket, batas panjang dokumen, dan privasi data. Cocok buat kamu yang mau langganan AI untuk kerja atau belajar tapi belum tahu pilih yang mana. Nggak perlu bisa ngoding.
+
+Data dicek 26 Desember 2026. Harga dan peringkat bisa berubah, jadi cek halaman resminya sebelum bayar.
+
 Perintah yang dipakai di video:
 Kamu admin toko online. Pelanggan marah karena paket terlambat lima hari. Buat balasan yang minta maaf, jelaskan langkah selanjutnya, dan jangan menjanjikan hal yang belum pasti. Maksimal enam kalimat, bahasa santai tapi sopan.
 
@@ -42,10 +43,10 @@ Catatan: angka AutomationBench di video berasal dari tabel Anthropic (Gemini 4 N
 
 Kamu tim mana? Tulis di komentar.
 
-#Claude #ChatGPT #Gemini
+#ChatGPT #Claude #Gemini
 
 ## Tag
-claude vs chatgpt vs gemini, claude vs chatgpt, chatgpt vs gemini, claude ai, chatgpt gratis, gemini ai, ai terbaik, ai terbaik 2026, perbandingan ai, claude opus 5.6, gpt 6.3 astra, gemini 4 neon, harga chatgpt plus, harga claude pro, google ai pro, cara pakai ai, ai untuk kerja, context window, notyourlecture
+chatgpt vs claude vs gemini, chatgpt vs claude, chatgpt vs gemini, claude vs gemini, perbandingan ai, ai terbaik, ai terbaik untuk kerja, langganan ai, chatgpt plus, claude pro, google ai pro, chatgpt gratis, claude ai, gemini ai, notyourlecture
 
 ## Komentar yang disematkan
 Kamu tim mana: Claude, ChatGPT, atau Gemini? Coba kirim perintah yang ada di deskripsi ke ketiganya, lalu tulis mana yang paling sedikit kamu edit.
