@@ -72,3 +72,7 @@ video/claude-vs-chatgpt/words_raw.json
 video/yt-tiga-ai/film/vo.wav
 video/yt-tiga-ai/film/shots/
 video/yt-tiga-ai/film/mac/
+
+# ai-baca-halaman short: user VO stays local
+video/ai-baca-halaman/assets/vo/
+video/ai-baca-halaman/film/vo.wav
