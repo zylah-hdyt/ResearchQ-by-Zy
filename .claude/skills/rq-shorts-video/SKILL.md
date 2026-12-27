@@ -59,7 +59,7 @@ Every new Short script, in this order, unless the user says otherwise for that v
   (check the latest `video/*/naskah*.md`). Tone: casual, a bit humorous, like talking to a friend.
 
 **Part 2 pool (save + follow).** Favourites the user picked on 2026-12-27:
-1. "Save videonya, nanti pas ngerjain kamu bakal nyari ini lagi. Follow buat bagian lainnya."
+1. "Save videonya, nanti pas ngerjain kamu bakal nyari ini lagi. Dan follow akun ini ya."
 2. "Kamu pasti lupa kalau cuma ditonton. Simpan, dan follow biar kita ketemu lagi."
 3. "Save buat nanti, follow buat lanjutannya."
 4. "Simpan dulu. Follow, masih banyak yang belum dibahas."
