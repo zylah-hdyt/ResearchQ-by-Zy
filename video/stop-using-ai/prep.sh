@@ -1,9 +1,9 @@
 # 15 fps Cycles frames -> 30 fps 1080p jpgs, and the frame-count table
 cd "$(dirname "$0")"; export PATH=$HOME/.local/ffmpeg:$PATH; export RUN=${1:-r1}
-for s in blocks use wide six; do [ -d shots/a/$s ] || continue
+for s in puse psix; do [ -d shots/a/$s ] || continue
  python3 - $s <<'P'
 import os,sys,json
-s=sys.argv[1];d=f'shots/a/{s}';n={'blocks':61,'use':47,'wide':62,'six':103}[s];h=sorted(int(f[:4]) for f in os.listdir(d) if f.endswith('.jpg'))
+s=sys.argv[1];d=f'shots/a/{s}';n={'puse':48,'psix':89}[s];h=sorted(int(f[:4]) for f in os.listdir(d) if f.endswith('.jpg'))
 os.makedirs(f'shots/al/{s}',exist_ok=True)
 even=all(x%2==0 for x in h);json.dump(even,open(f'shots/al/{s}.even','w'))
 full=[x for x in range(n) if x in h];print(s,len(h),'of',n,'max gap',max([b-a for a,b in zip(h,h[1:])] or [0]))
@@ -19,7 +19,7 @@ done
 python3 - <<'P'
 import os,json
 N={d:len(os.listdir('footage/'+d)) for d in os.listdir('footage') if d!='_src' and os.path.isdir('footage/'+d)}
-for s in ('blocks','use','wide','six'):
+for s in ('puse','psix'):
     N['a_'+s]=len(os.listdir(f"shots/a30/{os.environ['RUN']}/{s}")) if os.path.isdir(f"shots/a30/{os.environ['RUN']}/{s}") else 1
 open('film/n.js','w').write('const N='+json.dumps(N)+',RUN='+json.dumps(os.environ['RUN'])+';');print(N)
 P

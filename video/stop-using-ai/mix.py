@@ -33,7 +33,9 @@ while t<48.2:
 # hundred blocks rise row by row: rising notes; quarter-tone free, same scale
 for i,n in enumerate(('F4','G4','A4','C5','D5','F5')):pl(35.34+i*.12,n,.2,-.3+i*.1)
 for i,n in enumerate(('A5','C6')):pl(36.22+i*.13,n,.15,.25)
-pl(48.95,'D3',.34);pl(51.0,'A3',.2);pl(53.0,'F3',.2);pl(54.88,'D2',.6);pl(54.9,'D3',.4);pl(57.2,'A3',.2);pl(58.5,'E4',.18)
+t=48.95;k=0
+while t<53.8:pl(t,ch[1][(0,2,1,3)[k%4]],.3 if k%4==0 else .17);t+=B/2;k+=1
+pl(54.88,'D2',.6);pl(54.9,'D3',.4);pl(57.2,'A3',.2);pl(58.5,'E4',.18)
 r=np.random.default_rng(3);L=int(2.6*SR);ir=r.normal(size=(L,2))*np.exp(-np.arange(L)/SR*2.4)[:,None];ir=lp(ir.astype(np.float32),3000);ir/=np.sqrt((ir**2).sum(0))
 M=N+L;wet=np.fft.irfft(np.fft.rfft(mu,M,axis=0)*np.fft.rfft(ir,M,axis=0),M,axis=0)[:N];mu=(mu+.55*wet).astype(np.float32)
 g=np.ones(N);a=lambda t:int(t*SR);g[a(25.9):a(26.25)]=np.linspace(1,.12,a(26.25)-a(25.9));g[a(26.25):a(26.6)]=np.linspace(.12,1,a(26.6)-a(26.25));mu*=g[:,None]
@@ -44,6 +46,7 @@ def cue(t,f,g,ss=0,d=None,fo=.25,end=False):
     x=load(U+f,ss,d);k=np.argmax(np.abs(x).max(1)>.01);x=x[k:];x/=np.abs(x).max();n=min(len(x),int(fo*SR));x[-n:]*=np.linspace(1,0,n)[:,None]
     if end:t-=len(x)/SR
     put(fx,x,t,db(g));log.append(f'{t:.2f} {f} {g} dB')
+cue(.05,'SFX 2/Transisi - Whoosh Lembut Halus.mp3',-22,fo=.8)
 cue(7.86,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-20)
 cue(9.05,'SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3',-19)
 cue(16.62,'SFX 2/Transisi - Whoosh Lembut Singkat.mp3',-24)
