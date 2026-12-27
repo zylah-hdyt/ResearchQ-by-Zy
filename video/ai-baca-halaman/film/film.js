@@ -95,7 +95,7 @@ mk(18.4,'left',l=>{const bg=rings(l,900),H_=who(l,'g','ChatGPT','akun gratis, mo
 mk(22.5,'iris',l=>{const bg=rings(l,900,'b'),H_=who(l,'m','Gemini','tanpa paket AI','#0F1320'),n=big(l,230,'#1765FF'),u=T_(l,'token','color:#0F1320;font-size:70px'),n2=big(l,190,COR),g=grid(l,10,5,52,62,82,72,845),s=src(l,'support.google.com/gemini, dicek 27 Des 2026'),s2=src(l,'≈ halaman: hitungan dari rasio Google');
  return t=>{drawR(bg,t);H_(t,22.6);const k=tr(t,23.88,.9,out),m=tr(t,25.1,.4);n.textContent=Math.round(32000*k).toLocaleString('id-ID');
   P(n,{x:540,y:L(850,690,m),s:L(1,.5,m)+kick(t,24.8,.08),o:t>23.3?1:0});P(u,{x:540,y:L(1030,780,m),s:L(1,.7,m),o:p01(t,24.8,.2)*(1-.0*m)});
-  g(t,25.15,.018);n2.textContent='≈ 50 halaman';n2.style.fontSize='130px';n2.style.textShadow='0 0 26px #fff,0 0 26px #fff,0 0 40px #fff';show(n2,t,25.9,540,1260,{s:1+kick(t,26.28,.08)});show(s,t,23.3,540,1355);show(s2,t,26.0,540,1412)}});
+  g(t,25.15,.018);n2.textContent='≈ 50 halaman';n2.style.fontSize='130px';n2.style.textShadow='0 0 26px #fff,0 0 26px #fff,0 0 40px #fff';show(n2,t,25.9,540,1215,{s:1+kick(t,26.28,.08)});show(s,t,23.3,540,1310);show(s2,t,26.0,540,1366)}});
 
 // 9 Claude
 mk(27.22,'wipe',l=>{const bg=el(l,'width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,#FBF8F1,#EFE3D3)'),H_=who(l,'c','Claude','akun gratis','#1F1E1D'),q_=big(l,330,CLY,'?'),a=chip(l,'angkanya tidak diumumkan'),tr_=el(l,'width:860px;height:96px;border-radius:48px;background:#E2D6C3;overflow:hidden','<i style="position:absolute;left:0;top:0;height:100%;width:100%;background:linear-gradient(90deg,#F39A78,#C25A35);transform-origin:0 50%"></i>'),
