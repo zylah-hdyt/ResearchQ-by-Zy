@@ -16,6 +16,12 @@ if [ -f "$T/package.json" ] && [ ! -x "$T/node_modules/.bin/remotion" -o ! -x "$
   (cd "$T" && npm install --no-audit --no-fund --loglevel=error >&2) || true
 fi
 
+# earshot (sound effects, MIT): pinned commit; listening models (torch) are not installed.
+if ! command -v earshot >/dev/null 2>&1; then
+  echo "[video-tools] installing earshot..." >&2
+  python3 -m pip install -q "earshot[measure] @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" >&2 || true
+fi
+
 # Remotion/HyperFrames use the Chromium that ships with the container instead of downloading their own.
 CH=$(ls -d /opt/pw-browsers/chromium-*/real/chrome-linux64/chrome 2>/dev/null | head -1)
 if [ -n "$CH" ] && [ -n "$CLAUDE_ENV_FILE" ]; then
