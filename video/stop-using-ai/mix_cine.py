@@ -1,7 +1,7 @@
 """python3 mix_cine.py OUT.wav FX_ONLY.wav : VO + cinematic explainer sound: places, low impacts, big moves. No music."""
-import numpy as np,subprocess as sp,sys,re
+import os,numpy as np,subprocess as sp,sys,re
 from functools import lru_cache
-OUT,FXO=sys.argv[1:];SR=48000;END=461.0;N=int(END*SR);U='../sfx/user/pack2/';D='drive-download-20250624T042404Z-1-001/';rng=np.random.default_rng(7)
+OUT,FXO=sys.argv[1:3];VOO=sys.argv[3] if len(sys.argv)>3 else None;BED=os.environ.get('BED','1')=='1';SR=48000;END=461.0;N=int(END*SR);U='../sfx/user/pack2/';D='drive-download-20250624T042404Z-1-001/';rng=np.random.default_rng(7)
 db=lambda v:10**(v/20)
 @lru_cache(None)
 def load(p,ss=0,d=None):
@@ -27,6 +27,7 @@ def hit(t,f,g,at='peak',w=0,lo=0,hi=0,d=None,fi=.005,fo=.3,ss=0,low=-21):
     e=np.abs(x).max(1);k={'peak':int(e.argmax()),'on':int((e>.03).argmax()),'end':len(x)}[at]
     x=small(verb(x,w) if w else x,g,low);put(fx,x,t-k/SR,0);log.append(f'{t:.2f} {f} {g}')
 def place(t0,t1,g,f=None,ss=0,lo=0,hi=0,fi=.6,fo=1.2):   # sound of the location, under the voice
+    if not BED:return      # BED=0: no location beds (user, 2026-12-28: edits the background in CapCut)
     m=int((t1-t0+fo)*SR)
     if f:
         x=load(U+f,ss,t1-t0+fo).astype(float);x=np.tile(x,(m//len(x)+1,1))[:m]
@@ -99,3 +100,4 @@ r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp_on=on>.6
 print('cues',len(log),'vo',lufs(vo),'fx',lufs(fx),'| voice band while speaking: vo %.1f fx %.1f dB'%(r(band(vo,300,4000)[sp_on]),r(band(fx,300,4000)[sp_on])))
 mix=vo+fx;fo=int(.6*SR);mix[-fo:]*=np.linspace(1,0,fo)[:,None];g=db(-14.2-lufs(mix))
 out(mix*g,OUT,'aresample=192000,alimiter=limit=0.82:attack=2:release=80:level=0');out(fx*g,FXO)
+if VOO:out(vo*g,VOO)
