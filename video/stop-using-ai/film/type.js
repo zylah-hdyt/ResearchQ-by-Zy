@@ -1,7 +1,7 @@
 // Dynamic typography, 4:00 to the end. Each scene places its own text from the subject and the empty space; no shared title template.
 // ex 1, 5:52 : he sits left, so the words sit right, level with the chair
 swap(352.3,357.8);
-add(352.3,357.8,foot('thinker',1.0,1.07,`<div class="a" style="inset:0;background:radial-gradient(1000px 520px at 88% 84%,rgba(5,8,14,.72),transparent 74%)"></div>`+R(120,742,'font-size:42px;font-weight:500;letter-spacing:-.02em;color:rgba(236,233,226,.86)','Critical thinking is',354.6)+R(120,800,'font-size:96px','still necessary',355.5),'20% 55%'));
+add(352.3,357.8,foot('thinker',1.0,1.07,`<div class="a" style="inset:0;background:linear-gradient(0deg,rgba(5,8,14,.82) 0%,rgba(5,8,14,.45) 30%,transparent 52%)"></div>`+R(120,742,'font-size:42px;font-weight:500;letter-spacing:-.02em;color:rgba(236,233,226,.86)','Critical thinking is',354.6)+R(120,800,'font-size:96px','still necessary',355.5),'20% 55%'));
 // ex 2, 6:11 : the clock is the centre of the sentence
 swap(371.05,374.55);
 {const b=foot('clock',1,1),k=b.tick,W=(x,t,m,m2)=>t.split(' ').map((w,i)=>M(x-260,385+i*150,'width:520px;text-align:center;font-size:150px',w,i?m2:m)).join('');
@@ -20,7 +20,7 @@ swap(413.65,417.65);
 const scrim=g=>`<div class="a" style="inset:0;background:${g}"></div>`,W5='font-weight:500;letter-spacing:-.02em;';
 // 4:14 : dark mat above the pot
 swap(254.25,259.75);
-add(254.25,259.75,foot('clay',1.12,1.0,scrim('radial-gradient(1100px 620px at 14% 18%,rgba(5,8,14,.8),transparent 76%)')+M(110,120,'font-size:112px','What needs',258.4)+M(110,238,'font-size:112px','a person?',258.75),'40% 60%'));
+add(254.25,259.75,foot('clay',1.12,1.0,scrim('linear-gradient(180deg,rgba(5,8,14,.8) 0%,rgba(5,8,14,.45) 25%,transparent 46%)')+M(110,120,'font-size:112px','What needs',258.4)+M(110,238,'font-size:112px','a person?',258.75),'40% 60%'));
 // 4:20 : two centred columns
 swap(259.75,265.75);
 {const col=(x,h,m,it,c)=>M(x,250,`width:960px;text-align:center;font-size:88px;color:${c}`,h,m)+it.map((q,i)=>M(x,470+i*125,`width:960px;text-align:center;font-size:56px;${W5}color:${c}`,q[0],q[1])).join('');
@@ -37,7 +37,7 @@ swap(292.75,299.4);
 add(292.75,299.4,foot('pen',1.0,1.1,scrim('linear-gradient(180deg,rgba(5,8,14,.86) 6%,rgba(5,8,14,.45) 28%,transparent 48%)')+C(120,'font-size:92px','Can you judge the answer?',296.6),'50% 80%'));
 // 5:05 : on the dashboard, beside the phone
 swap(305.45,310.45);
-add(305.45,310.45,foot('gps',1.05,1.0,scrim('radial-gradient(900px 260px at 72% 49%,rgba(5,8,14,.7) 30%,transparent)')+M(850,455,'font-size:92px','Handing over our thinking',307.4),'30% 30%'));
+add(305.45,310.45,foot('gps',1.05,1.0,scrim('linear-gradient(270deg,rgba(5,8,14,.84) 0%,rgba(5,8,14,.5) 34%,transparent 60%)')+M(850,455,'font-size:92px','Handing over our thinking',307.4),'30% 30%'));
 // 5:22
 swap(322.35,326.1);
 scene(322.35,326.1,CH,C(270,`font-size:56px;${DIM}`,'Presented at',322.45)+C(350,'font-size:400px;letter-spacing:-.06em','CHI 2025',323.6),{org:'50% 50%'});
@@ -77,7 +77,7 @@ swap(421.35,426.45);
 scene(421.35,426.45,CH,C(270,'font-size:190px','Use it to challenge',421.5)+C(470,'font-size:190px','your ideas',422.4)+C(760,`font-size:54px;${DIM}`,'Not only to agree with you',423.3),{org:'50% 50%'});
 // 7:12 : in the sky, he looks towards it
 swap(432.25,438.35);
-add(432.25,438.35,foot('dusk',1.0,1.08,scrim('radial-gradient(1200px 700px at 12% 14%,rgba(20,8,34,.55),transparent 78%)')+M(110,130,'font-size:170px','Don’t stop',433.8)+M(110,310,'font-size:170px','thinking',434.15),'70% 60%'));
+add(432.25,438.35,foot('dusk',1.0,1.08,scrim('linear-gradient(180deg,rgba(20,8,34,.55) 0%,transparent 46%)')+M(110,130,'font-size:170px','Don’t stop',433.8)+M(110,310,'font-size:170px','thinking',434.15),'70% 60%'));
 // 7:25
 swap(445.55,447.95);
 scene(445.55,447.95,scrim('#07090D'),M(100,260,'font-size:250px;letter-spacing:-.055em','It’s who knows',445.6)+M(100,530,'font-size:250px;letter-spacing:-.055em','how to use it.',446.4),{z:1.02});

@@ -1,9 +1,9 @@
 // Dynamic typography, 0:00 to 4:00. Same rule as type.js: the picture decides where the words go.
 const INK='color:#14181F;',redo=(t0,t1,o)=>{swap(t0,t1);add(t0,t1,o)};
 // 0:09 : three ways to learn, three positions: on the carpet, at the end of the corridor, above the page
-redo(9.0,12.35,foot('aisle',1.02,1.05,scrim('radial-gradient(900px 460px at 50% 84%,rgba(5,8,14,.84) 20%,transparent)')+C(700,`font-size:46px;${W5}`,'How we used to learn',9.8)+C(765,'font-size:210px','Books',11.35)));
-redo(12.35,14.2,foot('corridor_b',1.0,1.09,scrim('radial-gradient(1000px 520px at 50% 50%,rgba(5,8,14,.72) 25%,rgba(5,8,14,.25))')+C(400,'font-size:230px','Classes',12.5)));
-redo(14.2,16.4,foot('readers',1.02,1.06,scrim('radial-gradient(1200px 640px at 16% 20%,rgba(5,8,14,.84),transparent 78%)')+M(110,130,'font-size:124px','Someone',14.35)+M(110,262,'font-size:124px','who knew more',14.7)));
+redo(9.0,12.35,foot('aisle',1.02,1.05,scrim('linear-gradient(0deg,rgba(5,8,14,.78) 0%,rgba(5,8,14,.42) 24%,transparent 46%)')+C(700,`font-size:46px;${W5}`,'How we used to learn',9.8)+C(765,'font-size:210px','Books',11.35)));
+redo(12.35,14.2,foot('corridor_b',1.0,1.09,scrim('rgba(5,8,14,.42)')+C(400,'font-size:230px','Classes',12.5)));
+redo(14.2,16.4,foot('readers',1.02,1.06,scrim('linear-gradient(180deg,rgba(5,8,14,.8) 0%,rgba(5,8,14,.45) 26%,transparent 46%)')+M(110,130,'font-size:124px','Someone',14.35)+M(110,262,'font-size:124px','who knew more',14.7)));
 // 0:22 : in the night sky
 redo(22.0,26.0,foot('train',1.0,1.05,scrim('linear-gradient(180deg,rgba(5,8,14,.6),transparent 46%)')+C(200,'font-size:148px','Faster than we realize',24.0)));
 // 0:34 : the big share fills the frame, the small one sits to the side
@@ -18,7 +18,7 @@ redo(73.55,78.1,foot('typewriter',1.02,1.1,scrim('linear-gradient(0deg,rgba(5,8,
 // 1:18 : on the hillside
 redo(78.1,81.05,foot('campus',1.0,1.1,scrim('linear-gradient(170deg,rgba(5,8,14,.86) 6%,rgba(5,8,14,.4) 24%,transparent 40%)')+M(110,96,'font-size:120px','AI in education',79.4),'50% 60%'));
 // 2:06 : over the near roofs, right
-redo(126.0,130.2,foot('village',1.0,1.16,scrim('radial-gradient(1300px 760px at 92% 92%,rgba(5,8,14,.9),transparent 78%)')+R(110,690,'font-size:124px','Developing',128.7)+R(110,822,'font-size:124px','economies too',129.05),'20% 40%'));
+redo(126.0,130.2,foot('village',1.0,1.16,scrim('linear-gradient(0deg,rgba(5,8,14,.86) 0%,rgba(5,8,14,.5) 30%,transparent 56%)')+R(110,690,'font-size:124px','Developing',128.7)+R(110,822,'font-size:124px','economies too',129.05),'20% 40%'));
 // 2:19 : left of the phone
 redo(139.45,144.75,foot('phone',1.0,1.14,scrim('linear-gradient(90deg,rgba(5,8,14,.88) 14%,rgba(5,8,14,.6) 30%,transparent 48%)')+M(110,372,`font-size:46px;${W5}`,'Having access',140.0)+M(110,428,`font-size:46px;${W5}`,'is not the same as',141.5)+M(110,520,'font-size:96px','knowing how',142.65)+M(110,624,'font-size:96px','to use it',143.0),'62% 50%'));
 // 2:43

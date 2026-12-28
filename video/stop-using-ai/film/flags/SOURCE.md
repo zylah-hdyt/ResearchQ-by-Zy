@@ -1,0 +1,1 @@
+Flags of Indonesia, Malaysia, Saudi Arabia, United States and United Kingdom from the npm package flag-icons 7.10.0 (MIT, Copyright (c) 2013 Panayiotis Lipiridis), files flags/4x3/{id,my,sa,us,gb}.svg.

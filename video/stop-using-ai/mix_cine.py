@@ -76,6 +76,10 @@ rise(445.55,-29,2.4);boom(445.65,-24,.9);boom(449.0,-30);move(457.0,-27);boom(45
 # graphics that move on their own
 for t in (62.3,97.7,299.9,357.95,374.8,400.7):soft(t)
 for t in (234.35,236.1,238.0):page(t,-31)
+# a soft air sound on some headlines (text_cues.json, about one every 30 s), a glass tap as each flag appears
+import json
+for m in json.load(open('text_cues.json')):hit(m+.15,'SFX 2/Transisi - Whoosh Lembut Singkat.mp3',-31,fo=.4)
+for t in (103.45,107.35,108.63,110.55,114.51,115.47):hit(t+.05,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-30,'on')
 open('sfx_used.txt','w').write('\n'.join(log))
 vo=load('vo_edit.wav',0,END).astype(float);vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
 h=SR//100;e=np.sqrt((vo[:N//h*h].reshape(-1,h*2)**2).mean(1));on=(e>db(-40)).astype(float);k=np.exp(-np.arange(60)/14);k/=k.sum();on=np.convolve(on,k)[:len(on)];on=np.interp(np.arange(N),np.arange(len(on))*h,on)
