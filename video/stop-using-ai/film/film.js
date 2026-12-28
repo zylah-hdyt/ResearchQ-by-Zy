@@ -5,7 +5,7 @@ const BL='#1F5BFF',SO='#9DB8E8';
 const B=(x,y,w,h,st='',c='',at='')=>`<div class="a" ${at} style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${st}">${c}</div>`;
 // masked line: rises into place at time `m`, leaves at `x`
 const M=(x,y,css,txt,m,out=0)=>`<div class="a mk h" style="left:${x}px;top:${y}px;${css}"><div data-m="${m}" data-x="${out}">${txt}</div></div>`;
-const masks=(el,t)=>el.querySelectorAll('[data-m]').forEach(e=>{const p=E(t,+e.dataset.m,.62),x=+e.dataset.x?E(t,+e.dataset.x,.34,x=>cl(x)**3):0;e.style.transform=`translateY(${(1-p)*112-x*112}%)`});
+const masks=(el,t)=>el.querySelectorAll('[data-m]').forEach(e=>{const p=E(t,+e.dataset.m,.62),x=+e.dataset.x?E(t,+e.dataset.x,.34,x=>cl(x)**3):0;e.style.transform=`translateY(${(1-p)*112-x*112}%)`;e.style.visibility=x>=1?'hidden':''});
 const cur=`<svg width="46" height="46" viewBox="0 0 24 24" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path d="M5 2.5l14 11.2-6.3.8 3.6 6.8-2.8 1.5-3.6-6.9L5 20.4z" fill="#111" stroke="#fff" stroke-width="1.4"/></svg>`;
 const human=(s,t,a,b)=>{const n=s.length,w=[];let q=0;for(let i=0;i<n;i++){q+=1+.55*Math.sin(i*12.9898)+(s[i-1]==' '?.7:0);w.push(q)}const p=cl((t-a)/(b-a))*q;return s.slice(0,w.filter(x=>x<=p+1e-6).length)};
 const pad=n=>String(n).padStart(4,'0');
