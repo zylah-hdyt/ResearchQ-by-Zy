@@ -22,11 +22,11 @@ def small(x,g,low=-21):    # level is set on what a phone speaker plays (300 Hz 
 fx=np.zeros((N,2));bed=np.zeros((N,2));log=[]
 def put(b,x,t,g):
     i=int(t*SR);s=max(0,-i);x=x[s:];i=max(0,i);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*db(g)
-def hit(t,f,g,at='peak',w=0,lo=0,hi=0,d=None,fi=.005,fo=.3,ss=0):
+def hit(t,f,g,at='peak',w=0,lo=0,hi=0,d=None,fi=.005,fo=.3,ss=0,low=-21):
     x=load(U+f,ss,d).astype(float);x=band(x,lo,hi) if lo or hi else x.copy();x/=np.abs(x).max();a=int(fi*SR);x[:a]*=np.linspace(0,1,a)[:,None];o=min(len(x),int(fo*SR));x[-o:]*=np.linspace(1,0,o)[:,None]
     e=np.abs(x).max(1);k={'peak':int(e.argmax()),'on':int((e>.03).argmax()),'end':len(x)}[at]
-    x=small(verb(x,w) if w else x,g);put(fx,x,t-k/SR,0);log.append(f'{t:.2f} {f} {g}')
-def place(t0,t1,g,f=None,ss=0,lo=0,hi=0,fi=.35,fo=.5):   # sound of the location, under the voice
+    x=small(verb(x,w) if w else x,g,low);put(fx,x,t-k/SR,0);log.append(f'{t:.2f} {f} {g}')
+def place(t0,t1,g,f=None,ss=0,lo=0,hi=0,fi=.6,fo=1.2):   # sound of the location, under the voice
     m=int((t1-t0+fo)*SR)
     if f:
         x=load(U+f,ss,t1-t0+fo).astype(float);x=np.tile(x,(m//len(x)+1,1))[:m]
@@ -45,29 +45,29 @@ def move(t,g=-28):
 def dark(t,g=-29):
     hit(t,'SFX 2/Transisi - Whoosh Gelap Sinematik Bernada.mp3',g,w=.3,fo=1.5);hit(t,'SFX 2/Transisi - Whoosh Lembut Halus.mp3',g-3,w=.2,fo=.8)
 soft=lambda t,g=-30:hit(t,'SFX 2/Transisi - Whoosh Lembut Halus.mp3',g+8,w=.15,fo=.8)
-tap=lambda t:hit(t,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-29,'on')
-page=lambda t,g=-29:hit(t,'SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3',g-3,'on')
+tap=lambda t:hit(t,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-29,'on',low=-40)
+page=lambda t,g=-29:hit(t,'SFX 2/Kertas - Membalik Halaman Kertas Tebal.mp3',g-3,'on',low=-40)
 wind=lambda t,g,d:hit(t,'SFX/Wind/SFX- Wind2.mp3',-26,'on',d=d,fi=.5,fo=1.2,w=.4)
 CAR='SFX 2/Lift - Suara Dalam Lift Berjalan.mp3';ROOM='SFX 2/Ambience - Ruang Kuliah Sunyi.mp3'
 place(0,461,-49,hi=260,fi=1.5,fo=1.5)   # thin air under everything, so places do not switch on and off
 # opening
-move(.8,-27);boom(1.55,-26,.7);tap(7.86);page(9.05);place(9,16.4,-42,ROOM,ss=8,hi=900)
+move(.8,-27);boom(1.55,-26,.7);tap(7.86);page(9.05);place(9,16.4,-45,ROOM,ss=8,hi=900)
 place(22,26,-36,CAR,ss=6,hi=700);move(26.3,-29);rise(34.72);boom(34.85,-26)
-place(41.5,44.62,-42,ROOM,ss=30,hi=900);place(48.95,59.8,-39,hi=1400);rise(54.8,-31,2.6);boom(54.88,-25,.7);boom(65.2,-31);move(71.2,-29)
+place(41.5,44.62,-45,ROOM,ss=30,hi=900);place(48.95,59.8,-39,hi=1400);rise(54.8,-31,2.6);boom(54.88,-25,.7);boom(65.2,-31);move(71.2,-29)
 # education
 place(78.1,81.05,-39,hi=1400);dark(78.2,-29);soft(81.05);move(101.7,-29);boom(105.4,-28);wind(126,-23,3.5);place(126,130.2,-39,hi=1400);dark(135.95,-29)
 tap(148.62);tap(161.32);boom(163.3,-26,.7);place(167.75,175.05,-36,CAR,ss=12,hi=500);soft(180.5);tap(186.7);boom(186.8,-30);rise(189.4,-31,2.2);boom(189.5,-26,.7)
 # three shifts
 for t in (194.6,229.6,273.9):dark(t,-29);boom(t+.1,-29)
-tap(206.3);boom(208.8,-30);place(224.35,227,-42,ROOM,ss=50,hi=900);soft(242.75,-30);hit(253.0,'SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3',-30,'on');soft(262.7);move(269.3,-29)
+tap(206.3);boom(208.8,-30);place(224.35,227,-45,ROOM,ss=50,hi=900);soft(242.75,-30);hit(253.0,'SFX 2/UI - Notifikasi Pesan Terkirim Klasik.mp3',-30,'on');soft(262.7);move(269.3,-29)
 tap(281.2);soft(289.7)
 # the cost
-place(292.75,299.4,-42,ROOM,ss=70,hi=900);place(305.45,310.45,-36,CAR,ss=3,hi=600);soft(310.5);place(314.35,317.35,-36,CAR,ss=15,hi=900);boom(314.6,-27)
+place(292.75,299.4,-45,ROOM,ss=70,hi=900);place(305.45,310.45,-36,CAR,ss=3,hi=600);soft(310.5);place(314.35,317.35,-36,CAR,ss=15,hi=900);boom(314.6,-27)
 rise(320.0,-31,2.6);boom(320.05,-28);boom(323.7,-29)
 for t,g in ((344.8,-30),(346.65,-29),(349.4,-27)):boom(t,g)
-place(352.3,357.8,-42,ROOM,ss=20,hi=900);boom(358.05,-28);place(360.65,366.95,-36,CAR,ss=8,hi=600)
+place(352.3,357.8,-45,ROOM,ss=20,hi=900);boom(358.05,-28);place(360.65,366.95,-36,CAR,ss=8,hi=600)
 # the real advantage
-rise(371.05,-31,2.8);hit(371.1,D+'Clock Ticking.mp3',-28,'on',d=3.7,fo=.4,w=.3);move(376.7,-29);place(384.6,386.85,-42,ROOM,ss=40,hi=900);wind(386.9,-20,3.5);place(386.85,391.3,-39,hi=1400)
+rise(371.05,-31,2.8);hit(371.1,D+'Clock Ticking.mp3',-28,'on',d=3.7,fo=.4,w=.3);move(376.7,-29);place(384.6,386.85,-45,ROOM,ss=40,hi=900);wind(386.9,-20,3.5);place(386.85,391.3,-39,hi=1400)
 rise(398.95,-29,3.2);boom(399.05,-25,.8);soft(403.4);soft(412.7,-30)
 hit(413.7,'SFX/Essential Sound Pack/Explosion/SFX- Explosion11.mp3',-26,'on',d=5,fi=.3,fo=1.6,hi=4000,w=.3);boom(415.05,-28);page(417.8,-29);tap(430.45)
 # close
@@ -78,8 +78,15 @@ for t in (62.3,97.7,299.9,357.95,374.8,400.7):soft(t)
 for t in (234.35,236.1,238.0):page(t,-31)
 # a soft air sound on some headlines (text_cues.json, about one every 30 s), a glass tap as each flag appears
 import json
-for m in json.load(open('text_cues.json')):hit(m+.15,'SFX 2/Transisi - Whoosh Lembut Singkat.mp3',-31,fo=.4)
-for t in (103.45,107.35,108.63,110.55,114.51,115.47):hit(t+.05,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-30,'on')
+V=load('vo_edit.wav',0,END);ve=np.sqrt((V[:len(V)//4800*4800].reshape(-1,4800)**2).mean(1))
+def talk(t):                # False when the voice is silent for 0.25 s or more around the cue
+    q=ve[int(t*20)-2:int(t*20)+12]<db(-42);run=best=0
+    for z in q:run=run+1 if z else 0;best=max(best,run)
+    return best<5
+for m in json.load(open('text_cues.json')):
+    if talk(m+.15):hit(m+.15,'SFX 2/Transisi - Whoosh Lembut Singkat.mp3',-30,fo=.4,low=-40)
+    else:log.append(f'{m:.2f} text cue skipped: voice pauses here')
+for t in (103.45,107.35,108.63,110.55,114.51,115.47):hit(t+.05,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-30,'on',low=-40)
 open('sfx_used.txt','w').write('\n'.join(log))
 vo=load('vo_edit.wav',0,END).astype(float);vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
 h=SR//100;e=np.sqrt((vo[:N//h*h].reshape(-1,h*2)**2).mean(1));on=(e>db(-40)).astype(float);k=np.exp(-np.arange(60)/14);k/=k.sum();on=np.convolve(on,k)[:len(on)];on=np.interp(np.arange(N),np.arange(len(on))*h,on)
