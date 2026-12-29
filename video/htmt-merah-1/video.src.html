@@ -1,0 +1,272 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>HTMT merah</title><style>
+@font-face{font-family:IN;font-weight:100 900;src:url({{URI:../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2}}) format('woff2')}
+@font-face{font-family:PJ;font-weight:800;src:url({{URI:../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2}}) format('woff2')}
+@font-face{font-family:IS;font-style:italic;src:url({{URI:../assets/fonts/instrument-serif-latin-400-italic.woff2}}) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#F2EFE9;font-family:IN;color:#1B1A18;font-weight:500;letter-spacing:-.02em}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.p{position:absolute;top:0;width:1080px;height:1920px}
+.a{position:absolute;left:160px;width:760px;text-align:center;line-height:1.12;opacity:0}
+.card{position:absolute;left:160px;width:760px;background:#fff;border-radius:34px;box-shadow:0 34px 70px rgba(60,48,30,.14),0 8px 18px rgba(60,48,30,.06);opacity:0;overflow:hidden}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 24px 44px rgba(60,48,30,.17),0 5px 12px rgba(60,48,30,.07)}
+.tile img{width:56%;height:56%;display:block}
+.tile svg{width:44%;height:44%;display:block}
+.tile.f svg{fill:#1B1A18}
+.tile.s svg{fill:none;stroke:#1B1A18;stroke-width:2}
+.cw{display:inline-block;opacity:0;margin:0 .12em}
+.k{font-family:PJ;font-weight:800;letter-spacing:-.035em}
+.it{font-family:IS;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lab{font-size:38px;font-weight:600;color:#8C877E;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:20px;background:#1B1A18;color:#fff;border-radius:999px;padding:22px 44px;font-size:60px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill .ic{width:56px;height:56px;display:inline-block}
+.ic svg{width:100%;height:100%;display:block}
+.rw{display:flex;align-items:center;gap:26px;font-size:60px;font-weight:700;line-height:1.2;white-space:nowrap;opacity:0}
+.rw .ic{width:62px;height:62px;flex:none}
+.rw .ic svg{fill:none;stroke:currentColor;stroke-width:2.2}
+.tn{display:inline-block;white-space:nowrap}
+.mk{background:linear-gradient(rgba(238,106,31,.3),rgba(238,106,31,.3)) no-repeat 0 88%/0% 42%;padding:0 .06em}
+.ty{white-space:pre-wrap}
+svg.ov{position:absolute;left:0;top:0;overflow:visible}
+.rec{position:absolute;overflow:hidden;border-radius:30px;background:#1A1A1A;box-shadow:0 34px 70px rgba(60,48,30,.2);opacity:0}
+.rec img{position:absolute;display:block;max-width:none}
+.win{position:absolute;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 34px 70px rgba(60,48,30,.14);opacity:0}
+.win img{position:absolute;display:block;max-width:none}
+.src{font-size:38px;font-weight:700;color:#1B1A18;line-height:1.25}
+.jr{font-size:32px;font-weight:500;color:#8C877E;font-style:italic;line-height:1.3}
+.tag{display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;font-size:56px;letter-spacing:-.03em}
+</style><body>
+<div id="world"></div>
+<div id="brand">@researchq.id</div>
+<script>
+const DUR=111.7, W=1400;
+const ENV={{ENV}};
+const cl=v=>Math.max(0,Math.min(1,v)), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2), mix=(a,b,k)=>a.map((v,j)=>Math.round(v+(b[j]-v)*k));
+const GREY=[184,177,166],INK=[27,26,24],ACC=[238,106,31],RED='#E0412F';
+const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',spls:'{{URI:../smartpls-doctor/film/shots/sp_smartpls_logo.png}}'};
+const I={save:{{SVG:../assets/icons/bookmark-24.svg}},plus:{{SVG:../assets/icons/plus-24.svg}},ok:{{SVG:../assets/icons/check-circle-24.svg}},link:{{SVG:../assets/icons/link-24.svg}},
+ doc:{{SVG:../assets/icons/lucide/file-text.svg}},msg:{{SVG:../assets/icons/lucide/message-square-text.svg}},book:{{SVG:../assets/icons/lucide/book-open.svg}},
+ lap:{{SVG:../assets/icons/lucide/laptop.svg}},glob:{{SVG:../assets/icons/lucide/globe.svg}},q:{{SVG:../assets/icons/lucide/circle-help.svg}}};
+const IMG={table:'{{URI:img/table.png}}',ha:'{{URI:img/hens_a.png}}',hb:'{{URI:img/hens_b.png}}',ri:'{{URI:img/ringle.png}}',ra:'{{URI:img/raso.png}}'};
+// adegan = detik VO; blur hanya di tiga pergantian bagian besar
+const T=[0,3.3,6.2,11.6,14.3,17.7,20.4,30.3,42.3,52.9,60.6,66.8,82.0,86.6,91.6,99.5,107.5], BLUR=[17.7,66.8,86.6];
+const world=document.getElementById('world');
+const panels=T.map((_,i)=>{const p=document.createElement('div');p.className='p';p.style.left=i*W+'px';world.appendChild(p);return p});
+const items=[],recs=[],wins=[];
+function add(i,html,style,fx,t0,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;panels[i].appendChild(e);
+ if(t0>-1&&i&&t0<T[i]+.3)t0=T[i]-.5;items.push({e,fx,t0});return e}
+const node=(i,x,y,d,inner,t0,kind='f')=>add(i,`<div class="tile ${kind}" style="width:${d}px;height:${d}px">${inner}</div>`,`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`,'pop',t0,'a');
+function line(i,d,t0,color='#2A2824',w=4){const e=add(i,`<svg class="ov" width="1080" height="1920"><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></svg>`,'left:0;top:0;width:1080px;height:1920px','draw',t0,'a');e.dataset.bebas='';return e}
+const ring=(i,cx,cy,rx,ry,t0,c=RED)=>line(i,`M${cx-rx} ${cy} A${rx} ${ry} 0 1 0 ${cx+rx} ${cy} A${rx} ${ry} 0 1 0 ${cx-rx} ${cy}`,t0,c,7);
+const early=(i,t)=>i&&t>-1&&t<T[i]+.6?T[i]-.5:t;
+const cap=(i,y,parts,style='')=>add(i,parts.map(([s,kind,t,fs])=>(t=early(i,t),`<span class="cw ${kind.includes('k')?'k':''}" data-t="${t}" data-c="${kind.includes('a')?'a':'i'}" style="font-size:${fs}px">${s}</span>`)).join(''),`top:${y}px;white-space:nowrap;${style}`,'none',-1);
+const row=(i,y,icon,s,t,color='')=>add(i,`<div class="rw" data-t="${t}" ${color?'data-c="a"':''}><span class="ic">${I[icon]}</span>${s}</div>`,`top:${y}px;display:flex;justify-content:center`,'none',-1);
+const until=(e,at)=>{e.dataset.until=at;return e};
+const punch=(e,at)=>{e.dataset.punch=at;return e};
+const cursor=(i,x,y,t0,end)=>{const e=add(i,`<svg class="ov" width="90" height="100" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#1B1A18" stroke="#fff" stroke-width="1.5"/></svg>`,`left:${x}px;top:${y}px;width:90px;height:100px`,'cursor',t0);e.dataset.bebas='';if(end)until(e,end);return e};
+const pill=(i,y,s,t0,icon,bg='')=>add(i,`<span class="pill" ${bg?`style="background:${bg}"`:''}>${icon?`<span class="ic" style="fill:#fff">${I[icon]}</span>`:''}${s}</span>`,`top:${y}px;display:flex;justify-content:center`,'pop',t0,'a');
+// sumber artikel: nama + jurnal (selalu tampil di adegan kutipan)
+const src=(i,a,j)=>{add(i,`<div class="src">${a}</div><div class="jr">${j}</div>`,'top:262px','up',-1,'a');};
+// rekaman layar: frame dari img/<set>/rNNNN.jpg (15 fps); seg = [[detik video, detik rekaman]...], view = [[detik, x, y, lebar jendela]...]
+function rec(i,x,y,w,h,set,seg,view,t0){const e=add(i,`<img alt="" data-bebas>`,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,'card',t0,'rec');e.dataset.penting='';recs.push({e,img:e.querySelector('img'),w,h,set,seg,view,t0});return e}
+// jendela gambar artikel: pan = [[detik, x, y]] dalam piksel gambar, s = skala
+function win(i,x,y,w,h,key,s,pan,t0){const e=add(i,`<img src="${IMG[key]}" alt="" data-bebas style="width:${s*100}%">`,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,'card',t0,'win');e.dataset.penting='';const im=e.querySelector('img');im.style.width='auto';wins.push({im,s,pan});return e}
+const lerp=(k,t)=>{if(t<=k[0][0])return k[0].slice(1);for(let j=1;j<k.length;j++)if(t<=k[j][0]){const a=k[j-1],b=k[j],f=eio(cl((t-a[0])/(b[0]-a[0])));return a.slice(1).map((v,n)=>v+(b[n+1]-v)*f)}return k[k.length-1].slice(1)};
+const lin=(k,t)=>{if(t<=k[0][0])return k[0][1];for(let j=1;j<k.length;j++)if(t<=k[j][0]){const a=k[j-1],b=k[j];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}return k[k.length-1][1]};
+function mascot(i,pose,dw,t0,left){const M={n_shrug:{W:1233,H:1179,x:547,y:534,w:162,h:95},n_idea:{W:951,H:1180,x:442,y:538,w:166,h:103},n_wink:{W:858,H:1182,x:401,y:545,w:164,h:93}}[pose];
+ const U={n_shrug:['{{URI:../assets/mascot/poses/b_n_shrug.png}}','{{URI:../assets/mascot/mouths/mo_n_shrug.png}}'],n_idea:['{{URI:../assets/mascot/poses/b_n_idea.png}}','{{URI:../assets/mascot/mouths/mo_n_idea.png}}'],n_wink:['{{URI:../assets/mascot/poses/b_n_wink.png}}','{{URI:../assets/mascot/mouths/mo_n_wink.png}}']}[pose];
+ const s=dw/M.W,h=M.H*s;const e=add(i,`<img src="${U[0]}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="mo" src="${U[1]}" alt="" style="transform-origin:50% 8%;position:absolute;left:${M.x*s}px;top:${M.y*s}px;width:${M.w*s}px;height:${M.h*s}px">`,
+ `left:${left??540-dw/2}px;top:${1922-h}px;width:${dw}px;height:${h}px`,'rise',t0,'a');e.dataset.bebas='';return e}
+
+// 0 hook: frame 0 = sampul lengkap. Tabel HTMT asli (dari rekaman), 0.956 dilingkari
+punch(add(0,`<img src="${IMG.table}" alt="" style="width:760px;display:block">`,'top:300px','card',-1,'card'),.86);
+ring(0,577,470,84,34,-1);
+cap(0,700,[['HTMT','k',-1,160]]);
+punch(cap(0,860,[['merah','ka',-1,160]]),.86);
+cap(0,1060,[['masih','f',-1,70],['bisa','f',-1,70],['diterima?','k',-1,70]]);
+mascot(0,'n_shrug',500,-1);
+
+// 1 save + follow
+punch(pill(1,330,'video ini',3.3,'save'),3.75);
+punch(pill(1,500,'akun ini',4.48,'plus'),4.75);
+line(1,'M540 445 V495',4.3);
+cursor(1,775,380,3.35,4.48);cursor(1,765,550,4.5);
+cap(1,760,[['Save','k',3.3,170]]);
+cap(1,960,[['dan','f',4.16,90],['follow','k',4.48,150]]);
+
+// 2 contoh: matriks diperbesar, nilai merah dilingkari
+add(2,`<img src="${IMG.table}" alt="" data-bebas style="position:absolute;left:${-178*1.848}px;top:0;width:${600*1.848}px">`,'top:300px;left:140px;width:780px;height:517px','card',6.3,'win').dataset.penting='';
+ring(2,419,548,92,38,7.92);ring(2,624,618,92,38,8.25);
+until(cap(2,920,[['Contohnya','k',6.2,120]]),8.7);
+cap(2,900,[['tidak','f',8.72,80],['lolos','k',8.96,110]]);
+cap(2,1030,[['lebih','f',9.76,80],['dari','f',10.02,80]]);
+cap(2,1140,[['0,90','ka',10.22,200]]);
+
+// 3 rekaman: upload + ketik (nama skill disamarkan)
+rec(3,140,300,800,420,'recb',[[11.6,4.5],[14.25,14.4]],[[11.6,70,410,700],[12.6,70,410,700],[14.0,190,410,700]],11.6);
+cap(3,820,[['Aku','f',11.6,80],['screenshot','k',11.94,110]]);
+cap(3,980,[['tanya','f',12.98,80],['ke','f',13.52,80],['Claude','ka',13.68,110]]);
+
+// 4 rekaman: jawaban skill
+rec(4,140,270,800,720,'recb',[[14.3,15.2],[14.7,18.9],[16.6,21.8],[17.7,22.0]],[[14.3,0,30,960],[15.1,0,30,960],[15.9,0,430,700]],14.3);
+until(cap(4,1100,[['Jawabannya','k',14.42,110]]),15.3);
+cap(4,1040,[['belum','k',15.34,110],['bisa','k',15.62,110]]);
+cap(4,1180,[['diterima','ka',16.08,130]]);
+
+// 5 kenapa? -> literatur
+cap(5,270,[['Kenapa?','k',17.7,170]]);
+cap(5,500,[['mari','f',18.68,70],['lihat','f',19.08,70],['literaturnya','ka',19.32,80]]);
+row(5,640,'book','Henseler et al. 2015',19.45);
+row(5,740,'book','Ringle et al. 2023',19.7);
+row(5,840,'book','Rasoolimanesh 2022',19.95);
+mascot(5,'n_idea',440,17.8);
+
+// 6 Henseler 2015 (kutipan Farrell): hipotesis belum tentu nyata
+src(6,'Henseler, Ringle & Sarstedt (2015)','Journal of the Academy of Marketing Science');
+win(6,160,390,760,341,'ha',1.288,[[20.4,0,0]],20.55);
+until(cap(6,820,[['Henseler','k',20.4,120]]),23.55);until(cap(6,960,[['et','f',20.94,70],['al.','f',21.1,70],['2015','ka',21.26,70]]),23.55);
+until(cap(6,780,[['validitas','f',23.58,70]]),26.1);
+until(cap(6,870,[['diskriminan','k',24.1,110]]),26.1);
+until(cap(6,1000,[['tidak','k',24.7,130]]),26.1);
+until(cap(6,1140,[['terpenuhi','ka',24.9,130]]),26.1);
+cap(6,780,[['hasil','f',26.16,70]]);
+cap(6,860,[['hipotesis','k',26.46,120]]);
+cap(6,1000,[['tidak','f',27.0,66],['mencerminkan','f',27.32,66]]);
+cap(6,1090,[['hubungan','k',28.02,110]]);
+cap(6,1220,[['sebenarnya','ka',29.48,110]]);
+
+// 7 Henseler 2015: Fornell-Larcker & cross-loading lemah -> HTMT
+src(7,'Henseler, Ringle & Sarstedt (2015)','Journal of the Academy of Marketing Science');
+win(7,160,390,760,500,'hb',1.288,[[30.3,0,0],[32.4,0,0],[39.6,0,272]],-1);
+until(cap(7,1170,[['Henseler','k',30.32,120]]),35.2);
+const fl=add(7,'<span class="pill" style="font-size:52px">Fornell-Larcker</span>','top:920px;display:flex;justify-content:center','pop',33.12,'a');
+const cr=add(7,'<span class="pill" style="font-size:52px">Cross-loading</span>','top:1040px;display:flex;justify-content:center','pop',34.36,'a');
+fl.dataset.dim=35.26;cr.dataset.dim=35.4;until(line(7,'M330 963 H750',35.3,RED,7),39.1);until(line(7,'M350 1083 H730',35.5,RED,7),39.1);
+until(cap(7,1170,[['belum','k',35.26,110],['mampu','k',35.44,110]]),40.6);
+until(fl,39.1);until(cr,39.1);
+cap(7,960,[['mereka','f',39.9,70],['mengusulkan','f',40.06,70]]);
+punch(cap(7,1060,[['HTMT','ka',40.7,220]]),41.0);
+
+// 8 Ringle 2023
+src(8,'Ringle, Sarstedt, Sinkovics & Sinkovics (2023)','Data in Brief');
+win(8,160,440,760,318,'ri',1.45,[[42.3,0,0],[43.6,0,0],[51.8,635,0]],-1);
+until(cap(8,1010,[['Sejalan','k',42.34,120]]),47.05);
+until(cap(8,800,[['validitas','f',45.82,70]]),48.6);
+until(cap(8,880,[['diskriminan','k',46.44,110]]),48.6);
+until(cap(8,1010,[['penting','k',47.1,130]]),48.6);
+until(cap(8,1150,[['dijaga','ka',47.88,130]]),48.6);
+cap(8,800,[['agar','f',48.78,70]]);
+cap(8,880,[['kesimpulan','k',49.1,110]]);
+cap(8,1010,[['tidak','k',51.1,130]]);
+cap(8,1150,[['menyimpang','ka',51.36,120]]);
+cap(8,1290,[['secara','f',51.96,66],['statistik','f',52.3,66]]);
+
+// 9 Rasoolimanesh 2022
+src(9,'Rasoolimanesh (2022)','Data Analysis Perspectives Journal');
+win(9,160,420,760,230,'ra',1.35,[[52.9,0,0],[54.2,0,0],[60.2,837,0]],-1);
+until(cap(9,700,[['Rasoolimanesh','f',52.9,80]]),56.1);until(cap(9,800,[['2022','ka',52.95,130]]),57.15);
+until(cap(9,700,[['tanpa','f',56.22,66],['validitas','f',56.66,66]]),58.12);until(cap(9,790,[['diskriminan','k',57.18,110]]),59.05);
+cap(9,690,[['kesimpulan','f',58.16,64],['penelitian','f',58.52,64]]);
+cap(9,800,[['patut','k',59.08,140]]);
+cap(9,960,[['dipertanyakan','ka',59.52,92]]);
+
+// 10 didukung data, atau konstruk dipakai dua kali?
+cap(10,250,[['apakah','k',60.66,110]]);
+cap(10,390,[['didukung','k',61.66,120]]);
+cap(10,530,[['data?','ka',62.02,120]]);
+cap(10,700,[['atau','f',62.7,70]]);
+node(10,370,900,200,'<b class="k" style="font-size:96px">A</b>',64.3);
+node(10,710,900,200,'<b class="k" style="font-size:96px">A</b>',64.8);
+line(10,'M480 900 H600',65.0,RED,6);
+cap(10,1050,[['satu','f',64.04,70],['konstruk','f',64.3,70]]);
+cap(10,1150,[['dua','k',65.24,150],['kali','ka',65.48,150]]);
+
+// 11 langkah 01-03
+[['01',68.14,71.96],['02',71.96,76.22],['03',76.22,99]].forEach(([n,t,e],j)=>{const y=280+j*140;
+ add(11,`<span class="pill np" data-on="${t}" data-off="${e}" style="padding:18px 64px">${n}</span>`,`top:${y}px;display:flex;justify-content:center`,'pop',t,'a');
+ if(j)line(11,`M540 ${y-50} V${y-8}`,t-.1)});
+until(cap(11,700,[['Terus','k',66.8,150]]),68.9);until(cap(11,860,[['ngapain?','ka',67.32,150]]),68.9);
+until(cap(11,760,[['cek','k',68.96,120],['item','k',69.1,120]]),72.8);until(cap(11,900,[['reverse','ka',69.3,130]]),72.8);until(cap(11,1060,[['kalau','f',69.66,60],['memang','f',70.16,60],['ada','f',70.34,60]]),72.8);
+until(cap(11,760,[['cari','k',72.82,110],['item','k',73.04,110]]),77.45);until(cap(11,890,[['korelasi','ka',74.12,110]]),77.45);until(cap(11,1020,[['tinggi','ka',74.58,110]]),77.45);until(cap(11,1160,[['dengan','f',74.84,60],['konstruk','f',75.0,60],['lain','f',75.4,60]]),77.45);
+cap(11,760,[['hapus','k',77.48,130]]);cap(11,900,[['satu','ka',78.76,100],['per','ka',79.08,100],['satu','ka',79.24,100]]);
+cap(11,1060,[['teoritis','f',80.68,60],['+','f',81.14,60],['statistik','f',81.42,60]]);
+
+// 12 cek kembali: 4 ukuran, centang
+cap(12,270,[['Cek','k',82.04,112],['kembali','k',83.22,112]]);
+[['HTMT',83.46,350,520],['Outer loading',84.3,730,520],['AVE',85.24,350,740],['CR',85.84,730,740]].forEach(([s,t,x,y])=>{
+ add(12,`<div class="tag" style="height:170px">${s}</div>`,`left:${x-180}px;width:360px;top:${y-85}px`,'pop',t,'card');
+ node(12,x+150,y-80,72,I.ok,t+.25)});
+
+// 13 penasaran -> reveal
+until(cap(13,300,[['Penasaran?','k',86.64,128]]),88.6);
+until(cap(13,480,[['aku','f',87.12,70],['nanya','f',87.32,70],['ke','f',87.48,70],['siapa?','k',87.72,70]]),88.6);
+add(13,`<div class="tile" style="width:220px;height:220px"><img src="${L.claude}" alt=""></div>`,'left:250px;top:300px;width:220px;height:220px','pop',88.6,'a');
+add(13,`<div class="tile" style="width:220px;height:220px"><img src="${L.spls}" alt="" style="width:74%;height:auto"></div>`,'left:610px;top:300px;width:220px;height:220px','pop',89.6,'a');
+line(13,'M478 410 H602',89.4);
+cap(13,600,[['Claude','k',88.58,120]]);
+cap(13,750,[['+','f',89.4,70],['skill','f',89.78,70]]);
+cap(13,850,[['SmartPLS','k',90.06,150]]);
+punch(cap(13,1010,[['Doctor','ka',90.82,150]]),91.0);
+
+// 14 rekaman asli tanpa samaran: nama skill dilingkari, diagnosis, referensi
+rec(14,140,260,800,640,'rec',[[91.6,9.0],[93.25,14.0],[93.26,19.6],[95.85,22.6],[95.86,26.0],[99.5,33.0]],[[91.6,70,410,560],[93.25,70,410,560],[93.26,0,430,700],[95.85,0,430,700],[95.86,0,0,960]],91.6);
+until(ring(14,269,460,112,38,91.9,'#EE6A1F'),93.2);
+until(cap(14,980,[['tinggal','k',91.64,110]]),92.17);
+until(cap(14,980,[['upload','f',92.18,80],['screenshot','k',92.42,110]]),93.25);
+until(cap(14,980,[['diagnosis','k',93.62,130]]),95.85);
+until(cap(14,1140,[['langkah','f',94.76,70],['perbaikan','k',95.0,70]]),95.85);
+until(cap(14,980,[['Bahkan','k',95.9,120]]),97.2);
+cap(14,980,[['referensi','k',97.26,130]]);
+cap(14,1140,[['literatur','ka',97.76,130]]);
+
+// 15 CTA
+until(add(15,`<div style="padding:34px 40px;text-align:center"><div class="k" style="font-size:54px">Skill + panduan ebook</div><div class="lab">SmartPLS Doctor</div></div>`,'top:440px','card',99.76,'card'),104.5);
+until(cap(15,260,[['Mau?','k',99.54,130]]),104.5);
+until(cap(15,645,[['atau','f',101.82,70]]),104.5);
+until(add(15,`<div style="padding:34px 40px;text-align:center"><div class="k" style="font-size:54px">Instalasi SmartPLS</div><div class="lab">profesional</div></div>`,'top:750px','card',102.24,'card'),104.5);
+cap(15,300,[['Cek','k',104.68,150]]);
+cap(15,470,[['link','ka',104.98,120],['di','ka',105.16,120],['bio','ka',105.28,120]]);
+add(15,'lynk.id/resq','top:630px;font-size:44px;font-weight:600;color:#8C877E','up',105.1,'a');
+punch(pill(15,760,'Official Website',105.86,'glob'),106.45);
+cursor(15,880,790,105.9);
+
+// 16 follow + komen
+cap(16,270,[['Follow','k',107.88,200]]);
+punch(pill(16,540,'@researchq.id',108.0,'plus'),108.4);
+cursor(16,850,590,108.05);
+row(16,720,'msg','komen',108.8,'a');
+cap(16,830,[['HTMT','k',109.94,70],['kamu','f',110.32,70],['merah','ka',110.54,70]]);
+cap(16,920,[['di','f',110.82,70],['angka','f',110.88,70],['berapa?','k',111.04,70]]);
+mascot(16,'n_wink',430,107.6,1024-430);
+
+function scene(t){let i=0;while(i<T.length-1&&t>=T[i+1])i++;return i}
+function cam(t){const i=scene(t),s=T[i],e=i<T.length-1?T[i+1]:DUR;let z=1+.04*cl((t-s)/(e-s)),dy=0;return[i*W+540,845+dy,z]}
+const pad=n=>String(n).padStart(4,'0');
+window.render=t=>{
+ const [cx,cy,z]=cam(t);world.style.transform=`translate(${500-cx*z}px,${845-cy*z}px) scale(${z})`;
+ let b=0;for(const c of BLUR){const d=Math.abs(t-c);if(d<.16)b=Math.max(b,(1-d/.16)*22)}world.style.filter=b>.3?`blur(${b}px)`:'none';
+ const br=document.getElementById('brand');br.style.cssText=t<1.5?'position:absolute;left:0;width:1080px;text-align:center;top:228px;font-size:36px;font-weight:600;color:#8C877E':'position:absolute;left:100px;top:1406px;font-size:36px;font-weight:600;color:#8C877E';
+ for(const o of items){const p=cl((t-o.t0)/.45);let tr='',op=o.t0<=-1?1:(t<o.t0?0:cl((t-o.t0)/.15));
+  if(o.fx==='up')tr=p<1&&o.t0>-1?`translateY(${(1-eo(p))*50}px)`:'';
+  else if(o.fx==='pop'){const k=cl((t-o.t0)/.42);tr=k<1&&o.t0>-1?`scale(${.3+.7*eb(k)})`:''}
+  else if(o.fx==='card')tr=p<1&&o.t0>-1?`translateY(${(1-eo(p))*120}px) scale(${.94+.06*eo(p)})`:'';
+  else if(o.fx==='rise')tr=p<1&&o.t0>-1?`translateY(${(1-eo(p))*420}px)`:'';
+  else if(o.fx==='cursor'){const k=eio(cl((t-o.t0)/.6)),c=cl((t-o.t0-.7)/.1)*cl((o.t0+1-t)/.2);tr=`translate(${(1-k)*160-60*k}px,${(1-k)*220-30*k}px) scale(${1-.15*c})`}
+  else if(o.fx==='draw'){op=t<o.t0?0:1;const path=o.e.querySelector('path'),len=path.getTotalLength(),k=o.t0<=-1?1:eio(cl((t-o.t0)/.4));path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-k)}
+  if(o.e.dataset.punch){const k=cl((t-o.e.dataset.punch)/.4);if(k>0&&k<1)tr+=` scale(${1+(o.e.classList.contains('card')?.035:.06)*Math.sin(Math.PI*k)})`}
+  if(o.e.dataset.dim){const pl=o.e.querySelector('.pill');pl.style.background=t>=+o.e.dataset.dim?'#B8B1A6':'#1B1A18'}
+  if(o.e.dataset.until&&t>=+o.e.dataset.until)op=0;
+  o.e.style.opacity=op;o.e.style.transform=tr}
+ for(const r of recs){const rt=lin(r.seg,t),n=Math.max(1,Math.min(502,Math.round(rt*15)+1)),u=`img/${r.set}/r${pad(n)}.jpg`;if(r.img.getAttribute('src')!==u)r.img.setAttribute('src',u);
+  const [vx,vy,vw]=r.view.length>1?stepView(r.view,t):r.view[0].slice(1),s=r.w/vw;r.img.style.width=960*s+'px';r.img.style.left=-vx*s+'px';r.img.style.top=-vy*s+'px'}
+ for(const w of wins){const [x,y]=lerp(w.pan,t);w.im.style.width=w.im.naturalWidth*w.s+'px';w.im.style.left=-x*w.s+'px';w.im.style.top=-y*w.s+'px'}
+ document.querySelectorAll('.cw').forEach(s=>{const d=+s.dataset.t;if(d<=-1){s.style.opacity=1;s.style.transform='';s.style.color=`rgb(${(s.dataset.c==='a'?ACC:INK).join()})`;return}
+  const k=cl((t-d)/.38);s.style.opacity=cl((t-d)/.1);s.style.transform=k<1?`translateY(${(1-eo(k))*26}px)`:'';s.style.color=`rgb(${mix(GREY,s.dataset.c==='a'?ACC:INK,eo(k)).join()})`});
+ document.querySelectorAll('.rw').forEach(s=>{const d=+s.dataset.t,k=cl((t-d)/.38);s.style.opacity=cl((t-d)/.1);s.style.transform=k<1?`translateX(${(1-eo(k))*-36}px)`:'';s.style.color=`rgb(${mix(GREY,s.dataset.c==='a'?ACC:INK,eo(k)).join()})`});
+ document.querySelectorAll('.np').forEach(e=>e.style.background=t>=+e.dataset.on&&t<+e.dataset.off?'#EE6A1F':'#1B1A18');
+ const lv=[.45,.62,.8,1][ENV[Math.floor(t*30)]||0];document.querySelectorAll('.mo').forEach(m=>m.style.transform=`scaleY(${lv})`);
+};
+// jendela rekaman: pindah halus kecuali ada lompatan (selisih waktu < 0,05 dtk = potong)
+function stepView(k,t){for(let j=1;j<k.length;j++)if(t<k[j][0]){if(k[j][0]-k[j-1][0]<.05)return k[j-1].slice(1);return lerp([k[j-1],k[j]],t)}return k[k.length-1].slice(1)}
+window.render(0);
+</script></body></html>
