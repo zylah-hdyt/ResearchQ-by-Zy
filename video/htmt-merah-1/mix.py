@@ -9,37 +9,43 @@ def one(name):
     hit = sorted(USER.rglob(name))
     if not hit: sys.exit('tidak ada: ' + name)
     return hit[0]
-FILES = {'tap': 'UI - Tombol UI Sentuh Kaca Halus.wav', 'pop': 'Pop Bubble Sound Effect.mp3', 'ding': 'correct sfx.mp3',
-         'klik': 'mouse click.mp3', 'whoosh': 'Copy of Whoosh Airy Suction 01.wav', 'drop': 'Sub Drop.mp3'}
-for k, v in FILES.items():
-    shutil.copy(one(v), OUT / (k + pathlib.Path(v).suffix))
-# buang hening di depan file (Pop Bubble punya ~0,3 dtk hening, ding/klik ~0,07) supaya bunyi jatuh tepat di gerakannya
-for k in ('pop', 'ding', 'klik'):
-    src = next(OUT.glob(k + '.*')); tmp = OUT / (k + '_trim.wav')
-    subprocess.run([FF, '-y', '-v', 'error', '-i', str(src), '-af', 'silenceremove=start_periods=1:start_silence=0.005:start_threshold=-40dB', str(tmp)], check=True)
-    src.unlink(); tmp.rename(OUT / (k + '.wav'))
-# nada kalimba (V5+V6: nada tiap node/baris muncul), naik per item: 0, +2, +4, +7 semitone
-nada = one('UI - Nada Notifikasi HP 02.mp3')
-for j, st in enumerate((0, 2, 4, 7)):
-    subprocess.run([FF, '-y', '-v', 'error', '-i', str(nada), '-af', f'aresample={SR},asetrate={int(SR * 2 ** (st / 12))},aresample={SR}', str(OUT / f'nada{j+1}.wav')], check=True)
-# swell yang mendarat tepat di potongan (V5): sapuan 0,78 dtk, mulai 0,7 dtk sebelum potong
-shutil.copy(one('mixkit-fast-small-sweep-transition-166.wav'), OUT / 'sapu.wav')
+# v4 poster: sedikit bunyi, tiap bunyi punya alasan (potong besar, hantaman kata, angka, jepret, coret, centang)
+FILES = {'land': ('Copy of Reverse Suction Whoosh 08.wav', 1.7), 'air': ('Copy of Whoosh Airy Suction 01.wav', 1.1),
+         'hit': ('Hit 2.mp3', 1.4), 'hit2': ('Hit 3.mp3', 1.4), 'rise': ('Copy of Riser Short 01.wav', 2.3),
+         'shut': ('Camera Shutter_01.wav', .7), 'zip': ('Safety Cable Fasteners 1.mp3', .75), 'ding': ('correct sfx.mp3', 1.4),
+         'klik': ('mouse click.mp3', .35), 'drop': ('Sub Drop.mp3', 2.0), 'metal': ('Copy of Hit Metal Reverb 05.wav', 2.0)}
+PEAK = {}
+for k, (v, mx) in FILES.items():
+    src = one(v)
+    subprocess.run([FF, '-y', '-v', 'error', '-i', str(src), '-af', f'silenceremove=start_periods=1:start_silence=0.005:start_threshold=-45dB,atrim=0:{mx},afade=t=out:st={mx-.25:.2f}:d=0.25', '-ar', str(SR), '-ac', '1', str(OUT / (k + '.wav'))], check=True)
+    with wave.open(str(OUT / (k + '.wav'))) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(float)
+    PEAK[k] = float(np.argmax(np.abs(x)) / SR)          # detik puncak: bunyi "mendarat" tepat di potongan
 c = []
 add = lambda t, s, v: c.append({'t': round(t, 2), 'sfx': s, 'vol': v})
-add(0.0, 'drop', .32); add(0.86, 'pop', .2)                                                   # hook
-for t in (3.3, 4.48, 33.12, 34.36, 64.3, 64.8, 68.3, 72.0, 76.2, 88.6, 89.6, 104.68, 105.86, 108.0): add(t, 'pop', .26)   # pil / node
-for t in (7.92, 8.25, 10.22, 35.3, 35.5, 65.24, 69.3, 74.12, 77.6, 91.9): add(t, 'tap', .2)                       # lingkaran / coret
-for t in (11.6, 14.3, 20.55, 91.6, 93.26, 95.86, 99.76, 102.24): add(t, 'tap', .17)            # kartu / rekaman
-for t in (3.5, 4.85, 106.6, 108.75): add(t, 'klik', .34)                                      # kursor
-for t, n in ((19.45, 1), (19.7, 2), (19.95, 3), (68.14, 1), (71.96, 2), (76.22, 3),
-             (83.46, 1), (84.3, 2), (85.24, 3), (85.84, 4), (108.8, 2)): add(t, f'nada{n}', .24) # baris / langkah / ukuran
-for t in (40.7, 86.1): add(t, 'ding', .16)                                                    # HTMT diusulkan / semua dicek
-for cut in (17.7, 20.4, 60.6, 66.8, 86.6, 91.6): add(cut - .55, 'sapu', .2)                                      # mendarat di potongan blur
-add(40.7, 'drop', .2); add(90.06, 'drop', .26)                                                # HTMT / reveal skill
+land = lambda t, s, v: add(max(0, t - PEAK[s]), s, v)
+for t in (17.62, 40.62, 52.82, 66.72, 86.55, 88.5, 91.55, 104.6): land(t, 'land', .34)      # pergantian bagian besar
+for t in (3.22, 20.3, 30.25, 60.55, 99.46): land(t, 'air', .22)                             # pergantian lebih ringan
+for t in (8.72, 24.7, 40.7, 90.82): add(t, 'hit', .5)                                        # hantaman kata besar
+for t in (17.7, 66.8, 109.94): add(t, 'hit2', .36)
+land(10.92, 'rise', .3)                                                                       # 0,90 menghitung naik
+add(11.94, 'shut', .5); add(92.42, 'shut', .34)                                               # screenshot
+add(35.26, 'zip', .4); add(35.44, 'zip', .34)                                                 # dua kriteria dicoret
+for t in (83.8, 84.9, 85.55, 86.1): add(t, 'ding', .14)                                      # centang
+add(64.8, 'metal', .3)                                                                        # konstruk dipakai dua kali
+add(77.6, 'drop', .22)                                                                        # item dihapus
+add(69.3, 'klik', .3); add(13.18, 'klik', .22); add(13.52, 'klik', .2); add(13.68, 'klik', .22)  # skala dibalik / mengetik
 c.sort(key=lambda x: x['t'])
 (H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
 env = dict(__import__('os').environ, PATH=str(pathlib.Path(FF).parent) + ':' + __import__('os').environ['PATH'])
-subprocess.run([sys.executable, '-I', str(H / 'sfx.py'), 'mix', str(H / 'cues.json'), '111.7', str(H / 'sfx_track.wav'), str(OUT)], check=True, env=env)
+# v4: campur langsung (sfx.py mewajibkan tap/pop, dua bunyi yang user anggap murahan)
+y = np.zeros(int(111.7 * SR))
+for q in c:
+    with wave.open(str(OUT / (q['sfx'] + '.wav'))) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(float)
+    x = x / (np.max(np.abs(x)) or 1) * q['vol']; i0 = int(q['t'] * SR); n = min(len(x), len(y) - i0); y[i0:i0 + n] += x[:n]
+with wave.open(str(H / 'sfx_track.wav'), 'w') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
 # tanpa musik latar (user, 2026-12-27: hapus backsound)
 def lufs(p):
     out = subprocess.run([FF, '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
