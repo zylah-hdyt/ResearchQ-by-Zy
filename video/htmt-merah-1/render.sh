@@ -4,4 +4,3 @@ set -e; cd "$(dirname "$0")"; O=../../out/htmt-merah-1; N=${1:-htmt_merah_1}; mk
 python3 -I build.py && python3 -I mix.py && node render.js ${2:-4}
 $F -y -v error -framerate 30 -i frames/f%05d.jpg -i audio.wav -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart $O/$N.mp4
 $F -y -v error -i $O/$N.mp4 -frames:v 1 $O/${N}_cover.png
-python3 -I srt.py $O/${N}_id.srt

@@ -38,7 +38,7 @@ Read before designing the text: `.claude/skills/cinetic/references/type.md`, `.c
 It guides how words are sized, broken, placed and animated. The user's own rules win wherever cinetic differs:
 - No music bed unless the user asks (cinetic asks for one); no marker-scrawl or paper-rip SFX. Success dings stay.
 - Shorts: title >= 72 px, body >= 44, label >= 32, one focus >= 110, <= 8 words a screen, x 80-920 and y 220-1470, upright.
-- Shorts keep subtitles as a separate SRT, not burned in.
+- Shorts: no SRT file and no burned-in subtitles (user rule, 2026-12-29).
 - Approved ResearchQ / NotYourLecture looks, brand fonts and colours stay, including heavy headlines on covers and thumbnails.
 
 ## graphify
