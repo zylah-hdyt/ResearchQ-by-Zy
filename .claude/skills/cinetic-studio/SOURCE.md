@@ -1,0 +1,2 @@
+Vendored from https://github.com/Leonxlnx/cinetic (MIT, commit 07e41b240ad41e3831732b2257e491882b6c4ef3, 2026-12-26), skills/cinetic-studio, copied unchanged. Reviewed before install: guides plus local Python/Node tools; scripts call ffmpeg/ffprobe, and only kit/scripts/logos.mjs fetches (public logo sources). Plugin manifests not installed.
+Project rule (user, 2026-12-29): every video with on-screen text or subtitles uses this skill. See CLAUDE.md.

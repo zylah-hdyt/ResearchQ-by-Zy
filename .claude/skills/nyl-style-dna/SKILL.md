@@ -29,6 +29,7 @@ Measured on the approved render (418 s): about 25 scene changes a minute, median
 - Slow camera move on every scene (`cam`).
 
 ## Kinetic typography (the part the user singled out)
+Text and subtitles: also apply `cinetic-studio` (user rule, 2026-12-29; see CLAUDE.md).
 The movement carries the meaning of the word, or it is not used. Examples in `kin.js`:
 - "short" is stretched, then snaps to its real width
 - $4 grows to exactly twice the size of $2

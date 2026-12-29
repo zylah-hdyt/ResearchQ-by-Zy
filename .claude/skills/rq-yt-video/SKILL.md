@@ -23,7 +23,7 @@ Work files `video/<slug>/`, renders `out/<slug>/`. Never upload or publish.
 
 ## Hard rules
 1. Persistent hero object in YT-A: never cut to an unrelated visual, morph the same object (tile -> layers -> chip).
-2. Captions: bottom-centre, max 2 lines, one sentence block per ~3 s, word by word (~0.2 s/word), key word bold+dark,
+2. On-screen text and subtitles follow `cinetic-studio` too (user rule, 2026-12-29). Captions: bottom-centre, max 2 lines, one sentence block per ~3 s, word by word (~0.2 s/word), key word bold+dark,
    filler grey, accent word coloured, 3-frame gap between blocks. YT-B captions: yellow outlined slab, 2-4 words.
 3. Subject visuals of real tools/sites = real captures or official logos (npm `simple-icons`), never a drawn fake UI.
    Abstract concepts may use designed 3D/isometric graphics (as in the reference). Ask the user if unsure which applies.

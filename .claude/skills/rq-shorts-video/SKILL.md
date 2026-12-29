@@ -22,7 +22,7 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
    (e.g. paste link, Save button), never as most of the video.
 2b. Key numbers count up to the real value (stars with the gold star animation); backgrounds vary (grid, dots, soft glow)
    but stay calm. Both are user requirements, see the style spec.
-3. Captions centered, phrase-sized (2-7 words), word by word on the VO's timing, key words big + bold. Never over a card.
+3. Captions and on-screen text follow `cinetic-studio` too (user rule, 2026-12-29). Captions centered, phrase-sized (2-7 words), word by word on the VO's timing, key words big + bold. Never over a card.
 4. Transitions as in the reference: hard cut, or the blur-out exit on about half the cuts. No dissolves.
 5. Gates: G1 script, G2 preview frames, G3 final render. **Never render the full video before the user's VO exists**
    (the user records VO elsewhere, e.g. Manus, from the approved script). Previews (G2) are single frames.
