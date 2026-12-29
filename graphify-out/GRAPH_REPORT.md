@@ -1,7 +1,7 @@
-# Graph Report - ResearchQ-by-Zy  (2026-12-27)
+# Graph Report - ResearchQ-by-Zy  (2026-12-29)
 
 ## Corpus Check
-- 200 files · ~127,049 words
+- 200 files · ~127,160 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .example 2, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ba839363`
+- Built from commit: `ffcbbf0a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -367,17 +367,17 @@ Nodes (4): graphify, MyFi (ResearchQ-by-Zy), Skill routing (use automatically, d
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Component Architecture` connect `README.md` to `finance.test.ts`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `playwright` connect `common.cjs` to `package.json`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `PATH`, `PATH`, `PATH` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Charts.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10591133004926108 - nodes in this community are weakly interconnected._
-- **Why does `playwright` connect `common.cjs` to `package.json`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `Component Architecture` connect `README.md` to `finance.test.ts`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.051131354687040845 - nodes in this community are weakly interconnected._
-- **Why does `useI18n()` connect `ExportDialog.tsx` to `Charts.tsx`, `finance.ts`, `wallets.ts`, `Dashboard.tsx`, `index.tsx`, `periods.ts`, `useData`, `Business.tsx`, `Forms.tsx`, `TxRow.tsx`, `App.tsx`, `formatDate`, `Auth.tsx`, `types.ts`, `Business.tsx`, `Modal`, `useAuth`, `auth/supabaseBackend.ts`, `txFilter.ts`, `Accounts.tsx`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `react` connect `Business.tsx` to `Charts.tsx`, `finance.ts`, `wallets.ts`, `Dashboard.tsx`, `index.tsx`, `useData`, `Forms.tsx`, `App.tsx`, `formatDate`, `Auth.tsx`, `types.ts`, `Modal`, `useAuth`, `AuthProvider.tsx`, `ExportDialog.tsx`, `auth/supabaseBackend.ts`, `txFilter.ts`, `Accounts.tsx`, `package.json`, `dependencies`, `main.tsx`, `motion.ts`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `periods.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.12804878048780488 - nodes in this community are weakly interconnected._
