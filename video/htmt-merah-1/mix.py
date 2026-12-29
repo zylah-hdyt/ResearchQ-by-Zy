@@ -27,14 +27,14 @@ shutil.copy(one('mixkit-fast-small-sweep-transition-166.wav'), OUT / 'sapu.wav')
 c = []
 add = lambda t, s, v: c.append({'t': round(t, 2), 'sfx': s, 'vol': v})
 add(0.0, 'drop', .32); add(0.86, 'pop', .2)                                                   # hook
-for t in (3.3, 4.48, 33.12, 34.36, 64.3, 64.8, 88.6, 89.6, 104.68, 105.86, 108.0): add(t, 'pop', .26)   # pil / node
-for t in (7.92, 8.25, 10.22, 35.3, 35.5, 65.24, 91.9): add(t, 'tap', .2)                       # lingkaran / coret
+for t in (3.3, 4.48, 33.12, 34.36, 64.3, 64.8, 68.3, 72.0, 76.2, 88.6, 89.6, 104.68, 105.86, 108.0): add(t, 'pop', .26)   # pil / node
+for t in (7.92, 8.25, 10.22, 35.3, 35.5, 65.24, 69.3, 74.12, 77.6, 91.9): add(t, 'tap', .2)                       # lingkaran / coret
 for t in (11.6, 14.3, 20.55, 91.6, 93.26, 95.86, 99.76, 102.24): add(t, 'tap', .17)            # kartu / rekaman
-for t in (4.05, 5.2, 106.6, 108.75): add(t, 'klik', .34)                                      # kursor
+for t in (3.5, 4.85, 106.6, 108.75): add(t, 'klik', .34)                                      # kursor
 for t, n in ((19.45, 1), (19.7, 2), (19.95, 3), (68.14, 1), (71.96, 2), (76.22, 3),
              (83.46, 1), (84.3, 2), (85.24, 3), (85.84, 4), (108.8, 2)): add(t, f'nada{n}', .24) # baris / langkah / ukuran
 for t in (40.7, 86.1): add(t, 'ding', .16)                                                    # HTMT diusulkan / semua dicek
-for cut in (17.7, 66.8, 86.6): add(cut - .7, 'sapu', .2)                                      # mendarat di potongan blur
+for cut in (17.7, 20.4, 60.6, 66.8, 86.6, 91.6): add(cut - .55, 'sapu', .2)                                      # mendarat di potongan blur
 add(40.7, 'drop', .2); add(90.06, 'drop', .26)                                                # HTMT / reveal skill
 c.sort(key=lambda x: x['t'])
 (H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
