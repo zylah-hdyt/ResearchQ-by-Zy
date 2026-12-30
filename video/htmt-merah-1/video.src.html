@@ -230,10 +230,10 @@ g=frame(b,170,560,740,400,'Langkah perbaikan',66.8,'up');
 gr(b,[[{s:112},['Terus',66.8],['harus',67.12]],[{s:112},['ngapain?',67.32,1]]],{y:280,h:260,in:'flow',fw:740});
 b=bd(68.05,'B',{tr:'fly',rect:[150,624,780,110]});
 pill(b,330,'reverse',68.1,'#0F766E');
-g=frame(b,170,520,740,300,'Skala Likert',-1,'none');
-for(let j=0;j<5;j++){const d=(4-2*j)*140,e=el(b,`<div style="width:110px;height:110px;border-radius:22px;border:4px solid #C9D4D2;display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;font-size:58px;background:#fff">${j+1}</div>`,`left:${70+j*140}px;top:120px;width:110px;height:110px`,'kf','kf',[[68.3,0,0,1,1],[69.3,0,0,1,1],[69.9,d,0,1,1]]);into(g,e);
+g=frame(b,170,600,740,300,'Skala Likert',-1,'none');
+for(let j=0;j<5;j++){const d=(4-2*j)*140,e=el(b,`<div style="width:110px;height:110px;border-radius:22px;border:4px solid #C9D4D2;display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;font-size:58px;background:#fff">${j+1}</div>`,`left:${35+j*140}px;top:125px;width:110px;height:110px`,'kf','kf',[[68.3,0,0,1,1],[69.3,0,0,1,1],[69.9,d,0,1,1]]);into(g,e);
  X(b,t=>{e.firstChild.style.borderColor=t>=69.6?'#0F766E':'#C9D4D2';e.firstChild.style.color=t>=69.6?'#0F766E':'#10201E'})}
-cap(b,[[['cek',68.96],['item',69.1],['reverse',69.3,1]]],940,69.64);cap(b,[[['jika',69.66],['memang',70.16],['ada',70.34]]],940,70.7);cap(b,[[['dalam',70.72],['penelitianmu',70.98]]],940);
+cap(b,[[['cek',68.96],['item',69.1],['reverse',69.3,1]]],1000,69.64);cap(b,[[['jika',69.66],['memang',70.16],['ada',70.34]]],1000,70.7);cap(b,[[['dalam',70.72],['penelitianmu',70.98]]],1000);
 b=bd(71.9,'C',{tr:'up'});
 pill(b,330,'korelasi',71.95,'#0F766E');
 svgp(b,'M540 760 L270 620',73.2,'#10201E',6);svgp(b,'M540 760 L810 620',74.12,'#E0412F',12);
@@ -244,10 +244,10 @@ el(b,'<div class="cd" style="left:0;top:0;width:220px;height:120px;text-align:ce
 cap(b,[[['cari',72.82],['item',73.04],['yang',73.38],['memiliki',73.72]]],1040,74.1);cap(b,[[['korelasi',74.12],['tinggi',74.58,'r']]],1040,74.82);cap(b,[[['dengan',74.84],['konstruk',75.0],['lainnya',75.4]]],1040);
 b=bd(76.15,'A',{tr:'up'});
 pill(b,330,'hapus',76.2,'#0F766E');
-g=frame(b,170,520,740,280,'Indikator',-1,'none');
+g=frame(b,170,600,740,280,'Indikator',-1,'none');
 ['x1','x2','x3','x4'].forEach((s,j)=>{const k=[[76.3,0,0,1,1]];if(j===2)k.push([77.48,0,0,1,1],[77.9,0,200,.9,0]);if(j===3)k.push([78.76,0,0,1,1],[79.15,-180,0,1,1]);
- into(g,el(b,`<div style="width:150px;height:110px;border-radius:22px;border:4px solid ${j===2?'#E0412F':'#C9D4D2'};display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;font-size:54px;background:#fff">${s}</div>`,`left:${50+j*180}px;top:110px;width:150px;height:110px`,'kf','kf',k))});
-cap(b,[[['kalau',76.94],['memang',77.08],['perlu',77.26],['dihapus,',77.48,'r']]],900,78.45);cap(b,[[['lakukan',78.5],['satu',78.76],['per',79.08],['satu',79.24,1]]],900);
+ into(g,el(b,`<div style="width:150px;height:110px;border-radius:22px;border:4px solid ${j===2?'#E0412F':'#C9D4D2'};display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;font-size:54px;background:#fff">${s}</div>`,`left:${25+j*180}px;top:115px;width:150px;height:110px`,'kf','kf',k))});
+cap(b,[[['kalau',76.94],['memang',77.08],['perlu',77.26],['dihapus,',77.48,'r']]],980,78.45);cap(b,[[['lakukan',78.5],['satu',78.76],['per',79.08],['satu',79.24,1]]],980);
 b=bd(79.45,'B',{tr:'sheet'});
 el(b,'<div class="cd" style="left:0;top:0;width:740px;height:210px;text-align:center;padding-top:36px"><b style="font-size:112px">teoretis</b></div>','left:170px;top:500px;width:740px;height:210px',79.5,'pop');
 el(b,'<div class="cd" style="left:0;top:0;width:740px;height:210px;text-align:center;padding-top:36px"><b style="font-size:112px">statistik</b></div>','left:170px;top:760px;width:740px;height:210px',81.42,'pop');
