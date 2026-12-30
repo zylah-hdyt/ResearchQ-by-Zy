@@ -28,16 +28,13 @@ land = lambda t, s, v: add(max(0, t - PEAK[s]), s, v)
 import re
 TR = [(float(t), k) for t, k in re.findall(r"bd\(([\d.]+),'\w',\{tr:'(\w+)'", (H / 'video.src.html').read_text())]
 BIG = {17.62, 39.1, 66.72, 86.55, 104.6}                                                      # pergantian bagian besar
-for t, k in TR:
-    if t in BIG or k == 'iris': land(t, 'land', .3)
-    else: land(t, 'air', .2)                                                                  # adegan mengecil / terbang masuk / sheet naik
+# v6: user said no SFX on transitions between segments (whooshes did not fit)
 for t in (3.72, 4.96, 106.2, 108.0): add(t, 'klik', .4)                                       # tombol ditekan
 add(40.7, 'hit', .45); add(90.82, 'hit', .4)                                                  # HTMT diusulkan / nama skill
-land(10.6, 'rise', .28)                                                                        # batang 0,956 terisi melewati 0,90
 add(11.94, 'shut', .5)                                                                         # screenshot
 add(35.26, 'zip', .4); add(35.44, 'zip', .34)                                                 # dua kriteria dicoret
 for t in (19.8, 19.95, 20.1, 41.1, 80.9, 81.6, 83.61, 84.45, 85.39, 85.99): add(t, 'ding', .13)   # centang
-add(64.8, 'metal', .28); add(77.6, 'drop', .22); add(69.3, 'air', .18); add(79.0, 'air', .16)   # A kembar / x3 dihapus / skala dibalik / x4 geser
+add(64.8, 'metal', .28); add(77.6, 'drop', .22)   # A kembar / x3 dihapus
 c.sort(key=lambda x: x['t'])
 (H / 'cues.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in c) + '\n]\n')
 env = dict(__import__('os').environ, PATH=str(pathlib.Path(FF).parent) + ':' + __import__('os').environ['PATH'])
