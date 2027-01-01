@@ -8,4 +8,5 @@ Aturan user (2027-01-01): tone warna boleh sama, style tiap video harus beda.
 | smartpls-sampel-kecil v1 | Flow UI, hampir sama dengan htmt-merah-1 | dipakai, dikritik karena mengulang |
 | htmt-merah-1 (versi awal) | poster tipografi, blok warna penuh | ditolak |
 | style-rq/contoh | maskot, titik data, diagram cabang, angka memudar | contoh gambar diam, belum jadi video |
-| smartpls-sampel-kecil v2 | grafik titik hidup: 85 titik yang sama berubah bentuk sepanjang video, tanpa maskot, huruf Bricolage Grotesque | dikirim 2027-01-01, menunggu komentar user |
+| smartpls-sampel-kecil v2 | grafik titik hidup: 85 titik yang sama berubah bentuk sepanjang video, tanpa maskot, huruf Bricolage Grotesque | ditolak 2027-01-01: titik terlalu abstrak, user minta tumpukan orang dan maskot |
+| smartpls-sampel-kecil v3 | meja maskot: maskot bicara di meja, responden berupa orang kecil bergaris tebal yang antre, keluar dari topi sulap, dan ditumpuk sampai 85, huruf Baloo 2 | dikirim 2027-01-01, menunggu komentar user |

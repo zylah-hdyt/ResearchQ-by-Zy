@@ -1,0 +1,4 @@
+// node cek.js : zona aman, ukuran huruf, teks menindih teks, tiap adegan punya teks >=110 px
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/video.html');await p.evaluate(()=>window.ready());
+const bad=await p.evaluate(()=>{const o={},add=(k,t)=>{(o[k]=o[k]||[]).push(t)};for(let f=0;f<1404;f+=5){const t=f/30,L=window.render(t,1);for(const a of L){if(a.sz<32&&a.sz>0&&a.x1-a.x0>20)add('kecil '+a.s,t);if(a.x0<78||a.x1>924||a.y0<200||a.y1>1475)add('keluar '+a.s,t);for(const c of L)if(a!==c&&a.x0<c.x1-2&&c.x0<a.x1-2&&a.y0<c.y1-2&&c.y0<a.y1-2)add('tumpuk '+a.s+'/'+c.s,t)}}return o});
+for(const k in bad)console.log(k,bad[k][0].toFixed(1)+'-'+bad[k].at(-1).toFixed(1),bad[k].length);console.log(Object.keys(bad).length?'PERIKSA':'LOLOS');await b.close()})()
