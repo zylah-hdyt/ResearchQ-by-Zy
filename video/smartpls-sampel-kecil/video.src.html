@@ -1,0 +1,248 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>HTMT merah</title><style>
+@font-face{font-family:IN;font-weight:100 900;src:url({{URI:../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2}}) format('woff2')}
+@font-face{font-family:PJ;font-weight:800;src:url({{URI:../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2}}) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:IN}
+.b{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none;background:var(--bg);color:var(--ink)}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px}
+.ln{position:absolute;left:0;top:0;white-space:nowrap;font-family:PJ;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.ln>span{display:inline-block;margin-right:.2em;vertical-align:top}.ln>span:last-child{margin-right:0}
+.ln>span.m{overflow:hidden;padding:.04em .05em .16em;margin:-.04em .15em -.16em -.05em}.ln>span.m:last-child{margin-right:-.05em}
+.ln span span{display:inline-block;transform-origin:50% 60%}
+.a{color:var(--acc)}.r{color:var(--red)}
+.x{position:absolute}
+.win{position:absolute;overflow:hidden;background:#fff}
+.win img{position:absolute;display:block;max-width:none}
+.hl{position:absolute;background:#FBBF24;mix-blend-mode:multiply;height:0}
+.chip{display:flex;align-items:center;justify-content:center;font-family:PJ;font-weight:800;letter-spacing:-.03em;border:4px solid currentColor;border-radius:22px}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff}
+svg.ov{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#brand{position:absolute;left:100px;top:228px;font-size:32px;font-weight:600;letter-spacing:-.01em;z-index:999}
+#fl{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:998}
+
+.b{border-radius:0}
+.wf{position:absolute;background:#fff;border-radius:34px;box-shadow:0 40px 90px rgba(16,60,55,.18),0 4px 14px rgba(16,60,55,.08);overflow:hidden}
+.wf .bar{position:absolute;left:0;top:0;right:0;height:64px;background:#F4F7F7;border-bottom:1.5px solid #E1E8E7;display:flex;align-items:center;gap:14px;padding:0 26px;font-size:34px;font-weight:600;color:#55625F;white-space:nowrap}
+.wf .dot{width:18px;height:18px;border-radius:50%;background:#D6DEDC;flex:none}
+.wf .win{border-radius:0}
+.pl{display:inline-flex;align-items:center;gap:16px;padding:22px 42px;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 18px 40px rgba(16,60,55,.14);font-family:PJ;font-weight:800;font-size:58px;letter-spacing:-.03em;white-space:nowrap}
+.cd{position:absolute;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(16,60,55,.16);padding:26px 30px;overflow:hidden}
+.cd b{display:block;font-family:PJ;font-weight:800;font-size:42px;letter-spacing:-.03em;line-height:1.15}
+.cd i{display:block;font-style:normal;font-size:34px;font-weight:500;color:#6B7A77;margin-top:8px;line-height:1.25}
+.tk{position:absolute;width:64px;height:64px;border-radius:50%;background:#0F766E;display:flex;align-items:center;justify-content:center}
+.hub{display:flex;align-items:center;justify-content:center;border-radius:64px;background:#0F766E;color:#fff;font-family:PJ;font-weight:800;letter-spacing:-.04em;box-shadow:0 30px 70px rgba(15,118,110,.35)}
+.row{display:flex;align-items:center;gap:26px;height:110px;padding:0 34px;border-bottom:1.5px solid #E6ECEB;font-family:PJ;font-weight:800;font-size:52px;letter-spacing:-.03em}
+.box{width:56px;height:56px;border-radius:16px;border:4px solid #C9D4D2;flex:none;display:flex;align-items:center;justify-content:center}
+#brand{color:#55625F}
+</style><body>
+<div id="brand">@researchq.id</div><div id="fl"></div>
+<script>
+const DUR=46.8;
+const cl=v=>Math.max(0,Math.min(1,v)),eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ eb=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2),pad=n=>String(n).padStart(4,'0');
+const lerp=(k,t)=>{if(t<=k[0][0])return k[0].slice(1);for(let j=1;j<k.length;j++)if(t<=k[j][0]){const a=k[j-1],b=k[j],f=eio(cl((t-a[0])/(b[0]-a[0])));return a.slice(1).map((v,n)=>v+(b[n+1]-v)*f)}return k[k.length-1].slice(1)};
+const lin=(k,t)=>{if(t<=k[0][0])return k[0][1];for(let j=1;j<k.length;j++)if(t<=k[j][0]){const a=k[j-1],b=k[j];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}return k[k.length-1][1]};
+const L={claude:'{{URI:../assets/icons/color/claude-icon.svg}}',spls:'{{URI:../smartpls-doctor/film/shots/sp_smartpls_logo.png}}'};
+const IMG={};
+// skema warna papan: [latar, tinta, aksen, merah]
+const S={A:['#F1F7F6','#10201E','#0F766E','#E0412F'],B:['#E6F2EF','#10201E','#0F766E','#E0412F'],C:['#E4EEF3','#10201E','#0F766E','#E0412F']};
+const BG={A:`<svg class="ov" width="1080" height="1920"><defs><radialGradient id="ga" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E1EEEB"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#ga)"/><g fill="none" stroke="#0F766E" stroke-opacity=".08" stroke-width="2">${[260,420,580,740,900,1060].map(r=>`<circle cx="540" cy="860" r="${r}"/>`).join('')}</g></svg>`,
+ B:`<svg class="ov" width="1080" height="1920"><rect width="1080" height="1920" fill="#E8F3F1"/><path d="M0 1480 C300 1360 640 1620 1080 1440 L1080 1920 L0 1920Z" fill="#D3EAE6"/><path d="M0 1640 C360 1530 720 1770 1080 1600 L1080 1920 L0 1920Z" fill="#C2E2DD"/><path d="M0 300 C320 200 700 380 1080 230 L1080 0 L0 0Z" fill="#F4FAF9"/></svg>`,
+ C:`<svg class="ov" width="1080" height="1920"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FA"/><stop offset="1" stop-color="#DCE9EF"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#gc)"/><g fill="none" stroke="#2F6F86" stroke-opacity=".07" stroke-width="2">${[0,1,2,3,4,5,6].map(j=>`<path d="M-40 ${1100+j*70} C300 ${1000+j*70} 700 ${1240+j*70} 1120 ${1080+j*70}"/>`).join('')}</g></svg>`};
+const B=[];let TD=.4;
+// papan = satu poster layar penuh; tr = cara masuk (cut | up | left | wipe | iris | zoom)
+function bd(t,sc,o={}){const e=document.createElement('div');e.className='b';const [bg,ink,acc,red]=S[sc];
+ e.style.cssText=`--bg:${bg};--ink:${ink};--acc:${acc};--red:${red};z-index:${B.length+1}`;e.innerHTML=BG[sc];const c=document.createElement('div');c.className='cam';e.appendChild(c);document.body.appendChild(e);
+ const b={t,sc,e,c,ink,tr:o.tr||'cut',at:o.at||[540,860],rect:o.rect,g:[],x:[],drift:o.drift??1};B.push(b);return b}
+// kelompok teks: baris diratakan selebar poster (fw), kata muncul tepat di detik VO-nya
+function gr(b,lines,o={}){const al=o.al||'c',g={b,al,cy:o.cy??860,y:o.y,h:o.h??1080,fw:o.fw??(al==='l'?800:740),max:o.max??330,x0:o.x0??100,in:o.in||'rise',t1:o.t1??1e9,ln:[]};
+ for(const raw of lines){const opt=raw[0]&&!Array.isArray(raw[0])?raw[0]:{},ws=raw.filter(Array.isArray),e=document.createElement('div');e.className='ln';b.c.appendChild(e);
+  const mode=opt.in||g.in,words=ws.map(([s,t,a,ex])=>{const o=document.createElement('span'),i=document.createElement('span');i.textContent=s;o.appendChild(i);e.appendChild(o);
+   if(mode==='rise'||mode==='drop')o.className='m';if(a)i.className=a==='r'?'r':'a';return{s,t,o,i,ex:ex||{},mode}});
+  g.ln.push({e,words,opt})}
+ b.g.push(g);return g}
+const X=(b,f)=>{b.x.push(f);return f};
+function el(b,html,css,t0,fx='pop',kf){const e=document.createElement('div');e.className='x';e.style.cssText=css;e.innerHTML=html;b.c.appendChild(e);
+ X(b,t=>{let op=t0<=-1||t>=t0?1:0,tr='';const k=t0<=-1?1:cl((t-t0)/.4);
+  if(fx==='pop'&&k<1)tr=`scale(${.2+.8*eb(k)})`;else if(fx==='up'&&k<1)tr=`translateY(${(1-eo(k))*140}px)`;
+  else if(fx==='wipe'){e.style.clipPath=`inset(0 0 ${(1-eo(k))*100}% 0)`}
+  else if(fx==='kf'){const [dx,dy,s,o]=lerp(kf,t);tr=`translate(${dx}px,${dy}px) scale(${s})`;op=o}
+  if(e.dataset.until&&t>=+e.dataset.until)op=0;e.style.opacity=op;e.style.transform=tr});return e}
+function svgp(b,d,t0,c,w,dur=.38){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ov');s.setAttribute('width',1080);s.setAttribute('height',1920);
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);b.c.appendChild(s);
+ const o={p,s,d,until:1e9};X(b,t=>{const dd=typeof o.d==='function'?o.d():o.d;if(p.getAttribute('d')!==dd)p.setAttribute('d',dd);const len=p.getTotalLength(),k=t0<=-1?1:eio(cl((t-t0)/dur));
+  s.style.display=(t0>-1&&t<t0)||t>=o.until?'none':'block';p.style.strokeDasharray=len;p.style.strokeDashoffset=len*(1-k)});return o}
+const ring=(b,cx,cy,rx,ry,t0,c='#E0412F')=>svgp(b,`M${cx-rx} ${cy} A${rx} ${ry} 0 1 0 ${cx+rx} ${cy} A${rx} ${ry} 0 1 0 ${cx-rx} ${cy}`,t0,c,8,.45);
+const R=(g,li)=>g.ln[li].r||{l:0,t:0,w:0,h:0,s:0};
+//(b,g,li,t0,c)=>svgp(b,()=>{const r=R(g,li);return`M${r.l-14} ${r.t+r.h*.52} H${r.l+r.w+14}`},t0,c,0,.3).p.setAttribute('data-k',g.ln[li].sw=1)||0;
+function bar(b,g,li,t0,c,where){const o=svgp(b,()=>{const r=R(g,li),y=where==='u'?r.t+r.h*.98:r.t+r.h*.5;return`M${r.l-10} ${y} H${r.l+r.w+10}`},t0,c,1,.3);
+ X(b,()=>{const r=R(g,li);o.p.setAttribute('stroke-width',Math.max(10,r.s*(where==='u'?.07:.1)))});return o}
+const check=(b,g,li,t0,c)=>{const o=svgp(b,()=>{const r=R(g,li),x=r.l+r.w+44,y=r.t+r.h*.5;return`M${x} ${y} l${r.h*.22} ${r.h*.22} l${r.h*.42} -${r.h*.46}`},t0,c,14,.3);return o};
+// jendela halaman artikel asli: v = [[detik, x, y, lebar]] potongan gambar; hl = [[detik, x, y garis dasar, lebar]] stabilo
+function win(b,key,x,y,w,h,v,hl,t0){const e=document.createElement('div');e.className='win';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;e.dataset.penting='';
+ e.innerHTML=`<img src="${IMG[key]}" alt="" data-bebas>`;const im=e.firstChild,hs=(hl||[]).map(()=>{const d=document.createElement('div');d.className='hl';e.appendChild(d);return d});b.c.appendChild(e);
+ X(b,t=>{let j=0;while(j+1<v.length&&t>=v[j+1][0])j++;const [v0,sx,sy,sw]=v[j],end=j+1<v.length?v[j+1][0]:v0+4,vw=sw*(1-.05*cl((t-v0)/(end-v0))),vx=sx+(sw-vw)/2,s=w/vw;
+  if(im.naturalWidth){im.style.width=im.naturalWidth*s+'px';im.style.left=-vx*s+'px';im.style.top=-sy*s+'px'}
+  const k=t0<=-1?1:eo(cl((t-t0)/.34));e.style.clipPath=`inset(0 0 ${(1-k)*100}% 0)`;
+  hs.forEach((d,n)=>{const [ht,ix,iy,iw]=hl[n],g=eo(cl((t-ht)/.4)),on=t>=ht&&(n+1>=hl.length||true);d.style.display=on&&ix>=vx-2&&ix<vx+vw?'block':'none';
+   d.style.left=(ix-vx)*s+'px';d.style.top=(iy-23-sy)*s+'px';d.style.height=29*s+'px';d.style.width=iw*s*g+'px'})});return e}
+// rekaman layar: frame img/<set>/rNNNN.jpg (15 fps); seg = [[detik video, detik rekaman]]; view = [[detik, x, y, lebar]]
+function rec(b,x,y,w,h,set,seg,view,t0){const e=document.createElement('div');e.className='win';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#1A1A1A`;e.dataset.penting='';
+ e.innerHTML='<img alt="" data-bebas>';const im=e.firstChild;b.c.appendChild(e);
+ X(b,t=>{const rt=lin(seg,t),n=Math.max(1,Math.min(502,Math.round(rt*15)+1)),u=`img/${set}/r${pad(n)}.jpg`;if(im.getAttribute('src')!==u)im.setAttribute('src',u);
+  let j=0;while(j+1<view.length&&t>=view[j+1][0])j++;const [v0,x0,vy,w0]=view[j],v1=j+1<view.length?view[j+1][0]:v0+4,vw=w0*(1-.05*cl((t-v0)/(v1-v0))),vx=x0+(w0-vw)/2,s=w/vw;
+  im.style.width=960*s+'px';im.style.left=-vx*s+'px';im.style.top=-vy*s+'px';const k=t0<=-1?1:eo(cl((t-t0)/.34));e.style.clipPath=`inset(0 0 ${(1-k)*100}% 0)`});return e}
+let FL=[];const flash=t=>FL.push(t);
+// ===== Flow UI (gaya V4): satu objek per adegan, adegan berikut sudah terlihat sebelum pindah =====
+let b,g;
+const cap=(b,lines,y,t1,s=66)=>gr(b,lines.map(l=>[{s},...l]),{y,h:400,in:'flow',t1,fw:740});
+const pill=(b,y,html,t0,c='#10201E',fx='pop')=>el(b,`<span class="pl" style="color:${c};font-size:112px;padding:22px 54px">${html}</span>`,`left:0;top:${y}px;width:1080px;text-align:center`,t0,fx);
+const TICK='<svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tick=(b,x,y,t0)=>el(b,`<div class="tk" style="left:0;top:0">${TICK}</div>`,`left:${x}px;top:${y}px;width:64px;height:64px`,t0,'pop');
+function frame(b,x,y,w,h,title,t0,fx='up'){const e=el(b,`<div class="wf" style="left:0;top:0;width:${w}px;height:${h}px"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:12px">${title}</span></div></div>`,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,t0,fx);e.dataset.penting='';return e.firstChild}
+const into=(f,e)=>{f.appendChild(e);return e};
+const fwin=(b,x,y,w,h,title,key,v,hl,t0)=>{const f=frame(b,x,y,w,h,title,t0);into(f,win(b,key,0,64,w,h-64,v,hl,-1));return f};
+const frec=(b,x,y,w,h,title,set,seg,view,t0)=>{const f=frame(b,x,y,w,h,title,t0);into(f,rec(b,0,64,w,h-64,set,seg,view,-1));return f};
+const cursor=(b,x,y,t0,tc)=>el(b,'<svg width="80" height="90" viewBox="0 0 24 26"><path d="M4 2l16 11-7 1.5L9 22z" fill="#10201E" stroke="#fff" stroke-width="1.5"/></svg>',`left:${x}px;top:${y}px;width:80px;height:90px`,'kf','kf',[[t0,180,240,1,0],[t0+.05,180,240,1,1],[tc-.12,0,0,1,1],[tc-.04,0,0,.85,1],[tc+.1,0,0,1,1],[tc+.6,0,0,1,1],[tc+.75,0,0,1,0]]);
+// tombol yang berubah status saat diklik
+function btn(b,y,a,bb,t0,tc,ca='#10201E',cb='#0F766E',fs=126){const e=el(b,`<span class="pl" style="font-size:${fs}px;padding:30px 70px;color:#fff;background:${ca}">${a}</span>`,`left:0;top:${y}px;width:1080px;text-align:center`,t0,'pop');
+ const s=e.firstChild;X(b,t=>{const on=t>=tc;s.textContent=on?bb:a;s.style.background=on?cb:ca;const k=cl((t-tc)/.3);s.style.transform=k>0&&k<1?`scale(${1-.08*Math.sin(Math.PI*k)})`:''});return e}
+// titik responden: n titik muncul berurutan mulai t0 selama d detik
+function dots(b,cx,y,n,cols,t0,d,col){const w=cols*48-18;let h='';for(let i=0;i<n;i++)h+=`<i style="position:absolute;left:${(i%cols)*48}px;top:${Math.floor(i/cols)*48}px;width:30px;height:30px;border-radius:50%;background:${typeof col=='function'?col(i):col}"></i>`;
+ const e=el(b,`<div style="position:relative;width:${w}px">${h}</div>`,`left:${cx-w/2}px;top:${y}px;width:${w}px;height:${Math.ceil(n/cols)*48}px`,-1,'none');const ds=[...e.firstChild.children];
+ X(b,t=>{const k=n*cl((t-t0)/d);ds.forEach((q,i)=>{const a=cl(k-i);q.style.opacity=a;q.style.transform=`scale(${.4+.6*eo(a)})`})});return e}
+const card=(b,y,h,html,t0,fx='up',x=170,w=740)=>el(b,`<div class="cd" style="left:0;top:0;width:${w}px;height:${h}px">${html}</div>`,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,t0,fx);
+
+// 0 sampul: pertanyaan utuh sejak frame 0
+b=bd(0,'A',{drift:.5});
+gr(b,[[{s:100},['SmartPLS',-1],['bisa',-1]],[{s:100},['pakai',-1],['sampel',-1],['kecil?',-1,'r']]],{y:320,h:240,in:'flow'});
+el(b,`<div class="hub" style="width:250px;height:250px;background:#fff"><img src="${L.spls}" alt="" style="width:72%"></div>`,'left:415px;top:640px;width:250px;height:250px',-1,'none');
+el(b,'<span class="pl" style="font-size:112px;color:#E0412F;padding:22px 54px">n = 30?</span>','left:0;top:990px;width:1080px;text-align:center',-1,'none');
+// 1 follow, save: tombol ditekan
+b=bd(2.6,'B',{tr:'sheet'});btn(b,700,'Follow','Diikuti',2.62,3.62,'#FE2C55','#9AA6A4');cursor(b,760,800,2.7,3.62);
+cap(b,[[['Tunggu',2.64],['dulu,',2.96]]],420,3.5);cap(b,[[['follow',3.52,1],['dan',4.02]]],420);
+b=bd(4.2,'C',{tr:'iris',at:[540,760]});btn(b,700,'Save','Tersimpan',4.22,4.5);cursor(b,780,800,4.25,4.5);
+cap(b,[[['save',4.24,1],['dulu',4.44]]],420,4.68);cap(b,[[['biar',4.70],['nggak',5.14],['salah',5.28,'r']]],420,5.52);cap(b,[[['pas',5.54],['nentuin',5.82],['sampel',6.10,1]]],420);
+// 2 mitos: PLS ajaib, puluhan responden pasti aman
+b=bd(7.16,'A',{tr:'fly',rect:[415,640,250,250]});
+el(b,`<div class="hub" style="width:250px;height:250px;background:#fff"><img src="${L.spls}" alt="" style="width:72%"></div>`,'left:415px;top:420px;width:250px;height:250px',-1,'none');
+pill(b,760,'PLS',7.2,'#0F766E').dataset.until=8.92;pill(b,760,'ajaib?',8.94,'#E0412F');
+cap(b,[[['Banyak',7.2],['yang',7.58],['ngira',7.74]]],1000,7.96);cap(b,[[['PLS',7.98,1],['itu',8.74],['ajaib',8.94,'r']]],1000);
+b=bd(9.6,'C',{tr:'up'});
+gr(b,[[{s:150},['30',9.66,1,{cnt:[30,0]}]]],{y:300,h:170,in:'flow'});
+el(b,'<div style="font-size:46px;font-weight:600;color:#55625F;text-align:center">responden</div>','left:0;top:480px;width:1080px',9.7,'up');
+dots(b,540,580,30,6,9.7,.8,'#0F766E');
+pill(b,1100,'aman?',10.8,'#10201E');
+cap(b,[[['Sampel',9.66],['puluhan',10.04],['pun',10.30]]],1290,10.46);cap(b,[[['pasti',10.48],['aman',10.80,1]]],1290);
+// 3 Hair dkk.: tidak ada metode yang ajaib
+b=bd(11.6,'B',{tr:'sheet'});
+card(b,330,190,'<b>Hair et al. (2022)</b><i>A Primer on PLS-SEM, 3rd ed.</i>',11.7);
+pill(b,640,'Hair et al.',11.68,'#0F766E').dataset.until=13.0;
+gr(b,[[{s:112},['nggak',13.02],['ada',13.22]],[{s:92},['metode',13.34],['yang',13.66],['punya',13.80]],[{s:120},['keajaiban',14.06,'r']]],{y:620,h:420,in:'flow'});
+cap(b,[[['Kata',11.68],['Hair',11.86,1],['dan',12.06],['kawan-kawan,',12.20]]],1180,13.0);cap(b,[[['kayak',14.54],['gitu',14.68]]],1180);
+// 4 sampel kecil wajar kalau populasinya kecil
+b=bd(15.5,'A',{tr:'up'});
+pill(b,320,'kecil',15.56,'#0F766E');
+dots(b,540,560,24,6,15.6,.6,'#0F766E');
+cap(b,[[['Sampel',15.56],['kecil',16.04,1],['masih',16.30],['wajar',16.50,1]]],1000,16.86);
+cap(b,[[['kalau',16.88],['populasinya',17.06]],[['memang',17.54],['kecil,',17.70,1]]],1000);
+b=bd(18.4,'C',{tr:'sheet'});
+pill(b,320,'perusahaan',18.46,'#0F766E');
+['PT A','PT B','PT C'].forEach((s,j)=>card(b,580,170,`<div style="text-align:center;padding-top:48px"><b style="font-size:54px">${s}</b></div>`,19.34+j*.12,'pop',170+j*260,220));
+cap(b,[[['misalnya',18.46],['riset',18.90,1]],[['antarperusahaan',19.34,1]]],1000);
+// 5 populasi beragam: responden bertambah
+b=bd(20.6,'B',{tr:'up'});
+pill(b,320,'beragam',20.62,'#0F766E').dataset.until=22.52;pill(b,320,'responden',22.54,'#E0412F');
+dots(b,540,540,48,8,21.2,1.3,i=>['#0F766E','#E0412F','#C98A1B','#5B6B69'][i%4]);
+cap(b,[[['Tapi',20.62],['makin',20.94],['beragam',21.26,1]],[['populasinya,',21.56]]],900,22.5);
+cap(b,[[['makin',22.54],['banyak',22.84,1],['responden',23.04]],[['yang',23.54],['dibutuhin',23.66]]],900);
+// 6 sampel kurang: pengaruh nyata tidak terdeteksi
+b=bd(24.66,'C',{tr:'fly',rect:[320,540,440,340]});
+pill(b,320,'kurang',24.70,'#E0412F');
+el(b,'<div class="hub" style="width:190px;height:190px;border-radius:50%;font-size:80px">X</div>','left:170px;top:560px;width:190px;height:190px',24.8,'pop');
+el(b,'<div class="hub" style="width:190px;height:190px;border-radius:50%;font-size:80px;background:#5B6B69">Y</div>','left:720px;top:560px;width:190px;height:190px',24.9,'pop');
+{const a=el(b,'<div style="position:relative;width:340px;height:16px"><div class="ln" style="position:absolute;left:0;top:5px;height:6px;width:0;background:#10201E;border-radius:3px"></div></div>','left:370px;top:647px;width:340px;height:16px',-1,'none').firstChild.firstChild;
+ X(b,t=>{a.style.width=320*eo(cl((t-26.0)/.5))+'px';a.style.opacity=t<27.88?1:1-.82*cl((t-27.88)/.4)})}
+cap(b,[[['Kalau',24.70],['sampelnya',25.00],['kurang,',25.32,'r']]],900,25.98);cap(b,[[['pengaruh',26.00],['yang',26.34],['sebenarnya',26.46]],[['ada',26.88,1]]],900,27.18);
+cap(b,[[['bisa',27.20],['nggak',27.60],['kedeteksi',27.78,'r']]],900);
+b=bd(28.26,'A',{tr:'up'});
+pill(b,560,'hasilnya',28.28,'#10201E').dataset.until=29.72;
+gr(b,[[{s:112},['nggak',29.74,'r']],[{s:112},['signifikan',29.84,'r']]],{y:520,h:280,in:'flow'});
+cap(b,[[['Hasilnya',28.28],['kelihatan',29.26]]],330);
+// 7 hitung dulu: G*Power
+b=bd(30.7,'B',{tr:'iris',at:[540,760]});
+pill(b,320,'hitung',30.78,'#0F766E');
+gr(b,[[{s:130},['G*Power',32.54,1]]],{y:620,h:160,in:'flow'});
+cap(b,[[['Jadi',30.78],['hitung',31.24,1],['dulu,',31.48]]],1000,31.96);cap(b,[[['misalnya',31.98],['pakai',32.32],['G*Power',32.54,1]]],1000);
+b=bd(33.58,'C',{tr:'sheet'});
+card(b,300,430,`<div style="padding:10px 10px 0">${[['Prediktor','4',34.34],['Effect size','f² 0,15 · sedang',35.44],['α · power','0,05 · 0,80',35.9]].map(([k,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;height:118px;border-bottom:2px solid #E6ECEB;font-size:46px;font-weight:600;color:#55625F"><span>${k}</span><b style="font-family:PJ;font-weight:800;color:#10201E;font-size:52px">${v}</b></div>`).join('')}</div>`,33.62);
+gr(b,[[{s:150},['n',-1],['=',-1],['?',-1]]],{y:790,h:170,in:'flow',t1:37.04});
+gr(b,[[{s:150},['n',37.06],['=',37.06],['85',37.06,1,{cnt:[85,0]}]]],{y:790,h:170,in:'flow'});
+cap(b,[[['Contoh,',33.62],['4',34.34,1],['prediktor',34.58]]],1230,35.2);cap(b,[[['dengan',35.22],['effect',35.44],['size',35.74],['sedang,',35.90,1]]],1230,36.54);
+cap(b,[[['minimalnya',36.56],['85',37.06,1],['responden',37.42]]],1230);
+// 8 praktik di SmartPLS 4 Pro, belum terpasang
+b=bd(38.82,'A',{tr:'fly',rect:[170,790,740,170]});
+el(b,`<div class="hub" style="width:230px;height:230px;background:#fff"><img src="${L.spls}" alt="" style="width:72%"></div>`,'left:425px;top:300px;width:230px;height:230px',38.86,'pop');
+gr(b,[[{s:112},['SmartPLS',38.9],['4',38.95,1]]],{y:580,h:140,in:'flow'});
+el(b,'<div style="font-size:48px;font-weight:600;color:#55625F;text-align:center">Professional</div>','left:0;top:730px;width:1080px',40.6,'up');
+gr(b,[[{s:112},['belum',41.16,'r']],[{s:112},['terpasang?',41.32,'r']]],{y:840,h:280,in:'flow'});
+cap(b,[[['Mau',38.86],['langsung',39.12],['praktik',39.34,1]]],1200,39.7);cap(b,[[['di',39.72],['SmartPLS',39.86],['4',40.42],['Pro,',40.60,1]]],1200,40.84);cap(b,[[['tapi',40.86]]],1200);
+// 9 ResearchQ bantu instalasi
+b=bd(42.2,'B',{tr:'up'});
+gr(b,[[{s:112},['ResearchQ',42.24,1]]],{y:320,h:140,in:'flow'});
+{const c=card(b,560,230,'<b style="font-size:48px">Instalasi SmartPLS</b><div style="position:relative;margin-top:40px;height:28px;border-radius:14px;background:#E6ECEB"><div class="fill" style="position:absolute;left:0;top:0;height:28px;border-radius:14px;background:#0F766E;width:0"></div></div>',42.3);
+ const f=c.querySelector('.fill');X(b,t=>{f.style.width=660*eo(cl((t-42.6)/.95))+'px'})}
+tick(b,860,530,43.6);
+cap(b,[[['ResearchQ',42.24,1],['bisa',42.94],['bantu',43.16]],[['instalasinya',43.52,1]]],900);
+// 10 CTA: link di bio, tombol Official Website ditekan
+b=bd(44.56,'C',{tr:'iris',at:[540,900]});
+pill(b,300,'link di bio',44.6,'#0F766E');
+g=frame(b,190,520,700,640,'lynk.id/resq',44.66,'up');
+into(g,el(b,'<div style="width:700px;text-align:center;padding-top:110px"><div class="pl" style="background:#0F766E;color:#fff;font-size:56px">Official Website</div><div class="pl" style="margin-top:40px;font-size:46px;color:#55625F">Ebook &amp; Software</div></div>','left:0;top:64px;width:700px','-1','none'));
+cursor(b,700,720,45.3,46.14);
+cap(b,[[['Cek',44.60],['link',44.82],['di',45.00],['bio,',45.12,1]]],1230,45.66);cap(b,[[['pilih',45.68],['official',45.92],['website',46.14,1]]],1230);
+// ===== tata letak: tiap baris dihitung sekali dari kalimat utuh, jadi kata tidak bergeser saat muncul =====
+let laid=0;
+function lay(){for(const b of B)for(const g of b.g){b.e.style.display='block';
+ const sz=g.ln.map(L=>{L.e.style.fontSize='100px';const w=L.e.scrollWidth;const fit=100*(L.opt.fw??g.fw)/w;return L.opt.s?Math.min(L.opt.s,fit):Math.min(L.opt.max??g.max,fit)});
+ let tot=sz.reduce((a,s)=>a+s*1.02,0)+sz.slice(1).reduce((a,s)=>a+s*.05,0);const k=tot>g.h?g.h/tot:1;tot*=k;
+ let y=g.y??(g.cy-tot/2);g.ln.forEach((L,j)=>{const s=sz[j]*k;L.e.style.fontSize=s+'px';const w=L.e.scrollWidth,l=g.al==='l'?g.x0:540-w/2;
+  L.e.style.left=l+'px';L.e.style.top=y+'px';L.r={l,t:y,w,h:s*1.02,s};y+=s*1.07});b.e.style.display='none'}laid=document.fonts.check('800 100px PJ')?1:0}
+function word(W,t){const age=W.t<=-1?9:t-W.t,o=W.o.style,i=W.i.style;if(age<0){o.visibility='hidden';return}o.visibility='visible';
+ const m=W.mode;let tr='',op=1;
+ if(m==='rise')tr=`translateY(${(1-eo(cl(age/.3)))*108}%)`;
+ else if(m==='drop')tr=`translateY(${-(1-eo(cl(age/.3)))*108}%)`;
+ else if(m==='slam'){const k=cl(age/.2);tr=k<1?`scale(${1+.55*Math.pow(1-k,3)})`:'';op=cl(age/.06)}
+ else if(m==='wipe')i.clipPath=`inset(-30% ${(1-eo(cl(age/.26)))*100}% -30% 0)`;
+ else if(m==='pop'){const k=cl(age/.34);tr=k<1?`scale(${.15+.85*eb(k)})`:''}
+ else if(m==='flow'){tr=`translateY(${(1-eo(cl(age/.25)))*16}px)`;op=.2+.8*eo(cl(age/.17))}
+ else if(m==='type'){const n=Math.min(W.s.length,Math.floor(age/.04)+1);if(W.i.textContent.length!==n)W.i.textContent=W.s.slice(0,n)}
+ if(W.ex.cnt){const [to,dec]=W.ex.cnt;W.i.textContent=(to*eo(cl(age/.7))).toFixed(dec).replace('.',',')}
+ if(W.ex.punch){const k=cl((t-W.ex.punch)/.34);if(k>0&&k<1)tr+=` scale(${1+.12*Math.sin(Math.PI*k)})`}
+ i.transform=tr;i.opacity=op}
+const PU=[[0,1],[-40,1],[34,1],[-26,1],[42,1]];
+function draw(b,t){const age=t-b.t;if(b.end===undefined){const i=B.indexOf(b);b.end=i<B.length-1?B[i+1].t:46.8}
+ const n=Math.max(0,Math.floor((b.end-b.t-.7)/1.5));let k=Math.min(n,Math.floor(age/1.5)),f=k>0?eo(cl((age-k*1.5)/.16)):1;
+ const p=PU[k%5],q=PU[Math.max(0,k-1)%5],dy=k>0?q[0]+(p[0]-q[0])*f:0,sc=k>0?q[1]+(p[1]-q[1])*f:1;
+ b.c.style.transform=`translateY(${70+dy}px) scale(${sc*(1+.015*b.drift*cl(age/5))})`;
+ for(const g of b.g){const on=t<g.t1;for(const L of g.ln){L.e.style.display=on?'block':'none';if(on)L.words.forEach(W=>word(W,t))}}
+ for(const f of b.x)f(t)}
+window.render=t=>{if(!laid)lay();
+ let c=0;for(let i=0;i<B.length;i++)if(t>=B[i].t)c=i;
+ for(const b of B){const s=b.e.style;s.display='none';s.transform='';s.clipPath='';s.filter='';s.transformOrigin='';s.borderRadius='';s.boxShadow='';s.zIndex=B.indexOf(b)+1}
+ const cur=B[c],nx=B[c+1];cur.e.style.display='block';draw(cur,t);
+ if(nx&&nx.tr!=='cut'&&t>=nx.t-TD){const k=eio(cl((t-nx.t+TD)/TD)),sp=Math.sin(Math.PI*k),q=nx.rect||[340,660,400,400];
+  if(nx.tr==='shrink'){nx.e.style.display='block';draw(nx,t);nx.e.style.zIndex=0;cur.e.style.zIndex=5;const s=1+(q[2]/1080-1)*k,ox=q[0]*k,oy=(q[1]-(1920*q[2]/1080-q[3])/2)*k;
+   cur.e.style.transformOrigin='0 0';cur.e.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;cur.e.style.borderRadius=`${60*k/s}px`;cur.e.style.boxShadow=`0 30px 80px rgba(16,60,55,${.3*k})`}
+  else{nx.e.style.display='block';draw(nx,t);
+   if(nx.tr==='fly'){const s=q[2]/1080+(1-q[2]/1080)*k,ox=q[0]*(1-k),oy=(q[1]-(1920*q[2]/1080-q[3])/2)*(1-k);nx.e.style.transformOrigin='0 0';nx.e.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
+    nx.e.style.clipPath=`inset(${(1-k)*((1920-1080*q[3]/q[2])/2)}px 0 round ${80*(1-k)/s}px)`;cur.e.style.transformOrigin=`${q[0]+q[2]/2}px ${q[1]+q[3]/2}px`;cur.e.style.transform=`scale(${1+1.6*k})`;cur.e.style.filter=`blur(${sp*5}px)`}
+   else if(nx.tr==='sheet'){nx.e.style.transform=`translateY(${(1-k)*1920}px)`;nx.e.style.borderRadius=`${56*(1-k)}px ${56*(1-k)}px 0 0`;nx.e.style.boxShadow='0 -20px 60px rgba(16,60,55,.18)';cur.e.style.transform=`scale(${1-.07*k})`;cur.e.style.filter=`brightness(${1-.12*k})`}
+   else if(nx.tr==='up'){nx.e.style.transform=`translateY(${(1-k)*1920}px)`;cur.e.style.transform=`translateY(${-k*700}px)`;nx.e.style.filter=cur.e.style.filter=`blur(${sp*7}px)`}
+   else if(nx.tr==='left'){nx.e.style.transform=`translateX(${(1-k)*1080}px)`;cur.e.style.transform=`translateX(${-k*380}px)`;nx.e.style.filter=cur.e.style.filter=`blur(${sp*6}px)`}
+   else if(nx.tr==='iris')nx.e.style.clipPath=`circle(${k*2300}px at ${nx.at[0]}px ${nx.at[1]}px)`}}
+ 
+ const fl=FL.map(f=>t>=f?Math.max(0,1-(t-f)/.22):0);document.getElementById('fl').style.opacity=Math.max(0,...fl)*.9;
+};
+document.fonts.load('800 100px PJ').then(()=>{laid=0;window.render(0)});
+</script></body></html>
