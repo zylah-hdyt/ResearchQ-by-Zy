@@ -30,46 +30,35 @@ V5-V9 carry the same channel mark, V10 another one. So this is mostly one studio
 
 **ResearchQ rule stays the user's:** no whoosh on transitions, no knocks, no clicks under a counting number, few sounds. No music bed unless the user says yes. The references fill the silence with music, ours does not; that is the biggest remaining difference in feel.
 
-## 3. Always the same (this is how people recognise us)
+## 3. User rule (2027-01-01): same colour tone, a new style every video
 
-| element | ours | from |
-|---|---|---|
-| ink and accent | navy #1D1F3F (the mascot's shirt), orange #F0641E | ours; one-accent rule from all six |
-| stage | near white #FBFBFA, sometimes pale blue #F1F3F8 | V7, V9 |
-| data dots | orange dots, dense in the corner and thinning out; the same unit becomes people, bars and counts | ours; corner growth from V7/V9 |
-| one person = one respondent | counts on screen are literal: 85 respondents = 85 figures | ours |
-| mascot as actor | at most 3 scenes, pose fits the line, mouth follows the voice | role from V8/V5, character ours |
-| type | Plus Jakarta Sans 800 for key words, Inter for small words, always upright | size contrast from all six |
-| shadow | one light, upper left: about 16/26 px offset, 20 px blur | all six |
-| word arrival | 38 % ink and 12 px low, full within about 0.25 s, on the spoken word | all six |
-| handle | @researchq.id below the caption, grey | all six |
+The user: "Tone warna boleh sama, tapi style setiap generate video harus beda! Aturannya ini". This replaces the earlier draft of this section, which fixed dots, mascot, type and a set of scene families.
 
-## 4. Changes per video and per scene (this is what stops it being monotonous)
+**May stay the same:** colour tone (navy #1D1F3F, orange #F0641E, near white #FBFBFA / #F1F3F8) and the handle @researchq.id.
 
-Scene families. Every video uses **at least 6**; no family twice in a row; none more than twice.
+**Must be new in every generated video (a re-render of an approved video is not a new video):**
 
-| id | scene | from |
-|---|---|---|
-| A | mascot + claim | V5, V8 |
-| B | branching tree, trunk or dashed tree | V5, V8, V9 |
-| C | giant numeral with fading foot, label over it | V7 |
-| D | flip board, two sides | V10 |
-| E | bars or ranking that move to the real value | V10 |
-| F | crowd of people/dots that counts, splits or recolours | ours |
-| G | real screenshot, page crop or recording card, text above or below | V6, V7, V8 |
-| H | rows that arrive one per spoken item | V5-V9 |
-| I | only words, no object | V5, V7, V9 |
-| J | orange flood for the turning point, **once** per video | V10 (there dark; ours bright because the user rejects dark) |
-| K | progress line with "?" answered later; only if the video has one real answer | V10 |
-| L | two things side by side, then one wins or changes | V10, V8 |
+| part | what "new" means |
+|---|---|
+| concept | the one visual idea that carries the video (paper, crowd, chart, screen...), taken from the topic |
+| layout | where text and object sit, how a scene is built |
+| type treatment | how words are sized, placed and arrive; the font may change too |
+| movement | how things enter, move and hand over to the next scene |
+| decoration and characters | dots, connectors, mascot: none of them is a default; use only when the concept needs it |
 
-Per video also change: the lead object (people, paper, scale, screen...), the place of the text (above / below / both / alone), and the corner the dots grow from.
+The user's standing rules still hold in every style: bright stage, upright text, no disclaimer label, no transition SFX, safe area, real screenshots for real products.
 
-**No-repeat rule:** before the storyboard, list the families of the last two Shorts. The hook family and the lead object must differ from both, and at least half of the families must differ from the last one.
+## 4. How to pick the style of the next video
 
-Last used: HTMT merah and sampel kecil v1 = Flow UI (`short_flow`), not this style.
+1. Read `video/style-rq/STYLE_LOG.md`.
+2. Pick a concept, layout, type treatment and movement that are not in the log.
+3. Take techniques from the references (section 1) as ingredients; do not rebuild one reference's look.
+4. Describe the style to the user and show 2-3 stills before a full build.
+5. After delivery add one row to the log.
 
-## 5. Movement
+Technique pool [O]: giant fading numeral (V7), trunk or branching diagram (V5, V8), costumed actor (V8), text above and below (V9), dashed tree and icon wall (V9), flip board, growing bars, reordering rank, progress line with "?", one colour flood (V10), arriving rows and real screenshot cards (V5-V9). The pool grows with each new reference.
+
+## 5. Movement seen in the references (ingredients, not a fixed recipe)
 
 - Connectors draw first, then the child appears at the end of the line (V8 4.0-5.5 s: line about 0.4 s, child about 0.3 s [E, 10 fps]).
 - A screenshot enters from the right with blur and lands in about 0.3 s (V7 4.4, 21.5 s).
@@ -95,10 +84,10 @@ Check every sample with `earshot describe`, and the finished mix with `earshot t
 Channel names, their crown/7 sign, the Claude mascot and sunburst, their copy, italics, tilted stickers, dark screens, stock people.
 
 ## 8. Example frames
-`video/style-rq/contoh.html` (six frames from the sampel kecil script; `node shot.js <folder>`). Families shown: A, B+F+K, D, J+A, C+F+K, A+end card.
+`video/style-rq/contoh.html` (six frames from the sampel kecil script; `node shot.js <folder>`). They show one possible style, not a template.
 
 ## 9. Our last Short against the six [M]
-`earshot critique` on sampel kecil v1: no music (the six: 95-100 %), pauses of up to 0.7 s with nothing (theirs up to 0.24 s), sound near 48 % of picture changes (theirs 78-97 %). The picture numbers of that Short pass `short_rq`, so the checker does not see monotony: the no-repeat rule in section 4 has to be checked by hand.
+`earshot critique` on sampel kecil v1: no music (the six: 95-100 %), pauses of up to 0.7 s with nothing (theirs up to 0.24 s), sound near 48 % of picture changes (theirs 78-97 %). The picture numbers of that Short pass `short_rq`, so the checker does not see monotony: the style log in section 4 has to be checked by hand.
 
 ## 10. Limits
 Two studios, six videos: bands in `short_rq` are these numbers plus the user's wish for more movement [E]. Fonts and easing curves of the references were not identified. earshot's sound names are guesses.

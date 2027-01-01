@@ -83,4 +83,4 @@ Sent together by the user on 2026-12-27 with the instruction to combine both int
 The ResearchQ version (warm #F2EFE9 stage, one #EE6A1F accent, user SFX map, music only on request) is section 5 of reference-05.md. The bands come from two references plus margin [E].
 
 ## 8. RQ style (`short_rq`): V5-V10 combined, 2027-01-01
-Six Shorts sent by the user to become "style kita". Full table, scene families, no-repeat rule and sound map: `reference-analysis/reference-06.md`. Fixed: near-white stage, navy and orange, data dots, one person = one respondent, our mascot, upright type. Variable: 12 scene families (at least 6 per video), lead object, text position. Status: proposed.
+Six Shorts sent by the user to become "style kita". User rule: only the colour tone may repeat; concept, layout, type, movement and decoration must be new in every video (`video/style-rq/STYLE_LOG.md`). Study, technique pool and sound: `reference-analysis/reference-06.md`.
