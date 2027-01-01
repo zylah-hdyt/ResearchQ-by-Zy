@@ -5,6 +5,8 @@ description: "RQ Shorts Video. Use automatically for any vertical short-form vid
 
 # RQ Shorts Video
 
+> **RQ style (2027-01-01):** for a new Short read `../researchq-video-intelligence/reference-analysis/reference-06.md` first: six references combined into our own look, with scene families and a no-repeat rule. It wins over look v2/v3 below where they differ. Awaiting the user's approval of the example frames.
+
 > **Standard (2026-12-20):** `researchq-video-intelligence` (`.claude/skills/researchq-video-intelligence/`) is the entry point for every video. It sets the pace/transition/sound bands this skill's output must meet (`scripts/check_standard.py`). Where this skill's look rules and the DNA disagree on pace or transitions, the DNA wins unless the storyboard documents why.
 
 

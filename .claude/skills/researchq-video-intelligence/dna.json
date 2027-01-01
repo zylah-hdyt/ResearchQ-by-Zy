@@ -814,6 +814,167 @@
         }
       ],
       "evidence": "TWO references of one language (V5, V6) plus margin [E]; see reference-analysis/reference-05.md"
+    },
+    "short_rq": {
+      "label": "Shorts / TikTok / Reels in the combined RQ style (V5-V10, 2027-01-01)",
+      "max_duration_s": 90,
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            20,
+            42
+          ],
+          "fail": [
+            15,
+            null
+          ],
+          "unit": "/min",
+          "why": "V7 17.8, V8 19.4, V9 16.9, V10 40.1, V5 20.7, V6 21.9"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            1.2,
+            3.2
+          ],
+          "fail": [
+            0.9,
+            4.0
+          ],
+          "unit": "s",
+          "why": "1.3 to 3.8"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            5.0
+          ],
+          "fail": [
+            null,
+            7.2
+          ],
+          "unit": "s",
+          "why": "3.5 to 9.0; long holds not copied"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            0.6,
+            null
+          ],
+          "fail": [
+            0.35,
+            null
+          ],
+          "unit": "/s",
+          "why": "0.36 to 1.26"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            4.0
+          ],
+          "fail": [
+            null,
+            6.0
+          ],
+          "unit": "s",
+          "why": "1.8 to 8.5; long gaps not copied"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.45,
+            null
+          ],
+          "fail": [
+            0.3,
+            null
+          ],
+          "unit": "",
+          "why": "0.30 to 0.86"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard TP <= -1 (the Instagram re-encodes of the refs read above 0: not a target)"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            4.5
+          ],
+          "fail": [
+            null,
+            7.0
+          ],
+          "unit": "LU",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.first_audible_s",
+          "path": "audio.first_audible_s",
+          "warn": [
+            null,
+            0.3
+          ],
+          "fail": [
+            null,
+            0.8
+          ],
+          "unit": "s",
+          "why": "short-form band, V5 and V6 fit it"
+        }
+      ],
+      "evidence": "SIX references from two studios (V5-V10) plus the user wish for more movement [E]; see reference-analysis/reference-06.md. Cue density is not checked: the user wants sparse SFX."
     }
   },
   "rules": {
