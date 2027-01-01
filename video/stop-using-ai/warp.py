@@ -3,8 +3,12 @@ Same words, different pauses: the offset old-new at each word start is smoothed 
 faster than about 1.8x or slower than 0.5x. Writes OUT.npy (old time per 10 ms of new time) and film/warp.js (per frame)."""
 import json,sys,numpy as np
 nw,dur,out=sys.argv[1],float(sys.argv[2]),sys.argv[3]
-n=json.load(open(nw));o=json.load(open('words.json'));assert len(n)==len(o),'word counts differ: retime by hand'
-ns=np.array([0]+[b['start'] for b in n]+[n[-1]['end'],dur]);os_=np.array([0]+[a[1] for a in o]+[o[-1][2],461.0])
+import difflib,re
+n=json.load(open(nw));o=json.load(open('words.json'));norm=lambda s:re.sub(r"[^a-z0-9%]","",s.lower())
+# anchor on words both takes share; a replaced word (AI -> Artificial Intelligence) just has no anchor
+sm=difflib.SequenceMatcher(None,[norm(x[0]) for x in o],[norm(x['w']) for x in n],autojunk=False)
+P=[(n[j+k]['start'],o[i+k][1]) for t,i,i2,j,j2 in sm.get_opcodes() if t=='equal' for k in range(i2-i)]
+ns=np.array([0]+[p[0] for p in P]+[n[-1]['end'],dur]);os_=np.array([0]+[p[1] for p in P]+[o[-1][2],461.0])
 g=np.arange(0,dur+1e-9,.01);d=np.interp(g,ns,os_-ns);sig=.45;k=np.arange(-4*sig,4*sig+1e-9,.01);w=np.exp(-k**2/(2*sig**2));w/=w.sum()
 old=g+np.convolve(np.pad(d,len(k)//2,mode='edge'),w,mode='valid')[:len(g)];old=np.maximum.accumulate(np.clip(old,0,461.0))
 np.save(out,old);fr=np.interp(np.arange(int(round(dur*30)))/30,g,old)
