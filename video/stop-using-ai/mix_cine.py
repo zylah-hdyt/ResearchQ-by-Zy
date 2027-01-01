@@ -1,7 +1,7 @@
 """python3 mix_cine.py OUT.wav FX_ONLY.wav : VO + cinematic explainer sound: places, low impacts, big moves. No music."""
 import os,numpy as np,subprocess as sp,sys,re
 from functools import lru_cache
-OUT,FXO=sys.argv[1:3];VOO=sys.argv[3] if len(sys.argv)>3 else None;BED=os.environ.get('BED','1')=='1';SR=48000;END=461.0;N=int(END*SR);U='../sfx/user/pack2/';D='drive-download-20250624T042404Z-1-001/';rng=np.random.default_rng(7)
+OUT,FXO=sys.argv[1:3];VOO=sys.argv[3] if len(sys.argv)>3 else None;BED=os.environ.get('BED','1')=='1';SR=48000;VOF=os.environ.get('VO','vo_edit.wav');WARP=os.environ.get('WARP');END=float(os.environ.get('END','461.0'));N=int(END*SR);U='../sfx/user/pack2/';D='drive-download-20250624T042404Z-1-001/';rng=np.random.default_rng(7)
 db=lambda v:10**(v/20)
 @lru_cache(None)
 def load(p,ss=0,d=None):
@@ -20,8 +20,11 @@ def rms(x,w=.12):          # loudest 120 ms
 def small(x,g,low=-21):    # level is set on what a phone speaker plays (300 Hz up); the bass under it is capped
     mid=band(x,300);lo=x-mid;mid=mid*db(g)/rms(mid);k=db(g)/rms(band(x,300));return mid+lo*min(k,db(low)/rms(lo))
 fx=np.zeros((N,2));bed=np.zeros((N,2));log=[]
+# WARP: cue times are written on the old VO clock (vo_edit.wav); a warp file (old time per 10 ms of the new VO) moves them onto the new VO
+if WARP:_old=np.load(WARP);_new=np.arange(len(_old))*.01
+tw=(lambda t:float(np.interp(t,_old,_new))) if WARP else (lambda t:t)
 def put(b,x,t,g):
-    i=int(t*SR);s=max(0,-i);x=x[s:];i=max(0,i);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*db(g)
+    i=int(tw(t)*SR);s=max(0,-i);x=x[s:];i=max(0,i);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*db(g)
 def hit(t,f,g,at='peak',w=0,lo=0,hi=0,d=None,fi=.005,fo=.3,ss=0,low=-21):
     x=load(U+f,ss,d).astype(float);x=band(x,lo,hi) if lo or hi else x.copy();x/=np.abs(x).max();a=int(fi*SR);x[:a]*=np.linspace(0,1,a)[:,None];o=min(len(x),int(fo*SR));x[-o:]*=np.linspace(1,0,o)[:,None]
     e=np.abs(x).max(1);k={'peak':int(e.argmax()),'on':int((e>.03).argmax()),'end':len(x)}[at]
@@ -79,9 +82,9 @@ for t in (62.3,97.7,299.9,357.95,374.8,400.7):soft(t)
 for t in (234.35,236.1,238.0):page(t,-31)
 # a soft air sound on some headlines (text_cues.json, about one every 30 s), a glass tap as each flag appears
 import json
-V=load('vo_edit.wav',0,END);ve=np.sqrt((V[:len(V)//4800*4800].reshape(-1,4800)**2).mean(1))
+V=load(VOF,0,END);ve=np.sqrt((V[:len(V)//4800*4800].reshape(-1,4800)**2).mean(1))
 def talk(t):                # False when the voice is silent for 0.25 s or more around the cue
-    q=ve[int(t*20)-2:int(t*20)+12]<db(-42);run=best=0
+    t=tw(t);q=ve[int(t*20)-2:int(t*20)+12]<db(-42);run=best=0
     for z in q:run=run+1 if z else 0;best=max(best,run)
     return best<5
 for m in json.load(open('text_cues.json')):
@@ -89,7 +92,7 @@ for m in json.load(open('text_cues.json')):
     else:log.append(f'{m:.2f} text cue skipped: voice pauses here')
 for t in (103.45,107.35,108.63,110.55,114.51,115.47):hit(t+.05,'SFX 2/UI - Tombol UI Sentuh Kaca Halus.wav',-30,'on',low=-40)
 open('sfx_used.txt','w').write('\n'.join(log))
-vo=load('vo_edit.wav',0,END).astype(float);vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
+vo=load(VOF,0,END).astype(float);vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
 h=SR//100;e=np.sqrt((vo[:N//h*h].reshape(-1,h*2)**2).mean(1));on=(e>db(-40)).astype(float);k=np.exp(-np.arange(60)/14);k/=k.sum();on=np.convolve(on,k)[:len(on)];on=np.interp(np.arange(N),np.arange(len(on))*h,on)
 fx=fx*db(-1.5*on)[:,None]+bed*db(-2*on)[:,None]
 
