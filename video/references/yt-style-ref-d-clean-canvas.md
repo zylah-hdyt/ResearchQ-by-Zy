@@ -45,3 +45,7 @@ The floor never drops below about -43 dB while the voice sits near -20 dB: a ste
 - **Pace:** Ref D is calmer (11 scene changes / min, shots up to 25 s) than the approved NYL DNA (25 / min, under 9 s), and the long-form checker warns on gaps over 5 s.
 - **One light canvas** versus NYL's alternating coloured backgrounds.
 - **Music bed:** the user removed our background music and ambience earlier.
+
+## User decision (2027-01-02, for "2027 Nyusun Penelitian Masih Pakai Prompt?")
+- **Combine:** Ref D's light canvas and travelling camera, with the NYL pace kept fast, and no music or ambience from us.
+- **Captions: yes**, small word-by-word captions at the bottom as in Ref D, built with `cinetic-studio`. This overrides the earlier "no burned-in subtitles in long form" rule for this video.
