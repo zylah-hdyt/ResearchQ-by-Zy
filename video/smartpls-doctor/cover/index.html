@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>SmartPLS Doctor, cover</title><style>
+@font-face{font-family:II;font-weight:100 900;font-style:italic;src:url(inter-latin-opsz-italic.woff2)}
+@font-face{font-family:IN;font-weight:100 900;src:url(../film/fonts/inter-variable-opsz.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#000}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#050505;font-family:IN}
+#c>*{position:absolute}.logo{color:#fff;font:800 58px IN;letter-spacing:-.03em;white-space:nowrap}.logo b{color:#FF8A00}
+.ln{white-space:nowrap;transform-origin:50% 50%;font-family:II;font-style:italic;font-weight:850;font-variation-settings:"opsz" 32;letter-spacing:-.028em;line-height:1;color:#fff}
+.pl{border-radius:78px;background:linear-gradient(178deg,#FFC01E,#FF9A0A 55%,#FF7A00);box-shadow:inset 0 3px 0 rgba(255,235,170,.7),0 14px 40px rgba(0,0,0,.55)}
+.tile{border-radius:88px;display:flex;align-items:center;justify-content:center}
+.bd{border:4px solid #FF9A2A;border-radius:60px;display:flex;align-items:center;color:#fff;font:italic 750 40px II;letter-spacing:-.02em}
+</style><div id="c"></div><script>
+(async()=>{await Promise.all([document.fonts.load('italic 850 100px II'),document.fonts.load('800 50px IN')]);
+const V=new URLSearchParams(location.search).get('v')||'916',T=V=='916',H=T?1920:1440;c.style.height=H+'px';
+const add=(css,h='',cls='')=>{const e=document.createElement('div');e.style.cssText=css;e.className=cls;e.innerHTML=h;c.appendChild(e);return e};
+// light arcs: thin hot line, soft bloom, glow only on the lower side
+const arc=(cx,cy,r,o,id,out)=>`<g opacity="${o}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g${id})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FF6A00" stroke-width="26" filter="url(#b2)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFA132" stroke-width="7" filter="url(#b1)"/></g>`;
+const rg=(id,cx,cy,r,a,b)=>`<radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r}"><stop offset="${a}" stop-color="#FF5A00" stop-opacity="0"/><stop offset="${b}" stop-color="#FF5A00" stop-opacity=".28"/><stop offset="1" stop-color="#FF7A10" stop-opacity=".6"/></radialGradient>`;
+const A=T?[[-260,-330,740],[1290,3080,1560]]:[[1330,2560,1560]];
+add('left:0;top:0',`<svg width="1080" height="${H}"><defs><filter id="b1"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>${A.map((a,i)=>rg(i,...a,.62,.86)).join('')}<radialGradient id="m"><stop offset="0" stop-color="#FF6A00" stop-opacity=".75"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></radialGradient><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#FF9A3A"/></pattern><linearGradient id="df" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient><mask id="dm"><rect x="860" y="0" width="220" height="220" fill="url(#df)"/></mask></defs>${T?'<rect x="860" width="220" height="220" fill="url(#d)" mask="url(#dm)" opacity=".5"/>':''}${T?`<ellipse cx="540" cy="1420" rx="640" ry="420" fill="url(#m)" opacity=".75"/>`:`<ellipse cx="540" cy="1090" rx="560" ry="260" fill="url(#m)" opacity=".35"/>`}${A.map((a,i)=>arc(...a,1,i)).join('')}</svg>`);
+// headline: each line is fitted to a width, all on the same slant
+const R=-4,fit=(t,x,y,w,col='#fff',z=5)=>{const e=add(`left:0;top:0;font-size:200px;color:${col};z-index:${z}`,t,'ln');const k=w/e.offsetWidth;e.style.fontSize=200*k+'px';e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-100*k+'px';e.style.transform=`rotate(${R}deg)`;return e};
+const Y=T?36:-88;
+fit('Claude Bisa',T?516:500,372+Y,T?790:760);
+add(`left:70px;top:${462+Y}px;width:940px;height:226px;transform:rotate(${R}deg) skewX(-10deg);z-index:4`,'','pl');fit('Analisis',540,566+Y,730,'#080808');
+fit('SmartPLS?',540,790+Y,900);
+add(`left:190px;top:${898+Y}px;z-index:4`,'<svg width="720" height="90" fill="none"><path d="M16 72C190 22 460 8 700 26" stroke="#FF9A0A" stroke-width="22" stroke-linecap="round"/></svg>');
+add(`left:${T?915:912}px;top:${T?232:148}px;transform:scale(.86);z-index:6`,'<svg width="150" height="130"><g fill="#FFA31A" stroke="#FFA31A" stroke-width="10" stroke-linejoin="round"><path d="M22 8l18 5-14 52-13-3z"/><path d="M84 34l14 16-46 38-7-9z"/><path d="M122 92l2 18-56 2v-11z"/></g></svg>');
+// 3D tiles with the real logos
+const tile=(x,y,s,r,top,side,h)=>{let sh=[];for(let i=1;i<=20;i++)sh.push(`${(r<0?.35:-.35)*i}px ${i}px 0 ${side}`);return add(`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;transform:perspective(1500px) rotateX(10deg) rotateY(${r<0?12:-12}deg) rotate(${r}deg);background:${top};box-shadow:inset 0 7px 4px rgba(255,255,255,.85),inset 5px 0 8px rgba(255,255,255,.35),inset -6px -16px 30px rgba(0,0,0,.22),inset 0 -5px 3px rgba(255,190,110,.55),${sh.join()},0 60px 70px rgba(0,0,0,.6),0 0 90px rgba(255,110,0,.35);z-index:3`,h+'<i style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient(158deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 46%)"></i>','tile')};
+const ty=T?1238:1062,ts=T?430:320,dx=T?232:178;
+tile(540-dx,ty,ts,-9,'linear-gradient(160deg,#FFF8F0,#F8DFCB)','#C98B66',`<img src="claude-vivid.svg" style="width:72%;filter:drop-shadow(0 8px 6px rgba(150,50,0,.3))">`);
+tile(540+dx,ty+8,ts,9,'linear-gradient(160deg,#1E9BFF,#0460DC 55%,#0339A0)','#062B70',`<svg viewBox="0 0 400 400" style="width:88%;filter:drop-shadow(0 10px 8px rgba(0,15,60,.45))"><g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"><path d="M200 84V150"/><path d="M72 150C72 196 112 190 152 190"/><path d="M328 150C328 196 288 190 248 190"/></g><circle cx="200" cy="188" r="50" fill="#3DDCFF"/><g fill="#FFEE2E"><rect x="152" y="36" width="96" height="56" rx="9"/><rect x="24" y="104" width="96" height="56" rx="9"/><rect x="280" y="104" width="96" height="56" rx="9"/></g><text x="200" y="362" text-anchor="middle" font-family="IN" font-weight="850" font-size="150" letter-spacing="-5" fill="#fff">PLS</text></svg>`);
+const badge=css=>add(css+';height:84px;padding:0 34px 0 30px;gap:22px',`<img src="claude-vivid.svg" style="width:52px">Claude Skills`,'bd');
+const btn=(y,k)=>add(`left:190px;top:${y}px;width:700px;height:120px;transform:scale(${k});padding:0 18px 0 30px;gap:18px;box-shadow:0 0 34px rgba(255,130,0,.6),inset 0 0 18px rgba(255,130,0,.25);background:#0A0705;z-index:7`,'<svg width="96" height="70" fill="none" stroke="#FFB02A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38h22l9-14 13 40 13-58 11 42 6-10h14"/></svg><div style="flex:1;height:86px;border-radius:14px 43px 43px 14px;transform:skewX(-8deg);background:linear-gradient(#FFC01E,#FF8A00);color:#080808;font:italic 850 56px/84px II;letter-spacing:-.028em;text-align:center">SmartPLS Doctor</div>','bd');
+if(T){add('left:0;width:1080px;top:50px;text-align:center','Research<b>Q.</b>','logo');badge('left:351px;top:146px');btn(1530,1.12)}
+else{add('left:66px;top:56px','Research<b>Q.</b>','logo');badge('right:52px;top:42px');btn(1284,1)}
+await Promise.all([...document.images].map(i=>i.decode()));window.OK=1})()
+</script></html>

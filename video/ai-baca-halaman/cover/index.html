@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>AI baca halaman, cover</title><style>
+@font-face{font-family:IN;font-weight:100 900;src:url(../film/fonts/inter-variable-opsz.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#060606}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IN}
+#s{position:absolute;left:0;top:0;width:1080px;height:1920px}#s>*{position:absolute}
+.ln{left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:850;letter-spacing:-.045em;line-height:1;color:#fff}
+.pg{width:152px;height:130px;border-radius:14px}
+.pg i{position:absolute;left:22px;right:22px;top:23px;bottom:23px;background:repeating-linear-gradient(currentColor 0 7px,transparent 7px 23px)}
+.tile{width:120px;height:120px;top:1490px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center}
+</style><div id="c"><div id="s">
+<div style="left:0;top:700px;width:1080px;height:1000px;background:radial-gradient(ellipse 620px 430px at 50% 50%,rgba(255,106,0,.26),transparent 100%)"></div>
+<div class="ln" style="top:262px;font-size:220px">File 200</div>
+<div class="ln" style="top:466px;font-size:220px">halaman?</div>
+<div id="g"></div>
+<div style="left:96px;top:736px;width:888px;height:180px;border:9px solid #FF8A00;border-radius:30px"></div>
+<div style="left:0;top:709px;width:1080px;display:flex;justify-content:center"><span style="background:#FF8A00;color:#111;border-radius:16px;padding:8px 26px 10px;font:750 38px/1.1 IN;letter-spacing:-.02em">yang kebaca</span></div>
+<div style="left:70px;top:1252px;width:940px;height:206px;border-radius:36px;background:#FF8A00;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;font:850 82px/1.08 IN;letter-spacing:-.04em"><span>AI gratisan belum</span><span>tentu baca semua</span></div>
+<div class="tile" style="left:324px"><img src="../../assets/icons/color/openai-icon.svg" width="76"></div>
+<div class="tile" style="left:480px"><img src="../../assets/icons/color/gemini-icon.svg" width="82" height="82"></div>
+<div class="tile" style="left:636px;background:#D97757"><span id="cl" style="width:80px;height:80px;color:#fff;display:block"></span></div>
+<div class="ln" style="top:1634px;font-size:36px;font-weight:650;letter-spacing:-.01em;color:#B9B9BF">@researchq.id</div>
+</div></div>
+<script src="../film/core.js"></script><script>
+const g=document.getElementById('g');
+for(let r=0;r<3;r++)for(let i=0;i<5;i++){const e=document.createElement('div');e.className='pg';e.innerHTML='<i></i>';
+ e.style.cssText=`position:absolute;left:${116+i*174}px;top:${770+r*158}px;background:${r?'#1B1B1F':'#fff'};color:${r?'#37373F':'#C3C9D6'}`;g.appendChild(e)}
+document.getElementById('cl').innerHTML=SPK;
+if(new URLSearchParams(location.search).get('v')=='34'){c.style.height='1440px';s.style.top='-240px'}
+Promise.all([document.fonts.load('850 100px IN'),...[...document.images].map(m=>m.decode())]).then(()=>window.OK=1);
+</script>

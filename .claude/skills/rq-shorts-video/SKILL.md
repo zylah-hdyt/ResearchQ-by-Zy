@@ -5,6 +5,8 @@ description: "RQ Shorts Video. Use automatically for any vertical short-form vid
 
 # RQ Shorts Video
 
+> **RQ style (2027-01-01):** for a new Short read `../researchq-video-intelligence/reference-analysis/reference-06.md` first: **user rule: only the colour tone may repeat; every new video gets a new style.** Check `video/style-rq/STYLE_LOG.md`, pick what is not there, show stills first. Never reuse a previous video's template. This wins over look v2/v3 below.
+
 > **Standard (2026-12-20):** `researchq-video-intelligence` (`.claude/skills/researchq-video-intelligence/`) is the entry point for every video. It sets the pace/transition/sound bands this skill's output must meet (`scripts/check_standard.py`). Where this skill's look rules and the DNA disagree on pace or transitions, the DNA wins unless the storyboard documents why.
 
 
@@ -30,6 +32,14 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
 7. Audio: the user's VO, -14 LUFS, true peak <= -1 dB. SFX: ask once at G1 ("pakai SFX?"); the user said yes for
    ars-skills. When yes, the engine's automatic cues from `video/sfx/library` (style spec, Audio), loud enough to be heard
    (6-15 dB under the voice; the user found 12-23 dB too quiet).
+   User, 2026-12-27: every animation, movement and transition gets a sound (one sample per kind of event, not one per
+   icon), and the mix is checked with `~/.local/earshot/bin/earshot timeline <mp4> --cues <json>` before it is sent.
+   Same day, after hearing it: no pop or knock ("tok") sound on element entrances, and no run of clicks under a number
+   counting up (use one soft rise that peaks when the number lands).
+   Then: a whoosh on every transition "jadinya aneh", so keep SFX sparse (a whoosh only at the few big section changes).
+   Same message: text must be precise, no italic display type or tilted stickers, and apply `antislop-ui` and
+   `antislop-copywriting` BEFORE the first render (no glossy tiles, glass, glow, made-up metrics). This replaces the
+   "every animation has a sound" ask above.
 8. Mascot: at most 3 scenes (hook, one tip/myth, CTA), bottom-right, lip-synced from the VO (`vo.py` makes
    `mouth_env.js`). A static mascot without a moving mouth is a defect.
 9. The user's personal recordings, VO and extracted frames stay local: keep `assets/rec/`, `assets/vo/`, `assets/frames/`
@@ -39,10 +49,45 @@ user approved: `video/ars-skills/` (`spec.js` + `vo_phr.js` show every scene typ
 **1 Brief** (max 3 questions, only what is missing): topic, length (30/60/90 s), CTA. Save `brief.md`.
 
 **2 Script (G1).** Account skills `researchq-script-intelligence` (BRAND_VOICE + HOOK_AND_ANGLE_PLAYBOOK), `rq-script-konten`,
-`hook-viral-researchq`. Skeleton: hook claim (< 2 s) -> value beats -> how-to (if a tool) -> CTA -> handle + logos.
+`hook-viral-researchq`. Skeleton (user's fixed format, see "Script format"): hook claim (< 2 s) -> ask to save + follow ->
+value beats -> how-to (if a tool) -> end CTA: follow + comment -> handle + logos.
 Deliver the script as plain copyable lines without timestamps (the user generates VO from it) plus a Manus/TTS voice
 prompt when asked. Beat table: `# | VO line | scene type (style spec catalogue) | real asset | mascot`. List every
 factual claim to verify; never invent numbers. Ask about SFX here.
+
+### Script format (user's standing request, 2026-12-27)
+Every new Short script, in this order, unless the user says otherwise for that video:
+
+| # | part | length | what it says |
+|---|---|---|---|
+| 1 | Hook | 0-2 s | one claim or problem; VO and text from the first frame |
+| 2 | Early ask | 1 short line (~2-3 s) | **save + follow**, tied to what this video gives; never the generic "save dulu, follow biar nggak ketinggalan" (user rejected it, 2026-12-27) |
+| 3 | Content | most of the video | teaching first, product mention light and late |
+| 4 | End CTA | 3-5 s | **follow again + comment**, with a concrete thing to type ("Follow ya, terus komen 'MAU' kalau butuh panduannya.") |
+
+- Vary the wording of parts 2 and 4 between videos; keep one line each. Never reuse the line of the previous Short
+  (check the latest `video/*/naskah*.md`). Tone: casual, a bit humorous, like talking to a friend.
+
+**Part 2 pool (save + follow).** Favourites the user picked on 2026-12-27:
+1. "Save videonya, nanti pas ngerjain kamu bakal nyari ini lagi. Dan follow akun ini ya."
+2. "Kamu pasti lupa kalau cuma ditonton. Simpan, dan follow biar kita ketemu lagi."
+3. "Save buat nanti, follow buat lanjutannya."
+4. "Simpan dulu. Follow, masih banyak yang belum dibahas."
+
+Humorous variants (same request; write new ones in this voice too):
+5. "Save dulu. Otak kita suka sok-sokan bakal ingat. Follow sekalian."
+6. "Disimpan ya, jangan cuma janji 'nanti aku cari lagi'. Follow juga."
+7. "Tombol save-nya nganggur, kasihan. Pencet, terus follow."
+8. "Simpan, biar nanti nggak nanya temen 'video yang itu mana ya?'. Follow juga."
+
+**Part 4 pool (follow + comment).** Swap the question for one that fits the video:
+- "Udah sampai sini, sayang kalau nggak follow. Komen juga: kamu tim mana?"
+- "Yang belum follow, masih keburu. Komen satu kata aja juga boleh."
+- "Nonton sampai habis berarti kita udah temenan. Follow, terus komen."
+- "Komen bagian mana yang paling bikin pusing, siapa tahu jadi video berikutnya. Follow ya."
+- Only ask for a comment keyword if the user will really send what it promises.
+- On screen: a small Save + Follow chip at part 2, Follow + Comment chips at part 4; real platform icons, no emoji.
+- Sales Shorts: "link di bio" is added after part 4 only when the user asks for it.
 
 **3 Capture plan.** Real assets into `video/<slug>/assets/`: GitHub via Playwright (hosts github.com,
 github.githubassets.com, avatars/camo.githubusercontent.com must be allowed), then crop the parts that carry the

@@ -1,0 +1,8 @@
+src/
+img/
+video.html
+frames/
+sfx/
+*.wav
+*.mp4
+flow_preview.html

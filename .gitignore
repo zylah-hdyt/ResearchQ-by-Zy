@@ -48,3 +48,61 @@ video/promo-newfeat/assets/
 # opus56 video: VO and official footage stay local
 video/opus56/vo/
 video/opus56/film/footage/
+
+# spss-doctor short: user VO and phone screenshots stay local
+video/spss-doctor/assets/vo/
+video/spss-doctor/film/vo.wav
+video/spss-doctor/film/shots/
+
+# Python cache, rewritten on every script run
+.claude/skills/researchq-video-intelligence/scripts/__pycache__/
+
+# smartpls-doctor short: user VO and phone screenshots stay local
+video/smartpls-doctor/assets/vo/
+video/smartpls-doctor/film/vo.wav
+video/smartpls-doctor/film/shots/
+
+# claude-vs-chatgpt short: user VO and third-party page captures stay local
+video/claude-vs-chatgpt/film/vo.wav
+video/claude-vs-chatgpt/film/vo_src.wav
+video/claude-vs-chatgpt/film/shots/
+video/claude-vs-chatgpt/words_raw.json
+
+# yt-tiga-ai: VO and page captures stay local
+video/yt-tiga-ai/film/vo.wav
+video/yt-tiga-ai/film/shots/
+video/yt-tiga-ai/film/mac/
+
+# ai-baca-halaman short: user VO stays local
+video/ai-baca-halaman/assets/vo/
+video/ai-baca-halaman/film/vo.wav
+
+# sampel kecil v2: VO, bunyi dan hasil render tetap lokal
+video/smartpls-sampel-kecil-v2/src/
+video/smartpls-sampel-kecil-v2/sfx/
+video/smartpls-sampel-kecil-v2/frames/
+video/smartpls-sampel-kecil-v2/*.wav
+video/smartpls-sampel-kecil-v2/video.html
+video/smartpls-sampel-kecil-v3/src/
+video/smartpls-sampel-kecil-v3/sfx/
+video/smartpls-sampel-kecil-v3/frames/
+video/smartpls-sampel-kecil-v3/*.wav
+video/smartpls-sampel-kecil-v3/video.html
+video/smartpls-sampel-kecil-v4/src/
+video/smartpls-sampel-kecil-v4/sfx/
+video/smartpls-sampel-kecil-v4/frames/
+video/smartpls-sampel-kecil-v4/*.wav
+video/smartpls-sampel-kecil-v4/video.html
+video/smartpls-sampel-kecil-v4/img/
+video/smartpls-data-merah/src/
+video/claude-skills-riset/src/
+video/smartpls-data-merah/sfx/
+video/claude-skills-riset/sfx/
+video/smartpls-data-merah/frames/
+video/claude-skills-riset/frames/
+video/smartpls-data-merah/*.wav
+video/claude-skills-riset/*.wav
+video/smartpls-data-merah/video.html
+video/claude-skills-riset/video.html
+video/smartpls-data-merah/img/
+video/claude-skills-riset/img/

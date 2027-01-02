@@ -4,7 +4,7 @@ Profile `short` in `dna.json`: <= 90 s, 1080x1920, 30 fps. Pace bands: 22-44 sce
 
 ## Steps
 1. **Brief** (max 3 questions): topic, length 30/60/90 s, CTA. Platform: Shorts, TikTok and Reels share the file; check each platform's safe zone (right 14 %, bottom 18 %, top 8 % clear of text).
-2. **Script (G1)** with `researchq-script-intelligence`, `rq-script-konten`, `hook-viral-researchq`. Hook claim < 2 s, value beats, how-to if a tool, CTA, handle. List every factual claim to verify. Ask once: SFX yes/no.
+2. **Script (G1)** with `researchq-script-intelligence`, `rq-script-konten`, `hook-viral-researchq`. Order (user, 2026-12-27; detail in `rq-shorts-video` "Script format"): hook claim < 2 s, ask to save + follow, value beats, how-to if a tool, end CTA follow + comment, handle. List every factual claim to verify. Ask once: SFX yes/no.
 3. **VO**: the user's VO file. Words: `whisper_words.py vo.wav --lang id|en --format objects --out words.json`. For our own VO `video/engine/shorts/vo.py` spans stay the caption-timing reference.
 4. **Cut plan**: `cuts_from_vo.py words.json --profile short --total <s>`; adjust by hand where the beat needs it.
 5. **Storyboard (G2)**: `storyboard-template.md`; `storyboard.py validate`, `build`. Show the user: storyboard.md, animation_spec.md, transition_spec.md, cue_sheet.md and 4-8 preview frames (`render.js ... shot`).
@@ -25,7 +25,7 @@ Profile `short` in `dna.json`: <= 90 s, 1080x1920, 30 fps. Pace bands: 22-44 sce
 | t | beat | pattern |
 |---|---|---|
 | 0.0-2.2 | hook | `pullout` of the key word + small line |
-| 2.2-4.4 | claim | `iconhead` (word -> icon) + cursor click, `mosaic` in |
+| 2.2-4.4 | save + follow line, chips over the claim | `iconhead` (word -> icon) + cursor click, `mosaic` in |
 | 4.4-8 | how, step 1 | `scramble` + `typecam` prompt |
 | 8-14 | how, step 2-3 | `build` cards, `ncursor` clicks, push-in |
 | 14-20 | proof | `tilt` panel or real screen capture with push-in |

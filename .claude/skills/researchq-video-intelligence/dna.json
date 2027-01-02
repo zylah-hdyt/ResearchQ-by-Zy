@@ -39,6 +39,45 @@
       "lufs": -14.2,
       "lra": 3.9,
       "non_voice_cues_per_s": 0.42
+    },
+    "V4": {
+      "scene_changes_per_min": 28.1,
+      "shot_median_s": 1.8,
+      "shot_max_s": 3.97,
+      "motion_events_per_s": 1.4,
+      "longest_motion_gap_s": 3.97,
+      "window_1s_coverage": 0.78,
+      "edge_p99": 67.0,
+      "lufs": -13.7,
+      "lra": 2.3,
+      "non_voice_cues_per_s": 0.22,
+      "note": "different language (hidden-seam flow), vertical; not part of the short bands"
+    },
+    "V5": {
+      "scene_changes_per_min": 20.7,
+      "shot_median_s": 2.5,
+      "shot_max_s": 7.13,
+      "motion_events_per_s": 0.49,
+      "longest_motion_gap_s": 7.13,
+      "window_1s_coverage": 0.39,
+      "edge_p99": 71.8,
+      "lufs": -14.0,
+      "lra": 4.4,
+      "non_voice_cues_per_s": 0.42,
+      "note": "node language, vertical, 104.5 s; music bed under VO"
+    },
+    "V6": {
+      "scene_changes_per_min": 21.9,
+      "shot_median_s": 2.42,
+      "shot_max_s": 6.43,
+      "motion_events_per_s": 0.98,
+      "longest_motion_gap_s": 4.73,
+      "window_1s_coverage": 0.6,
+      "edge_p99": 97.6,
+      "lufs": -14.0,
+      "lra": 1.2,
+      "non_voice_cues_per_s": 0.38,
+      "note": "node language, vertical, 90.3 s; music bed under VO"
     }
   },
   "profiles": {
@@ -393,6 +432,549 @@
           "needs": "words"
         }
       ]
+    },
+    "short_flow": {
+      "label": "Shorts / TikTok / Reels in the flow language (V4, user new style 2026-12-26)",
+      "max_duration_s": 90,
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            20,
+            40
+          ],
+          "fail": [
+            15,
+            null
+          ],
+          "unit": "/min",
+          "why": "V4 28.1"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            1.2,
+            2.8
+          ],
+          "fail": [
+            0.8,
+            3.8
+          ],
+          "unit": "s",
+          "why": "V4 1.8"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            6.6
+          ],
+          "fail": [
+            null,
+            8.0
+          ],
+          "unit": "s",
+          "why": "longest ref shot 6.6 s (CTA / push-in hold)"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            1.1,
+            null
+          ],
+          "fail": [
+            0.8,
+            null
+          ],
+          "unit": "/s",
+          "why": "V4 1.4"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            3.6
+          ],
+          "fail": [
+            null,
+            5.0
+          ],
+          "unit": "s",
+          "why": "refs 1.7-3.4 (hold)"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.68,
+            null
+          ],
+          "fail": [
+            0.55,
+            null
+          ],
+          "unit": "",
+          "why": "V4 0.78"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "short-form band, V4 fits it"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard TP <= -1 (the Instagram re-encodes of the refs read above 0: not a target)"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            4.5
+          ],
+          "fail": [
+            null,
+            7.0
+          ],
+          "unit": "LU",
+          "why": "short-form band, V4 fits it"
+        },
+        {
+          "id": "audio.first_audible_s",
+          "path": "audio.first_audible_s",
+          "warn": [
+            null,
+            0.3
+          ],
+          "fail": [
+            null,
+            0.8
+          ],
+          "unit": "s",
+          "why": "short-form band, V4 fits it"
+        },
+        {
+          "id": "audio.non_voice_cues_per_s",
+          "path": "cues.non_voice_per_s",
+          "warn": [
+            0.15,
+            0.55
+          ],
+          "fail": [
+            0.08,
+            0.9
+          ],
+          "unit": "/s",
+          "why": "V4 0.22 (lower bound); needs --words",
+          "needs": "words"
+        },
+        {
+          "id": "audio.high_band_share",
+          "path": "cues.high_band_share",
+          "warn": [
+            0.45,
+            null
+          ],
+          "fail": [
+            0.25,
+            null
+          ],
+          "unit": "",
+          "why": "short-form band, V4 fits it",
+          "needs": "words"
+        }
+      ],
+      "evidence": "ONE reference (V4) plus margin [E]; see reference-analysis/reference-04.md"
+    },
+    "short_node": {
+      "label": "Shorts / TikTok / Reels in the node language (V5 + V6 combined, ResearchQ style 2026-12-27)",
+      "max_duration_s": 90,
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            17,
+            32
+          ],
+          "fail": [
+            12,
+            null
+          ],
+          "unit": "/min",
+          "why": "V5 20.7, V6 21.9"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            1.6,
+            3.2
+          ],
+          "fail": [
+            1.0,
+            4.2
+          ],
+          "unit": "s",
+          "why": "V5 2.5, V6 2.42"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            7.2
+          ],
+          "fail": [
+            null,
+            9.0
+          ],
+          "unit": "s",
+          "why": "V5 7.13, V6 6.43"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            0.45,
+            null
+          ],
+          "fail": [
+            0.3,
+            null
+          ],
+          "unit": "/s",
+          "why": "V5 0.49, V6 0.98 (word-by-word captions under-read)"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            5.0
+          ],
+          "fail": [
+            null,
+            7.5
+          ],
+          "unit": "s",
+          "why": "V5 7.13, V6 4.73"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.38,
+            null
+          ],
+          "fail": [
+            0.28,
+            null
+          ],
+          "unit": "",
+          "why": "V5 0.39, V6 0.60"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard TP <= -1 (the Instagram re-encodes of the refs read above 0: not a target)"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            4.5
+          ],
+          "fail": [
+            null,
+            7.0
+          ],
+          "unit": "LU",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.first_audible_s",
+          "path": "audio.first_audible_s",
+          "warn": [
+            null,
+            0.3
+          ],
+          "fail": [
+            null,
+            0.8
+          ],
+          "unit": "s",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.non_voice_cues_per_s",
+          "path": "cues.non_voice_per_s",
+          "warn": [
+            0.25,
+            0.6
+          ],
+          "fail": [
+            0.12,
+            0.9
+          ],
+          "unit": "/s",
+          "why": "V5 0.42, V6 0.38 (lower bound)",
+          "needs": "words"
+        },
+        {
+          "id": "audio.high_band_share",
+          "path": "cues.high_band_share",
+          "warn": [
+            0.5,
+            null
+          ],
+          "fail": [
+            0.3,
+            null
+          ],
+          "unit": "",
+          "why": "V5 0.64, V6 0.71",
+          "needs": "words"
+        }
+      ],
+      "evidence": "TWO references of one language (V5, V6) plus margin [E]; see reference-analysis/reference-05.md"
+    },
+    "short_rq": {
+      "label": "Shorts / TikTok / Reels in the combined RQ style (V5-V10, 2027-01-01)",
+      "max_duration_s": 90,
+      "checks": [
+        {
+          "id": "pace.scene_changes_per_min",
+          "path": "cuts.scene_changes_per_min",
+          "warn": [
+            20,
+            42
+          ],
+          "fail": [
+            15,
+            null
+          ],
+          "unit": "/min",
+          "why": "V7 17.8, V8 19.4, V9 16.9, V10 40.1, V5 20.7, V6 21.9"
+        },
+        {
+          "id": "pace.shot_median_s",
+          "path": "cuts.shots.median",
+          "warn": [
+            1.2,
+            3.2
+          ],
+          "fail": [
+            0.9,
+            4.0
+          ],
+          "unit": "s",
+          "why": "1.3 to 3.8"
+        },
+        {
+          "id": "pace.shot_max_s",
+          "path": "cuts.shots.max",
+          "warn": [
+            null,
+            5.0
+          ],
+          "fail": [
+            null,
+            7.2
+          ],
+          "unit": "s",
+          "why": "3.5 to 9.0; long holds not copied"
+        },
+        {
+          "id": "motion.events_per_s",
+          "path": "motion.per_s",
+          "warn": [
+            0.6,
+            null
+          ],
+          "fail": [
+            0.35,
+            null
+          ],
+          "unit": "/s",
+          "why": "0.36 to 1.26"
+        },
+        {
+          "id": "motion.longest_gap_s",
+          "path": "motion.longest_gap_s",
+          "warn": [
+            null,
+            4.0
+          ],
+          "fail": [
+            null,
+            6.0
+          ],
+          "unit": "s",
+          "why": "1.8 to 8.5; long gaps not copied"
+        },
+        {
+          "id": "motion.window_coverage",
+          "path": "motion.window_1s_coverage",
+          "warn": [
+            0.45,
+            null
+          ],
+          "fail": [
+            0.3,
+            null
+          ],
+          "unit": "",
+          "why": "0.30 to 0.86"
+        },
+        {
+          "id": "image.edge_p99",
+          "path": "sharpness.edge_p99",
+          "warn": [
+            50,
+            null
+          ],
+          "fail": [
+            40,
+            null
+          ],
+          "unit": "",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.lufs",
+          "path": "audio.integrated_lufs",
+          "warn": [
+            -14.8,
+            -13.2
+          ],
+          "fail": [
+            -15.5,
+            -12.5
+          ],
+          "unit": "LUFS",
+          "why": "master -14"
+        },
+        {
+          "id": "audio.true_peak",
+          "path": "audio.true_peak_dbtp",
+          "warn": [
+            null,
+            -1.2
+          ],
+          "fail": [
+            null,
+            -1.0
+          ],
+          "unit": "dBTP",
+          "why": "standard TP <= -1 (the Instagram re-encodes of the refs read above 0: not a target)"
+        },
+        {
+          "id": "audio.lra",
+          "path": "audio.lra",
+          "warn": [
+            null,
+            4.5
+          ],
+          "fail": [
+            null,
+            7.0
+          ],
+          "unit": "LU",
+          "why": "short-form band, V5 and V6 fit it"
+        },
+        {
+          "id": "audio.first_audible_s",
+          "path": "audio.first_audible_s",
+          "warn": [
+            null,
+            0.3
+          ],
+          "fail": [
+            null,
+            0.8
+          ],
+          "unit": "s",
+          "why": "short-form band, V5 and V6 fit it"
+        }
+      ],
+      "evidence": "SIX references from two studios (V5-V10) plus the user wish for more movement [E]; see reference-analysis/reference-06.md. Cue density is not checked: the user wants sparse SFX."
     }
   },
   "rules": {
@@ -475,6 +1057,22 @@
       ],
       "min_shot_s": 1.5,
       "max_shot_s": 10.0
+    },
+    "short_flow": {
+      "target_shot_s": [
+        1.2,
+        2.0
+      ],
+      "min_shot_s": 0.9,
+      "max_shot_s": 6.0
+    },
+    "short_node": {
+      "target_shot_s": [
+        2.0,
+        3.0
+      ],
+      "min_shot_s": 1.0,
+      "max_shot_s": 7.0
     }
   }
 }

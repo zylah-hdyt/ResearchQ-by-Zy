@@ -1,0 +1,28 @@
+  0.25  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+  0.76  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+  2.06  rise    computed rising tone
+  3.42  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+  6.42  click   pack2/MY PACK/Random Mix/mouse click.mp3
+  6.50  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
+  9.98  click   pack2/MY PACK/Random Mix/mouse click.mp3
+ 10.06  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
+ 11.15  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 16.78  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 21.60  rise    computed rising tone
+ 24.80  rise    computed rising tone
+ 31.16  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 31.92  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 35.02  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
+ 35.98  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 38.60  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
+ 41.52  bad     pack2/MY PACK/Random Mix/wrong answer.mp3
+ 42.34  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 44.46  page    pack2/SFX/random/Page Flip Sound Effect  No copyrhgt ...sound effect LNC.mp3
+ 48.72  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
+ 56.30  click   pack2/MY PACK/Random Mix/mouse click.mp3
+ 56.46  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
+ 57.57  trans   pack2/SFX 2/Transisi - Whoosh Lembut Halus.mp3
+ 59.34  click   pack2/MY PACK/Random Mix/mouse click.mp3
+ 59.42  ok      pack2/MY PACK/Random Mix/correct sfx.mp3
+ 64.20  click   pack2/MY PACK/Random Mix/mouse click.mp3
+ 64.30  ok      pack2/MY PACK/Random Mix/correct sfx.mp3

@@ -28,7 +28,18 @@ Replies stay short; code, commands, paths and errors stay exact. User can say `s
 - Thesis/skripsi help (BAB 1-4, SmartPLS, SPSS, abstrak, sidang) -> the matching account skills (`problem-master`, `theory-master`, `method-master`, `bab4-writer`, `smartpls-doctor`, ...).
 - Any UI, page, slide or video frame design, and on-screen copy -> also apply the vendored `antislop*` skills (`.claude/skills/antislop*`, MIT, source in `antislop/SOURCE.md`).
 - Ignore `trader-*`, `gmgn-*`, `write-swift`, `animate-expo` unless the user explicitly asks for trading, crypto, Swift or Expo work.
+- ANY on-screen text or subtitle (title, caption, kinetic type, text card, SRT) -> also invoke `cinetic-studio` and follow "Text and subtitles" below. Remotion / React films or the ready-made type moves -> `cinetic`.
 - Keep replies short (caveman plugin); full sentences only for warnings and irreversible actions.
+
+## Text and subtitles (user rule, 2026-12-29)
+Whenever a piece has on-screen text or subtitles, use `cinetic-studio` (vendored in `.claude/skills/`, MIT).
+Read before designing the text: `.claude/skills/cinetic/references/type.md`, `.claude/skills/cinetic/references/motion/text.md`,
+`.claude/skills/cinetic-studio/references/motion-design.md` ("Put the words inside the action").
+It guides how words are sized, broken, placed and animated. The user's own rules win wherever cinetic differs:
+- No music bed unless the user asks (cinetic asks for one); no marker-scrawl or paper-rip SFX. Success dings stay.
+- Shorts: title >= 72 px, body >= 44, label >= 32, one focus >= 110, <= 8 words a screen, x 80-920 and y 220-1470, upright.
+- Shorts: no SRT file and no burned-in subtitles (user rule, 2026-12-29).
+- Approved ResearchQ / NotYourLecture looks, brand fonts and colours stay, including heavy headlines on covers and thumbnails.
 
 ## graphify
 

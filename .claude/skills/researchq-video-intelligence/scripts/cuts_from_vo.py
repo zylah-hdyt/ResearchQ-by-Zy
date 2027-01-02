@@ -58,7 +58,7 @@ def plan(words, profile, total, fps, dna):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("words")
-    ap.add_argument("--profile", required=True, choices=["short", "long"])
+    ap.add_argument("--profile", required=True, choices=["short", "short_flow", "long"])
     ap.add_argument("--total", type=float)
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--out")

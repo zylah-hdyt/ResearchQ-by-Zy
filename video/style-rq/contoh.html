@@ -1,0 +1,61 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Gaya ResearchQ, contoh</title><style>
+@font-face{font-family:PJ;font-weight:800;src:url(../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:IN;font-weight:100 900;src:url(../claude-vs-chatgpt/film/fonts/inter-variable-opsz.woff2)}
+:root{--ink:#1D1F3F;--or:#F0641E;--mut:#70728A}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#888}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FBFBFA;color:var(--ink);font-family:IN}
+.f>*{position:absolute}.sh{filter:drop-shadow(16px 26px 20px rgba(29,31,63,.26))}
+.t{left:80px;width:840px;text-align:center;font-size:58px;line-height:1.16;letter-spacing:-.03em;font-weight:500}
+.t b{font-family:PJ;font-weight:800;letter-spacing:-.045em}.t .big{display:block;line-height:1.02}
+.o{color:var(--or)}.new{opacity:.38;position:relative;top:12px}
+.pill{background:var(--ink);color:#fff;padding:8px 26px 14px;font-family:PJ;font-weight:800;letter-spacing:-.04em;display:inline-block}
+.h{left:80px;width:840px;top:1420px;text-align:center;font-size:32px;font-weight:600;color:#9A9BAC}
+.node{background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lab{font-family:PJ;font-weight:800;font-size:46px;letter-spacing:-.03em;text-align:center;line-height:1.1}
+svg{overflow:visible}
+</style><body><script>
+const INK='#1D1F3F',OR='#F0641E',M='../assets/mascot/poses/b_';
+const svg=(s,x='')=>`<svg style="left:0;top:0;${x}" width="1080" height="1920">${s}</svg>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+// orang = satu responden: kepala + bahu
+const org=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cy="-26" r="17"/><path d="M-27 27c0-20 11-31 27-31s27 11 27 31q0 5-5 5h-44q-5 0-5-5z"/></g>`;
+const grid=(n,cols,x,y,g,s,cf)=>Array.from({length:n},(_,i)=>org(x+(i%cols)*g,y+Math.floor(i/cols)*g*1.16,s,cf(i))).join('');
+const line=(d)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="5"/>`;
+// ornamen sudut: sebaran titik data, rapat di sudut lalu merenggang
+const sudut=(fx,fy)=>{let s='';for(let i=0;i<7;i++)for(let j=0;j<7-i;j++){const r=30*(1-(i+j)/7.5);s+=dot(fx?1080-i*74-20:i*74+20,fy?1920-j*74-20:j*74+20,r,OR)}return svg(s)};
+const bar=(p,lab)=>svg(`<rect x="80" y="236" width="840" height="8" rx="4" fill="#E4E4E8"/><rect x="80" y="236" width="${840*p}" height="8" rx="4" fill="${OR}"/><circle cx="726" cy="240" r="31" fill="#fff" stroke="${OR}" stroke-width="5"/><text x="726" y="252" text-anchor="middle" font-family="PJ" font-weight="800" font-size="34" fill="${OR}">${lab}</text>`);
+const H='<div class="h">@researchq.id</div>';
+const F=[
+// 1 hook
+`<div class="f">${sudut(1,0)}<div class="t" style="top:300px;font-size:62px">SmartPLS bisa pakai<b class="big o" style="font-size:158px;margin-top:10px">sampel<br>kecil?</b></div>
+ <img class="sh" src="${M}m_think.png" style="left:200px;top:828px;width:590px">${H}</div>`,
+// 2 diagram cabang
+`<div class="f">${bar(.42,'?')}${svg(line('M500 470V640M500 640H270V730M500 640H730V730'))}
+ <div class="node sh" style="left:395px;top:300px;width:210px;height:210px"><div class="lab" style="font-size:36px">Populasi</div></div>
+ <div class="lab" style="left:110px;top:752px;width:320px">memang<br>kecil</div><div class="lab o" style="left:570px;top:752px;width:320px">makin<br>beragam</div>
+ <div class="sh" style="left:0;top:0">${svg(grid(6,3,186,960,84,1.15,()=>INK)+grid(20,5,594,960,68,.92,i=>[OR,INK,'#F5B400','#2F80C2','#5E8C3A'][(i*7+(i/5|0)*3)%5]))}</div>
+ <div class="t" style="top:1320px;font-size:54px;left:60px;width:880px">makin <b style="font-size:70px">banyak responden</b> <span class="new">yang</span></div>${H}</div>`,
+// 3 papan
+`<div class="f" style="background:#F1F3F8"><div class="t" style="top:300px;font-size:62px">Sampelnya <b class="big" style="font-size:150px">kurang</b></div>
+ <div class="sh" style="left:80px;top:610px;width:840px;height:470px;border-radius:40px;background:${INK}"></div>
+ <div style="left:112px;top:642px;width:376px;height:406px;border-radius:24px;background:#2D3057"></div><div style="left:512px;top:642px;width:376px;height:406px;border-radius:24px;background:#2D3057"></div>
+ <div class="lab" style="left:112px;top:672px;width:376px;color:#fff;font-size:42px">Pengaruhnya</div><div class="lab" style="left:512px;top:672px;width:376px;color:#fff;font-size:42px">Hasil olah data</div>
+ <div class="lab" style="left:112px;top:780px;width:376px;color:#FF8A4C;font-size:138px">ada</div><div class="lab" style="left:512px;top:800px;width:376px;color:#fff;font-size:68px">tidak<br>signifikan</div>
+ <div style="left:112px;top:874px;width:376px;height:5px;background:${INK}"></div>
+ <div class="t" style="top:1170px">Bisa <b style="font-size:74px">nggak kedeteksi</b></div>${H}</div>`,
+// 4 banjir warna, titik balik
+`<div class="f" style="background:${OR};color:#fff"><div class="t" style="top:290px;font-size:66px">Nggak ada metode<br>yang punya<b class="big" style="font-size:152px;margin-top:14px">keajaiban</b></div>
+ <img src="${M}m_warn.png" style="left:130px;top:740px;width:740px;filter:drop-shadow(16px 26px 20px rgba(90,30,0,.35))"><div class="h" style="color:#fff;top:1490px;display:none"></div></div>`,
+// 5 angka
+`<div class="f">${bar(.78,'!')}<div class="sh" style="left:80px;top:330px;width:400px;height:170px;border-radius:30px;background:#fff"></div><div class="sh" style="left:520px;top:330px;width:400px;height:170px;border-radius:30px;background:#fff"></div>
+ <div class="lab" style="left:80px;top:352px;width:400px"><span class="o" style="font-size:72px">4</span><br>prediktor</div><div class="lab" style="left:520px;top:352px;width:400px"><span class="o" style="font-size:72px">sedang</span><br>efek size</div>
+ ${svg(line('M280 500V570H720V500M500 570V640'))}
+ <div style="left:80px;top:610px;width:840px;text-align:center;font:800 430px/1 PJ;letter-spacing:-.06em;background:linear-gradient(${INK} 52%,rgba(29,31,63,0) 88%);-webkit-background-clip:text;color:transparent">85</div>
+ <div class="t" style="top:970px"><b style="font-size:84px">responden minimal</b></div>
+ ${svg(grid(85,17,124,1130,47,.62,()=>OR))}${H}</div>`,
+// 6 CTA
+`<div class="f" style="background:#F1F3F8">${sudut(0,1)}<div class="t" style="top:300px;font-size:66px">Cek <b class="big" style="font-size:150px">link di bio</b><span style="display:block;margin-top:26px"><span class="pill" style="font-size:62px">Official Website</span></span></div>
+ <div class="node sh" style="left:380px;top:690px;width:240px;height:240px"><img src="../smartpls-doctor/film/shots/sp_smartpls_logo.png" style="width:180px"></div>
+ <img class="sh" src="${M}n_wink.png" style="left:330px;top:960px;width:690px">${''}</div>`];
+const q=new URLSearchParams(location.search).get('i');document.body.innerHTML=q==null?F.join(''):F[q];
+</script></body></html>

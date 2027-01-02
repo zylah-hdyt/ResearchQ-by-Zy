@@ -55,3 +55,32 @@ The production standard, derived from 3 approved reference videos. Numbers are i
 | yt1 post filter | tmix + noise + vignette: edge p99 89.1, Laplacian var 512, 1.46 Mbps on a 20 s sample | same frames without them: 94.0, 562, 0.37 Mbps | filters cost 5 % edge / 9 % Laplacian and 4x the bitrate [M, one 20 s sample]; the effect after YouTube's re-encode is [E] |
 
 Open measurement: whether viewers perceive the 5-9 % difference as "not sharp" is [?]. The cut-rate gap is the larger lever [E].
+
+## 6. V4, a second language for vertical video (`short_flow`)
+Sent by the user on 2026-12-26 as "style baru". Full study: `reference-analysis/reference-04.md`. Sections 1-5 describe V1-V3 only.
+| | V4 "I'm not real" |
+|---|---|
+| Length / fps | 40.6 s / 30, vertical |
+| Scene changes per min, shot median / max [M] | 28.1, 1.8 / 3.97 s |
+| Motion events per s, coverage [M] | 1.4, 78 % |
+| Loudness / LRA [M] | -13.7 LUFS / 2.3 |
+| Seams [O] | hidden: the scene shrinks into UI, the camera flies into a card or phone, a circle opens from the click, a sheet slides up (0.3-0.65 s [M]) |
+| Look [O] | one object per scene, three rotating blue backgrounds, small word-by-word text, glass pills |
+
+Use the `lang: flow` entries of `catalog.json` only with profile `short_flow`. The bands come from one reference plus margin [E].
+
+## 7. V5 + V6, the node language (`short_node`), combined into the ResearchQ vertical style
+Sent together by the user on 2026-12-27 with the instruction to combine both into our own style, SFX included. Full study: `reference-analysis/reference-05.md`.
+| | V5 voice AI | V6 5 GitHub tools |
+|---|---|---|
+| Length / fps | 104.5 s / 30, vertical | 90.3 s / 30, vertical |
+| Scene changes per min, shot median / max [M] | 20.7, 2.5 / 7.13 s | 21.9, 2.42 / 6.43 s |
+| Motion events per s, coverage [M] | 0.49, 39 % | 0.98, 60 % |
+| Loudness / LRA [M] | -14.0 LUFS / 4.4 | -14.0 LUFS / 1.2 |
+| Look [O] | flat light grey stage; white round icon tiles with soft shadows joined by thin stems into small diagrams; two-weight word-by-word captions that arrive grey and turn black; black pill payoff word; real screenshot cards; 01/02/03 dark pills | same, plus a "Number 0N" chapter marker with a node rising from the bottom edge and a tracked-in product name |
+| Sound [M] | music bed under the whole voice; tonal notes on pops and rows, dings on payoffs, swells landing on cuts, sub drops on reveals | same |
+
+The ResearchQ version (warm #F2EFE9 stage, one #EE6A1F accent, user SFX map, music only on request) is section 5 of reference-05.md. The bands come from two references plus margin [E].
+
+## 8. RQ style (`short_rq`): V5-V10 combined, 2027-01-01
+Six Shorts sent by the user to become "style kita". User rule: only the colour tone may repeat; concept, layout, type, movement and decoration must be new in every video (`video/style-rq/STYLE_LOG.md`). Study, technique pool and sound: `reference-analysis/reference-06.md`.
