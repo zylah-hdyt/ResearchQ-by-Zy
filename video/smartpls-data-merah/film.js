@@ -106,15 +106,18 @@ up(t=>MD.forEach(k=>{const p=eo(sg(t,k.a,.4));k.c.style.clipPath=`inset(0 ${100-
 
 // ---------- S8 ajakan (35.1 - 39.6)
 W(540,13900,88,[['Caranya',35.16,'b'],['gampang,',35.52,'b']]);
-const ph=el(W0,'card ph',`left:290px;top:13980px;width:500px;height:940px;overflow:hidden`,`<div style="width:100%;height:100%;border-radius:22px;overflow:hidden;position:relative"><img class="sc" src="${ASET.web}" style="position:absolute;left:0;top:0;width:100%;border-radius:0"></div>`),phi=ph.querySelector('img');
-const lb=el(W0,'chip',`left:0;top:14070px;width:auto;background:${NV};color:#fff;height:96px;border-radius:48px;font-size:54px;padding:0 44px`,'link di bio');
-const ow=el(W0,'chip',`left:0;top:14800px;width:auto;background:${OR};color:#fff;height:104px;border-radius:52px;font-size:56px;padding:0 48px`,'Official Website');
+// halaman link di bio (Linktree user), lalu tombol Official Website membuka website
+const ph=el(W0,'card ph',`left:290px;top:13980px;width:500px;height:860px;overflow:hidden`,`<div style="width:100%;height:100%;border-radius:22px;overflow:hidden;position:relative;background:#fff"><img class="l1" src="${ASET.lt}" style="position:absolute;left:0;top:0;width:100%;border-radius:0"><img class="l2" src="${ASET.web}" style="position:absolute;left:0;top:0;width:100%;border-radius:0;opacity:0"></div>`),p1=ph.querySelector('.l1'),p2=ph.querySelector('.l2');
+const lb=el(W0,'chip',`left:0;top:13950px;width:auto;background:${NV};color:#fff;height:96px;border-radius:48px;font-size:54px;padding:0 44px`,'link di bio');
+const ring=el(W0,'',`left:306px;top:14368px;width:468px;height:96px;border-radius:48px;outline:7px solid ${OR};outline-offset:2px;opacity:0`);
 const cu2=el(W0,'',`left:0;top:0;width:60px;height:80px`,cur.innerHTML);
-W(540,15060,56,[['@researchq.id',37.6,'b']],{c:'#7E8196'});
-up(t=>{const a=eo(sg(t,35.0,.5));ph.style.transform=`translateY(${(1-a)*300}px)`;vis(ph,sg(t,35,.15));phi.style.transform=`translateY(${-lp(0,340,eio(sg(t,37.4,1.2)))}px)`;
- const b=bk(sg(t,36.2,.3));lb.style.left=(540-lb.offsetWidth/2)+'px';vis(lb,t>=36.2?1:0);lb.style.transform=`scale(${Math.max(.001,b)*(1-.08*Math.sin(sg(t,36.5,.18)*Math.PI))})`;
- const c=bk(sg(t,37.24,.32));ow.style.left=(540-ow.offsetWidth/2)+'px';vis(ow,t>=37.24?1:0);ow.style.transform=`scale(${Math.max(.001,c)*(1-.08*Math.sin(sg(t,38.0,.2)*Math.PI))})`;
- const m=eo(sg(t,36.0,.45)),n=eo(sg(t,37.55,.4));T(cu2,lp(lp(900,610,m),680,n),lp(lp(14400,14120,m),14860,n));vis(cu2,t>=35.95?1:0)});
+W(540,14960,88,[['pilih',37.24],['Official',37.54,'o'],['Website',37.8,'o']]);
+W(540,15060,56,[['@researchq.id',38.3,'b']],{c:'#7E8196'});
+up(t=>{const a=eo(sg(t,35.0,.5));ph.style.transform=`translateY(${(1-a)*300}px)`;vis(ph,sg(t,35,.15));
+ const b=bk(sg(t,36.2,.3));lb.style.left=(540-lb.offsetWidth/2)+'px';vis(lb,t>=36.2?1-sg(t,37.1,.25):0);lb.style.transform=`scale(${Math.max(.001,b)*(1-.08*Math.sin(sg(t,36.45,.18)*Math.PI))})`;
+ const r=eo(sg(t,37.3,.3));vis(ring,r*(1-sg(t,38.15,.15)));ring.style.transform=`scale(${1.08-.08*r-.04*Math.sin(sg(t,37.98,.18)*Math.PI)})`;
+ const w=eo(sg(t,38.15,.3));vis(p2,w);p2.style.transform=`translateY(${(1-w)*60}px)`;
+ const m=eo(sg(t,35.9,.45)),n=eo(sg(t,37.35,.55));T(cu2,lp(lp(900,640,m),600,n),lp(lp(14500,13990,m),14400,n));vis(cu2,t>=35.85&&t<38.2?1:0)});
 
 // ---------- kamera: [waktu tiba, pusat x, pusat y, zoom, lama gerak]; lama 0 = potong
 const K=[[0,560,840,1.28,0],[1.5,540,900,1.0,.9],[2.5,560,975,1.03,.5],[3.72,540,2260,1.02,.42],[6.1,540,2260,1.05,2.3],[6.16,560,2240,1.12,0],[6.9,560,2240,1.14,.7],

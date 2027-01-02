@@ -13,4 +13,5 @@ put('testi-6.webp', 'rev', (20, 692, 470, 782)); put('testi-9.webp', 'pub', (200
 for i in range(1, 10): put(f'testi-{i}.webp', f't{i}', w=420)
 for m in 'tam second-order mediasi 625 utaut2-moderasi moderasi-gender-usia kompleks tam-klasik 3x-1y tpb'.split(): put(f'model-{m}.webp', 'm_' + m, w=640)
 put('jasa_sec.png', 'web', (0, 0, 1075, 2150), w=900)
+put('linktree.png', 'lt', (0, 310, 1290, 2558), w=900)
 print(sorted(p.name for p in X.iterdir()))
