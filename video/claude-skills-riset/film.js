@@ -31,7 +31,8 @@ const img=(k)=>`<img src="${ASET[k]}">`;
 const MD={m_thumb:[900,876,405,371,127,74],n_present:[1198,1177,512,535,166,103],n_idea:[951,1180,442,538,166,103],n_wink:[858,1182,401,545,164,93]};
 function Mas(pose,cx,yb,w,a,b){const [iw,ih,mx,my,mw,mh]=MD[pose],s=w/iw,h=ih*s,top=pose[0]=='m'?yb-h*.955:yb-h;
  const d=el(ti,'',`left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px;z-index:3`,`<img src="${ASET['b_'+pose]}" style="position:absolute;left:0;top:0;width:100%"><img class="mo" src="${ASET['mo_'+pose]}" style="position:absolute;left:${mx*s}px;width:${mw*s}px;height:${mh*s}px;transform-origin:50% 0">`),mo=d.querySelector('.mo');
- up(t=>{if(t<a||t>b+.4){vis(d,0);return}vis(d,1);const p=eo(sg(t,a,.45)),q=eio(sg(t,b,.35));d.style.transform=`translateY(${(1-p)*h*.7+q*h}px) scaleY(${1+.008*Math.sin(t*2.6)})`;d.style.transformOrigin='50% 100%';
+ const dk=el(ti,'',`left:0;top:${yb-(pose[0]=='m'?0:16)}px;width:1080px;height:600px;background:#E1E4EE;border-top:7px solid ${NV};z-index:4`);
+ up(t=>{if(t<a||t>b+.4){vis(d,0);vis(dk,0);return}vis(d,1);vis(dk,1);dk.style.transform=`translateY(${(1-eo(sg(t,a,.3)))*300+eio(sg(t,b+.05,.3))*300}px)`;const p=eo(sg(t,a,.45)),q=eio(sg(t,b,.35));d.style.transform=`translateY(${(1-p)*h*.7+q*h}px) scaleY(${1+.008*Math.sin(t*2.6)})`;d.style.transformOrigin='50% 100%';
   const lv=ENV[Math.min(ENV.length-1,Math.floor(t*30))]||0,sy=[.12,.42,.72,1][lv];mo.style.top=(my*s+mh*s*.08*(1-sy))+'px';mo.style.transform=`scaleY(${sy})`})}
 
 // tanda tangan kecil kanan atas, sepanjang video
