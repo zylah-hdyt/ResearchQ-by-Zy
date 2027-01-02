@@ -1,0 +1,42 @@
+Tahun 2027. Kamu masih nyusun penelitian dengan cara copy-paste prompt panjang ke AI?
+Terus besoknya, buka chat baru, tempel lagi dari awal. Jelasin lagi judulmu, variabelmu, metodenya.
+Di video ini aku tunjukin cara yang nggak butuh prompt panjang sama sekali.
+Sekarang banyak banget yang jual paket prompt. Prompt buat cari judul, prompt buat BAB 1, prompt buat olah data.
+Dan jujur, itu nggak salah. Prompt yang bagus memang bisa bantu.
+Tapi coba lihat cara pakainya. Kamu buka dokumen, cari prompt yang pas, copy, pindah ke Claude, paste, isi bagian yang kosong, kirim.
+Output keluar, kamu copy lagi ke Word. Lanjut ke prompt berikutnya, ulangi dari awal.
+Jadi sebenarnya yang kerja paling banyak itu siapa? Kamu. AI-nya cuma nunggu disuapin.
+Ada tiga masalah yang hampir semua orang alami.
+Pertama, prompt itu sekali pakai. Begitu kamu buka chat baru, instruksi panjang tadi nggak ikut terbawa. Kamu harus tempel ulang dan jelasin ulang konteks penelitianmu.
+Kedua, hasilnya beda-beda. Prompt yang sama, dikirim di hari yang berbeda, bisa kasih format yang berbeda. Kadang ada tabelnya, kadang nggak. Kadang rujukannya lengkap, kadang cuma setengah.
+Ketiga, prompt nggak tahu aturan mainnya. Prompt jualan biasanya generik. Dia nggak tahu threshold yang dipakai di analisis kamu, aturan menulis rumusan masalah, atau format yang diminta dosenmu. Semua itu harus kamu tambahin sendiri.
+Masalahnya bukan kamu kurang pinter nulis prompt. Masalahnya, prompt memang bukan alat yang pas buat kerjaan panjang kayak penelitian.
+Di Claude ada fitur namanya Skills. Skill itu paket instruksi yang kamu upload sekali ke akun Claude kamu.
+Setelah di-upload, skill itu aktif di semua chat baru. Kamu nggak perlu tempel apa-apa lagi.
+Kalau butuh, ya tinggal minta tugasnya. Misalnya, "carikan research gap dari lima jurnal ini". Claude akan memakai skill yang cocok dengan sendirinya, lengkap dengan langkah, aturan, dan format yang sudah ditanam di dalamnya.
+Bedanya sederhana. Prompt itu kamu yang bawa ke mana-mana. Skill itu sudah tinggal di dalam Claude.
+Biar adil, aku kasih contoh tugas yang sama.
+Di kiri, pakai prompt. Aku tempel instruksi panjang buat menyusun rumusan masalah, isi judul dan variabelnya, lalu kirim.
+Di kanan, pakai skill. Aku cuma ketik judulnya dan bilang "susun BAB 1". Hasilnya keluar dengan susunan yang sama setiap kali, karena urutan dan aturannya sudah ada di skill itu.
+Dan yang paling kerasa: besok, di chat baru, aku nggak perlu ngulang apa-apa.
+Sebelum lanjut, biar jelas.
+ResearchQ tidak menjual akun Claude, dan tidak berafiliasi dengan Anthropic.
+Skill yang aku tunjukin ini dibuat sendiri oleh ResearchQ, dan bisa dipakai di akun Claude gratis.
+Nah, dari masalah tadi, ResearchQ bikin 44 skill yang dibagi ke dalam 9 sistem. Satu alur, dari cari judul sampai terbit di jurnal.
+GENESIS buat menemukan penelitian. Belum punya judul, ada Judul Generator. Bingung research gap, ada Gap Finder. Susah cari referensi internasional, ada Scopus Finder. Bingung nyusun BAB 1, ada Problem Master.
+CATALYST buat merancang. Teori dan kerangka berpikir, hipotesis, metodologi, sampai kuesioner.
+NEXUS buat mengolah data. Output SPSS atau SmartPLS yang bermasalah, transkrip wawancara yang perlu dikoding, sampai menulis BAB 4.
+ORACLE buat menyelesaikan. Latihan sidang lewat Pembimbing Simulator, review draft, sampai merapikan revisi.
+Lalu ada empat sistem buat bidang yang metodenya beda: KERNEL untuk Informatika, VERDICT untuk Ilmu Hukum, SPIRAL untuk Penelitian Tindakan Kelas, dan VITALS untuk Kesehatan dan Kedokteran.
+Dan terakhir PRISM, buat publikasi. Memilih jurnal yang cocok, memadatkan tesis jadi artikel, menyusun abstrak, sampai membalas reviewer.
+Kamu nggak wajib mulai dari awal. Datanya sudah ada? Langsung ke NEXUS. Mau publish? Langsung ke PRISM.
+Selain skill-nya, ada beberapa hal yang ikut kamu dapat.
+Pertama, cukup akun Claude gratis. Upload sekali, aktif di semua chat baru.
+Kedua, sekali beli, berlaku selamanya.
+Ketiga, ada komunitas WhatsApp, ResearchQ Skill Community. Di sana ada grup diskusi, katalog, grup Skill Support buat tanya kalau mentok, dan grup update.
+Keempat, tutorial lengkap di channel ini, misalnya seri GENESIS.
+Dan kelima, beberapa panduan: cara pakai Claude, buku panduan skill, sampai e-book soal etika pakai AI, "AI Is Copilot, Not A Pilot".
+Jadi, prompt itu nggak salah. Buat tugas sekali jalan, prompt masih berguna.
+Tapi buat penelitian yang jalannya berbulan-bulan, kamu butuh sesuatu yang nggak perlu dijelasin ulang tiap hari.
+Info lengkap dan cara dapatnya ada di deskripsi.
+Kalau video ini berguna, subscribe dan nyalakan loncengnya. Sampai ketemu di video berikutnya.
