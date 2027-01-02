@@ -1,0 +1,16 @@
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:SG;color:#1D1F3F;background:#F4F3EF}
+#st{position:absolute;inset:0;overflow:hidden;background:#F4F3EF}
+#w{position:absolute;left:0;top:0;width:1080px;height:15600px;transform-origin:0 0}
+.a{position:absolute}
+.card{position:absolute;border-radius:18px;background:#fff;padding:14px;box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(29,31,63,.08),18px 28px 50px rgba(29,31,63,.16)}
+.card img{display:block;width:100%;border-radius:8px}
+.ph img{border-radius:22px}.ph{padding:8px;border-radius:30px;background:#1D1F3F}
+.ln{position:absolute;white-space:nowrap;line-height:1.08;font-weight:500;letter-spacing:-.025em}
+.ln .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 .12em -.1em}
+.ln .i{display:inline-block}
+.ln .b{font-weight:800;letter-spacing:-.04em}.ln .o{font-weight:800;color:#F0641E;letter-spacing:-.04em}
+.ln .r{font-weight:800;color:#D8342B;letter-spacing:-.04em}.ln .g{font-weight:800;color:#1E9A58;letter-spacing:-.04em}
+.chip{position:absolute;height:74px;border-radius:37px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:44px;letter-spacing:-.02em;white-space:nowrap;padding:0 30px}
+.mid{display:flex;align-items:center;justify-content:center}
+.cap{position:absolute;font-size:34px;font-weight:500;color:#7E8196;white-space:nowrap;letter-spacing:-.01em}
+svg{position:absolute;left:0;top:0;overflow:visible}
