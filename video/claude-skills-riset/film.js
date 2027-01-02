@@ -25,14 +25,14 @@ function drawL(l,t){const a=l.ws[0][1],off=l.o.off??99;if(t<a-.01||t>=off+.3){l.
 
 // benda di baki: masuk dari bawah, pergi naik ke bawah garis
 function Ob(css,h,a,b,o={}){const d=el(ti,o.c||'',css,h);const y0=parseFloat(d.style.top)||0;
- up(t=>{if(t<a||t>b+.45){vis(d,0);return}const p=eo(sg(t,a,o.d||.45)),q=eio(sg(t,b,.42));vis(d,1);
-  d.style.transform=`translateY(${(1-p)*(o.dy||560)-q*900}px)${o.tr?' '+o.tr(t):''}`});return d}
+ up(t=>{if(t<a||t>b+.45){vis(d,0);return}const p=eo(sg(t,a,o.d||.45)),q=eio(sg(t,b,.42));vis(d,Math.min(sg(t,a,.2),1-q));
+  d.style.transform=`translateY(${(1-p)*(o.dy||560)+q*160}px)${o.tr?' '+o.tr(t):''}`});return d}
 const img=(k)=>`<img src="${ASET[k]}">`;
 const MD={m_thumb:[900,876,405,371,127,74],n_present:[1198,1177,512,535,166,103],n_idea:[951,1180,442,538,166,103],n_wink:[858,1182,401,545,164,93]};
 function Mas(pose,cx,yb,w,a,b){const [iw,ih,mx,my,mw,mh]=MD[pose],s=w/iw,h=ih*s,top=pose[0]=='m'?yb-h*.955:yb-h;
- const d=el(ti,'',`left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px;z-index:3`,`<img src="${ASET['b_'+pose]}" style="position:absolute;left:0;top:0;width:100%"><img class="mo" src="${ASET['mo_'+pose]}" style="position:absolute;left:${mx*s}px;width:${mw*s}px;height:${mh*s}px;transform-origin:50% 0">`),mo=d.querySelector('.mo');
- const dk=el(ti,'',`left:0;top:${yb-(pose[0]=='m'?0:16)}px;width:1080px;height:600px;background:#E1E4EE;border-top:7px solid ${NV};z-index:4`);
- up(t=>{if(t<a||t>b+.4){vis(d,0);vis(dk,0);return}vis(d,1);vis(dk,1);dk.style.transform=`translateY(${(1-eo(sg(t,a,.3)))*300+eio(sg(t,b+.05,.3))*300}px)`;const p=eo(sg(t,a,.45)),q=eio(sg(t,b,.35));d.style.transform=`translateY(${(1-p)*h*.7+q*h}px) scaleY(${1+.008*Math.sin(t*2.6)})`;d.style.transformOrigin='50% 100%';
+ const d=el(ti,'',`left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px;z-index:3`,`<img src="${ASET['b_'+pose]}" style="position:absolute;left:0;top:0;width:100%;-webkit-mask-image:linear-gradient(#000 ${pose[0]=='m'?66:72}%,transparent ${pose[0]=='m'?90:100}%)"><img class="mo" src="${ASET['mo_'+pose]}" style="position:absolute;left:${mx*s}px;width:${mw*s}px;height:${mh*s}px;transform-origin:50% 0">`),mo=d.querySelector('.mo');
+
+ up(t=>{if(t<a||t>b+.4){vis(d,0);return}vis(d,Math.min(sg(t,a,.25),1-sg(t,b,.3)));const p=eo(sg(t,a,.45)),q=eio(sg(t,b,.35));d.style.transform=`translateY(${(1-p)*h*.7+q*h}px) scaleY(${1+.008*Math.sin(t*2.6)})`;d.style.transformOrigin='50% 100%';
   const lv=ENV[Math.min(ENV.length-1,Math.floor(t*30))]||0,sy=[.12,.42,.72,1][lv];mo.style.top=(my*s+mh*s*.08*(1-sy))+'px';mo.style.transform=`scaleY(${sy})`})}
 
 // tanda tangan kecil kanan atas, sepanjang video
@@ -172,7 +172,7 @@ up(t=>{const r=bk(sg(t,56.95,.3));vis(bt,t>=56.95&&t<57.75?1:0);bt.style.transfo
 Mas('n_present',840,1680,480,56.4,61);
 
 // ---------- render
-function render(t,log){const d=Dat(t);tray.style.top=d+'px';ti.style.transform=`translateY(${-d}px)`;gar.style.top=(d-3)+'px';
+function render(t,log){const d=0;tray.style.top=d+'px';ti.style.transform=`translateY(${-d}px)`;gar.style.display='none';
  for(const f of U)f(t);for(const l of L){if(l===hand){l.d.style.opacity=(t>=42.75&&t<51.8)?0:1;l.sp[0].style.opacity=1;continue}drawL(l,t)}
  // tanda tangan bergeser kalau ada penanda 01-04
  hand.d.style.top=(268-32*.82)+'px';

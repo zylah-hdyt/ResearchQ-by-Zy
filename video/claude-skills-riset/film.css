@@ -1,7 +1,7 @@
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:FT;color:#1D1F3F;background:#FBFBFA}
 #st{position:absolute;inset:0;overflow:hidden;background:#FBFBFA}
 .a{position:absolute}
-#tray{position:absolute;left:0;width:1080px;bottom:0;overflow:hidden;background:#EEF0F6}
+#tray{position:absolute;left:0;width:1080px;bottom:0;}
 #ti{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #gar{position:absolute;left:0;width:1080px;height:6px;background:#1D1F3F}
 #knob{position:absolute;left:64px;width:52px;height:24px;border-radius:12px;background:#F0641E;margin-top:-9px}
