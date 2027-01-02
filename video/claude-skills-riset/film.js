@@ -8,7 +8,7 @@ const el=(p,c,css,h='')=>{const d=document.createElement('div');d.className='a '
 const tray=el(st,'','');tray.id='tray';const ti=el(tray,'','');ti.id='ti';
 const gar=el(st,'','');gar.id='gar';const knob=el(gar,'','');knob.id='knob';
 const vis=(e,o)=>{e.style.opacity=o};
-const U=[],L=[],up=f=>U.push(f);
+const U=[],L=[],OBJ=[],up=f=>U.push(f);
 
 // garis pembatas: [waktu mulai gerak, y]
 const DK=[[0,820],[5.05,680],[9.25,560],[16.6,760],[19.5,600],[42.75,420],[51.8,560],[54.7,600],[56.25,560]];
@@ -24,13 +24,13 @@ function drawL(l,t){const a=l.ws[0][1],off=l.o.off??99;if(t<a-.01||t>=off+.3){l.
   if(l.hb[i]){const h=eo(sg(t,w[1]+.05,.24));l.hb[i].style.transform=`scaleX(${h})`;s.style.color=h>.55?'#fff':''}})}
 
 // benda di baki: masuk dari bawah, pergi naik ke bawah garis
-function Ob(css,h,a,b,o={}){const d=el(ti,o.c||'',css,h);const y0=parseFloat(d.style.top)||0;
+function Ob(css,h,a,b,o={}){const d=el(ti,o.c||'',css,h);OBJ.push(d);const y0=parseFloat(d.style.top)||0;
  up(t=>{if(t<a||t>b+.45){vis(d,0);return}const p=eo(sg(t,a,o.d||.45)),q=eio(sg(t,b,.42));vis(d,Math.min(sg(t,a,.2),1-q));
   d.style.transform=`translateY(${(1-p)*(o.dy||560)+q*160}px)${o.tr?' '+o.tr(t):''}`});return d}
 const img=(k)=>`<img src="${ASET[k]}">`;
 const MD={m_thumb:[900,876,405,371,127,74],n_present:[1198,1177,512,535,166,103],n_idea:[951,1180,442,538,166,103],n_wink:[858,1182,401,545,164,93]};
 function Mas(pose,cx,yb,w,a,b){const [iw,ih,mx,my,mw,mh]=MD[pose],s=w/iw,h=ih*s,top=pose[0]=='m'?yb-h*.955:yb-h;
- const d=el(ti,'',`left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px;z-index:3`,`<img src="${ASET['b_'+pose]}" style="position:absolute;left:0;top:0;width:100%"><img class="mo" src="${ASET['mo_'+pose]}" style="position:absolute;left:${mx*s}px;width:${mw*s}px;height:${mh*s}px;transform-origin:50% 0">`),mo=d.querySelector('.mo');
+ const d=el(ti,'',`left:${cx-w/2}px;top:${top}px;width:${w}px;height:${h}px;z-index:3`,`<img src="${ASET['b_'+pose]}" style="position:absolute;left:0;top:0;width:100%"><img class="mo" src="${ASET['mo_'+pose]}" style="position:absolute;left:${mx*s}px;width:${mw*s}px;height:${mh*s}px;transform-origin:50% 0">`),mo=d.querySelector('.mo');OBJ.push(d);d.mas=1;
 
  up(t=>{if(t<a||t>b+.4){vis(d,0);return}vis(d,Math.min(sg(t,a,.25),1-sg(t,b,.3)));const p=eo(sg(t,a,.45)),q=eio(sg(t,b,.35));d.style.transform=`translateY(${(1-p)*h*.7+q*h}px) scaleY(${1+.008*Math.sin(t*2.6)})`;d.style.transformOrigin='50% 100%';
   const lv=ENV[Math.min(ENV.length-1,Math.floor(t*30))]||0,sy=[.12,.42,.72,1][lv];mo.style.top=(my*s+mh*s*.08*(1-sy))+'px';mo.style.transform=`scaleY(${sy})`})}
@@ -45,12 +45,12 @@ up(t=>{const p=bk(sg(t,.66,.4));vis(cla,t>=.66&&t<5.3?1-sg(t,5.0,.25):0);cla.sty
 Ln(90,665,96,[['Claude',.68,'b'],['Skill',1.42,'k']],{off:5.0});
 Ln(90,770,72,[['buat',1.74],['risetmu,',2.0,'b']],{off:5.0});
 const rt=Ob(`left:0;top:0;width:1080px;height:1920px`,`<svg width="1080" height="1920"><line x1="170" y1="900" x2="910" y2="900" stroke="#D3D6E2" stroke-width="14" stroke-linecap="round"/><line class="f" x1="170" y1="900" x2="170" y2="900" stroke="${OR}" stroke-width="14" stroke-linecap="round"/>${[355,540,725].map(x=>`<circle cx="${x}" cy="900" r="10" fill="#fff" stroke="#C3C7D6" stroke-width="5"/>`).join('')}<circle cx="170" cy="900" r="34" fill="${NV}"/><circle class="e" cx="910" cy="900" r="34" fill="#fff" stroke="${NV}" stroke-width="8"/></svg>`,2.7,5.05,{d:.4});
-const rf=rt.querySelector('.f'),re=rt.querySelector('.e');
-const doc=el(ti,'',`left:0;top:0;width:120px;height:150px`,`<svg viewBox="-30 -38 60 76" width="120" height="152"><path d="M-22-32H10L24-18V32H-22Z" fill="#fff" stroke="${NV}" stroke-width="4" stroke-linejoin="round"/><path d="M10-32V-18H24" fill="none" stroke="${NV}" stroke-width="4"/><path d="M-12-6H14M-12 6H14M-12 18H4" stroke="${OR}" stroke-width="4" stroke-linecap="round"/></svg>`);
+rt.skip=1;const rf=rt.querySelector('.f'),re=rt.querySelector('.e');
+const doc=el(ti,'',`left:0;top:0;width:72px;height:92px`,`<svg viewBox="-30 -38 60 76" width="72" height="91"><path d="M-22-32H10L24-18V32H-22Z" fill="#fff" stroke="${NV}" stroke-width="4" stroke-linejoin="round"/><path d="M10-32V-18H24" fill="none" stroke="${NV}" stroke-width="4"/><path d="M-12-6H14M-12 6H14M-12 18H4" stroke="${OR}" stroke-width="4" stroke-linecap="round"/></svg>`);
 Ln(110,995,50,[['cari',2.94,'s'],['judul',3.18,'b']],{off:5.0});
 Ln(640,995,50,[['artikel',4.04,'s'],['terbit',4.42,'b']],{off:5.0});
 up(t=>{const p=eio(sg(t,3.18,1.24)),x=lp(170,910,p);rf.setAttribute('x2',x);re.setAttribute('fill',t>=4.42?OR:'#fff');re.setAttribute('stroke',t>=4.42?OR:NV);
- vis(doc,t>=3.0&&t<5.05?1:0);doc.style.transform=`translate(${x-60}px,${735-Math.abs(Math.sin(p*Math.PI*3))*26}px)`});
+ vis(doc,t>=3.0&&t<5.05?1:0);doc.style.transform=`translate(${x-36}px,${804-Math.abs(Math.sin(p*Math.PI*3))*8}px)`});
 
 Mas('n_present',540,1920,900,.3,5.0);
 
@@ -90,7 +90,7 @@ const tabBox=[];up(t=>{tabs.forEach((e,i)=>{const on=t>=19.5&&t<42.75;vis(e,on?1
 Ln(90,420,96,[['Materinya',20.66,'b'],['lengkap.',20.98,'k']],{off:24.1});
 Ln(90,400,64,[['plus',24.22],['panduan',24.4,'b'],['pakai',24.7],['Claude',24.94,'b']],{off:27.05});
 Ln(90,490,64,[['dan',25.2],['panduan',25.44,'b'],['etika',25.86,'o'],['AI.',26.28,'o']],{off:27.05});
-[8,7,6,5,4,3,2].forEach((n,j)=>Ob(`left:100px;top:650px;width:470px`,img('pg'+n),21.7,24.1,{c:'card',d:.4,tr:t=>{const p=eio(sg(t,22.0+j*.05,.5));return `translateX(${p*(7-j)*26}px) translateY(${p*(7-j)*-10}px)`}}));
+[8,7,6,5,4,3,2].forEach((n,j)=>Ob(`left:100px;top:650px;width:470px`,img('pg'+n),21.7,24.1,{c:'card',d:.4,tr:t=>{const p=eio(sg(t,22.0+j*.05,.5));return `translateX(${p*(7-j)*14}px) translateY(${p*(7-j)*-8}px)`}}));
 Ob(`left:100px;top:650px;width:470px`,img('pg1'),21.7,24.1,{c:'card',d:.4});
 const cnt=Ln(700,1060,150,[['68',22.2,'o']],{off:24.05});Ln(700,1140,52,[['halaman',23.26,'b']],{off:24.05});
 up(t=>{cnt.sp[0].textContent=t<22.2?'1':String(Math.round(lp(1,68,eo(sg(t,22.2,.4)))))});
@@ -126,7 +126,7 @@ const inf=Ob(`left:84px;top:740px;width:170px;height:170px;border-radius:50%;bac
 // ---------- I 42.75 - 51.8  crazy discount
 Ln(90,350,76,[['Lagi',43.28],['ada',43.5],['crazy',43.64,'k'],['discount.',44.12,'k']],{off:45.0});
 const po=Ob(`left:0;top:0;width:760px;transform-origin:0 0`,img('poster'),42.95,51.8,{c:'card'});
-up(t=>{const p=eio(sg(t,45.0,.5)),w=lp(560,380,p),x=lp(260,90,p),y=lp(450,560,p);po.style.left=x+'px';po.style.top=y+'px';po.style.width=w+'px';const z=eio(sg(t,48.55,.45));po.firstChild.style.transformOrigin='0 78%';po.firstChild.style.transform=`scale(${1+.55*z})`});
+up(t=>{const p=eio(sg(t,44.55,.5)),w=lp(560,380,p),x=lp(260,90,p),y=lp(450,560,p);po.style.left=x+'px';po.style.top=y+'px';po.style.width=w+'px';const z=eio(sg(t,48.55,.45));po.firstChild.style.transformOrigin='0 78%';po.firstChild.style.transform=`scale(${1+.55*z})`});
 const hm=Ob(`left:495px;top:880px;height:96px;border-radius:48px;background:${NV};color:#fff;display:flex;align-items:center;padding:0 26px;font-size:38px;font-weight:800;white-space:nowrap`,'hemat Rp4.406.000',50.15,51.8,{d:.35});
 Ln(495,700,48,[['cuma',45.04]],{off:51.75});
 Ln(495,800,76,[['Rp250.000',45.32,'o']],{off:51.75});
@@ -177,5 +177,6 @@ function render(t,log){const d=0;tray.style.top=d+'px';ti.style.transform=`trans
  // tanda tangan bergeser kalau ada penanda 01-04
  hand.d.style.top=(268-32*.82)+'px';
  if(!log)return;const out=[];for(const l of L){if(+l.d.style.opacity<.5)continue;const r=l.d.getBoundingClientRect();out.push({s:l.ws.map(w=>w[0]).join(' '),sz:l.sz,x0:r.left,x1:r.right,y0:r.top+l.sz*.12,y1:r.bottom-l.sz*.12})}
- tabs.forEach((e,i)=>{if(+e.style.opacity>.5){const r=e.getBoundingClientRect();out.push({s:'tab'+i,sz:34,x0:r.left,x1:r.right,y0:r.top,y1:r.bottom})}});return out}
+ tabs.forEach((e,i)=>{if(+e.style.opacity>.5){const r=e.getBoundingClientRect();out.push({s:'tab'+i,sz:34,x0:r.left,x1:r.right,y0:r.top,y1:r.bottom})}});
+ for(const d of [...OBJ,doc,cla]){if(d.skip||+d.style.opacity<.5||getComputedStyle(d).opacity<.5)continue;const r=d.getBoundingClientRect(),k=d.mas?.08:0;out.push({s:'benda',obj:1,sz:99,x0:r.left,x1:r.right,y0:r.top+r.height*k,y1:r.bottom})}return out}
 window.render=render;window.ready=()=>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0))));
