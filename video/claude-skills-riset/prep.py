@@ -23,7 +23,7 @@ put('komunitas.png', 'kom', (30, 265, 900, 1370), w=760,
 put('support.png', 'sup', (0, 250, 900, 1640), w=760,
     hide=[(110, 272, 720, 318), (10, 395, 85, 465), (220, 522, 870, 562)])
 put('update.png', 'upd', (188, 262, 890, 1640), w=720)
-put('linktree.png', 'lt', (0, 310, 1290, 2558), w=900, scale=False)
+put('linktree.png', 'lt', (0, 180, 1290, 2796), w=900, scale=False)   # setinggi layar ponsel
 subprocess.run(['pdftoppm', '-r', '70', '-f', '1', '-l', '8', '-jpeg', str(I / 'library.pdf'), str(I / 'pg')], check=True)
 for i in range(1, 9): put(f'pg-{i:02d}.jpg', f'pg{i}', w=560, scale=False)
 print(sorted(p.name for p in X.iterdir()))

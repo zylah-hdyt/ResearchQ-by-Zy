@@ -163,10 +163,10 @@ Ln(90,380,64,[['Pastikan',57.6],['akun',58.14,'b'],['nggak',58.58],['private.',5
 Ln(90,490,48,[['atau',56.6,'s'],['lewat',56.6,'s'],['link',56.8,'b'],['di',56.8,'b'],['bio',56.8,'b']],{});
 const ph=Ob(`left:110px;top:640px;width:500px;height:1000px;border-radius:64px;background:${NV};padding:14px;box-shadow:26px 36px 64px rgba(29,31,63,.2)`,
  `<div style="position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff"><img class="p1" src="${ASET.lt}" style="position:absolute;left:0;top:0;width:100%"><img class="p2" src="${ASET.poster}" style="position:absolute;left:0;top:70px;width:100%;opacity:0"></div>`,56.3,60.5,{});
-const bt=el(ti,'',`left:134px;top:1232px;width:454px;height:80px;border-radius:40px;border:7px solid ${OR};opacity:0`);
+const bt=el(ti,'',`left:136px;top:1259px;width:448px;height:78px;border-radius:39px;border:7px solid ${OR};opacity:0`);
 const cur=el(ti,'',`left:0;top:0;width:60px;height:80px`,`<svg viewBox="0 0 24 32" width="60" height="80" style="position:static"><path d="M2 2L2 26L8.5 20L13 30L17 28L12.6 18.5L21 18.5Z" fill="${NV}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>`);
 up(t=>{const r=bk(sg(t,56.95,.3));vis(bt,t>=56.95&&t<57.75?1:0);bt.style.transform=`scale(${.9+.1*r}) scale(${t>=57.35&&t<57.5?.96:1})`;
- const p=eio(sg(t,56.9,.45));vis(cur,t>=56.85&&t<57.9?1:0);cur.style.transform=`translate(${lp(700,380,p)}px,${lp(1500,1270,p)}px) scale(${t>=57.35&&t<57.5?.9:1})`;
+ const p=eio(sg(t,56.9,.45));vis(cur,t>=56.85&&t<57.9?1:0);cur.style.transform=`translate(${lp(700,424,p)}px,${lp(1500,1280,p)}px) scale(${t>=57.35&&t<57.5?.9:1})`;
  ph.querySelector('.p2').style.opacity=sg(t,57.65,.25);ph.querySelector('.p1').style.opacity=1-sg(t,57.65,.25)});
 
 Mas('n_present',900,1920,720,56.4,61);
