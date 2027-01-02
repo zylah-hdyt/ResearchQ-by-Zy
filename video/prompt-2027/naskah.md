@@ -1,7 +1,7 @@
 # 2027 Nyusun Penelitian Masih Pakai Prompt?
 
 Channel: NotYourLecture · Bahasa Indonesia (aku/kamu, sama seperti video Skills vs Prompt) · 16:9
-Perkiraan durasi: sekitar 9 menit (±1.300 kata VO), cukup untuk iklan mid-roll.
+Perkiraan durasi: sekitar 5,5 menit (±700 kata VO, dihitung pada ±130 kata per menit). Belum sampai 8 menit untuk mid-roll.
 Harga dan promo TIDAK disebut di video; taruh di deskripsi.
 
 Judul: **2027 Nyusun Penelitian Masih Pakai Prompt?**
@@ -13,7 +13,7 @@ Yang ini fokus ke orang yang menyusun penelitian, kebiasaan beli dan tempel prom
 
 ---
 
-## 0:00-0:20 | Hook
+## 0:00-0:12 | Hook
 
 [LAYAR: kursor menempel prompt panjang ke kolom chat, scroll ke bawah tanpa ujung. Tahun "2027" muncul besar.]
 
@@ -27,7 +27,7 @@ Terus besoknya, buka chat baru, tempel lagi dari awal. Jelasin lagi judulmu, var
 
 Di video ini aku tunjukin cara yang nggak butuh prompt panjang sama sekali.
 
-## 0:20-1:30 | Fenomena jual-beli prompt
+## 0:12-0:55 | Fenomena jual-beli prompt
 
 [LAYAR: kolase tangkapan layar generik (dibuat ulang, tanpa nama penjual): "Paket 100 Prompt Skripsi", "Prompt BAB 1 sampai 5". Blur semua nama dan harga.]
 
@@ -43,7 +43,7 @@ Output keluar, kamu copy lagi ke Word. Lanjut ke prompt berikutnya, ulangi dari 
 
 Jadi sebenarnya yang kerja paling banyak itu siapa? Kamu. AI-nya cuma nunggu disuapin.
 
-## 1:30-2:50 | Kenapa prompt bikin capek
+## 0:55-1:45 | Kenapa prompt bikin capek
 
 [LAYAR: tiga poin masuk satu per satu, kinetic type.]
 
@@ -59,7 +59,7 @@ Ketiga, **prompt nggak tahu aturan mainnya**. Prompt jualan biasanya generik. Di
 
 Masalahnya bukan kamu kurang pinter nulis prompt. Masalahnya, prompt memang bukan alat yang pas buat kerjaan panjang kayak penelitian.
 
-## 2:50-4:10 | Skill: upload sekali, tinggal panggil
+## 1:45-2:30 | Skill: upload sekali, tinggal panggil
 
 [LAYAR: UI Claude dibuat ulang: Settings, Skills, tombol Upload a skill.]
 
@@ -77,7 +77,7 @@ Kalau butuh, ya tinggal minta tugasnya. Misalnya, "carikan research gap dari lim
 
 Bedanya sederhana. Prompt itu kamu yang bawa ke mana-mana. Skill itu sudah tinggal di dalam Claude.
 
-## 4:10-5:20 | Demo: tugas yang sama, dua cara
+## 2:30-3:15 | Demo: tugas yang sama, dua cara
 
 [LAYAR: layar dibagi dua, UI dibuat ulang (tidak direkam).]
 
@@ -97,7 +97,7 @@ Dan yang paling kerasa: besok, di chat baru, aku nggak perlu ngulang apa-apa.
 
 > Catatan produksi: demo dibuat ulang dengan UI bergaya Claude; teks outputnya diambil dari hasil skill sungguhan (Problem Master), bukan dikarang.
 
-## 5:20-5:45 | Disclaimer
+## 3:15-3:30 | Disclaimer
 
 [LAYAR: latar tenang, teks rata tengah, satu kalimat per baris.]
 
@@ -105,7 +105,7 @@ Sebelum lanjut, biar jelas.
 ResearchQ **tidak menjual akun Claude**, dan **tidak berafiliasi dengan Anthropic**.
 Skill yang aku tunjukin ini dibuat sendiri oleh ResearchQ, dan bisa dipakai di akun Claude gratis.
 
-## 5:45-7:30 | ResearchQ Skills: 44 skill, 9 sistem
+## 3:30-4:35 | ResearchQ Skills: 44 skill, 9 sistem
 
 [LAYAR: garis alur 9 sistem muncul satu per satu dengan warna masing-masing.]
 
@@ -139,7 +139,7 @@ Dan terakhir **PRISM**, buat publikasi. Memilih jurnal yang cocok, memadatkan te
 
 Kamu nggak wajib mulai dari awal. Datanya sudah ada? Langsung ke NEXUS. Mau publish? Langsung ke PRISM.
 
-## 7:30-8:30 | Yang kamu dapat
+## 4:35-5:10 | Yang kamu dapat
 
 [LAYAR: daftar benefit, tiap baris masuk dengan mask reveal, satu ikon asli per baris bila ada.]
 
@@ -157,7 +157,7 @@ Dan kelima, beberapa panduan: cara pakai Claude, buku panduan skill, sampai e-bo
 
 [LAYAR: tangkapan layar grup WhatsApp, nama anggota dan nomor diblur.]
 
-## 8:30-9:00 | Penutup
+## 5:10-5:30 | Penutup
 
 [LAYAR: kembali ke prompt panjang di awal, lalu teks prompt runtuh jadi satu baris pendek.]
 
